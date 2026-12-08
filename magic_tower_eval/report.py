@@ -84,9 +84,9 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
 def _normalize_model_name(name: str) -> str:
     cleaned = " ".join(name.replace("_", " ").split())
     low = cleaned.lower()
-    if "gemini" in low and "neon" in low:
+    if "gemini" in low and "neon" in low and "xhigh" in low and "(" not in cleaned:
         return "Gemini 4 Neon xHigh"
-    if "gpt6.2" in low or "gpt 6.2" in low:
+    if ("gpt6.2" in low or "gpt 6.2" in low) and "xhigh" in low and "(" not in cleaned:
         return "GPT 6.2 Sol xHigh"
     return cleaned
 

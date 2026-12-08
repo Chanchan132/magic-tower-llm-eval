@@ -91,7 +91,7 @@ python -m magic_tower_eval run \
   --model openai/gpt-4o-mini \
   --out results/phase1
 
-# Gemini Interactions API（支援 thinking-level：minimal / low / medium / high）
+# Gemini Interactions API（gemini-4-hydrogen/neon 支援 low/medium/high/xhigh；gemini-3.5-flash-lite 支援 minimal/low/medium/high）
 python -m magic_tower_eval run \
   --suite v0.4-r1,v0.5b,v0.6 \
   --provider gemini \

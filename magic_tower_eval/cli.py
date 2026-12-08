@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -116,7 +117,28 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_dotenv() -> None:
+    """Load key=value pairs from .env (cwd or repo root) without overriding existing env vars."""
+    candidates = [Path.cwd() / ".env", Path(__file__).resolve().parent.parent / ".env"]
+    seen: set[Path] = set()
+    for path in candidates:
+        resolved = path.resolve()
+        if resolved in seen or not resolved.is_file():
+            continue
+        seen.add(resolved)
+        for raw_line in resolved.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+
+
 def _cmd_run(args: argparse.Namespace) -> int:
+    _load_dotenv()
     reg = default_registry(args.specs_dir)
     targets = reg.select_targets(args.suite)
     adapter = build_adapter(
@@ -131,11 +153,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
         seed=args.seed,
     )
     out_dir = Path(args.out) if args.out else None
+    effort = args.thinking_level or args.reasoning_effort
+    auto_label = args.label or (f"{adapter.model_name} ({effort})" if effort else adapter.model_name)
     results = run_batch(
         targets,
         adapter,
         out_dir=out_dir,
-        model_label=args.label,
+        model_label=auto_label,
         repeats=args.repeats,
         allow_markdown=not args.strict_format,
         max_invalid_retries=args.max_invalid_retries,
