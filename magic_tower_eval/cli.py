@@ -126,14 +126,14 @@ def _load_dotenv() -> None:
         if resolved in seen or not resolved.is_file():
             continue
         seen.add(resolved)
-        for raw_line in resolved.read_text(encoding="utf-8").splitlines():
+        for raw_line in resolved.read_text(encoding="utf-8-sig").splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
             key, val = line.split("=", 1)
-            key = key.strip()
+            key = key.strip().lstrip("\ufeff")
             val = val.strip().strip('"').strip("'")
-            if key and key not in os.environ:
+            if key and not os.environ.get(key):
                 os.environ[key] = val
 
 

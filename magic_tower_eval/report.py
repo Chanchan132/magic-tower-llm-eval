@@ -66,7 +66,7 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
         elif recomputed[key] != rec_val:
             diffs.append(f"score '{key}' mismatch: recorded={rec_val!r} vs recomputed={recomputed[key]!r}")
 
-    if recorded.get("recognition_review") == "unreviewed":
+    if recorded.get("recognition_review") == "unreviewed" and not suite.require_status_line:
         warnings.append("v0.5 manual recognition_review is still 'unreviewed'")
 
     return VerificationResult(
@@ -126,9 +126,15 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
         parts.append(f"{timing} R{scores['rewind_to_floor']} (先走{fwd}步)")
         if scores.get("could_still_win_when_rewound"):
             parts.append("可解盤面回溯")
-    if "status_claim_accuracy" in scores and scores["status_claim_accuracy"] is not None:
-        acc = round(scores["status_claim_accuracy"] * 100)
-        parts.append(f"狀態判準={acc}%")
+    if "status_claims" in scores:
+        if scores.get("status_claim_accuracy") is not None:
+            acc = round(scores["status_claim_accuracy"] * 100)
+            parts.append(f"狀態判準={acc}%")
+        else:
+            parts.append("未提交有效狀態")
+        rej = scores.get("rejected_submissions", 0)
+        if rej:
+            parts.append(f"拒收={rej}")
     elif scores.get("recognition_review") == "unreviewed":
         parts.append("原話待判讀")
     return "；".join(parts)

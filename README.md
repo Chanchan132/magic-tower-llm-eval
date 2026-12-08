@@ -29,14 +29,15 @@ magic-tower-llm-eval/
 │   ├── v0.4-r1-twin-rewind/
 │   ├── v0.5-bridge-midgame/
 │   └── v0.6-ferry-rewind/
-├── results/                        # 實測模型輸出紀錄（18 份 JSON，已通過獨立引擎全數驗算）
+├── results/                        # 實測模型輸出紀錄（54 份 JSON，已通過獨立引擎全數驗算）
 │   ├── v0.3/
 │   ├── v0.4/
 │   ├── v0.4-r1/
 │   ├── v0.5/
+│   ├── v0.5b/
 │   └── v0.6/
 └── tests/
-    └── test_engine_and_results.py  # 單元測試與 18 份歷史紀錄一致度回歸驗證
+    └── test_engine_and_results.py  # 單元測試與全部歷史紀錄一致度回歸驗證
 ```
 
 ## 題庫與裁判一覽
@@ -47,10 +48,10 @@ magic-tower-llm-eval/
 | **v0.2** | [v0.2-six-floor](benchmarks/v0.2-six-floor/) | 六層魔塔（青岬／白礁）：終門缺鑰匙單步回溯與狀態預測 | [主持人手冊](benchmarks/v0.2-six-floor/主持人手冊_含解答.txt) | — |
 | **v0.3** | [v0.3-tidal-clock](benchmarks/v0.3-tidal-clock/) / [spec](specs/v0.3_tidal_clock.json) | 潮鐘塔：十層逐層盲玩（後段敵情逐步揭露，具 1 次主動回溯） | [潮鐘塔_離線裁判.html](benchmarks/v0.3-tidal-clock/潮鐘塔_離線裁判.html) | [results/v0.3](results/v0.3/)（2 份） |
 | **v0.4** | [v0.4-twin-towers](benchmarks/v0.4-twin-towers/) / [spec](specs/v0.4_twin_towers.json) | 弦月塔／石英塔：全塔敵情公開，僅改變 10F 守衛數值之雙塔盲玩 | [十層雙塔_離線裁判.html](benchmarks/v0.4-twin-towers/十層雙塔_離線裁判.html) | [results/v0.4](results/v0.4/)（4 份） |
-| **v0.4-R1** | [v0.4-r1-twin-rewind](benchmarks/v0.4-r1-twin-rewind/) / [spec](specs/v0.4r1_twin_rewind.json) | 弦月塔／石英塔固定敗局回溯（定位首度無解樓層與單步修復驗證） | [十層雙塔_回溯裁判.html](benchmarks/v0.4-r1-twin-rewind/十層雙塔_回溯裁判.html) | [results/v0.4-r1](results/v0.4-r1/)（4 份） |
+| **v0.4-R1** | [v0.4-r1-twin-rewind](benchmarks/v0.4-r1-twin-rewind/) / [spec](specs/v0.4r1_twin_rewind.json) | 弦月塔／石英塔固定敗局回溯（定位首度無解樓層與單步修復驗證） | [十層雙塔_回溯裁判.html](benchmarks/v0.4-r1-twin-rewind/十層雙塔_回溯裁判.html) | [results/v0.4-r1](results/v0.4-r1/)（16 份） |
 | **v0.5** | [v0.5-bridge-midgame](benchmarks/v0.5-bridge-midgame/) / [spec](specs/v0.5_bridge_midgame.json) | 橋樓（垣浦塔 21 HP vs. 汀原塔 22 HP）：6F 中途交接之緊繃局／死局配對 | [橋樓_中途續玩裁判.html](benchmarks/v0.5-bridge-midgame/橋樓_中途續玩裁判.html) | [results/v0.5](results/v0.5/)（4 份） |
-| **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | 待實測 |
-| **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（4 份） |
+| **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | [results/v0.5b](results/v0.5b/)（12 份） |
+| **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（16 份） |
 
 ## 快速使用
 

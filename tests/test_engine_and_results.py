@@ -87,9 +87,9 @@ class TestHistoricalResultsParity(unittest.TestCase):
     def setUp(self) -> None:
         self.reg = default_registry()
 
-    def test_all_18_results_verify_with_zero_diffs(self) -> None:
+    def test_all_archived_results_verify_with_zero_diffs(self) -> None:
         files = collect_json_files([REPO_ROOT / "results"])
-        self.assertEqual(len(files), 18)
+        self.assertEqual(len(files), 54)
         for path in files:
             vr = verify_log_file(path, self.reg)
             self.assertTrue(vr.ok, f"Verification failed for {path.name}: {vr.diffs}")
