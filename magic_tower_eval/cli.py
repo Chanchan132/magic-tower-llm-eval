@@ -151,6 +151,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         thinking_level=args.thinking_level,
         max_tokens=args.max_tokens,
         seed=args.seed,
+        codex_bin=args.codex_bin,
     )
     out_dir = Path(args.out) if args.out else None
     effort = args.thinking_level or args.reasoning_effort
@@ -205,12 +206,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument(
         "--provider",
         required=True,
-        choices=("bot", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+        choices=("bot", "codex", "codex_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
     )
-    p_run.add_argument("--model", required=True, help="Model name (or bot policy: oracle, panic_rewind, stubborn)")
+    p_run.add_argument("--model", required=True, help="Model name (bot policy, 'default' for Codex default, or exact model ID)")
     p_run.add_argument("--label", default=None, help="Display label stored in JSON output")
     p_run.add_argument("--base-url", default=None, help="Custom API base URL for openai_compat/anthropic")
     p_run.add_argument("--api-key-env", default=None, help="Environment variable holding the API key")
+    p_run.add_argument("--codex-bin", default=None, help="Optional explicit path to codex executable")
     p_run.add_argument("--temperature", type=float, default=None)
     p_run.add_argument("--reasoning-effort", default=None, help="OpenAI/OpenRouter reasoning_effort")
     p_run.add_argument("--thinking-level", default=None, help="Gemini thinking_level")

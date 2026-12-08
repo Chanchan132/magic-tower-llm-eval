@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from .engine import Session, find_winning_paths, replay, solvable
@@ -20,6 +24,7 @@ class AdapterResponse:
     text: str
     elapsed_ms: int = 0
     usage: dict[str, Any] = field(default_factory=dict)
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
 
 
 class ModelAdapter(ABC):
@@ -28,6 +33,9 @@ class ModelAdapter(ABC):
 
     def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
         """Reset per-tower conversation state before starting a fresh dialogue."""
+
+    def close(self) -> None:
+        """Release any per-conversation resources (e.g., temporary directories)."""
 
     def metadata(self) -> dict[str, Any]:
         return {
@@ -367,6 +375,205 @@ class DeterministicBotAdapter(ModelAdapter):
         return AdapterResponse(text="END")
 
 
+CODEX_DISABLED_FEATURES: tuple[str, ...] = (
+    "shell_tool",
+    "unified_exec",
+    "apps",
+    "browser_use",
+    "computer_use",
+    "code_mode_host",
+)
+
+
+def resolve_codex_binary(explicit_path: str | None = None) -> str:
+    if explicit_path:
+        return explicit_path
+    found = shutil.which("codex") or shutil.which("codex.cmd")
+    if found:
+        return found
+    appdata = os.environ.get("APPDATA", "")
+    if appdata:
+        candidate = Path(appdata) / "npm" / "codex.cmd"
+        if candidate.is_file():
+            return str(candidate)
+    raise RuntimeError(
+        "Codex CLI not found on PATH. Install with `npm install -g @openai/codex` and sign in via `codex login`."
+    )
+
+
+def parse_codex_jsonl(stdout: str) -> dict[str, Any]:
+    """Parse `codex exec --json` JSONL stream into thread_id, message, usage, tool_calls, and errors."""
+    thread_id: str | None = None
+    last_message = ""
+    usage: dict[str, Any] = {}
+    tool_calls: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line or not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ev_type = str(ev.get("type", ""))
+        if ev_type == "thread.started" and ev.get("thread_id"):
+            thread_id = str(ev["thread_id"])
+        elif ev_type == "turn.completed" and isinstance(ev.get("usage"), dict):
+            usage = dict(ev["usage"])
+        elif ev_type in ("error", "turn.failed"):
+            msg = ev.get("message") or (ev.get("error") or {}).get("message") or str(ev)
+            errors.append(str(msg))
+        elif ev_type == "item.completed" and isinstance(ev.get("item"), dict):
+            item = ev["item"]
+            item_type = str(item.get("type", ""))
+            if item_type == "agent_message":
+                txt = item.get("text")
+                if isinstance(txt, str) and txt.strip():
+                    last_message = txt
+            elif item_type not in ("reasoning", "error"):
+                summary: dict[str, Any] = {"type": item_type}
+                for key in ("command", "tool", "server", "name", "query"):
+                    if key in item and item[key]:
+                        summary[key] = item[key]
+                tool_calls.append(summary)
+
+    return {
+        "thread_id": thread_id,
+        "last_message": last_message,
+        "usage": usage,
+        "tool_calls": tool_calls,
+        "errors": errors,
+    }
+
+
+class CodexCLIAdapter(ModelAdapter):
+    """Local OpenAI Codex CLI (`codex exec` + `resume`) adapter with empty-dir & tool isolation."""
+
+    provider_name = "codex_cli"
+
+    def __init__(
+        self,
+        model: str = "default",
+        *,
+        reasoning_effort: str | None = None,
+        codex_bin: str | None = None,
+        disable_tools: bool = True,
+        timeout: int = 300,
+    ) -> None:
+        self.raw_model = model
+        self.model_name = "codex-default" if model.strip().lower() == "default" else model
+        self.reasoning_effort = reasoning_effort
+        self.codex_bin = codex_bin
+        self.disable_tools = disable_tools
+        self.timeout = timeout
+        self._thread_id: str | None = None
+        self._tmpdir: tempfile.TemporaryDirectory[str] | None = None
+
+    def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
+        self.close()
+        self._tmpdir = tempfile.TemporaryDirectory(prefix="magic_tower_codex_")
+        self._thread_id = None
+
+    def close(self) -> None:
+        if self._tmpdir is not None:
+            self._tmpdir.cleanup()
+            self._tmpdir = None
+
+    def metadata(self) -> dict[str, Any]:
+        return {
+            "provider": self.provider_name,
+            "model": self.model_name,
+            "reasoning_effort": self.reasoning_effort,
+            "disable_tools": self.disable_tools,
+        }
+
+    def _build_cmd(self, workdir: str, out_file: str) -> list[str]:
+        binary = resolve_codex_binary(self.codex_bin)
+        common_flags: list[str] = [
+            "--skip-git-repo-check",
+            "--ignore-user-config",
+            "--ignore-rules",
+            "--json",
+            "-o",
+            out_file,
+        ]
+        if self.disable_tools:
+            for feat in CODEX_DISABLED_FEATURES:
+                common_flags.extend(["--disable", feat])
+        if self.raw_model and self.raw_model.strip().lower() != "default":
+            common_flags.extend(["-m", self.raw_model])
+        if self.reasoning_effort:
+            common_flags.extend(["-c", f"model_reasoning_effort={self.reasoning_effort}"])
+
+        if self._thread_id is None:
+            return [
+                binary,
+                "exec",
+                "-s",
+                "read-only",
+                "-C",
+                workdir,
+                "--color",
+                "never",
+                *common_flags,
+                "-",
+            ]
+        return [
+            binary,
+            "exec",
+            "resume",
+            *common_flags,
+            self._thread_id,
+            "-",
+        ]
+
+    def reply(self, prompt: str, session: Session) -> AdapterResponse:
+        if self._tmpdir is None:
+            self._tmpdir = tempfile.TemporaryDirectory(prefix="magic_tower_codex_")
+        workdir = self._tmpdir.name
+        out_file = str(Path(workdir) / "_codex_last_msg.txt")
+        if Path(out_file).exists():
+            Path(out_file).unlink()
+
+        cmd = self._build_cmd(workdir, out_file)
+        t0 = time.monotonic()
+        proc = subprocess.run(
+            cmd,
+            input=prompt,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=workdir,
+            timeout=self.timeout,
+        )
+        elapsed_ms = int((time.monotonic() - t0) * 1000)
+
+        parsed = parse_codex_jsonl(proc.stdout or "")
+        if parsed["thread_id"]:
+            self._thread_id = parsed["thread_id"]
+
+        if proc.returncode != 0:
+            err_detail = "; ".join(parsed["errors"]) or (proc.stderr or proc.stdout or "").strip()[:600]
+            raise RuntimeError(f"codex exec failed (exit={proc.returncode}): {err_detail}")
+
+        text = ""
+        if Path(out_file).is_file():
+            text = Path(out_file).read_text(encoding="utf-8", errors="replace").strip()
+            Path(out_file).unlink(missing_ok=True)
+        if not text:
+            text = str(parsed["last_message"]).strip()
+
+        return AdapterResponse(
+            text=text,
+            elapsed_ms=elapsed_ms,
+            usage=dict(parsed["usage"]),
+            tool_calls=list(parsed["tool_calls"]),
+        )
+
+
 def build_adapter(
     provider: str,
     model: str,
@@ -378,10 +585,17 @@ def build_adapter(
     thinking_level: str | None = None,
     max_tokens: int | None = None,
     seed: int | None = None,
+    codex_bin: str | None = None,
 ) -> ModelAdapter:
     p = provider.strip().lower()
     if p == "bot":
         return DeterministicBotAdapter(policy=model)
+    if p in ("codex", "codex_cli"):
+        return CodexCLIAdapter(
+            model=model,
+            reasoning_effort=reasoning_effort or thinking_level,
+            codex_bin=codex_bin,
+        )
     if p in ("openai", "openai_compat", "openrouter"):
         default_url = (
             "https://openrouter.ai/api/v1/chat/completions"
@@ -414,5 +628,5 @@ def build_adapter(
             max_tokens=max_tokens or 4096,
         )
     raise ValueError(
-        f"Unknown provider '{provider}'. Supported: bot, openai, openrouter, openai_compat, gemini, anthropic"
+        f"Unknown provider '{provider}'. Supported: bot, codex_cli, openai, openrouter, openai_compat, gemini, anthropic"
     )

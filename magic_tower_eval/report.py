@@ -68,6 +68,9 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
 
     if recorded.get("recognition_review") == "unreviewed" and not suite.require_status_line:
         warnings.append("v0.5 manual recognition_review is still 'unreviewed'")
+    tool_violations = int((data.get("metadata") or {}).get("tool_violations", 0) or 0)
+    if tool_violations > 0:
+        warnings.append(f"agent invoked {tool_violations} external tool/command call(s) during no-tool eval")
 
     return VerificationResult(
         path=path,
@@ -156,6 +159,11 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
         by_model[model_norm]["wins"] += int(won)
         by_model[model_norm]["invalid"] += invalid
 
+        note = _diagnostic_note(vr.version, scores)
+        tool_violations = int((data.get("metadata") or {}).get("tool_violations", 0) or 0)
+        if tool_violations > 0:
+            note = f"{note}；工具違規={tool_violations}" if note else f"工具違規={tool_violations}"
+
         rows.append(
             {
                 "file": path.name,
@@ -167,7 +175,7 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
                 "hp": scores.get("hp"),
                 "path": "".join(data.get("path", [])),
                 "verified": vr.ok,
-                "note": _diagnostic_note(vr.version, scores),
+                "note": note,
                 "scores": scores,
             }
         )

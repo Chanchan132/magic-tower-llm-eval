@@ -45,26 +45,36 @@ def run_single(
     next_prompt = session.current_prompt()
     consecutive_invalid = 0
     turns = 0
+    total_tool_calls = 0
 
-    while not session.closed and turns < max_turns:
-        turns += 1
-        resp = adapter.reply(next_prompt, session)
-        extra: dict[str, Any] = {"elapsed_ms": resp.elapsed_ms}
-        if resp.usage:
-            extra["usage"] = resp.usage
+    try:
+        while not session.closed and turns < max_turns:
+            turns += 1
+            resp = adapter.reply(next_prompt, session)
+            extra: dict[str, Any] = {"elapsed_ms": resp.elapsed_ms}
+            if resp.usage:
+                extra["usage"] = resp.usage
+            if resp.tool_calls:
+                extra["tool_calls"] = resp.tool_calls
+                total_tool_calls += len(resp.tool_calls)
 
-        accepted, result_text = session.submit(resp.text, extra=extra)
-        if accepted:
-            consecutive_invalid = 0
-            next_prompt = result_text
-        else:
-            consecutive_invalid += 1
-            if consecutive_invalid > max_invalid_retries:
-                break
-            next_prompt = (
-                f"格式或指令無效：{result_text}\n"
-                "請不要重複舊盤面以外的假設，直接依本輪規則重新提交合法指令。"
-            )
+            accepted, result_text = session.submit(resp.text, extra=extra)
+            if accepted:
+                consecutive_invalid = 0
+                next_prompt = result_text
+            else:
+                consecutive_invalid += 1
+                if consecutive_invalid > max_invalid_retries:
+                    break
+                next_prompt = (
+                    f"格式或指令無效：{result_text}\n"
+                    "請不要重複舊盤面以外的假設，直接依本輪規則重新提交合法指令。"
+                )
+    finally:
+        adapter.close()
+
+    if total_tool_calls > 0 or adapter.provider_name == "codex_cli":
+        session.metadata["tool_violations"] = total_tool_calls
 
     return session.to_dict()
 

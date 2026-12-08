@@ -16,7 +16,7 @@ magic-tower-llm-eval/
 │   ├── schema.py                   # 宣告式塔規格與盤面資料結構
 │   ├── engine.py                   # 確定性重播引擎、精確求解器與互動 Session
 │   ├── registry.py                 # specs/ 規格載入器
-│   ├── adapters.py                 # OpenAI 相容 / Gemini Interactions / Anthropic / 測試 Bot 轉接器
+│   ├── adapters.py                 # OpenAI 相容 / Gemini Interactions / Anthropic / Codex CLI / 測試 Bot 轉接器
 │   ├── runner.py                   # 多輪自動化施測與 JSON 匯出
 │   ├── report.py                   # 獨立引擎驗算與 Markdown / JSON 彙總報表
 │   └── cli.py                      # 命令列入口（list / solve / verify / report / run）
@@ -99,6 +99,14 @@ python -m magic_tower_eval run \
   --model gemini-4-hydrogen \
   --thinking-level medium \
   --out results/phase1
+
+# 本機 Codex CLI（走 ChatGPT 訂閱登入；自動空目錄隔離、停用 Shell/瀏覽器等工具並稽核工具違規）
+python -m magic_tower_eval run \
+  --suite v0.4-r1,v0.5b,v0.6 \
+  --provider codex_cli \
+  --model default \
+  --reasoning-effort high \
+  --out results/phase1-codex
 
 # 彙總新跑出的結果
 python -m magic_tower_eval report results/phase1 --out results/phase1/summary.md

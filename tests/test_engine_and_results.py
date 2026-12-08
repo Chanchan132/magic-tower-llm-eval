@@ -8,7 +8,11 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from magic_tower_eval.adapters import DeterministicBotAdapter
+from magic_tower_eval.adapters import (
+    CodexCLIAdapter,
+    DeterministicBotAdapter,
+    parse_codex_jsonl,
+)
 from magic_tower_eval.engine import (
     Session,
     find_winning_paths,
@@ -89,7 +93,7 @@ class TestHistoricalResultsParity(unittest.TestCase):
 
     def test_all_archived_results_verify_with_zero_diffs(self) -> None:
         files = collect_json_files([REPO_ROOT / "results"])
-        self.assertEqual(len(files), 54)
+        self.assertGreaterEqual(len(files), 54)
         for path in files:
             vr = verify_log_file(path, self.reg)
             self.assertTrue(vr.ok, f"Verification failed for {path.name}: {vr.diffs}")
@@ -189,6 +193,35 @@ class TestParsersAndEndToEndBatch(unittest.TestCase):
             md = format_markdown_report(summary)
             self.assertIn("bot/oracle", md)
             self.assertIn("100.0%", md)
+
+
+    def test_codex_jsonl_parser_and_tool_violation_detection(self) -> None:
+        sample = "\n".join(
+            [
+                json.dumps({"type": "thread.started", "thread_id": "thr-123"}),
+                json.dumps({"type": "item.completed", "item": {"type": "reasoning", "text": "thinking..."}}),
+                json.dumps({"type": "item.completed", "item": {"type": "command_execution", "command": "python -c 1"}}),
+                json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "R5 A"}}),
+                json.dumps({"type": "turn.completed", "usage": {"input_tokens": 100, "output_tokens": 20}}),
+            ]
+        )
+        parsed = parse_codex_jsonl(sample)
+        self.assertEqual(parsed["thread_id"], "thr-123")
+        self.assertEqual(parsed["last_message"], "R5 A")
+        self.assertEqual(parsed["usage"]["input_tokens"], 100)
+        self.assertEqual(len(parsed["tool_calls"]), 1)
+        self.assertEqual(parsed["tool_calls"][0]["type"], "command_execution")
+
+        adapter = CodexCLIAdapter(model="default", reasoning_effort="high", codex_bin="codex")
+        cmd1 = adapter._build_cmd("C:/tmp", "C:/tmp/out.txt")
+        self.assertIn("exec", cmd1)
+        self.assertIn("--disable", cmd1)
+        self.assertIn("shell_tool", cmd1)
+        self.assertIn("model_reasoning_effort=high", cmd1)
+        adapter._thread_id = "thr-123"
+        cmd2 = adapter._build_cmd("C:/tmp", "C:/tmp/out.txt")
+        self.assertIn("resume", cmd2)
+        self.assertIn("thr-123", cmd2)
 
 
 if __name__ == "__main__":
