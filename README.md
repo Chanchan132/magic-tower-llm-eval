@@ -8,6 +8,7 @@
 
 ```text
 magic-tower-llm-eval/
+├── LICENSE                         # Apache License 2.0 授權條款
 ├── pyproject.toml                  # 套件定義（核心零外部依賴，Python >= 3.11）
 ├── docs/
 │   └── methodology.md              # 評測設計理念、配對方法與實測案例分析
@@ -112,3 +113,7 @@ python -m magic_tower_eval report results/phase1 --out results/phase1/summary.md
 ## 版本發布
 
 每次更新題本、裁判、主持人手冊或方法文章時，同一版本會同時放到 Google Drive 與本倉庫。主持人可以從兩處取得同一版題本與裁判，並用 GitHub 的提交連結標記實測所用的版本。
+
+## 授權條款
+
+本專案採用 [Apache License 2.0](LICENSE) 開源授權條款發布。
