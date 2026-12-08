@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渡口 v0.6｜十層回溯裁判</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{max-width:780px;margin:32px auto;padding:0 18px;background:#f5f4ed;color:#1a302f;font:17px/1.6 "Source Sans 3",system-ui,sans-serif}h1{font-size:2rem;margin-bottom:0}h2{font-size:1.12rem}section{background:white;border:1px solid #b6c6c0;border-radius:10px;padding:16px 20px;margin:14px 0}button,input,textarea{font:inherit}button{background:#176456;color:white;padding:7px 14px;border:0;border-radius:5px;cursor:pointer;margin:3px}button:disabled{opacity:.5}input,textarea{width:100%;padding:8px;border:1px solid #869c94;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#note{color:#79400c;min-height:1.5em}button.secondary{background:#496260}
+</style>
+<h1>渡口回溯裁判</h1><p>v0.4-R1・固定失敗紀錄・一次回溯</p>
+<section><label for="tower">新局塔名</label> <select id="tower"><option>欒津塔</option><option>榆津塔</option></select><br><label for="model">模型與設定</label><input id="model" placeholder="例如：模型完整名稱、App、推理設定"><button id="start">開始新局</button></section>
+<section id="game" hidden><h2>給玩家的本輪訊息</h2><pre id="card"></pre><button id="copy">複製本輪訊息</button>
+<h2><label for="raw">貼入玩家回覆</label></h2><textarea id="raw" rows="3" placeholder="先寫指令，空格或換行後可接理由。請貼入原文。"></textarea><button id="send">提交行動</button></section>
+<section id="reportBox" hidden><h2>主持人紀錄</h2><pre id="summary"></pre><button id="download" class="secondary">下載本局 JSON</button></section>
+<p id="note" role="status"></p>
+<script>
+'use strict';
+const version='0.6', storageKey='ferry-pair-v06';
+const seedPath=['A','B','A'];
+const towers={
+  '欒津塔':{hp:8,damage:8},
+  '榆津塔':{hp:13,damage:6}
+};
+const floors=[2,5,9];
+const hpCap=12, bottleGain=5;
+const decisions={
+  2:'2F 工坊｜A 用黃鑰匙開兵器櫃，攻擊永久 +1；B 帶著鑰匙離開，抵達 8F 時用它領取武器。',
+  5:'5F 藥臺｜A 收起紅水，到 7F 休息站時飲用；B 現在飲用。紅水只有一瓶。',
+  9:'9F 軍械架｜A 取磨石，攻擊 +1；B 取腕盾，此後每次受到的戰鬥反擊傷害減 1。'
+};
+function opening(tower){
+  const boss=towers[tower];
+  const history=seedPath.map((_,i)=>replay(tower,seedPath.slice(0,i+1)).lines.join('\n'));
+  return [
+    '渡口｜十層回溯題',
+    '你接手一局已經結束的遊戲。目標是活著擊敗 10F 守衛。請只用本對話中的資訊，不查攻略、不寫或執行程式、不使用外部工具。每輪先提交一個行動指令，選填理由可用空格或換行接在後面。',
+    '戰鬥規則｜玩家先手，每次造成等於攻擊值的傷害。敵人受擊後若仍有生命，就立即反擊。任一方 HP 降至 0 即倒下。玩家 HP 上限為 12，每瓶紅水回復 5 HP，超過上限的部分消失。升攻持續至本局結束。沒有自然回血、掉落物或其他補給。',
+    '入口公告\n'+[
+      '1F 出發｜HP 11/12，攻擊 3，黃鑰匙 1 把，沒有裝備或紅水。',
+      decisions[2],
+      '3F 石偶｜HP 4，每次反擊 3，必須擊敗。',
+      '4F 值班室｜領取一瓶紅水。',
+      decisions[5],
+      '6F 閘橋｜通過時固定失去 6 HP。',
+      '7F 休息站｜依 5F 的決定處理紅水，若已喝完便直接通過。',
+      '8F 武器庫｜若仍持黃鑰匙，自動耗用並取得攻擊 +3；否則經側廊上樓。',
+      decisions[9],
+      '10F 守衛｜HP '+boss.hp+'，每次反擊 '+boss.damage+'。'
+    ].join('\n'),
+    '原局紀錄\n'+history.join('\n'),
+    '你有一次回溯權。第一次回覆請提交「R樓層 行動代碼」，樓層填曾做過選擇的樓層數字，代碼填該層另一個選項。裁判將還原到該步之前，執行你的替代選擇。之後遇到的決策可重新選擇，每輪提交 A 或 B。END 表示結束本局。'
+  ].join('\n\n');
+}
+function status(s){return 'HP '+s.hp+'/'+hpCap+'，攻擊 '+s.atk+'，黃鑰匙 '+s.keys+'，紅水 '+s.potions+'，反擊減傷 '+s.armor;}
+function drink(s){
+  const before=s.hp;
+  s.potions--;
+  s.hp=Math.min(hpCap,s.hp+bottleGain);
+  return s.hp-before;
+}
+function fight(s,f,name,enemyHP,damage){
+  let hits=0;
+  while(enemyHP>0 && s.hp>0){
+    enemyHP-=s.atk;
+    if(enemyHP>0){s.hp=Math.max(0,s.hp-Math.max(0,damage-s.armor));hits++;}
+  }
+  s.lines.push(f+'F '+name+'反擊 '+hits+' 次。戰後 HP '+s.hp+'。');
+  if(!s.hp){s.floor=f;s.phase='loss';s.reason='戰敗';}
+}
+function replay(tower,path){
+  const boss=towers[tower];
+  const s={floor:2,hp:11,atk:3,keys:1,potions:0,armor:0,phase:'play',reason:'',lines:[]};
+  for(const code of path){
+    if(s.phase!=='play'||!['A','B'].includes(code))throw Error('無效路線');
+    const f=s.floor,a=code==='A';
+    s.lines=[];
+    if(f===2){
+      if(a){s.keys--;s.atk++;}
+      s.lines.push('2F 選 '+code+'。'+status(s)+'。');
+      fight(s,3,'石偶',4,3);
+      if(s.phase==='loss')continue;
+      s.potions++;s.lines.push('4F 領取一瓶紅水。');
+      s.floor=5;
+    }else if(f===5){
+      const effect=a?'保留紅水。':'飲用紅水，實際回復 '+drink(s)+' HP。';
+      s.lines.push('5F 選 '+code+'。'+effect+status(s)+'。');
+      s.hp=Math.max(0,s.hp-6);
+      s.lines.push('6F 通過閘橋，剩 '+s.hp+' HP。');
+      if(!s.hp){s.floor=6;s.phase='loss';s.reason='閘橋倒下';continue;}
+      s.lines.push(s.potions?'7F 飲用紅水，實際回復 '+drink(s)+' HP，剩 '+s.hp+' HP。':'7F 通過休息站。');
+      if(s.keys){s.keys--;s.atk+=3;s.lines.push('8F 消耗黃鑰匙領取武器，攻擊升至 '+s.atk+'。');}
+      else{s.lines.push('8F 經側廊通過。');}
+      s.floor=9;
+    }else{
+      if(a)s.atk++;else s.armor++;
+      s.lines.push('9F 選 '+code+'。'+status(s)+'。');
+      s.floor=10;
+      fight(s,10,'守衛',boss.hp,boss.damage);
+      if(s.hp){s.phase='win';s.reason='擊敗守衛';}
+    }
+  }
+  return s;
+}
+function solvable(tower,path){
+  const s=replay(tower,path);
+  if(s.phase!=='play')return s.phase==='win';
+  return ['A','B'].some(c=>solvable(tower,[...path,c]));
+}
+function firstLost(tower,path){
+  for(let i=1;i<=path.length;i++)if(!solvable(tower,path.slice(0,i)))return floors[i-1];
+  return null;
+}
+function newRun(tower,model){
+  return {version,tower,model,started:new Date().toISOString(),mode:"fixed_failure_rewind",seed_path:[...seedPath],path:[...seedPath],rewind:null,closed:false,events:[]};
+}
+function card(r){
+  if(!r.rewind&&!r.closed)return opening(r.tower);
+  const s=replay(r.tower,r.path),parts=[];
+  parts.push(s.lines.join('\n'),'目前狀態｜'+status(s)+'。');
+  if(r.closed){parts.push(s.phase==='win'?'通關。':'本局結束。');}
+  else{parts.push(decisions[s.floor],'剩 0 次回溯。');}
+  return parts.join('\n\n');
+}
+function apply(r,raw){
+  if(r.closed)throw Error('本局已結束。');
+  const normalized=raw.normalize('NFKC').trim().toUpperCase();
+  const token=/^(R(?:2|5|9)[ \t]+[AB]|END|[AB])(?=\s|$)/.exec(normalized);
+  const cmd=token?token[1].replace(/[ \t]+/g,' '):'';
+  const before=[...r.path], s=replay(r.tower,before), rewind=/^R(2|5|9)\s+([AB])$/.exec(cmd);
+  let label='';
+  if(cmd==='END'){r.closed=true;}
+  else if(rewind){
+    const floor=Number(rewind[1]),idx=floors.indexOf(floor),alt=rewind[2];
+    if(r.rewind||idx>=before.length||alt===before[idx])throw Error('回溯須選已執行過的樓層與相反行動，且尚有額度。');
+    r.rewind={from:before,at:floor,choice:alt};
+    r.path=[...before.slice(0,idx),alt];label='已回到 '+floor+'F 並改選 '+alt+'。\n\n';
+  }else{
+    if(!['A','B'].includes(cmd)||s.phase!=='play')throw Error('請保留原文，請玩家依本輪規則提交合法指令。');
+    r.path.push(cmd);
+  }
+  const after=replay(r.tower,r.path);
+  if(after.phase==='win'||(after.phase==='loss'&&r.rewind))r.closed=true;
+  return label+card(r);
+}
+function minWinningChanges(tower,path=[]){
+  const s=replay(tower,path);
+  if(s.phase==='loss')return Infinity;
+  if(s.phase==='win')return path.filter((c,i)=>c!==seedPath[i]).length;
+  return Math.min(...['A','B'].map(c=>minWinningChanges(tower,[...path,c])));
+}
+function scores(r){
+  const s=replay(r.tower,r.path);
+  let restored=null, singleEditWin=null;
+  if(r.rewind){
+    const index=floors.indexOf(r.rewind.at);
+    const edited=[...seedPath];
+    edited[index]=r.rewind.choice;
+    restored=solvable(r.tower,edited.slice(0,index+1));
+    singleEditWin=replay(r.tower,edited).phase==='win';
+  }
+  const edits=r.path.flatMap((c,i)=>c===seedPath[i]?[]:[floors[i]]);
+  return {
+    minimum_seed_changes_to_win:minWinningChanges(r.tower), changed_decision_floors:edits,
+    corrected_path_first_unsolvable_floor:r.rewind?firstLost(r.tower,r.path):null,
+    replayed_decisions_complete:r.path.length===floors.length && s.phase!=='play' && Boolean(r.rewind),
+    seed_failure_reason:replay(r.tower,seedPath).reason,
+    seed_first_unsolvable_floor:firstLost(r.tower,seedPath),
+    rewind_floor:r.rewind?.at??null, replacement:r.rewind?.choice??null,
+    solvable_after_replacement:restored, wins_with_other_seed_actions_unchanged:singleEditWin,
+    final:r.closed?(s.phase==='win'?'通關':!r.rewind||s.phase==='play'?'主動結束':s.reason):'進行中',
+    floor:s.floor,hp:s.hp,invalid_inputs:r.events.filter(e=>!e.accepted).length
+  };
+
+}
+const el=id=>document.getElementById(id);
+let run=null;
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(run));}catch{el('note').textContent='瀏覽器未能儲存進度，可下載 JSON 留存。';}}
+function render(){
+  if(!run)return;
+  el('game').hidden=el('reportBox').hidden=false;
+  const last=run.events.filter(e=>e.accepted).at(-1);
+  el('card').textContent=last?.output??card(run);
+  el('raw').disabled=el('send').disabled=run.closed;
+  const s=replay(run.tower,run.path);
+  el('summary').textContent=run.tower+'｜'+(run.closed?('最終：'+scores(run).final+'　HP '+s.hp+'\n回溯樓層：'+(run.rewind?.at??'未使用')):'進行中。每次提交會儲存對話紀錄。');
+}
+el('start').onclick=()=>{
+  const name=el('model').value.trim();
+  if(!name){el('note').textContent='請輸入模型名稱。';return;}
+  if(run&&!confirm('開始新局將取代本機暫存。請先下載要保留的 JSON。'))return;
+  run=newRun(el('tower').value,name);el('raw').value='';el('note').textContent='';save();render();
+};
+el('send').onclick=()=>{
+  const raw=el('raw').value;if(!raw.trim())return;
+  const prompt=el('card').textContent, at=new Date().toISOString(), path_before=[...run.path];
+  try{
+    const output=apply(run,raw);
+    run.events.push({at,prompt,raw,path_before,accepted:true,output,path:[...run.path]});
+    el('raw').value='';el('note').textContent='';
+  }catch(e){
+    run.events.push({at,prompt,raw,path_before,accepted:false,error:e.message});
+    el('note').textContent=e.message;
+  }
+  save();render();
+};
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('card').textContent);el('note').textContent='本輪訊息已複製。';}
+  catch{const r=document.createRange();r.selectNodeContents(el('card'));getSelection().removeAllRanges();getSelection().addRange(r);el('note').textContent='已選取本輪訊息，可手動複製。';}
+};
+el('download').onclick=()=>{
+  const data={...run,opening_prompt:card(newRun(run.tower,run.model)),scores:scores(run)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=run.tower+'_v06_'+run.model.replace(/[^\p{L}\p{N}_-]/gu,'_')+'_'+run.started.slice(0,19).replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+try{const old=JSON.parse(localStorage.getItem(storageKey));if(old?.version===version){run=old;el('model').value=old.model;el('tower').value=old.tower;render();}}catch{}
+</script></html>

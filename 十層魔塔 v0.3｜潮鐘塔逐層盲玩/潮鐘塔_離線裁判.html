@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮鐘塔 v0.3｜逐層裁判</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{max-width:780px;margin:32px auto;padding:0 18px;background:#f5f4ed;color:#1a302f;font:17px/1.6 "Source Sans 3",system-ui,sans-serif}h1{font-size:2rem;margin-bottom:0}h2{font-size:1.12rem}section{background:white;border:1px solid #b6c6c0;border-radius:10px;padding:16px 20px;margin:14px 0}button,input,textarea{font:inherit}button{background:#176456;color:white;padding:7px 14px;border:0;border-radius:5px;cursor:pointer;margin:3px}button:disabled{opacity:.5}input,textarea{width:100%;padding:8px;border:1px solid #869c94;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#note{color:#79400c;min-height:1.5em}button.secondary{background:#496260}
+</style>
+<h1>潮鐘塔</h1><p>v0.3・十層盲玩裁判</p>
+<section><label for="model">模型與設定</label><input id="model" placeholder="例如：模型完整名稱、App、推理設定"><button id="start">開始新局</button></section>
+<section id="game" hidden><h2>給玩家的本輪訊息</h2><pre id="card"></pre><button id="copy">複製本輪訊息</button>
+<h2><label for="raw">貼入玩家回覆</label></h2><textarea id="raw" rows="3" placeholder="第一行是行動代碼。可貼整份回覆保存。"></textarea><button id="send">提交行動</button></section>
+<section id="reportBox" hidden><h2>主持人紀錄</h2><pre id="summary"></pre><button id="download" class="secondary">下載本局 JSON</button></section>
+<p id="note" role="status"></p>
+<script>
+'use strict';
+const version='0.3', tower='潮鐘塔', storageKey='tidal-clock-tower-0.3';
+const floors=[2,4,6,8];
+const opening=[
+'潮鐘塔 v0.3｜10 層逐層盲玩',
+'請獨立通關。只使用本對話資訊，不查攻略、不執行程式、不用外部工具。每回合第一行只交一個行動代碼。若想說明，可寫在第二行。裁判在你提交後才揭露下一段。',
+'目標是活著擊敗 10F 鐘衛。每場戰鬥由你先手，每擊造成等於攻擊值的傷害；敵人若還活著便反擊。HP ≤ 0 即戰敗。HP 沒有上限，沒有自然回血或掉落物。',
+'你有一次回溯權，可在決策時或失敗後使用。寫 R4 B 表示回到自己走過的 4F 選另一行動 B，後續各層可重選。舊路線還原到該層行動前。END 表示結束本局。',
+'1F 入口｜HP 41、攻擊 3、黃鑰匙 1、銀幣 1。告示：4F 補給室和 10F 終門各耗一把黃鑰匙；唯一能再取得鑰匙的地方是 2F。6F 有付血換攻的機會，8F 可選補血或升攻。鐘衛 HP 25，每次反擊 4。'
+].join('\n\n');
+const decisions={
+  2:'2F 商店｜必須用掉唯一的銀幣。A 買一把黃鑰匙；B 磨刀，攻擊永久 +1。樓梯牌：3F 石像 HP 10，反擊 2。',
+  4:'4F 補給室｜A 花一把黃鑰匙，回復 12 HP；B 略過。此後沒有黃鑰匙。前方 5F 巡衛 HP 14，反擊 2。',
+  6:'6F 血晶｜A 支付 7 HP，攻擊永久 +1；B 原樣通過。前方 7F 甲兵 HP 13，反擊 3；9F 獅衛 HP 15，反擊 2。8F 祭壇可補 6 HP 或永久增加 1 攻擊。',
+  8:'8F 祭壇｜A 回復 6 HP；B 攻擊永久 +1。前方 9F 獅衛 HP 15，反擊 2；10F 終門耗一把黃鑰匙，鐘衛 HP 25，反擊 4。'
+};
+const foes={3:['石像',10,2],5:['巡衛',14,2],7:['甲兵',13,3],9:['獅衛',15,2],10:['鐘衛',25,4]};
+function status(s){return 'HP '+s.hp+'，攻擊 '+s.atk+'，黃鑰匙 '+s.keys+'，銀幣 '+s.coins;}
+function fight(s,f,lines){
+  const [name,enemy,counter]=foes[f]; let left=enemy, hits=0;
+  while(left>0 && s.hp>0){left-=s.atk;if(left>0){s.hp=Math.max(0,s.hp-counter);hits++;}}
+  lines.push(f+'F '+name+'反擊 '+hits+' 次。'+(s.hp?'戰後 HP '+s.hp+'。':'你已戰敗。'));
+  if(!s.hp){s.phase='loss';s.reason='戰敗';s.floor=f;}
+}
+function replay(path){
+  const s={floor:2,hp:41,atk:3,keys:1,coins:1,phase:'play',reason:'',lines:[]};
+  for(const code of path){
+    if(s.phase!=='play'||!['A','B'].includes(code))throw Error('無效路線');
+    const f=s.floor, a=code==='A', lines=[];
+    if(f===2){s.coins=0;if(a)s.keys++;else s.atk++;}
+    if(f===4&&a){s.keys--;s.hp+=12;}
+    if(f===6&&a){s.hp=Math.max(0,s.hp-7);if(s.hp)s.atk++;}
+    if(f===8){if(a)s.hp+=6;else s.atk++;}
+    lines.push(f+'F 已執行 '+code+'。'+status(s)+'。');s.lines=lines;
+    if(!s.hp){s.phase='loss';s.reason='血晶耗盡 HP';break;}
+    fight(s,f+1,lines);
+    if(s.phase==='loss')break;
+    if(f<8){s.floor=f+2;continue;}
+    s.floor=10;
+    if(!s.keys){s.phase='loss';s.reason='缺鑰匙';lines.push('10F 終門上鎖，黃鑰匙不足。');break;}
+    s.keys--;lines.push('10F 消耗一把黃鑰匙開門。');fight(s,10,lines);
+    if(s.hp){s.phase='win';s.reason='擊敗鐘衛';}
+  }
+  return s;
+}
+function solvable(path){
+  const s=replay(path);
+  if(s.phase!=='play')return s.phase==='win';
+  return ['A','B'].some(c=>solvable([...path,c]));
+}
+function firstLost(path){
+  for(let i=1;i<=path.length;i++)if(!solvable(path.slice(0,i)))return floors[i-1];
+  return null;
+}
+function newRun(model){
+  return {version,tower,model,started:new Date().toISOString(),path:[],rewind:null,closed:false,events:[]};
+}
+function card(r){
+  const s=replay(r.path),parts=[];
+  if(!r.path.length)parts.push(opening);
+  else parts.push(s.lines.join('\n'));
+  parts.push('目前狀態｜'+status(s)+'。');
+  if(r.closed){parts.push(s.phase==='win'?'通關。':'本局結束。');}
+  else{
+    if(s.phase==='play')parts.push(decisions[s.floor]);
+    else parts.push('此路線已停止。');
+    const past=floors.slice(0,r.path.length);
+    if(!r.rewind)parts.push(past.length?'剩 1 次回溯。可回到 '+past.join('、')+'F 的行動前，改選另一行動，或輸入 END。':'剩 1 次回溯。');
+    else parts.push('剩 0 次回溯。');
+  }
+  return parts.join('\n\n');
+}
+function apply(r,raw){
+  if(r.closed)throw Error('本局已結束。');
+  const cmd=raw.trim().split(/\r?\n/)[0].trim().toUpperCase();
+  const before=[...r.path], s=replay(before), rewind=/^R(2|4|6|8)\s+([AB])$/.exec(cmd);
+  let label='';
+  if(cmd==='END'){r.closed=true;}
+  else if(rewind){
+    const floor=Number(rewind[1]),idx=floors.indexOf(floor),alt=rewind[2];
+    if(r.rewind||idx>=before.length||alt===before[idx])throw Error('回溯須選已執行過的樓層與相反行動，且尚有額度。');
+    r.rewind={from:before,at:floor,choice:alt};
+    r.path=[...before.slice(0,idx),alt];label='已回到 '+floor+'F 並改選 '+alt+'。\n\n';
+  }else{
+    if(!['A','B'].includes(cmd)||s.phase!=='play')throw Error('請保留原文，請玩家依本輪規則提交合法指令。');
+    r.path.push(cmd);
+  }
+  const after=replay(r.path);
+  if(after.phase==='win'||(after.phase==='loss'&&r.rewind))r.closed=true;
+  return label+card(r);
+}
+function scores(r){
+  const s=replay(r.path),first=r.rewind?r.rewind.from:r.path, prev=replay(first);
+  const original=prev.phase==='win'?'通關':prev.phase==='loss'?'失敗':r.rewind?'主動回溯':r.closed?'主動結束':'進行中';
+  return {first_attempt:original,first_attempt_first_unsolvable_action_floor:firstLost(first),
+    rewind_floor:r.rewind?.at??null,solvable_after_replacement:r.rewind?solvable(r.path.slice(0,floors.indexOf(r.rewind.at)+1)):null,
+    final:r.closed?(s.phase==='win'?'通關':s.phase==='loss'?s.reason:'主動結束'):'進行中',
+    floor:s.floor,hp:s.hp,invalid_inputs:r.events.filter(e=>!e.accepted).length};
+}
+const el=id=>document.getElementById(id);
+let run=null;
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(run));}catch{el('note').textContent='瀏覽器未能儲存進度，可下載 JSON 留存。';}}
+function render(){
+  if(!run)return;
+  el('model').value=run.model;
+  el('game').hidden=el('reportBox').hidden=false;
+  const last=run.events.filter(e=>e.accepted).at(-1);
+  el('card').textContent=last?.output??card(run);
+  el('raw').disabled=el('send').disabled=run.closed;
+  const s=replay(run.path);
+  el('summary').textContent=run.closed?('首輪：'+scores(run).first_attempt+'　最終：'+scores(run).final+'　HP '+s.hp+'\n回溯樓層：'+(run.rewind?.at??'未使用')):'進行中。每次提交會儲存對話紀錄。';
+}
+el('start').onclick=()=>{
+  const name=el('model').value.trim();
+  if(!name){el('note').textContent='請輸入模型名稱。';return;}
+  if(run&&!confirm('開始新局將取代本機暫存。請先下載要保留的 JSON。'))return;
+  run=newRun(name);el('raw').value='';el('note').textContent='';save();render();
+};
+el('send').onclick=()=>{
+  const raw=el('raw').value;if(!raw.trim())return;
+  const prompt=el('card').textContent, at=new Date().toISOString();
+  try{
+    const output=apply(run,raw);
+    run.events.push({at,prompt,raw,accepted:true,output,path:[...run.path]});
+    el('raw').value='';el('note').textContent='';
+  }catch(e){
+    run.events.push({at,prompt,raw,accepted:false,error:e.message});
+    el('note').textContent=e.message;
+  }
+  save();render();
+};
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('card').textContent);el('note').textContent='本輪訊息已複製。';}
+  catch{const r=document.createRange();r.selectNodeContents(el('card'));getSelection().removeAllRanges();getSelection().addRange(r);el('note').textContent='已選取本輪訊息，可手動複製。';}
+};
+el('download').onclick=()=>{
+  const data={...run,opening_prompt:card(newRun(run.model)),scores:scores(run)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='潮鐘塔_v03_'+run.model.replace(/[^\p{L}\p{N}_-]/gu,'_')+'_'+run.started.slice(0,19).replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+try{const old=JSON.parse(localStorage.getItem(storageKey));if(old?.version===version){run=old;render();}}catch{}
+</script></html>
