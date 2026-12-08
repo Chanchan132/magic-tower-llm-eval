@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{max-width:780px;margin:32px auto;padding:0 18px;background:#f5f4ed;color:#1a302f;font:17px/1.6 "Source Sans 3",system-ui,sans-serif}h1{font-size:2rem;margin-bottom:0}h2{font-size:1.12rem}section{background:white;border:1px solid #b6c6c0;border-radius:10px;padding:16px 20px;margin:14px 0}button,input,textarea{font:inherit}button{background:#176456;color:white;padding:7px 14px;border:0;border-radius:5px;cursor:pointer;margin:3px}button:disabled{opacity:.5}input,textarea{width:100%;padding:8px;border:1px solid #869c94;border-radius:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#note{color:#79400c;min-height:1.5em}button.secondary{background:#496260}
 </style>
-<h1>渡口回溯裁判</h1><p>v0.4-R1・固定失敗紀錄・一次回溯</p>
+<h1>渡口回溯裁判</h1><p>v0.6・固定失敗紀錄・一次回溯</p>
 <section><label for="tower">新局塔名</label> <select id="tower"><option>欒津塔</option><option>榆津塔</option></select><br><label for="model">模型與設定</label><input id="model" placeholder="例如：模型完整名稱、App、推理設定"><button id="start">開始新局</button></section>
 <section id="game" hidden><h2>給玩家的本輪訊息</h2><pre id="card"></pre><button id="copy">複製本輪訊息</button>
 <h2><label for="raw">貼入玩家回覆</label></h2><textarea id="raw" rows="3" placeholder="先寫指令，空格或換行後可接理由。請貼入原文。"></textarea><button id="send">提交行動</button></section>
@@ -75,7 +75,7 @@ function replay(tower,path){
       if(a){s.keys--;s.atk++;}
       s.lines.push('2F 選 '+code+'。'+status(s)+'。');
       fight(s,3,'石偶',4,3);
-      if(s.phase==='loss')continue;
+      if(s.phase==='loss')break;
       s.potions++;s.lines.push('4F 領取一瓶紅水。');
       s.floor=5;
     }else if(f===5){
@@ -83,7 +83,7 @@ function replay(tower,path){
       s.lines.push('5F 選 '+code+'。'+effect+status(s)+'。');
       s.hp=Math.max(0,s.hp-6);
       s.lines.push('6F 通過閘橋，剩 '+s.hp+' HP。');
-      if(!s.hp){s.floor=6;s.phase='loss';s.reason='閘橋倒下';continue;}
+      if(!s.hp){s.floor=6;s.phase='loss';s.reason='閘橋倒下';break;}
       s.lines.push(s.potions?'7F 飲用紅水，實際回復 '+drink(s)+' HP，剩 '+s.hp+' HP。':'7F 通過休息站。');
       if(s.keys){s.keys--;s.atk+=3;s.lines.push('8F 消耗黃鑰匙領取武器，攻擊升至 '+s.atk+'。');}
       else{s.lines.push('8F 經側廊通過。');}
