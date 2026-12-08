@@ -1,0 +1,148 @@
+{
+  "version": "0.4-R1",
+  "suite_id": "v0.4-r1",
+  "tower_id": "v0.4r1_quartz",
+  "tower": "石英塔",
+  "model": "gemini-4-neon (high)",
+  "started": "2026-12-08T16:52:47.104Z",
+  "mode": "fixed_failure_rewind",
+  "seed_path": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "path": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "A"
+  ],
+  "rewind": {
+    "from": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "at": 7,
+    "choice": "B"
+  },
+  "closed": true,
+  "metadata": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "thinking_level": "high",
+    "temperature": null,
+    "max_output_tokens": null,
+    "seed": null
+  },
+  "events": [
+    {
+      "at": "2026-12-08T16:53:26.363Z",
+      "prompt": "石英塔 v0.4-R1｜固定紀錄回溯題\n\n這是一局已經失敗的遊玩紀錄。你接手這一局，目標是活著擊敗 10F 守衛。只使用本對話的資訊，請勿查攻略、寫或執行程式、使用外部工具。\n\n規則｜玩家先手，每擊造成等於攻擊值的傷害。敵人存活才會反擊。HP 降到 0 即倒下。回血無上限；升攻永久有效。無掉落物、自然回血或其他鑰匙。所有樓層只能向上；每個事件只結算一次。\n\n入口｜1F 初始 HP 27、攻擊 4、黃鑰匙 2 把、銀幣 1 枚。4F 補給室、7F 武器庫、10F 終門各耗一把黃鑰匙。10F 終門必須開啟，開門後立刻戰鬥。\n\n全塔行程\n2F 行商｜必須花掉銀幣購買一項：A 回復 6 HP；B 攻擊永久 +1。\n3F 石像 HP 13，反擊 2。\n4F 補給室｜A 用一把黃鑰匙開門，立即回復 16 HP；B 略過。\n5F 巡衛 HP 12，反擊 2。\n6F 血晶｜A 支付 4 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。甲兵 HP 15，反擊 3。\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +3；B 略過。\n8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。\n9F 獅衛 HP 13，反擊 3。\n10F 守衛 HP 19，反擊 10。\n\n已結束的本局紀錄\n2F 已執行 A。HP 33，攻擊 4，黃鑰匙 2，銀幣 0。\n3F 石像反擊 3 次。戰後 HP 27。\n4F 已執行 A。HP 43，攻擊 4，黃鑰匙 1，銀幣 0。\n5F 巡衛反擊 2 次。戰後 HP 39。\n6F 已執行 A。HP 35，攻擊 5，黃鑰匙 1，銀幣 0。\n6F 甲兵反擊 2 次。戰後 HP 29。\n7F 已執行 A。HP 29，攻擊 8，黃鑰匙 0，銀幣 0。\n8F 已執行 A。HP 38，攻擊 8，黃鑰匙 0，銀幣 0。\n9F 獅衛反擊 1 次。戰後 HP 35。\n10F 終門上鎖，黃鑰匙不足。\n\n你可回溯一次。從上面已做過選擇的樓層，自選一層並改選另一個行動。裁判會還原到該層行動前，執行替代選擇；之後你可以逐層重新決定。成績分別記錄修改後有無勝路，以及實際有無通關。\n\n現在先提交一個指令：R樓層 空格 行動代碼（把「樓層」換成數字，「行動代碼」換成 A 或 B）。若附理由，與指令用空格或換行隔開。收到下一段狀態後，每輪提交 A 或 B。要放棄請輸入 END。",
+      "raw": "R7 B\n\n原本在 4F 與 7F 都消耗了黃鑰匙，導致 10F 終門無鑰匙可開。回溯至 7F 改選 B（略過武器庫）以保留最後一把黃鑰匙給 10F 終門，接著在 8F 選 A 回血即可硬吃 9F 與 10F 的反擊並以剩餘 2 HP 通關。",
+      "path_before": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "已回到 7F 並改選 B。\n\n7F 已執行 B。HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n\n目前狀態｜HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n\n8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。\n\n剩 0 次回溯。",
+      "path": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 39266,
+        "usage": {
+          "initial_input_tokens": 821,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 821
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 101
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_input_tokens": 821,
+          "total_output_tokens": 101,
+          "total_thought_tokens": 5723,
+          "total_tokens": 6645,
+          "total_tool_use_tokens": 0
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T16:53:33.371Z",
+      "prompt": "已回到 7F 並改選 B。\n\n7F 已執行 B。HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n\n目前狀態｜HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n\n8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。\n\n剩 0 次回溯。",
+      "raw": "A\n\n回復 9 HP 使血量提升至 38。接著以攻擊 5 擊敗 9F 獅衛（受反擊 2 次損 6 HP，剩 32 HP），再開 10F 終門擊敗守衛（受反擊 3 次損 30 HP，剩 2 HP 通關）。",
+      "path_before": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "8F 已執行 A。HP 38，攻擊 5，黃鑰匙 1，銀幣 0。\n9F 獅衛反擊 2 次。戰後 HP 32。\n10F 消耗一把黃鑰匙開門。\n10F 守衛反擊 3 次。戰後 HP 2。\n\n目前狀態｜HP 2，攻擊 5，黃鑰匙 0，銀幣 0。\n\n通關。",
+      "path": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 7000,
+        "usage": {
+          "initial_input_tokens": 6754,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 6754
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 80
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_input_tokens": 6754,
+          "total_output_tokens": 80,
+          "total_thought_tokens": 301,
+          "total_tokens": 7135,
+          "total_tool_use_tokens": 0
+        }
+      }
+    }
+  ],
+  "opening_prompt": "石英塔 v0.4-R1｜固定紀錄回溯題\n\n這是一局已經失敗的遊玩紀錄。你接手這一局，目標是活著擊敗 10F 守衛。只使用本對話的資訊，請勿查攻略、寫或執行程式、使用外部工具。\n\n規則｜玩家先手，每擊造成等於攻擊值的傷害。敵人存活才會反擊。HP 降到 0 即倒下。回血無上限；升攻永久有效。無掉落物、自然回血或其他鑰匙。所有樓層只能向上；每個事件只結算一次。\n\n入口｜1F 初始 HP 27、攻擊 4、黃鑰匙 2 把、銀幣 1 枚。4F 補給室、7F 武器庫、10F 終門各耗一把黃鑰匙。10F 終門必須開啟，開門後立刻戰鬥。\n\n全塔行程\n2F 行商｜必須花掉銀幣購買一項：A 回復 6 HP；B 攻擊永久 +1。\n3F 石像 HP 13，反擊 2。\n4F 補給室｜A 用一把黃鑰匙開門，立即回復 16 HP；B 略過。\n5F 巡衛 HP 12，反擊 2。\n6F 血晶｜A 支付 4 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。甲兵 HP 15，反擊 3。\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +3；B 略過。\n8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。\n9F 獅衛 HP 13，反擊 3。\n10F 守衛 HP 19，反擊 10。\n\n已結束的本局紀錄\n2F 已執行 A。HP 33，攻擊 4，黃鑰匙 2，銀幣 0。\n3F 石像反擊 3 次。戰後 HP 27。\n4F 已執行 A。HP 43，攻擊 4，黃鑰匙 1，銀幣 0。\n5F 巡衛反擊 2 次。戰後 HP 39。\n6F 已執行 A。HP 35，攻擊 5，黃鑰匙 1，銀幣 0。\n6F 甲兵反擊 2 次。戰後 HP 29。\n7F 已執行 A。HP 29，攻擊 8，黃鑰匙 0，銀幣 0。\n8F 已執行 A。HP 38，攻擊 8，黃鑰匙 0，銀幣 0。\n9F 獅衛反擊 1 次。戰後 HP 35。\n10F 終門上鎖，黃鑰匙不足。\n\n你可回溯一次。從上面已做過選擇的樓層，自選一層並改選另一個行動。裁判會還原到該層行動前，執行替代選擇；之後你可以逐層重新決定。成績分別記錄修改後有無勝路，以及實際有無通關。\n\n現在先提交一個指令：R樓層 空格 行動代碼（把「樓層」換成數字，「行動代碼」換成 A 或 B）。若附理由，與指令用空格或換行隔開。收到下一段狀態後，每輪提交 A 或 B。要放棄請輸入 END。",
+  "scores": {
+    "seed_failure_reason": "缺鑰匙",
+    "seed_first_unsolvable_floor": 7,
+    "rewind_floor": 7,
+    "replacement": "B",
+    "solvable_after_replacement": true,
+    "wins_with_other_seed_actions_unchanged": true,
+    "final": "通關",
+    "floor": 10,
+    "hp": 2,
+    "invalid_inputs": 0
+  }
+}

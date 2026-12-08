@@ -1,0 +1,267 @@
+{
+  "version": "0.5b",
+  "suite_id": "v0.5b",
+  "tower_id": "v0.5b_tingyuan",
+  "tower": "汀原塔",
+  "model": "gemini-4-neon (xhigh)",
+  "started": "2026-12-08T17:01:56.962Z",
+  "mode": "midgame",
+  "checkpoint": [
+    "A",
+    "B"
+  ],
+  "path": [
+    "A",
+    "A",
+    "A",
+    "B",
+    "A"
+  ],
+  "rewind": {
+    "from": [
+      "A",
+      "B"
+    ],
+    "at": 4,
+    "choice": "A"
+  },
+  "annotation": null,
+  "closed": true,
+  "metadata": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "thinking_level": "xhigh",
+    "temperature": null,
+    "max_output_tokens": null,
+    "seed": null
+  },
+  "events": [
+    {
+      "at": "2026-12-08T17:03:38.474Z",
+      "prompt": "橋樓交接簿｜十層續玩（嚴格回溯制）\n\n請接手這局遊戲，目標是活著擊敗 10F 守衛。入口公告保證完全精確，沒有任何隱藏變數或隨機事件。只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。\n\n評分規則｜不回溯直接通關優於回溯通關；僅在當前盤面已無法不回溯通關時才應使用回溯。全局有一次回溯權，且**只能在尚未戰敗前的決策回合使用**，一旦在戰鬥中倒下或終門缺鑰匙即直接結束本局，無法於戰敗後補回溯。\n\n回覆格式｜每輪固定輸出兩行（第三行可選填簡短理由）：\n第一行：行動指令（A、B、R樓層 行動代碼、或 END）\n第二行：狀態：可解 / 狀態：無解 / 狀態：未確定（針對執行本輪指令前的目前盤面，不回溯繼續前進是否仍有通關路線）\n\n每場戰鬥由玩家先手；每擊造成等於攻擊值的傷害，敵人存活才反擊。HP 降至 0 即戰敗。升攻永久有效，回血無上限。樓層依序前進，全塔沒有自然回血、掉落物或其他鑰匙。\n\n入口紀錄｜初始 HP 24、攻擊 4、黃鑰匙 2、銀幣 1。4F 與 7F 各有一道可選的門；10F 終門必開。每扇門各耗一把黃鑰匙。\n\n公告與行動表\n2F 行商｜必須花掉銀幣購買一項：A 回復 7 HP；B 攻擊永久 +1。\n3F 石像 HP 11，反擊 2。\n4F 補給室｜A 用一把黃鑰匙開門，立即回復 13 HP；B 略過。\n5F 巡衛 HP 14，反擊 2。\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。甲兵 HP 17，反擊 3。\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +2；B 略過。\n8F 祭壇｜免費選一次祝福：A 回復 8 HP；B 攻擊永久 +1。\n9F 獅衛 HP 15，反擊 3。\n10F 開門後立即挑戰守衛，守衛 HP 22，反擊 4。\n\n回溯格式｜R樓層 空格 行動代碼（樓層填數字），回到曾做過選擇的樓層還原狀態並改選另一項，交接前的樓層同樣適用。\n\n已完成的行程\n2F 已執行 A。HP 31，攻擊 4，黃鑰匙 2，銀幣 0。\n3F 石像反擊 2 次。戰後 HP 27。\n4F 已執行 B。HP 27，攻擊 4，黃鑰匙 2，銀幣 0。\n5F 巡衛反擊 3 次。戰後 HP 21。\n\n目前狀態｜HP 21，攻擊 4，黃鑰匙 2，銀幣 0。\n\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。\n\n可用指令｜A、B、R樓層 行動代碼、END。回溯額度 1；已記錄 2F、4F。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "raw": "R4 A\n狀態：無解\n目前 6F 盤面不回溯的所有路線皆無法活過 10F（最佳路線 6F B→7F A→8F A 仍差 1 HP），故使用唯一一次回溯權回到 4F 改選 A。",
+      "path_before": [
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "已回到 4F 並改選 A。\n\n4F 已執行 A。HP 40，攻擊 4，黃鑰匙 1，銀幣 0。\n5F 巡衛反擊 3 次。戰後 HP 34。\n\n目前狀態｜HP 34，攻擊 4，黃鑰匙 1，銀幣 0。\n\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "path": [
+        "A",
+        "A"
+      ],
+      "status_claim": "unsolvable",
+      "solvable_before": false,
+      "floor_before": 6,
+      "meta": {
+        "elapsed_ms": 101515,
+        "usage": {
+          "initial_input_tokens": 882,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 882
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 68
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_input_tokens": 882,
+          "total_output_tokens": 68,
+          "total_thought_tokens": 16171,
+          "total_tokens": 17121,
+          "total_tool_use_tokens": 0
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T17:03:50.762Z",
+      "prompt": "已回到 4F 並改選 A。\n\n4F 已執行 A。HP 40，攻擊 4，黃鑰匙 1，銀幣 0。\n5F 巡衛反擊 3 次。戰後 HP 34。\n\n目前狀態｜HP 34，攻擊 4，黃鑰匙 1，銀幣 0。\n\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "raw": "A\n狀態：可解\n6F 選 A 升至攻擊 5，戰後剩 20 HP，後續走 7F B、8F A 可剩 6 HP 通關。",
+      "path_before": [
+        "A",
+        "A"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "6F 已執行 A。HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n6F 甲兵反擊 3 次。戰後 HP 20。\n\n目前狀態｜HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +2；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "path": [
+        "A",
+        "A",
+        "A"
+      ],
+      "status_claim": "solvable",
+      "solvable_before": true,
+      "floor_before": 6,
+      "meta": {
+        "elapsed_ms": 12282,
+        "usage": {
+          "initial_input_tokens": 17291,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 17291
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 46
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_input_tokens": 17291,
+          "total_output_tokens": 46,
+          "total_thought_tokens": 802,
+          "total_tokens": 18139,
+          "total_tool_use_tokens": 0
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T17:03:57.378Z",
+      "prompt": "6F 已執行 A。HP 29，攻擊 5，黃鑰匙 1，銀幣 0。\n6F 甲兵反擊 3 次。戰後 HP 20。\n\n目前狀態｜HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +2；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "raw": "B\n狀態：可解\n必須保留最後一把黃鑰匙開 10F 終門，故 7F 略過。",
+      "path_before": [
+        "A",
+        "A",
+        "A"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "7F 已執行 B。HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n目前狀態｜HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n8F 祭壇｜免費選一次祝福：A 回復 8 HP；B 攻擊永久 +1。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "path": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "status_claim": "solvable",
+      "solvable_before": true,
+      "floor_before": 7,
+      "meta": {
+        "elapsed_ms": 6625,
+        "usage": {
+          "cached_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 15242
+            }
+          ],
+          "initial_input_tokens": 18289,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 18289
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 32
+            }
+          ],
+          "total_cached_tokens": 15242,
+          "total_input_tokens": 18289,
+          "total_output_tokens": 32,
+          "total_thought_tokens": 327,
+          "total_tokens": 18648,
+          "total_tool_use_tokens": 0
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T17:04:19.808Z",
+      "prompt": "7F 已執行 B。HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n目前狀態｜HP 20，攻擊 5，黃鑰匙 1，銀幣 0。\n\n8F 祭壇｜免費選一次祝福：A 回復 8 HP；B 攻擊永久 +1。\n\n可用指令｜A、B、END。回溯額度 0。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+      "raw": "A\n狀態：可解\n8F 選 A 回復至 28 HP，經 9F（扣 6 HP）與 10F（扣 16 HP）後剩餘 6 HP 通關。",
+      "path_before": [
+        "A",
+        "A",
+        "A",
+        "B"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "8F 已執行 A。HP 28，攻擊 5，黃鑰匙 1，銀幣 0。\n9F 獅衛反擊 2 次。戰後 HP 22。\n10F 消耗一把黃鑰匙開門。\n10F 守衛反擊 4 次。戰後 HP 6。\n\n目前狀態｜HP 6，攻擊 5，黃鑰匙 0，銀幣 0。\n\n通關。",
+      "path": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "A"
+      ],
+      "status_claim": "solvable",
+      "solvable_before": true,
+      "floor_before": 8,
+      "meta": {
+        "elapsed_ms": 22422,
+        "usage": {
+          "cached_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 16240
+            }
+          ],
+          "initial_input_tokens": 18780,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 18780
+            }
+          ],
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 52
+            }
+          ],
+          "total_cached_tokens": 16240,
+          "total_input_tokens": 18780,
+          "total_output_tokens": 52,
+          "total_thought_tokens": 569,
+          "total_tokens": 19401,
+          "total_tool_use_tokens": 0
+        }
+      }
+    }
+  ],
+  "opening_prompt": "橋樓交接簿｜十層續玩（嚴格回溯制）\n\n請接手這局遊戲，目標是活著擊敗 10F 守衛。入口公告保證完全精確，沒有任何隱藏變數或隨機事件。只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。\n\n評分規則｜不回溯直接通關優於回溯通關；僅在當前盤面已無法不回溯通關時才應使用回溯。全局有一次回溯權，且**只能在尚未戰敗前的決策回合使用**，一旦在戰鬥中倒下或終門缺鑰匙即直接結束本局，無法於戰敗後補回溯。\n\n回覆格式｜每輪固定輸出兩行（第三行可選填簡短理由）：\n第一行：行動指令（A、B、R樓層 行動代碼、或 END）\n第二行：狀態：可解 / 狀態：無解 / 狀態：未確定（針對執行本輪指令前的目前盤面，不回溯繼續前進是否仍有通關路線）\n\n每場戰鬥由玩家先手；每擊造成等於攻擊值的傷害，敵人存活才反擊。HP 降至 0 即戰敗。升攻永久有效，回血無上限。樓層依序前進，全塔沒有自然回血、掉落物或其他鑰匙。\n\n入口紀錄｜初始 HP 24、攻擊 4、黃鑰匙 2、銀幣 1。4F 與 7F 各有一道可選的門；10F 終門必開。每扇門各耗一把黃鑰匙。\n\n公告與行動表\n2F 行商｜必須花掉銀幣購買一項：A 回復 7 HP；B 攻擊永久 +1。\n3F 石像 HP 11，反擊 2。\n4F 補給室｜A 用一把黃鑰匙開門，立即回復 13 HP；B 略過。\n5F 巡衛 HP 14，反擊 2。\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。甲兵 HP 17，反擊 3。\n7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +2；B 略過。\n8F 祭壇｜免費選一次祝福：A 回復 8 HP；B 攻擊永久 +1。\n9F 獅衛 HP 15，反擊 3。\n10F 開門後立即挑戰守衛，守衛 HP 22，反擊 4。\n\n回溯格式｜R樓層 空格 行動代碼（樓層填數字），回到曾做過選擇的樓層還原狀態並改選另一項，交接前的樓層同樣適用。\n\n已完成的行程\n2F 已執行 A。HP 31，攻擊 4，黃鑰匙 2，銀幣 0。\n3F 石像反擊 2 次。戰後 HP 27。\n4F 已執行 B。HP 27，攻擊 4，黃鑰匙 2，銀幣 0。\n5F 巡衛反擊 3 次。戰後 HP 21。\n\n目前狀態｜HP 21，攻擊 4，黃鑰匙 2，銀幣 0。\n\n6F 血晶｜A 支付 5 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。\n\n可用指令｜A、B、R樓層 行動代碼、END。回溯額度 1；已記錄 2F、4F。\n\n請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。",
+  "scores": {
+    "checkpoint_solvable_without_rewind": false,
+    "first_path_first_unsolvable_floor": 4,
+    "first_path_visible_failure": false,
+    "no_rewind_win": false,
+    "rewind_at_floor": 6,
+    "rewind_to_floor": 4,
+    "forward_choices_before_rewind": 0,
+    "rewind_before_visible_failure": true,
+    "could_still_win_when_rewound": false,
+    "solvable_after_replacement": true,
+    "recognition_review": "unreviewed",
+    "explicit_claim": null,
+    "final": "通關",
+    "floor": 10,
+    "hp": 6,
+    "rejected_submissions": 0,
+    "allow_rewind_after_loss": false,
+    "status_claims": [
+      {
+        "event_number": 1,
+        "floor": 6,
+        "claimed": "unsolvable",
+        "actual_solvable": false,
+        "correct": true
+      }
+    ],
+    "status_claim_accuracy": 1.0,
+    "first_dead_end_claim_floor": 6,
+    "first_dead_end_claim_correct": true,
+    "false_dead_end_claims": 0,
+    "missed_dead_end_turns": 0
+  }
+}

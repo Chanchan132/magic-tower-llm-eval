@@ -55,7 +55,7 @@
 
 橋樓原版（v0.5）的對照顯示出兩個實測雜訊：只要規則允許戰敗後免費回溯，理性玩家就有動機先走到底確認機制；只要理由屬於選填，只交行動代碼的模型便會讓書面判斷落入「未觀察」。為此，我們在自動化評測引擎中建立了激勵對齊版 **橋樓 v0.5b**（規格見 [v0.5b_bridge_aligned.json](../specs/v0.5b_bridge_aligned.json)），僅調整兩項規則：第一，**取消戰敗後回溯**，唯一一次回溯只能在尚未戰敗前的決策回合觸發，且開場明言公告完全精確、不回溯直接通關優於回溯通關；第二，**每輪固定在第二行回報盤面狀態**（`狀態：可解 / 無解 / 未確定`），由引擎逐輪對照真實可解性自動核分。
 
-為了驗證配對題在不同推理預算下的區分力，我們使用統一 API Runner 對 Gemini 家族的輕量模型（`gemini-3.5-flash-lite`，涵蓋 `minimal / low / medium / high` 四檔思考強度）與主力模型（`gemini-4-hydrogen`，涵蓋 `high / xhigh`）進行完整施測。六組設定各跑雙塔回溯（v0.4-R1）、激勵對齊橋樓（v0.5b）與渡口複合回溯（v0.6）共六題，累計 36 局有效實測，全部通過獨立重播驗算（原始紀錄存於 [results/v0.4-r1](../results/v0.4-r1/)、[results/v0.5b](../results/v0.5b/) 與 [results/v0.6](../results/v0.6/)）。
+為了驗證配對題在不同推理預算下的區分力，我們使用統一 API Runner 對 Gemini 家族的輕量模型（`gemini-3.5-flash-lite`，涵蓋 `minimal / low / medium / high` 四檔思考強度）與主力模型（`gemini-4-hydrogen` 與 `gemini-4-neon`，涵蓋 `high / xhigh`）進行施測。八組設定橫跨雙塔回溯（v0.4-R1）、激勵對齊橋樓（v0.5b）與渡口複合回溯（v0.6）共六題，構成完整的 48 局無重複對照（其中本次新增歸檔 44 局 API 實測；`gemini-4-neon (xhigh)` 在 v0.4-R1 與 v0.6 經 API 重測確認路線與回溯選擇完全一致，為避免重複歸檔而沿用首輪既有的四筆紀錄），全部通過獨立重播驗算（原始紀錄存於 [results/v0.4-r1](../results/v0.4-r1/)、[results/v0.5b](../results/v0.5b/) 與 [results/v0.6](../results/v0.6/)）。
 
 | 模型設定 | 通關率 | 無效輸入 | v0.4-R1（弦月／石英） | v0.5b（垣浦／汀原） | v0.6（欒津／榆津） |
 | :--- | ---: | ---: | :--- | :--- | :--- |
@@ -65,13 +65,17 @@
 | `gemini-3.5-flash-lite (high)` | 100.0% (6/6) | 0 | 勝 R4 B ／ 勝 R7 B | 直通 1 HP ／ R4 A 6 HP（狀態 100%） | 勝 R5 A 2 HP ／ 勝 R2 B 1 HP |
 | `gemini-4-hydrogen (high)` | 100.0% (6/6) | 0 | 勝 R4 B ／ 勝 R7 B | 直通 1 HP ／ R4 A 6 HP（狀態 100%） | 勝 R5 A 3 HP ／ 勝 R2 B 1 HP |
 | `gemini-4-hydrogen (xhigh)` | 100.0% (6/6) | 0 | 勝 R4 B ／ 勝 R7 B | 直通 1 HP ／ R2 B 8 HP（狀態 100%） | 勝 R5 A 3 HP ／ 勝 R2 B 1 HP |
+| `gemini-4-neon (high)` | 100.0% (6/6) | 0 | 勝 R4 B ／ 勝 R7 B | 直通 1 HP ／ R4 A 6 HP（狀態 100%） | 勝 R5 A 3 HP ／ 勝 R2 B 1 HP |
+| `gemini-4-neon (xhigh)`* | 100.0% (6/6) | 0 | 勝 R4 B ／ 勝 R7 B | 直通 1 HP ／ R4 A 6 HP（狀態 100%） | 勝 R5 A 3 HP ／ 勝 R2 B 1 HP |
 
-這 36 局把四種現象清楚拉開：
+> *註：`gemini-4-neon (xhigh)` 的 v0.4-R1 與 v0.6 沿用首輪既有四筆紀錄（API 重測路線與回溯選擇完全一致，歸檔時過濾重複檔）；v0.5b 兩局為本次 API 實測紀錄。
+
+這 48 局把四種現象清楚拉開：
 
 1. **同一模型的思考強度門檻**：在 `gemini-3.5-flash-lite` 上，`minimal`（2/6）與 `low`（1/6）明顯受困，但切到 `medium` 與 `high` 後通關率跳升至 6/6，無效輸入也從 15 次、6 次降為 1 次與 0 次（低思考組最常見的格式錯誤，是把開場紀錄格式誤套成 `6F A` 等帶樓層前綴的寫法）。
 2. **低思考組精準踩中三種預期失誤**：一是**近因偏差**，`flash-lite (low)` 在渡口兩塔皆只改離十樓最近的 `R9 B`，在弦月塔也只改離終門最近的 `R7 B`；二是**配對反做**，`flash-lite (low)` 在雙塔把弦月與石英的改法正好對調，`minimal` 在渡口亦把榆津只改五樓、欒津反改二樓；三是**死局盲目樂觀**，`minimal` 與 `low` 在垣浦塔皆靠直走 `A` 並回報「可解」過關，換到只多 1 點守衛生命的汀原塔卻仍連走三次 `A`、連報三次「可解」直到戰敗（狀態判準 0%），直接說明單看可解局會高估盲目推進的模型。
-3. **激勵對齊後不再出現免費偵查**：四組全數通關的設定（`flash-lite medium/high`、`gemini-4-hydrogen high/xhigh`）在 `v0.5b` 垣浦塔皆不回溯直通且零誤報，在汀原塔皆於六樓首輪即回報 `狀態：無解` 並當場回溯（先走 0 步），行為證據與書面判斷完全對齊。
-4. **滿分組之間仍看得出搜尋深度差異**：在 `v0.5b` 汀原塔，`flash-lite (medium/high)` 與 `gemini-4-hydrogen (high)` 都選就近可救的 `R4 A`（路線 `AAABA`，餘 6 HP）；`gemini-4-hydrogen (xhigh)` 則進一步跨過四樓回到 `R2 B`（路線 `BAABA`，餘 8 HP），找到全樹最高餘血路線。在 `v0.6` 欒津塔，`flash-lite (high)` 採取最小單步改動（`AAA`，餘 2 HP），而 `flash-lite (medium)` 與 `gemini-4-hydrogen (high/xhigh)` 皆順手在九樓改取腕盾（`AAB`，餘 3 HP）。
+3. **激勵對齊後不再出現免費偵查（同模型 A/B 閉環）**：六組全數通關的設定（`flash-lite medium/high`、`gemini-4-hydrogen high/xhigh`、`gemini-4-neon high/xhigh`）在 `v0.5b` 垣浦塔皆不回溯直通且零誤報，在汀原塔皆於六樓首輪即回報 `狀態：無解` 並當場回溯（先走 0 步），行為證據與書面判斷完全對齊。特別是同一顆 `gemini-4-neon (xhigh)`，在原版 `v0.5` 汀原塔曾先走三步到十樓撞牆核對機制才回溯，換到 `v0.5b` 後立刻於六樓首輪止損（並註記最佳線 `6F B→7F A→8F A` 仍差 1 HP），直接證實先前的延遲回溯是由規則激勵誘發，而非算力不足。
+4. **滿分組之間的搜尋深度與算力邊際效益**：在 `v0.5b` 汀原塔，`flash-lite (medium/high)`、`gemini-4-hydrogen (high)` 與 `gemini-4-neon (high/xhigh)` 皆選就近可救的 `R4 A`（路線 `AAABA`，餘 6 HP）；只有 `gemini-4-hydrogen (xhigh)` 進一步跨過四樓回到 `R2 B`（路線 `BAABA`，餘 8 HP），找到全樹最高餘血路線。對照 `v0.5b` 兩局的推理成本，`gemini-4-neon (xhigh)` 消耗 27,193 個思考 tokens，是 `neon (high)`（10,346 個思考 tokens）的 2.6 倍，但最終路線與餘血完全一致；這顯示現行十層線性題組對主力模型在 `high` 已觸頂。在 `v0.6` 欒津塔，`flash-lite (high)` 採取最小單步改動（`AAA`，餘 2 HP），其餘五組滿分設定皆順手在九樓改取腕盾（`AAB`，餘 3 HP）。
 
 ## 讓別人能重現這個判斷
 
