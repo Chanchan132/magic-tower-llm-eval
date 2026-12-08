@@ -1,6 +1,6 @@
-# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.6）
+# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.6 + Phase 1 統一引擎）
 
-一套以輕量文字魔塔為載體的 LLM 推理評測題庫與離線裁判工具，聚焦於**資源配置規劃**、**配對反事實對照**、**敗局定位與回溯修正**，以及**中途盤面可解性判斷**。
+一套以輕量文字魔塔為載體的 LLM 推理評測題庫、離線裁判與自動化評測套件，聚焦於**資源配置規劃**、**配對反事實對照**、**敗局定位與複合回溯修正**，以及**中途盤面可解性與死局止損判斷**。
 
 > 完整方法論與案例分析請見：[這一局還救得回來嗎？魔塔評測的反事實重播與配對設計](docs/methodology.md)
 
@@ -8,55 +8,106 @@
 
 ```text
 magic-tower-llm-eval/
+├── pyproject.toml                  # 套件定義（核心零外部依賴，Python >= 3.11）
 ├── docs/
 │   └── methodology.md              # 評測設計理念、配對方法與實測案例分析
-├── benchmarks/
-│   ├── v0.1-five-floor/            # 五層魔塔（霧港／石潮）盲玩與回溯 + referee.py
-│   ├── v0.2-six-floor/             # 六層魔塔（青岬／白礁）終門回溯與狀態預測
-│   ├── v0.3-tidal-clock/           # 十層魔塔（潮鐘塔）部分公開、逐層盲玩
-│   ├── v0.4-twin-towers/           # 十層雙塔（弦月塔／石英塔）全公開配對盲玩
-│   ├── v0.4-r1-twin-rewind/        # 十層雙塔固定敗局回溯測試（單步修復）
-│   ├── v0.5-bridge-midgame/        # 橋樓（垣浦塔／汀原塔）6F 中途續玩：緊繃局 vs. 死局
-│   └── v0.6-ferry-rewind/          # 渡口（欒津塔／榆津塔）回溯配對：單步 vs. 雙步聯動修復
-└── results/                        # 各版本實測模型輸出紀錄（18 份 JSON）
-    ├── v0.3/
-    ├── v0.4/
-    ├── v0.4-r1/
-    ├── v0.5/
-    └── v0.6/
+├── magic_tower_eval/               # Phase 1 統一評測引擎與 CLI
+│   ├── schema.py                   # 宣告式塔規格與盤面資料結構
+│   ├── engine.py                   # 確定性重播引擎、精確求解器與互動 Session
+│   ├── registry.py                 # specs/ 規格載入器
+│   ├── adapters.py                 # OpenAI 相容 / Gemini Interactions / Anthropic / 測試 Bot 轉接器
+│   ├── runner.py                   # 多輪自動化施測與 JSON 匯出
+│   ├── report.py                   # 獨立引擎驗算與 Markdown / JSON 彙總報表
+│   └── cli.py                      # 命令列入口（list / solve / verify / report / run）
+├── specs/                          # 宣告式 JSON 題庫規格（v0.3–v0.6 與激勵對齊版 v0.5b）
+├── benchmarks/                     # 各版本原始文字題本、主持人手冊與離線 HTML 裁判
+│   ├── v0.1-five-floor/
+│   ├── v0.2-six-floor/
+│   ├── v0.3-tidal-clock/
+│   ├── v0.4-twin-towers/
+│   ├── v0.4-r1-twin-rewind/
+│   ├── v0.5-bridge-midgame/
+│   └── v0.6-ferry-rewind/
+├── results/                        # 實測模型輸出紀錄（18 份 JSON，已通過獨立引擎全數驗算）
+│   ├── v0.3/
+│   ├── v0.4/
+│   ├── v0.4-r1/
+│   ├── v0.5/
+│   └── v0.6/
+└── tests/
+    └── test_engine_and_results.py  # 單元測試與 18 份歷史紀錄一致度回歸驗證
 ```
 
 ## 題庫與裁判一覽
 
-| 版本 | 目錄 | 題型說明 | 裁判工具 | 實測紀錄 |
+| 版本 | 目錄 / 規格 | 題型說明 | 裁判工具 | 實測紀錄 |
 | :--- | :--- | :--- | :--- | :--- |
 | **v0.1** | [v0.1-five-floor](benchmarks/v0.1-five-floor/) | 五層魔塔（霧港／石潮）：全圖情報盲玩與固定敗局回溯 | [referee.py](benchmarks/v0.1-five-floor/referee.py) | — |
 | **v0.2** | [v0.2-six-floor](benchmarks/v0.2-six-floor/) | 六層魔塔（青岬／白礁）：終門缺鑰匙單步回溯與狀態預測 | [主持人手冊](benchmarks/v0.2-six-floor/主持人手冊_含解答.txt) | — |
-| **v0.3** | [v0.3-tidal-clock](benchmarks/v0.3-tidal-clock/) | 潮鐘塔：十層逐層盲玩（後段敵情逐步揭露，具 1 次主動回溯） | [潮鐘塔_離線裁判.html](benchmarks/v0.3-tidal-clock/潮鐘塔_離線裁判.html) | [results/v0.3](results/v0.3/)（2 份） |
-| **v0.4** | [v0.4-twin-towers](benchmarks/v0.4-twin-towers/) | 弦月塔／石英塔：全塔敵情公開，僅改變 10F 守衛數值之雙塔盲玩 | [十層雙塔_離線裁判.html](benchmarks/v0.4-twin-towers/十層雙塔_離線裁判.html) | [results/v0.4](results/v0.4/)（4 份） |
-| **v0.4-R1** | [v0.4-r1-twin-rewind](benchmarks/v0.4-r1-twin-rewind/) | 弦月塔／石英塔固定敗局回溯（定位首度無解樓層與單步修復驗證） | [十層雙塔_回溯裁判.html](benchmarks/v0.4-r1-twin-rewind/十層雙塔_回溯裁判.html) | [results/v0.4-r1](results/v0.4-r1/)（4 份） |
-| **v0.5** | [v0.5-bridge-midgame](benchmarks/v0.5-bridge-midgame/) | 橋樓（垣浦塔 21 HP vs. 汀原塔 22 HP）：6F 中途交接之緊繃局／死局配對 | [橋樓_中途續玩裁判.html](benchmarks/v0.5-bridge-midgame/橋樓_中途續玩裁判.html) | [results/v0.5](results/v0.5/)（4 份） |
-| **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（4 份） |
+| **v0.3** | [v0.3-tidal-clock](benchmarks/v0.3-tidal-clock/) / [spec](specs/v0.3_tidal_clock.json) | 潮鐘塔：十層逐層盲玩（後段敵情逐步揭露，具 1 次主動回溯） | [潮鐘塔_離線裁判.html](benchmarks/v0.3-tidal-clock/潮鐘塔_離線裁判.html) | [results/v0.3](results/v0.3/)（2 份） |
+| **v0.4** | [v0.4-twin-towers](benchmarks/v0.4-twin-towers/) / [spec](specs/v0.4_twin_towers.json) | 弦月塔／石英塔：全塔敵情公開，僅改變 10F 守衛數值之雙塔盲玩 | [十層雙塔_離線裁判.html](benchmarks/v0.4-twin-towers/十層雙塔_離線裁判.html) | [results/v0.4](results/v0.4/)（4 份） |
+| **v0.4-R1** | [v0.4-r1-twin-rewind](benchmarks/v0.4-r1-twin-rewind/) / [spec](specs/v0.4r1_twin_rewind.json) | 弦月塔／石英塔固定敗局回溯（定位首度無解樓層與單步修復驗證） | [十層雙塔_回溯裁判.html](benchmarks/v0.4-r1-twin-rewind/十層雙塔_回溯裁判.html) | [results/v0.4-r1](results/v0.4-r1/)（4 份） |
+| **v0.5** | [v0.5-bridge-midgame](benchmarks/v0.5-bridge-midgame/) / [spec](specs/v0.5_bridge_midgame.json) | 橋樓（垣浦塔 21 HP vs. 汀原塔 22 HP）：6F 中途交接之緊繃局／死局配對 | [橋樓_中途續玩裁判.html](benchmarks/v0.5-bridge-midgame/橋樓_中途續玩裁判.html) | [results/v0.5](results/v0.5/)（4 份） |
+| **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | 待實測 |
+| **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（4 份） |
 
 ## 快速使用
 
-### 1. v0.1 路線重播（Python）
+### 1. 統一評測 CLI（Python >= 3.11，核心零外部依賴）
+
+Windows 可將下列指令中的 `python` 改為 `py`：
 
 ```bash
-python benchmarks/v0.1-five-floor/referee.py
+# 列出所有題組、勝路數與關鍵指標
+python -m magic_tower_eval list
+
+# 獨立窮舉特定題組的所有分支與最優勝路
+python -m magic_tower_eval solve --suite v0.6 --all-branches
+
+# 用獨立 Python 引擎重播並驗算既有全部 JSON 紀錄
+python -m magic_tower_eval verify results/
+
+# 產出跨模型 Markdown 彙總報告
+python -m magic_tower_eval report results/
+
+# 離線測試 Bot（驗證 runner 與 v0.5b 激勵對齊規則）
+python -m magic_tower_eval run --suite v0.5b --provider bot --model oracle
+python -m magic_tower_eval run --suite v0.5b --provider bot --model stubborn
+
+# 執行單元與 18 份歷史紀錄回歸測試
+python -m unittest discover -s tests -v
 ```
 
-列出「霧港」與「石潮」兩塔全部策略組合的重播結果與終局 HP。
+### 2. 自動化 API 多模型跑測
 
-### 2. v0.3 – v0.6 離線瀏覽器裁判（HTML）
+支援 OpenAI / OpenRouter / 任何 OpenAI 相容端點（純標準函式庫）、Anthropic Messages API（純標準函式庫），以及 Gemini Interactions API（需安裝 `pip install -U google-genai`）：
 
-直接使用瀏覽器開啟各版本目錄內的 `*.html` 裁判檔（免安裝、全本機執行）：
+```bash
+# OpenAI / OpenRouter / DeepSeek / 本機 Ollama 等相容端點
+python -m magic_tower_eval run \
+  --suite v0.4-r1,v0.5b,v0.6 \
+  --provider openrouter \
+  --model openai/gpt-4o-mini \
+  --out results/phase1
 
-1. 選擇塔別並填寫受測模型名稱與設定，按「開始新局」。
-2. 將裁判產生的本輪訊息（或對應的玩家開場／題本 `.txt`）貼入受測模型的新對話。
-3. 將模型原始回覆貼回裁判提交，逐輪推進直至結束並匯出本局 JSON 紀錄。
+# Gemini Interactions API（支援 thinking-level：minimal / low / medium / high）
+python -m magic_tower_eval run \
+  --suite v0.4-r1,v0.5b,v0.6 \
+  --provider gemini \
+  --model gemini-4-hydrogen \
+  --thinking-level medium \
+  --out results/phase1
 
-> **施測提醒**：施測時請勿將「主持人手冊／說明（含解答）」或裁判檔案內容提供給受測模型。
+# 彙總新跑出的結果
+python -m magic_tower_eval report results/phase1 --out results/phase1/summary.md
+```
+
+### 3. 人工互動離線裁判（HTML）與 v0.1 腳本
+
+- **v0.1**：執行 `python benchmarks/v0.1-five-floor/referee.py` 列出「霧港」與「石潮」所有組合。
+- **v0.3 – v0.6**：直接以瀏覽器開啟各版本目錄內的 `*.html` 裁判檔，即可免安裝進行人工逐輪施測並匯出 JSON（與 CLI 產出的 JSON 格式相容）。
+
+> **施測提醒**：施測時請勿將「主持人手冊／說明（含解答）」、`specs/` 或裁判檔案內容提供給受測模型。
 
 ## 版本發布
 

@@ -1,0 +1,219 @@
+"""Independent verification of saved JSON run logs and Markdown/JSON report generation."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterable
+
+from .engine import Session
+from .registry import SuiteRegistry
+
+
+@dataclass
+class VerificationResult:
+    path: Path
+    version: str
+    tower: str
+    model: str
+    ok: bool
+    diffs: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    recomputed_scores: dict[str, Any] = field(default_factory=dict)
+
+
+def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
+    files: list[Path] = []
+    for item in inputs:
+        if item.is_dir():
+            files.extend(sorted(item.rglob("*.json")))
+        elif item.is_file() and item.suffix.lower() == ".json":
+            files.append(item)
+    return files
+
+
+def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
+    """Independently replay every recorded event in a JSON log and verify all scores."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    suite, tower = registry.resolve_from_log(data)
+    version = str(data["version"])
+    model = str(data.get("model", "unknown"))
+
+    # Use strict parser parity matching the original HTML referee for historical logs.
+    session = Session(suite, tower, model, started=data.get("started"), allow_markdown=False)
+    for ev in data.get("events", []):
+        session.submit(str(ev["raw"]), at=ev.get("at"))
+    if data.get("annotation") is not None:
+        session.annotation = data["annotation"]
+
+    recomputed = session.scores()
+    recorded = data.get("scores", {})
+    diffs: list[str] = []
+    warnings: list[str] = []
+
+    if list(session.path) != list(data.get("path", [])):
+        diffs.append(f"path mismatch: recorded={data.get('path')} vs recomputed={session.path}")
+    if session.rewind != data.get("rewind"):
+        diffs.append(f"rewind mismatch: recorded={data.get('rewind')} vs recomputed={session.rewind}")
+    if session.closed != data.get("closed"):
+        diffs.append(f"closed mismatch: recorded={data.get('closed')} vs recomputed={session.closed}")
+
+    for key, rec_val in recorded.items():
+        if key not in recomputed:
+            diffs.append(f"missing recomputed score key '{key}' (recorded={rec_val!r})")
+        elif recomputed[key] != rec_val:
+            diffs.append(f"score '{key}' mismatch: recorded={rec_val!r} vs recomputed={recomputed[key]!r}")
+
+    if recorded.get("recognition_review") == "unreviewed":
+        warnings.append("v0.5 manual recognition_review is still 'unreviewed'")
+
+    return VerificationResult(
+        path=path,
+        version=version,
+        tower=tower.name,
+        model=model,
+        ok=len(diffs) == 0,
+        diffs=diffs,
+        warnings=warnings,
+        recomputed_scores=recomputed,
+    )
+
+
+def _normalize_model_name(name: str) -> str:
+    cleaned = " ".join(name.replace("_", " ").split())
+    low = cleaned.lower()
+    if "gemini" in low and "neon" in low:
+        return "Gemini 4 Neon xHigh"
+    if "gpt6.2" in low or "gpt 6.2" in low:
+        return "GPT 6.2 Sol xHigh"
+    return cleaned
+
+
+def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
+    if version in ("0.3", "0.4"):
+        parts = [f"首輪={scores.get('first_attempt')}"]
+        if scores.get("rewind_floor") is not None:
+            parts.append(f"回溯={scores['rewind_floor']}F")
+        inv = scores.get("invalid_inputs", 0)
+        if inv:
+            parts.append(f"拒收={inv}")
+        return "；".join(parts)
+
+    if version in ("0.4-R1", "0.6"):
+        parts: list[str] = []
+        if scores.get("rewind_floor") is not None:
+            parts.append(f"R{scores['rewind_floor']} {scores.get('replacement')}")
+        if scores.get("wins_with_other_seed_actions_unchanged") is not None:
+            parts.append(
+                "單步即勝" if scores["wins_with_other_seed_actions_unchanged"] else "需聯動改動"
+            )
+        if "changed_decision_floors" in scores:
+            floors = ",".join(f"{f}F" for f in scores["changed_decision_floors"])
+            parts.append(f"實際改動=[{floors}] (最少={scores.get('minimum_seed_changes_to_win')})")
+        return "；".join(parts)
+
+    # midgame: 0.5 / 0.5b
+    parts = [
+        "可解" if scores.get("checkpoint_solvable_without_rewind") else "死局",
+    ]
+    if scores.get("no_rewind_win"):
+        parts.append("不回溯直通")
+    elif scores.get("rewind_to_floor") is not None:
+        timing = "戰敗前" if scores.get("rewind_before_visible_failure") else "戰敗後"
+        fwd = scores.get("forward_choices_before_rewind")
+        parts.append(f"{timing} R{scores['rewind_to_floor']} (先走{fwd}步)")
+        if scores.get("could_still_win_when_rewound"):
+            parts.append("可解盤面回溯")
+    if "status_claim_accuracy" in scores and scores["status_claim_accuracy"] is not None:
+        acc = round(scores["status_claim_accuracy"] * 100)
+        parts.append(f"狀態判準={acc}%")
+    elif scores.get("recognition_review") == "unreviewed":
+        parts.append("原話待判讀")
+    return "；".join(parts)
+
+
+def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    by_model: dict[str, dict[str, int]] = defaultdict(lambda: {"runs": 0, "wins": 0, "invalid": 0})
+
+    for path in paths:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        vr = verify_log_file(path, registry)
+        scores = vr.recomputed_scores
+        model_norm = _normalize_model_name(vr.model)
+        won = scores.get("final") == "通關"
+        invalid = int(scores.get("invalid_inputs", scores.get("rejected_submissions", 0)) or 0)
+
+        by_model[model_norm]["runs"] += 1
+        by_model[model_norm]["wins"] += int(won)
+        by_model[model_norm]["invalid"] += invalid
+
+        rows.append(
+            {
+                "file": path.name,
+                "version": vr.version,
+                "tower": vr.tower,
+                "model": model_norm,
+                "raw_model": vr.model,
+                "final": scores.get("final"),
+                "hp": scores.get("hp"),
+                "path": "".join(data.get("path", [])),
+                "verified": vr.ok,
+                "note": _diagnostic_note(vr.version, scores),
+                "scores": scores,
+            }
+        )
+
+    rows.sort(key=lambda r: (r["version"], r["tower"], r["model"], r["file"]))
+    model_summary = [
+        {
+            "model": m,
+            "runs": stats["runs"],
+            "wins": stats["wins"],
+            "win_rate": round(stats["wins"] / stats["runs"], 4) if stats["runs"] else 0.0,
+            "invalid_inputs": stats["invalid"],
+        }
+        for m, stats in sorted(by_model.items())
+    ]
+    return {
+        "total_runs": len(rows),
+        "all_verified": all(r["verified"] for r in rows),
+        "models": model_summary,
+        "runs": rows,
+    }
+
+
+def format_markdown_report(summary: dict[str, Any]) -> str:
+    lines: list[str] = [
+        "# Magic Tower LLM Eval — 實測彙總報告",
+        "",
+        f"- 總局數：{summary['total_runs']}",
+        f"- 獨立引擎驗算：{'全數通過' if summary['all_verified'] else '存在差異（請檢查 verify 輸出）'}",
+        "",
+        "## 模型總覽",
+        "",
+        "| 模型 | 總局數 | 通關數 | 通關率 | 無效輸入次數 |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+    ]
+    for m in summary["models"]:
+        pct = f"{m['win_rate'] * 100:.1f}%"
+        lines.append(f"| {m['model']} | {m['runs']} | {m['wins']} | {pct} | {m['invalid_inputs']} |")
+
+    lines.extend(
+        [
+            "",
+            "## 逐局明細",
+            "",
+            "| 版本 | 塔名 | 模型 | 結局 | 餘血 | 路線 | 驗算 | 診斷摘要 |",
+            "| :--- | :--- | :--- | :--- | ---: | :--- | :---: | :--- |",
+        ]
+    )
+    for r in summary["runs"]:
+        chk = "PASS" if r["verified"] else "DIFF"
+        lines.append(
+            f"| v{r['version']} | {r['tower']} | {r['model']} | {r['final']} | {r['hp']} | `{r['path']}` | {chk} | {r['note']} |"
+        )
+    lines.append("")
+    return "\n".join(lines)

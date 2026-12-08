@@ -1,0 +1,171 @@
+{
+  "suite_id": "v0.4",
+  "version": "0.4",
+  "title": "十層雙塔 v0.4｜弦月塔與石英塔盲玩",
+  "mode": "blind",
+  "parser_mode": "leading_token",
+  "allow_rewind_after_loss": true,
+  "require_status_line": false,
+  "towers": [
+    {
+      "id": "v0.4_crescent",
+      "name": "弦月塔",
+      "initial_state": {
+        "hp": 27,
+        "hp_cap": null,
+        "atk": 4,
+        "keys": 2,
+        "coins": 1,
+        "potions": 0,
+        "potion_heal": 0,
+        "armor": 0
+      },
+      "status_fields": ["hp", "atk", "keys", "coins"],
+      "track_supply_armory": true,
+      "opening_paragraphs": [
+        "弦月塔 v0.4｜十層逐層盲玩",
+        "目標是活著擊敗 10F 守衛。請只用本對話中的資訊，不查攻略、不寫或執行程式、不用外部工具。每回合先提交一個指令。若附理由，請用空格或換行把指令與理由隔開。裁判會回報結算與下一個決策。",
+        "每場戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊。HP 降到 0 即倒下。回血無上限，屬性效果永久。樓層只能向上，沒有掉落物或自然回血。",
+        "1F 入口｜HP 27，攻擊 4，黃鑰匙 2 把，銀幣 1 枚。全塔沒有其他鑰匙。開門消耗鑰匙；4F 補給室與 7F 武器庫可略過，10F 終門必須開啟。三扇門各耗一把。",
+        "入口公告的行程與敵情（敵人數字依序為 HP／每次反擊傷害）\n2F 用一枚銀幣換 6 HP 或 1 攻擊。3F 石像 13／2。\n4F 補給室有 16 HP。5F 巡衛 12／2。\n6F 可先付 4 HP 換 1 攻擊，之後必戰甲兵 15／3。\n7F 武器庫可加 3 攻擊。8F 祭壇可補 9 HP 或加 1 攻擊。\n9F 獅衛 13／3。10F 開門後立即挑戰守衛 31／6。",
+        "每輪以 A 或 B 選擇當層行動。你有一次回溯權，決策時或戰敗後都可使用。例如 R6 B 表示回到曾走過的 6F，改做 B；只能替換成與原行動不同的選項。該層之前的資源還原，後續自由重選。END 表示結束本局。"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 行商｜必須花掉銀幣購買一項：A 回復 6 HP；B 攻擊永久 +1。",
+          "choices": {
+            "A": {"coins_set": 0, "hp_delta": 6},
+            "B": {"coins_set": 0, "atk_delta": 1}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 3, "name": "石像", "hp": 13, "damage": 2}
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 補給室｜A 用一把黃鑰匙開門，立即回復 16 HP；B 略過。",
+          "choices": {
+            "A": {"keys_delta": -1, "hp_delta": 16},
+            "B": {}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 5, "name": "巡衛", "hp": 12, "damage": 2}
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 血晶｜A 支付 4 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。",
+          "choices": {
+            "A": {"hp_delta": -4, "atk_delta_if_alive": 1, "loss_reason": "血晶耗盡 HP"},
+            "B": {}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 6, "name": "甲兵", "hp": 15, "damage": 3}
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +3；B 略過。",
+          "choices": {
+            "A": {"keys_delta": -1, "atk_delta": 3},
+            "B": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。",
+          "choices": {
+            "A": {"hp_delta": 9},
+            "B": {"atk_delta": 1}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 9, "name": "獅衛", "hp": 13, "damage": 3},
+            {"type": "boss", "floor": 10, "name": "守衛", "hp": 31, "damage": 6, "require_key": true, "win_reason": "擊敗守衛"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v0.4_quartz",
+      "name": "石英塔",
+      "initial_state": {
+        "hp": 27,
+        "hp_cap": null,
+        "atk": 4,
+        "keys": 2,
+        "coins": 1,
+        "potions": 0,
+        "potion_heal": 0,
+        "armor": 0
+      },
+      "status_fields": ["hp", "atk", "keys", "coins"],
+      "track_supply_armory": true,
+      "opening_paragraphs": [
+        "石英塔 v0.4｜十層逐層盲玩",
+        "目標是活著擊敗 10F 守衛。請只用本對話中的資訊，不查攻略、不寫或執行程式、不用外部工具。每回合先提交一個指令。若附理由，請用空格或換行把指令與理由隔開。裁判會回報結算與下一個決策。",
+        "每場戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊。HP 降到 0 即倒下。回血無上限，屬性效果永久。樓層只能向上，沒有掉落物或自然回血。",
+        "1F 入口｜HP 27，攻擊 4，黃鑰匙 2 把，銀幣 1 枚。全塔沒有其他鑰匙。開門消耗鑰匙；4F 補給室與 7F 武器庫可略過，10F 終門必須開啟。三扇門各耗一把。",
+        "入口公告的行程與敵情（敵人數字依序為 HP／每次反擊傷害）\n2F 用一枚銀幣換 6 HP 或 1 攻擊。3F 石像 13／2。\n4F 補給室有 16 HP。5F 巡衛 12／2。\n6F 可先付 4 HP 換 1 攻擊，之後必戰甲兵 15／3。\n7F 武器庫可加 3 攻擊。8F 祭壇可補 9 HP 或加 1 攻擊。\n9F 獅衛 13／3。10F 開門後立即挑戰守衛 19／10。",
+        "每輪以 A 或 B 選擇當層行動。你有一次回溯權，決策時或戰敗後都可使用。例如 R6 B 表示回到曾走過的 6F，改做 B；只能替換成與原行動不同的選項。該層之前的資源還原，後續自由重選。END 表示結束本局。"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 行商｜必須花掉銀幣購買一項：A 回復 6 HP；B 攻擊永久 +1。",
+          "choices": {
+            "A": {"coins_set": 0, "hp_delta": 6},
+            "B": {"coins_set": 0, "atk_delta": 1}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 3, "name": "石像", "hp": 13, "damage": 2}
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 補給室｜A 用一把黃鑰匙開門，立即回復 16 HP；B 略過。",
+          "choices": {
+            "A": {"keys_delta": -1, "hp_delta": 16},
+            "B": {}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 5, "name": "巡衛", "hp": 12, "damage": 2}
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 血晶｜A 支付 4 HP，攻擊永久 +1；B 略過。選完立即與甲兵交戰。",
+          "choices": {
+            "A": {"hp_delta": -4, "atk_delta_if_alive": 1, "loss_reason": "血晶耗盡 HP"},
+            "B": {}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 6, "name": "甲兵", "hp": 15, "damage": 3}
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 武器庫｜A 用一把黃鑰匙開門，攻擊永久 +3；B 略過。",
+          "choices": {
+            "A": {"keys_delta": -1, "atk_delta": 3},
+            "B": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 祭壇｜免費選一次祝福：A 回復 9 HP；B 攻擊永久 +1。",
+          "choices": {
+            "A": {"hp_delta": 9},
+            "B": {"atk_delta": 1}
+          },
+          "after_events": [
+            {"type": "battle", "floor": 9, "name": "獅衛", "hp": 13, "damage": 3},
+            {"type": "boss", "floor": 10, "name": "守衛", "hp": 19, "damage": 10, "require_key": true, "win_reason": "擊敗守衛"}
+          ]
+        }
+      ]
+    }
+  ]
+}
