@@ -1,0 +1,208 @@
+{
+  "seed": 7103,
+  "candidate": 3,
+  "full_sequences_per_tower": 531441,
+  "common_undrunk_prefix": "CABAAB",
+  "towers": {
+    "J": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 8,
+      "max_hp": 4,
+      "wins_by_drink_floor": {
+        "14": 4,
+        "15": 2,
+        "16": 2
+      },
+      "wins": [
+        {
+          "path": "AABAABBCAABA",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "AABAABBCAABB",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "AABAABBCAACA",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "AABAABBCAACB",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "AABAABBCABAA",
+          "hp": 3,
+          "drink_floor": 15
+        },
+        {
+          "path": "AABAABBCABAB",
+          "hp": 4,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABAABBCABBC",
+          "hp": 1,
+          "drink_floor": 16
+        },
+        {
+          "path": "CABAABBCCBBC",
+          "hp": 2,
+          "drink_floor": 16
+        }
+      ],
+      "early_wins_without_entry_loss": 709
+    },
+    "L": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 27,
+      "max_hp": 6,
+      "wins_by_drink_floor": {
+        "1": 14,
+        "11": 11,
+        "12": 2
+      },
+      "wins": [
+        {
+          "path": "BABAABABBBBC",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABABCBBC",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABACCBBC",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBABBAC",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBABBBC",
+          "hp": 6,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBACBBC",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBACBCC",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBACCBA",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBACCBB",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBBBBBC",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAABBCCBBC",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAACABBBBC",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAACBABBBC",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "BABAACBCCBBC",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "CABAABBBABBC",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBBBAC",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBBBBC",
+          "hp": 6,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBCBBC",
+          "hp": 4,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBCBCC",
+          "hp": 2,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBCCAB",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBCCBA",
+          "hp": 4,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBBCCBB",
+          "hp": 6,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAABBCBBBC",
+          "hp": 5,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABAACBBACBB",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAACBBBBBC",
+          "hp": 2,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABAACBCBBBC",
+          "hp": 5,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABABBBBCCBB",
+          "hp": 1,
+          "drink_floor": 11
+        }
+      ]
+    }
+  }
+}

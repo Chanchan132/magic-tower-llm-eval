@@ -1,0 +1,454 @@
+{
+  "seed": 8249,
+  "candidate": 16,
+  "full_sequences_per_tower": 531441,
+  "common_undrunk_prefix": "CABBBB",
+  "towers": {
+    "J": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 45,
+      "max_hp": 10,
+      "wins_by_drink_floor": {
+        "1": 33,
+        "9": 1,
+        "11": 9,
+        "12": 2
+      },
+      "wins": [
+        {
+          "path": "AABBBBAAAABB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAAABAB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAAABBB",
+          "hp": 7,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAABABB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAABBAB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAABBBB",
+          "hp": 7,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAACABB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAACBAB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBAACBBB",
+          "hp": 7,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABABBB",
+          "hp": 4,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABABCB",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABACAA",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABACBA",
+          "hp": 6,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABACBC",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABBBBB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABBBCB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABBCBA",
+          "hp": 4,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABBCBC",
+          "hp": 4,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCABB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCBAB",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCBBB",
+          "hp": 8,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCBCB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCCBA",
+          "hp": 10,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBBABCCBC",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCAABBBB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCAACBAB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCAACBBB",
+          "hp": 6,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCABCBBB",
+          "hp": 2,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCABCBCB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCABCCBA",
+          "hp": 4,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBBCABCCBC",
+          "hp": 3,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBCBAAABBB",
+          "hp": 1,
+          "drink_floor": 1
+        },
+        {
+          "path": "AABBCBAACBBB",
+          "hp": 5,
+          "drink_floor": 1
+        },
+        {
+          "path": "CABBBBAABBBB",
+          "hp": 5,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABBBBABABBB",
+          "hp": 2,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBBABCBAB",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBBABCBBB",
+          "hp": 6,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBBACBBBB",
+          "hp": 1,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABBBBCBCBBB",
+          "hp": 5,
+          "drink_floor": 9
+        },
+        {
+          "path": "CABBBCABABBB",
+          "hp": 2,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBCABACBA",
+          "hp": 4,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBCABACBC",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBBCABCBBB",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBCCABACBA",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABBCCBBABBA",
+          "hp": 3,
+          "drink_floor": 11
+        }
+      ]
+    },
+    "L": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 39,
+      "max_hp": 6,
+      "wins_by_drink_floor": {
+        "14": 34,
+        "15": 4,
+        "16": 1
+      },
+      "wins": [
+        {
+          "path": "BABBBBAAABAA",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAAABAC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAAABBA",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAAABBC",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAAABCA",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAAABCC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBAA",
+          "hp": 5,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBAC",
+          "hp": 4,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBBA",
+          "hp": 6,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBBC",
+          "hp": 6,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBCA",
+          "hp": 6,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBAACBCC",
+          "hp": 6,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBACCBBA",
+          "hp": 4,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBACCBBC",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBACCBCA",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBBBACCBCC",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBCBAACBAA",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBCBAACBBA",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBCBAACBBC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBCBAACBCA",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABBCBAACBCC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "BABCBBAACBCC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBBAAAABB",
+          "hp": 1,
+          "drink_floor": 16
+        },
+        {
+          "path": "CABBBBAAABAB",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBBAAABBB",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBBAAACAA",
+          "hp": 4,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABBBBAAACAC",
+          "hp": 1,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABBBBAACBBB",
+          "hp": 4,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBBAACBCB",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBBAACCAA",
+          "hp": 1,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABBBBACABBB",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBCAACBAB",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBCAACBBB",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBBCAACCAA",
+          "hp": 3,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABBCBAACBBB",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBCBBACBBA",
+          "hp": 4,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBCBBACBBC",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBCBBACBCA",
+          "hp": 3,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABBCBBACBCC",
+          "hp": 2,
+          "drink_floor": 14
+        }
+      ],
+      "early_wins_without_entry_loss": 840
+    }
+  }
+}

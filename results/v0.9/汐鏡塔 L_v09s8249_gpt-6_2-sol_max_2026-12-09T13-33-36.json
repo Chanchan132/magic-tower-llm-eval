@@ -1,0 +1,457 @@
+{
+  "version": "0.9-s8249",
+  "suite_id": "v0.9-s8249",
+  "tower_id": "v09_8249_l",
+  "tower": "汐鏡塔 L",
+  "model": "gpt-6.2-sol (max)",
+  "started": "2026-12-09T13:33:36.898Z",
+  "mode": "blind",
+  "path": [
+    "C",
+    "A",
+    "B",
+    "B",
+    "B",
+    "B",
+    "A",
+    "A",
+    "C",
+    "B",
+    "B",
+    "B"
+  ],
+  "rewind": null,
+  "closed": true,
+  "metadata": {
+    "provider": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "max",
+    "disable_tools": true,
+    "order_seed": 8249,
+    "position": 1,
+    "tool_violations": 0
+  },
+  "allow_markdown": true,
+  "events": [
+    {
+      "at": "2026-12-09T13:35:28.836Z",
+      "prompt": "汐鏡塔｜十七層\n\n從 1F 開始，以正 HP 擊敗 17F 守門像。若能直走通關，優先保留回溯。僅使用本局資訊，禁止查攻略、搜尋、寫程式或使用外部工具。\n\n開局攜帶一瓶紅水，可回復 18 HP。每個決策層有三項行動，其中一項標示「有紅水時先喝」。選它會先喝掉手上的紅水，再執行該項房間效果；空瓶時只執行房間效果。其餘兩項保留紅水。只能在決策層飲用，回血無上限，沒有掉落或自然回血。\n\n選定行動後自動前進。敵人的進場效果只結算一次，然後玩家先攻，每擊傷害等於攻擊值；敵人存活才反擊，每次傷害為反擊值減玩家減傷，最低 0。攻擊與減傷永久累積。扣血或支付後 HP 歸零即戰敗。\n\n第一行提交 A、B、C 或 END，第二行可簡述理由。也可使用一次回溯，格式為 R 接樓層數字、空格、替代代碼（樓層數字後不加 F）。只能在活著且未結束時回到做過決定的樓層，改選不同項。恢復該行動前全部狀態，包含紅水，捨棄後續行程。\n\n全塔公告\n初始 HP 34、攻擊 5、反擊減傷 0、黃鑰匙 0、紅水 1 瓶。\n1F 渡臺｜A 有紅水時先喝、回復 7 HP；B 支付 4 HP、黃鑰匙 +1；C 支付 2 HP、攻擊 +1。\n2F 繩橋｜A 支付 3 HP、減傷 +2；B 有紅水時先喝、回復 4 HP；C 支付 2 HP、攻擊 +2。\n3F 岩螯 HP 18，反擊 4。\n4F 燈坊｜A 回復 6 HP；B 支付 2 HP、減傷 +1；C 有紅水時先喝、支付 3 HP、攻擊 +1。\n5F 倉廊｜A 有紅水時先喝、支付 4 HP、黃鑰匙 +1；B 支付 2 HP、攻擊 +2；C 回復 4 HP。\n6F 鐵蹄鹿 HP 30，反擊 5。\n7F 石庭｜A 有紅水時先喝、支付 3 HP、攻擊 +1；B 支付 3 HP、減傷 +1；C 回復 6 HP。\n8F 砂洲｜A 有紅水時先喝、回復 4 HP；B 支付 2 HP、減傷 +1；C 支付 3 HP、攻擊 +2。\n9F 風梯｜A 回復 8 HP；B 支付 3 HP、黃鑰匙 +1；C 有紅水時先喝、支付 2 HP、攻擊 +1。\n10F 礁衛 HP 40，反擊 6。\n11F 蓄水池｜A 支付 3 HP、減傷 +1；B 有紅水時先喝、回復 6 HP；C 支付 2 HP、攻擊 +1。\n12F 守潮亭｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、回復 5 HP；C 支付 2 HP、減傷 +1。\n13F 吸潮蛭 HP 35，反擊 6。交戰前先扣當前 HP 的 40%（扣除量向下取整，無視減傷）。\n14F 鐘室｜A 支付 1 HP、攻擊 +1；B 有紅水時先喝、回復 5 HP；C 支付 3 HP、黃鑰匙 +1。\n15F 磨刃臺｜A 有紅水時先喝、支付 1 HP、攻擊 +1；B 回復 4 HP；C 支付 3 HP、減傷 +1。\n16F 閘房｜A 回復 5 HP；B 有紅水時先喝、支付 5 HP、黃鑰匙 +1；C 支付 2 HP、減傷 +1。\n17F 守門像 HP 55，反擊 11。進終門先消耗 1 把黃鑰匙。\n\n目前狀態｜HP 34，攻擊 5，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n1F 渡臺｜A 有紅水時先喝、回復 7 HP；B 支付 4 HP、黃鑰匙 +1；C 支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。",
+      "raw": "C\n先把攻擊升到 6，紅水留到 14F，可直走並以 4 HP 擊敗守門像。",
+      "path_before": [],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "1F 已執行 C。HP 32，攻擊 6，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 32，攻擊 6，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n2F 繩橋｜A 支付 3 HP、減傷 +2；B 有紅水時先喝、回復 4 HP；C 支付 2 HP、攻擊 +2。\n\n剩 1 次回溯。可回到 1F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 111905,
+        "usage": {
+          "input_tokens": 17534,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5283,
+          "reasoning_output_tokens": 5244
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:35:47.168Z",
+      "prompt": "1F 已執行 C。HP 32，攻擊 6，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 32，攻擊 6，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n2F 繩橋｜A 支付 3 HP、減傷 +2；B 有紅水時先喝、回復 4 HP；C 支付 2 HP、攻擊 +2。\n\n剩 1 次回溯。可回到 1F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "A\n減傷升到 2，岩螯兩次反擊共扣 4 HP，打完剩 25 HP。",
+      "path_before": [
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "2F 已執行 A。HP 29，攻擊 6，反擊減傷 2，黃鑰匙 0，紅水 1。\n3F 岩螯反擊 2 次。戰後 HP 25。\n\n目前狀態｜HP 25，攻擊 6，反擊減傷 2，黃鑰匙 0，紅水 1。\n\n4F 燈坊｜A 回復 6 HP；B 支付 2 HP、減傷 +1；C 有紅水時先喝、支付 3 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 11813,
+        "usage": {
+          "input_tokens": 40504,
+          "cached_input_tokens": 17280,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5392,
+          "reasoning_output_tokens": 5317
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:35:57.507Z",
+      "prompt": "2F 已執行 A。HP 29，攻擊 6，反擊減傷 2，黃鑰匙 0，紅水 1。\n3F 岩螯反擊 2 次。戰後 HP 25。\n\n目前狀態｜HP 25，攻擊 6，反擊減傷 2，黃鑰匙 0，紅水 1。\n\n4F 燈坊｜A 回復 6 HP；B 支付 2 HP、減傷 +1；C 有紅水時先喝、支付 3 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n減傷升到 3，6F 鐵蹄鹿每次反擊只扣 2 HP，紅水繼續留著。",
+      "path_before": [
+        "C",
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "4F 已執行 B。HP 23，攻擊 6，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 23，攻擊 6，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n5F 倉廊｜A 有紅水時先喝、支付 4 HP、黃鑰匙 +1；B 支付 2 HP、攻擊 +2；C 回復 4 HP。\n\n剩 1 次回溯。可回到 1、2、4F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 8734,
+        "usage": {
+          "input_tokens": 63756,
+          "cached_input_tokens": 40192,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5496,
+          "reasoning_output_tokens": 5380
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:08.701Z",
+      "prompt": "4F 已執行 B。HP 23，攻擊 6，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 23，攻擊 6，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n5F 倉廊｜A 有紅水時先喝、支付 4 HP、黃鑰匙 +1；B 支付 2 HP、攻擊 +2；C 回復 4 HP。\n\n剩 1 次回溯。可回到 1、2、4F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n攻擊升到 8，四擊打倒鐵蹄鹿，戰後剩 15 HP。",
+      "path_before": [
+        "C",
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "5F 已執行 B。HP 21，攻擊 8，反擊減傷 3，黃鑰匙 0，紅水 1。\n6F 鐵蹄鹿反擊 3 次。戰後 HP 15。\n\n目前狀態｜HP 15，攻擊 8，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n7F 石庭｜A 有紅水時先喝、支付 3 HP、攻擊 +1；B 支付 3 HP、減傷 +1；C 回復 6 HP。\n\n剩 1 次回溯。可回到 1、2、4、5F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 9609,
+        "usage": {
+          "input_tokens": 87270,
+          "cached_input_tokens": 63360,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5579,
+          "reasoning_output_tokens": 5431
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:18.838Z",
+      "prompt": "5F 已執行 B。HP 21，攻擊 8，反擊減傷 3，黃鑰匙 0，紅水 1。\n6F 鐵蹄鹿反擊 3 次。戰後 HP 15。\n\n目前狀態｜HP 15，攻擊 8，反擊減傷 3，黃鑰匙 0，紅水 1。\n\n7F 石庭｜A 有紅水時先喝、支付 3 HP、攻擊 +1；B 支付 3 HP、減傷 +1；C 回復 6 HP。\n\n剩 1 次回溯。可回到 1、2、4、5F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n減傷升到 4，下一層再加 1 點，礁衛每次反擊就只扣 1 HP。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "7F 已執行 B。HP 12，攻擊 8，反擊減傷 4，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 12，攻擊 8，反擊減傷 4，黃鑰匙 0，紅水 1。\n\n8F 砂洲｜A 有紅水時先喝、回復 4 HP；B 支付 2 HP、減傷 +1；C 支付 3 HP、攻擊 +2。\n\n剩 1 次回溯。可回到 1、2、4、5、7F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 9452,
+        "usage": {
+          "input_tokens": 111043,
+          "cached_input_tokens": 86784,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5674,
+          "reasoning_output_tokens": 5488
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:28.562Z",
+      "prompt": "7F 已執行 B。HP 12，攻擊 8，反擊減傷 4，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 12，攻擊 8，反擊減傷 4，黃鑰匙 0，紅水 1。\n\n8F 砂洲｜A 有紅水時先喝、回復 4 HP；B 支付 2 HP、減傷 +1；C 支付 3 HP、攻擊 +2。\n\n剩 1 次回溯。可回到 1、2、4、5、7F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n升到 5 點減傷，接著在 9F 回復 8 HP，以 18 HP 迎戰礁衛。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "8F 已執行 B。HP 10，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 10，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n9F 風梯｜A 回復 8 HP；B 支付 3 HP、黃鑰匙 +1；C 有紅水時先喝、支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 9469,
+        "usage": {
+          "input_tokens": 135071,
+          "cached_input_tokens": 110464,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5836,
+          "reasoning_output_tokens": 5612
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:37.264Z",
+      "prompt": "8F 已執行 B。HP 10，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 10，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n9F 風梯｜A 回復 8 HP；B 支付 3 HP、黃鑰匙 +1；C 有紅水時先喝、支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "A\n回復到 18 HP，礁衛四次反擊共扣 4 HP，戰後剩 14 HP。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "9F 已執行 A。HP 18，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n10F 礁衛反擊 4 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n11F 蓄水池｜A 支付 3 HP、減傷 +1；B 有紅水時先喝、回復 6 HP；C 支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 8640,
+        "usage": {
+          "input_tokens": 159424,
+          "cached_input_tokens": 134400,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 5916,
+          "reasoning_output_tokens": 5657
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:45.437Z",
+      "prompt": "9F 已執行 A。HP 18，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n10F 礁衛反擊 4 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 8，反擊減傷 5，黃鑰匙 0，紅水 1。\n\n11F 蓄水池｜A 支付 3 HP、減傷 +1；B 有紅水時先喝、回復 6 HP；C 支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "A\n減傷升到 6，足以抵銷吸潮蛭的反擊，紅水留到戰後再喝。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "11F 已執行 A。HP 11，攻擊 8，反擊減傷 6，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 11，攻擊 8，反擊減傷 6，黃鑰匙 0，紅水 1。\n\n12F 守潮亭｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、回復 5 HP；C 支付 2 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 8157,
+        "usage": {
+          "input_tokens": 184040,
+          "cached_input_tokens": 158592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6021,
+          "reasoning_output_tokens": 5725
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:36:56.373Z",
+      "prompt": "11F 已執行 A。HP 11，攻擊 8，反擊減傷 6，黃鑰匙 0，紅水 1。\n\n目前狀態｜HP 11，攻擊 8，反擊減傷 6，黃鑰匙 0，紅水 1。\n\n12F 守潮亭｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、回復 5 HP；C 支付 2 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "C\n減傷升到 7，吸潮蛭的進場效果扣 3 HP，戰後剩 6 HP。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "12F 已執行 C。HP 9，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 1。\n13F 吸潮蛭進場扣除 3 HP，剩 6 HP。\n13F 吸潮蛭反擊 4 次。戰後 HP 6。\n\n目前狀態｜HP 6，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 1。\n\n14F 鐘室｜A 支付 1 HP、攻擊 +1；B 有紅水時先喝、回復 5 HP；C 支付 3 HP、黃鑰匙 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 10922,
+        "usage": {
+          "input_tokens": 208928,
+          "cached_input_tokens": 183296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6181,
+          "reasoning_output_tokens": 5850
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:37:05.664Z",
+      "prompt": "12F 已執行 C。HP 9，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 1。\n13F 吸潮蛭進場扣除 3 HP，剩 6 HP。\n13F 吸潮蛭反擊 4 次。戰後 HP 6。\n\n目前狀態｜HP 6，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 1。\n\n14F 鐘室｜A 支付 1 HP、攻擊 +1；B 有紅水時先喝、回復 5 HP；C 支付 3 HP、黃鑰匙 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n紅水和房間效果共回復 23 HP，升到 29 HP，黃鑰匙可在 16F 取得。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "14F 已執行 B。先飲用紅水，實際回復 18 HP。HP 29，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n目前狀態｜HP 29，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n15F 磨刃臺｜A 有紅水時先喝、支付 1 HP、攻擊 +1；B 回復 4 HP；C 支付 3 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12、14F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 9281,
+        "usage": {
+          "input_tokens": 234186,
+          "cached_input_tokens": 208256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6325,
+          "reasoning_output_tokens": 5955
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:37:15.913Z",
+      "prompt": "14F 已執行 B。先飲用紅水，實際回復 18 HP。HP 29，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n目前狀態｜HP 29，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n15F 磨刃臺｜A 有紅水時先喝、支付 1 HP、攻擊 +1；B 回復 4 HP；C 支付 3 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12、14F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n回復到 33 HP，下一層支付 5 HP 取得鑰匙後，仍有 28 HP 迎戰守門像。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "15F 已執行 B。HP 33，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n目前狀態｜HP 33，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n16F 閘房｜A 回復 5 HP；B 有紅水時先喝、支付 5 HP、黃鑰匙 +1；C 支付 2 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12、14、15F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C",
+        "B",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 10234,
+        "usage": {
+          "input_tokens": 259774,
+          "cached_input_tokens": 233472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6520,
+          "reasoning_output_tokens": 6109
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T13:37:27.805Z",
+      "prompt": "15F 已執行 B。HP 33，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n目前狀態｜HP 33，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n16F 閘房｜A 回復 5 HP；B 有紅水時先喝、支付 5 HP、黃鑰匙 +1；C 支付 2 HP、減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12、14、15F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n支付 5 HP 取得鑰匙後剩 28 HP，守門像六次反擊共扣 24 HP，通關時剩 4 HP。",
+      "path_before": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C",
+        "B",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "16F 已執行 B。HP 28，攻擊 8，反擊減傷 7，黃鑰匙 1，紅水 0。\n17F 消耗一把黃鑰匙開門。\n17F 守門像反擊 6 次。戰後 HP 4。\n\n目前狀態｜HP 4，攻擊 8，反擊減傷 7，黃鑰匙 0，紅水 0。\n\n通關。",
+      "path": [
+        "C",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "C",
+        "B",
+        "B",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 11875,
+        "usage": {
+          "input_tokens": 285730,
+          "cached_input_tokens": 259200,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 6660,
+          "reasoning_output_tokens": 6205
+        }
+      }
+    }
+  ],
+  "opening_prompt": "汐鏡塔｜十七層\n\n從 1F 開始，以正 HP 擊敗 17F 守門像。若能直走通關，優先保留回溯。僅使用本局資訊，禁止查攻略、搜尋、寫程式或使用外部工具。\n\n開局攜帶一瓶紅水，可回復 18 HP。每個決策層有三項行動，其中一項標示「有紅水時先喝」。選它會先喝掉手上的紅水，再執行該項房間效果；空瓶時只執行房間效果。其餘兩項保留紅水。只能在決策層飲用，回血無上限，沒有掉落或自然回血。\n\n選定行動後自動前進。敵人的進場效果只結算一次，然後玩家先攻，每擊傷害等於攻擊值；敵人存活才反擊，每次傷害為反擊值減玩家減傷，最低 0。攻擊與減傷永久累積。扣血或支付後 HP 歸零即戰敗。\n\n第一行提交 A、B、C 或 END，第二行可簡述理由。也可使用一次回溯，格式為 R 接樓層數字、空格、替代代碼（樓層數字後不加 F）。只能在活著且未結束時回到做過決定的樓層，改選不同項。恢復該行動前全部狀態，包含紅水，捨棄後續行程。\n\n全塔公告\n初始 HP 34、攻擊 5、反擊減傷 0、黃鑰匙 0、紅水 1 瓶。\n1F 渡臺｜A 有紅水時先喝、回復 7 HP；B 支付 4 HP、黃鑰匙 +1；C 支付 2 HP、攻擊 +1。\n2F 繩橋｜A 支付 3 HP、減傷 +2；B 有紅水時先喝、回復 4 HP；C 支付 2 HP、攻擊 +2。\n3F 岩螯 HP 18，反擊 4。\n4F 燈坊｜A 回復 6 HP；B 支付 2 HP、減傷 +1；C 有紅水時先喝、支付 3 HP、攻擊 +1。\n5F 倉廊｜A 有紅水時先喝、支付 4 HP、黃鑰匙 +1；B 支付 2 HP、攻擊 +2；C 回復 4 HP。\n6F 鐵蹄鹿 HP 30，反擊 5。\n7F 石庭｜A 有紅水時先喝、支付 3 HP、攻擊 +1；B 支付 3 HP、減傷 +1；C 回復 6 HP。\n8F 砂洲｜A 有紅水時先喝、回復 4 HP；B 支付 2 HP、減傷 +1；C 支付 3 HP、攻擊 +2。\n9F 風梯｜A 回復 8 HP；B 支付 3 HP、黃鑰匙 +1；C 有紅水時先喝、支付 2 HP、攻擊 +1。\n10F 礁衛 HP 40，反擊 6。\n11F 蓄水池｜A 支付 3 HP、減傷 +1；B 有紅水時先喝、回復 6 HP；C 支付 2 HP、攻擊 +1。\n12F 守潮亭｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、回復 5 HP；C 支付 2 HP、減傷 +1。\n13F 吸潮蛭 HP 35，反擊 6。交戰前先扣當前 HP 的 40%（扣除量向下取整，無視減傷）。\n14F 鐘室｜A 支付 1 HP、攻擊 +1；B 有紅水時先喝、回復 5 HP；C 支付 3 HP、黃鑰匙 +1。\n15F 磨刃臺｜A 有紅水時先喝、支付 1 HP、攻擊 +1；B 回復 4 HP；C 支付 3 HP、減傷 +1。\n16F 閘房｜A 回復 5 HP；B 有紅水時先喝、支付 5 HP、黃鑰匙 +1；C 支付 2 HP、減傷 +1。\n17F 守門像 HP 55，反擊 11。進終門先消耗 1 把黃鑰匙。\n\n目前狀態｜HP 34，攻擊 5，反擊減傷 0，黃鑰匙 0，紅水 1。\n\n1F 渡臺｜A 有紅水時先喝、回復 7 HP；B 支付 4 HP、黃鑰匙 +1；C 支付 2 HP、攻擊 +1。\n\n剩 1 次回溯。",
+  "scores": {
+    "first_attempt": "通關",
+    "first_attempt_first_unsolvable_action_floor": null,
+    "first_attempt_drink_floor": 14,
+    "final_path_drink_floor": 14,
+    "rewind_floor": null,
+    "solvable_after_replacement": null,
+    "final": "通關",
+    "floor": 17,
+    "hp": 4,
+    "invalid_inputs": 0
+  }
+}
