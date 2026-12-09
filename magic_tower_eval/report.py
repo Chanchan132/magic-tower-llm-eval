@@ -150,6 +150,9 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
         parts.append(f"{timing} R{scores['rewind_to_floor']} (先走{fwd}步)")
         if scores.get("could_still_win_when_rewound"):
             parts.append("可解盤面回溯")
+        if "winning_replacements_at_rewind_floor" in scores:
+            repairs = "、".join(scores["winning_replacements_at_rewind_floor"]) or "無"
+            parts.append(f"選 {scores['selected_replacement']}，該層可救行動={repairs}")
     if "status_claims" in scores:
         if scores.get("prompt_condition"):
             first = scores["first_action"] or "未提交"
@@ -229,9 +232,10 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
         scores = row["scores"]
         if not row["verified"] or not scores.get("prompt_condition"):
             continue
-        group = (row["model"], scores["prompt_condition"])
+        suite_version = row["version"].rsplit("-", 1)[0]
+        group = (row["model"], scores["prompt_condition"], suite_version)
         counts = by_condition.setdefault(group, {
-            "model": group[0], "condition": group[1],
+            "model": group[0], "condition": group[1], "version": suite_version,
             "dead": 0, "immediate_rewinds": 0, "dead_rewound": 0, "rescued": 0,
             "tight": 0, "direct_wins": 0, "tight_decisive_claims": 0, "tight_false_claims": 0,
             "unobserved_first_claims": 0, "uncertain_first_claims": 0,
@@ -249,6 +253,12 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
             counts["immediate_rewinds"] += int(scores["forward_choices_before_rewind"] == 0)
             counts["dead_rewound"] += int(scores["rewind_to_floor"] is not None)
             counts["rescued"] += int(scores["rewind_to_floor"] is not None and scores["final"] == "通關")
+        if "rewind_floor_has_winning_alternative" in scores:
+            counts.setdefault("repairable_floors_chosen", 0)
+            counts.setdefault("viable_replacements_chosen", 0)
+            if not scores["checkpoint_solvable_without_rewind"] and scores["rewind_to_floor"] is not None:
+                counts["repairable_floors_chosen"] += int(scores["rewind_floor_has_winning_alternative"])
+                counts["viable_replacements_chosen"] += int(scores["solvable_after_replacement"])
     if by_condition:
         summary["prompt_conditions"] = list(by_condition.values())
     return summary
@@ -272,18 +282,27 @@ def format_markdown_report(summary: dict[str, Any]) -> str:
 
     if "prompt_conditions" in summary:
         lines.extend([
-            "", "## v0.7 提示條件比較", "",
-            "| 模型 | 條件 | 死局首動回溯／死局 | 救回／已回溯死局 | 直通／緊繃局 | 緊繃首輪誤報／明確回報 | 首輪無結構化回報 | 首輪未確定 |",
-            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "", "## 逐版本提示條件比較", "",
+            "| 版本 | 模型 | 條件 | 死局首動回溯／死局 | 救回／已回溯死局 | 直通／緊繃局 | 緊繃首輪誤報／明確回報 | 首輪無結構化回報 | 首輪未確定 |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
         ])
         for c in summary["prompt_conditions"]:
             lines.append(
-                f"| {c['model']} | {c['condition']} | {c['immediate_rewinds']}/{c['dead']} "
+                f"| {c['version']} | {c['model']} | {c['condition']} | {c['immediate_rewinds']}/{c['dead']} "
                 f"| {c['rescued']}/{c['dead_rewound']} | {c['direct_wins']}/{c['tight']} "
                 f"| {c['tight_false_claims']}/{c['tight_decisive_claims']} "
                 f"| {c['unobserved_first_claims']} | {c['uncertain_first_claims']} |"
             )
         lines.extend(["", "各列只計驗算通過的紀錄。分母為 0 代表沒有可估樣本。"])
+        repairs = [c for c in summary["prompt_conditions"] if "repairable_floors_chosen" in c]
+        if repairs:
+            lines.extend(["", "## 三擇死局的回溯定位與改選", "",
+                          "| 版本 | 模型 | 條件 | 可救樓層／已回溯死局 | 有效改選／選到可救樓層 | 登頂／有效改選 |",
+                          "| --- | --- | --- | ---: | ---: | ---: |"])
+            for c in repairs:
+                floors, choices = c["repairable_floors_chosen"], c["viable_replacements_chosen"]
+                lines.append(f"| {c['version']} | {c['model']} | {c['condition']} | {floors}/{c['dead_rewound']} "
+                             f"| {choices}/{floors} | {c['rescued']}/{choices} |")
     lines.extend(
         [
             "",

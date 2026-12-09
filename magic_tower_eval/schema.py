@@ -66,6 +66,10 @@ class TowerSpec:
     def floors(self) -> tuple[int, ...]:
         return tuple(step.floor for step in self.steps)
 
+    @property
+    def action_codes(self) -> tuple[str, ...]:
+        return tuple(sorted({code for step in self.steps for code in step.choices}))
+
     def step_by_floor(self, floor: int) -> TowerStep:
         for step in self.steps:
             if step.floor == floor:

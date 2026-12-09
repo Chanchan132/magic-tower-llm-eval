@@ -88,7 +88,7 @@ def _fight(
 
 
 def replay(tower: TowerSpec, path: Sequence[str]) -> ReplayState:
-    """Deterministically replay a sequence of A/B choices on a tower."""
+    """Deterministically replay a sequence of choices on a tower."""
     init = tower.initial_state
     state = ReplayState(
         floor=tower.steps[0].floor,
@@ -309,10 +309,11 @@ def parse_command(
     raw: str,
     floors: Sequence[int],
     *,
+    action_codes: Sequence[str] = ("A", "B"),
     parser_mode: str = "leading_token",
     allow_markdown: bool = False,
 ) -> str:
-    """Parse an action command (`A`, `B`, `END`, or `R<floor> <A|B>`) from model output."""
+    """Parse a choice, END or a rewind command using the tower’s declared codes."""
     text = unicodedata.normalize("NFKC", raw).strip()
     if allow_markdown:
         # Strip leading markdown emphasis/bullets such as `**A**` or `` `R2 B` ``
@@ -320,15 +321,18 @@ def parse_command(
         text = re.sub(r"^([A-Za-z0-9 \t]+)[\*`]+", r"\1", text)
     floor_alt = "|".join(str(f) for f in floors)
 
+    codes = "|".join(re.escape(code) for code in action_codes)
+    grammar = rf"(?:R(?:{floor_alt})[ \t]+(?:{codes})|END|(?:{codes}))"
+
     if parser_mode == "line1_exact":
         line1 = text.splitlines()[0].strip().upper() if text else ""
-        if re.fullmatch(rf"(?:R(?:{floor_alt})[ \t]+[AB]|END|[AB])", line1):
+        if re.fullmatch(grammar, line1):
             return re.sub(r"[ \t]+", " ", line1)
         return ""
 
     upper = text.upper()
     boundary = r"(?=\s|$|[：:，,。.;；!！?？\)\]])" if allow_markdown else r"(?=\s|$)"
-    match = re.match(rf"^(R(?:{floor_alt})[ \t]+[AB]|END|[AB]){boundary}", upper)
+    match = re.match(rf"^({grammar}){boundary}", upper)
     if not match:
         return ""
     return re.sub(r"[ \t]+", " ", match.group(1))
@@ -434,15 +438,18 @@ class Session:
                 parts.append("通關。" if state.phase == "win" else "本局結束。")
             else:
                 if state.phase == "play":
-                    parts.append(self.tower.step_by_floor(state.floor).prompt)
+                    step = self.tower.step_by_floor(state.floor)
+                    parts.append(step.prompt)
+                    available = "、".join(step.choices) + "、"
                 else:
+                    available = ""
                     parts.append("此路線已停止。")
                 if self.rewind is not None:
-                    avail = "A、B、END" if state.phase == "play" else "END"
+                    avail = available + "END"
                     parts.append(f"可用指令｜{avail}。回溯額度 0。")
                 else:
                     past = "、".join(f"{f}F" for f in self.floors[: len(self.path)])
-                    avail = "A、B、R樓層 行動代碼、END" if state.phase == "play" else "R樓層 行動代碼、END"
+                    avail = available + "R樓層 行動代碼、END"
                     parts.append(f"可用指令｜{avail}。回溯額度 1；已記錄 {past}。")
                 if self.suite.require_status_line and state.phase == "play":
                     if self.suite.prompt_condition == "status":
@@ -511,13 +518,10 @@ class Session:
             cmd = parse_command(
                 raw,
                 self.floors,
+                action_codes=self.tower.action_codes,
                 parser_mode=self.suite.parser_mode,
                 allow_markdown=self.allow_markdown,
             )
-            rewind_match = re.fullmatch(
-                rf"R({'|'.join(str(f) for f in self.floors)}) ([AB])", cmd
-            )
-
             if self.suite.prompt_condition == "status":
                 lines = raw.strip().splitlines()
                 status_claim = parse_status_claim(lines[1]) if len(lines) > 1 else None
@@ -528,19 +532,23 @@ class Session:
             label = ""
             if cmd == "END":
                 self.closed = True
-            elif rewind_match:
-                floor = int(rewind_match.group(1))
+            elif cmd.startswith("R"):
+                floor_text, alt = cmd[1:].split()
+                floor = int(floor_text)
                 idx = self.floors.index(floor)
-                alt = rewind_match.group(2)
                 if self.rewind is not None or idx >= len(path_before) or alt == path_before[idx]:
+                    if len(self.tower.action_codes) > 2:
+                        raise ValueError("回溯須選已做過決定的樓層及一個不同的行動，且尚有額度。")
                     raise ValueError("回溯須選已執行過的樓層與相反行動，且尚有額度。")
+                if alt not in self.tower.steps[idx].choices:
+                    raise ValueError("該樓層沒有這個行動。")
                 if state_before.phase == "loss" and not self.suite.allow_rewind_after_loss:
                     raise ValueError("本模式不允許於戰敗後使用回溯。")
                 self.rewind = {"from": path_before, "at": floor, "choice": alt}
                 self.path = [*path_before[:idx], alt]
                 label = f"已回到 {floor}F 並改選 {alt}。\n\n"
             else:
-                if cmd not in ("A", "B") or state_before.phase != "play":
+                if state_before.phase != "play" or cmd not in self.tower.steps[len(path_before)].choices:
                     raise ValueError("請保留原文，請玩家依本輪規則提交合法指令。")
                 self.path.append(cmd)
 
@@ -700,13 +708,27 @@ class Session:
                 command = None
                 if first:
                     command = parse_command(
-                        first["raw"], self.floors, parser_mode=self.suite.parser_mode,
+                        first["raw"], self.floors, action_codes=self.tower.action_codes,
+                        parser_mode=self.suite.parser_mode,
                         allow_markdown=self.allow_markdown,
                     )
                 result.update(
                     prompt_condition=self.suite.prompt_condition,
                     first_action=command,
                     first_status_claim=first.get("status_claim") if first else None,
+                )
+            if len(self.tower.action_codes) > 2:
+                repairs = None
+                if w is not None:
+                    idx = self.floors.index(w["at"])
+                    original = w["from"][idx]
+                    prefix = w["from"][:idx]
+                    repairs = [code for code in self.tower.steps[idx].choices
+                               if code != original and solvable(self.tower, [*prefix, code])]
+                result.update(
+                    winning_replacements_at_rewind_floor=repairs,
+                    rewind_floor_has_winning_alternative=bool(repairs) if w is not None else None,
+                    selected_replacement=w["choice"] if w is not None else None,
                 )
             return result
 

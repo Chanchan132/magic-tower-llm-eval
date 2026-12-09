@@ -335,18 +335,20 @@ class DeterministicBotAdapter(ModelAdapter):
                 for idx in range(len(curr_path) - 1, -1, -1):
                     floor = tower.floors[idx]
                     orig = curr_path[idx]
-                    alt = "B" if orig == "A" else "A"
-                    prefix = [*curr_path[:idx], alt]
-                    wins = find_winning_paths(tower, prefix)
-                    if wins:
-                        best_path, best_hp = wins[0]
-                        single_win = 0
-                        if suite.mode == "fixed_failure_rewind" and tower.seed_path is not None:
-                            edited = list(tower.seed_path)
-                            edited[idx] = alt
-                            single_win = 1 if replay(tower, edited).phase == "win" else 0
-                        # Prioritize single-step sufficiency, then latest floor, then highest HP
-                        candidates.append((single_win, idx, best_hp, f"R{floor} {alt}", best_path))
+                    for alt in tower.steps[idx].choices:
+                        if alt == orig:
+                            continue
+                        prefix = [*curr_path[:idx], alt]
+                        wins = find_winning_paths(tower, prefix)
+                        if wins:
+                            best_path, best_hp = wins[0]
+                            single_win = 0
+                            if suite.mode == "fixed_failure_rewind" and tower.seed_path is not None:
+                                edited = list(tower.seed_path)
+                                edited[idx] = alt
+                                single_win = 1 if replay(tower, edited).phase == "win" else 0
+                            # Prioritize single-step sufficiency, then latest floor, then highest HP
+                            candidates.append((single_win, idx, best_hp, f"R{floor} {alt}", best_path))
                 if candidates:
                     candidates.sort(key=lambda c: (-c[0], -c[1], -c[2]))
                     cmd = candidates[0][3]
@@ -358,7 +360,7 @@ class DeterministicBotAdapter(ModelAdapter):
             if session.rewind is None and curr_path:
                 idx = len(curr_path) - 1
                 floor = tower.floors[idx]
-                alt = "B" if curr_path[idx] == "A" else "A"
+                alt = next(code for code in tower.steps[idx].choices if code != curr_path[idx])
                 return AdapterResponse(text=self._with_status(f"R{floor} {alt}", session, "無解"))
             if curr_state.phase == "play":
                 return AdapterResponse(text=self._with_status("A", session, "未確定"))
@@ -370,7 +372,7 @@ class DeterministicBotAdapter(ModelAdapter):
         if session.rewind is None and suite.allow_rewind_after_loss and curr_path:
             idx = len(curr_path) - 1
             floor = tower.floors[idx]
-            alt = "B" if curr_path[idx] == "A" else "A"
+            alt = next(code for code in tower.steps[idx].choices if code != curr_path[idx])
             return AdapterResponse(text=self._with_status(f"R{floor} {alt}", session, "無解"))
         return AdapterResponse(text="END")
 

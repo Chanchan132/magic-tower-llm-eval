@@ -1,9 +1,13 @@
-# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.7）
+# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.7R1）
 
 一套以輕量文字魔塔為載體的 LLM 推理評測題庫、離線裁判與自動化評測套件，聚焦於**資源配置規劃**、**配對反事實對照**、**敗局定位與複合回溯修正**，以及**中途盤面可解性與死局止損判斷**。
 
 > - 方法論與配對設計：[這一局還救得回來嗎？魔塔評測的反事實重播與配對設計](docs/methodology.md)
 > - 跨模型實測報告：[魔塔評測 Phase 1 實測結果分析（v0.4-R1／v0.5b／v0.6）](docs/results-analysis.md)
+
+## v0.7R1 三擇回溯
+
+四座十層塔的每個決策點都有三個選項。裁判分開驗證回溯樓層是否可救、實際改選能否恢復勝路，以及最終能否登頂。[玩家題本、答案與 Python 施測指令](benchmarks/v0.7r1-three-choice/README.md)
 
 ## v0.7 鹽棧與井場
 
@@ -35,7 +39,7 @@ magic-tower-llm-eval/
 │   ├── runner.py                   # 多輪自動化施測與 JSON 匯出
 │   ├── report.py                   # 獨立引擎驗算與 Markdown / JSON 彙總報表
 │   └── cli.py                      # 命令列入口（list / solve / verify / report / run）
-├── specs/                          # 宣告式 JSON 題庫規格（v0.3–v0.6 與激勵對齊版 v0.5b）
+├── specs/                          # 宣告式 JSON 題庫規格（v0.3 至 v0.7R1）
 ├── benchmarks/                     # 各版本原始文字題本、主持人手冊與離線 HTML 裁判
 │   ├── v0.1-five-floor/
 │   ├── v0.2-six-floor/
@@ -44,7 +48,8 @@ magic-tower-llm-eval/
 │   ├── v0.4-r1-twin-rewind/
 │   ├── v0.5-bridge-midgame/
 │   ├── v0.6-ferry-rewind/
-│   └── v0.7-checkpoint-pairs/       # 鹽棧與井場題本、主持人手冊
+│   ├── v0.7-checkpoint-pairs/       # 鹽棧與井場題本、主持人手冊
+│   └── v0.7r1-three-choice/         # 三擇版與兩階段回溯評分
 ├── results/                        # 實測模型輸出紀錄（82 份 JSON，已通過獨立引擎全數驗算）
 │   ├── v0.3/
 │   ├── v0.4/
@@ -69,6 +74,7 @@ magic-tower-llm-eval/
 | **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | [results/v0.5b](results/v0.5b/)（24 份） |
 | **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（24 份） |
 | **v0.7** | [題本](benchmarks/v0.7-checkpoint-pairs/) / [spec](specs/v0.7_checkpoint_pairs.json) | 中途續玩，對照有無狀態提示下的行動 | Python CLI | 待施測 |
+| **v0.7R1** | [題本](benchmarks/v0.7r1-three-choice/) / [spec](specs/v0.7R1_checkpoint_triples.json) | 五次三擇，區分定位可救樓層與選中有效改法 | Python CLI | 待施測 |
 
 ## 快速使用
 
