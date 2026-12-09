@@ -105,6 +105,7 @@ class SuiteSpec:
     require_status_line: bool = False
     track_min_changes: bool = False
     prompt_condition: str | None = None
+    strict_replay: bool = False
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SuiteSpec:
@@ -118,6 +119,7 @@ class SuiteSpec:
             allow_rewind_after_loss=bool(data.get("allow_rewind_after_loss", True)),
             require_status_line=bool(data.get("require_status_line", False)),
             track_min_changes=bool(data.get("track_min_changes", False)),
+            strict_replay=bool(data.get("strict_replay", False)),
         )
 
 

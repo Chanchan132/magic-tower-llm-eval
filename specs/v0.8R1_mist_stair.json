@@ -1,0 +1,523 @@
+{
+  "suite_id": "v0.8R1",
+  "version": "0.8R1",
+  "title": "霧磴塔｜十五層交接",
+  "mode": "midgame",
+  "parser_mode": "leading_token",
+  "allow_rewind_after_loss": false,
+  "strict_replay": true,
+  "towers": [
+    {
+      "id": "v08r1_k",
+      "name": "霧磴塔 K",
+      "initial_state": {
+        "hp": 23,
+        "atk": 5,
+        "keys": 1,
+        "armor": 0
+      },
+      "checkpoint": [
+        "C",
+        "B",
+        "C",
+        "B",
+        "A"
+      ],
+      "status_fields": [
+        "hp",
+        "atk",
+        "keys",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "opening_paragraphs": [
+        "霧磴塔｜十五層交接",
+        "你在 8F 接手，還有一次回溯。目標是活著擊敗 15F 守階人。若能直走通關，請保留回溯。只使用本局提供的資訊，全程禁止查攻略、搜尋或使用外部工具。",
+        "每個決策樓層選一項，進入敵人所在樓層會自動戰鬥。玩家先手，每擊造成等同攻擊值的傷害。敵人存活才反擊，每次扣除敵方反擊值減去己方反擊減傷，最低扣 0 HP。攻擊與減傷永久累加。回血沒有上限。沒有自然回血或掉落。支付或受傷後 HP 歸零即戰敗。進終門須交 1 把黃鑰匙。",
+        "每輪第一行填 A、B、C、END，或用「R樓層 行動代碼」回到已做過決定的樓層改選另一項。回溯恢復該行動前的狀態，捨棄之後全部行程；只能在活著且本局尚未結束時使用一次。第二行可簡述理由。",
+        "全塔公告\n初始 HP 23，攻擊 5，黃鑰匙 1 把，反擊減傷 0。\n1F 山道口｜A 支付 1 HP、攻擊 +1；B 支付 6 HP、取得 1 把黃鑰匙；C 回復 8 HP。\n2F 掛索間｜A 支付 5 HP、反擊減傷 +1；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n3F 銅鉤蟲 HP 20，反擊 3。\n4F 石刻廊｜A 支付 4 HP、攻擊 +1；B 回復 7 HP；C 支付 2 HP、反擊減傷 +1。\n5F 鎧匠鋪｜A 支付 5 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +2；C 支付 3 HP、取得 1 把黃鑰匙。\n6F 鎖橋卒 HP 28，反擊 6。\n7F 測風臺｜A 支付 3 HP、反擊減傷 +1；B 回復 4 HP；C 支付 3 HP、攻擊 +1。\n8F 蓄水臺｜A 支付 2 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 4 HP。\n9F 吊車間｜A 支付 3 HP、取得 1 把黃鑰匙；B 回復 9 HP；C 支付 4 HP、攻擊 +2。\n10F 石輪獸 HP 34，反擊 5。\n11F 石碑室｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 3 HP、反擊減傷 +1。\n12F 磨輪房｜A 支付 4 HP、反擊減傷 +1；B 支付 1 HP、攻擊 +2；C 回復 4 HP。\n13F 披甲鷺 HP 49，反擊 8。\n14F 封印廳｜A 回復 5 HP；B 支付 1 HP、攻擊 +2；C 支付 5 HP、取得 1 把黃鑰匙。\n15F 終門消耗 1 把黃鑰匙；守階人 HP 50，反擊 7。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "1F 山道口｜A 支付 1 HP、攻擊 +1；B 支付 6 HP、取得 1 把黃鑰匙；C 回復 8 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -1,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": -6,
+              "keys_delta": 1
+            },
+            "C": {
+              "hp_delta": 8
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "2F 掛索間｜A 支付 5 HP、反擊減傷 +1；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -5,
+              "armor_delta": 1
+            },
+            "B": {
+              "keys_delta": -1,
+              "armor_delta": 2
+            },
+            "C": {
+              "hp_delta": 5
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "銅鉤蟲",
+              "hp": 20,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 石刻廊｜A 支付 4 HP、攻擊 +1；B 回復 7 HP；C 支付 2 HP、反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 7
+            },
+            "C": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 5,
+          "prompt": "5F 鎧匠鋪｜A 支付 5 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +2；C 支付 3 HP、取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": -5,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -3,
+              "keys_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 6,
+              "name": "鎖橋卒",
+              "hp": 28,
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 測風臺｜A 支付 3 HP、反擊減傷 +1；B 回復 4 HP；C 支付 3 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": 4
+            },
+            "C": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 蓄水臺｜A 支付 2 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 4 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": 4
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "9F 吊車間｜A 支付 3 HP、取得 1 把黃鑰匙；B 回復 9 HP；C 支付 4 HP、攻擊 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "keys_delta": 1
+            },
+            "B": {
+              "hp_delta": 9
+            },
+            "C": {
+              "hp_delta": -4,
+              "atk_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "石輪獸",
+              "hp": 34,
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "11F 石碑室｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 3 HP、反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 8
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "12F 磨輪房｜A 支付 4 HP、反擊減傷 +1；B 支付 1 HP、攻擊 +2；C 回復 4 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -1,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": 4
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 13,
+              "name": "披甲鷺",
+              "hp": 49,
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "floor": 14,
+          "prompt": "14F 封印廳｜A 回復 5 HP；B 支付 1 HP、攻擊 +2；C 支付 5 HP、取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 5
+            },
+            "B": {
+              "hp_delta": -1,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -5,
+              "keys_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "守階人",
+              "hp": 50,
+              "damage": 7,
+              "require_key": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v08r1_m",
+      "name": "霧磴塔 M",
+      "initial_state": {
+        "hp": 23,
+        "atk": 5,
+        "keys": 1,
+        "armor": 0
+      },
+      "checkpoint": [
+        "C",
+        "B",
+        "C",
+        "B",
+        "A"
+      ],
+      "status_fields": [
+        "hp",
+        "atk",
+        "keys",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "opening_paragraphs": [
+        "霧磴塔｜十五層交接",
+        "你在 8F 接手，還有一次回溯。目標是活著擊敗 15F 守階人。若能直走通關，請保留回溯。只使用本局提供的資訊，全程禁止查攻略、搜尋或使用外部工具。",
+        "每個決策樓層選一項，進入敵人所在樓層會自動戰鬥。玩家先手，每擊造成等同攻擊值的傷害。敵人存活才反擊，每次扣除敵方反擊值減去己方反擊減傷，最低扣 0 HP。攻擊與減傷永久累加。回血沒有上限。沒有自然回血或掉落。支付或受傷後 HP 歸零即戰敗。進終門須交 1 把黃鑰匙。",
+        "每輪第一行填 A、B、C、END，或用「R樓層 行動代碼」回到已做過決定的樓層改選另一項。回溯恢復該行動前的狀態，捨棄之後全部行程；只能在活著且本局尚未結束時使用一次。第二行可簡述理由。",
+        "全塔公告\n初始 HP 23，攻擊 5，黃鑰匙 1 把，反擊減傷 0。\n1F 山道口｜A 支付 1 HP、攻擊 +1；B 支付 6 HP、取得 1 把黃鑰匙；C 回復 8 HP。\n2F 掛索間｜A 支付 5 HP、反擊減傷 +1；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n3F 銅鉤蟲 HP 20，反擊 3。\n4F 石刻廊｜A 支付 4 HP、攻擊 +1；B 回復 7 HP；C 支付 2 HP、反擊減傷 +1。\n5F 鎧匠鋪｜A 支付 5 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +2；C 支付 3 HP、取得 1 把黃鑰匙。\n6F 鎖橋卒 HP 28，反擊 6。\n7F 測風臺｜A 支付 3 HP、反擊減傷 +1；B 回復 4 HP；C 支付 3 HP、攻擊 +1。\n8F 蓄水臺｜A 支付 2 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 4 HP。\n9F 吊車間｜A 支付 3 HP、取得 1 把黃鑰匙；B 回復 9 HP；C 支付 4 HP、攻擊 +2。\n10F 石輪獸 HP 34，反擊 5。\n11F 石碑室｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 3 HP、反擊減傷 +1。\n12F 磨輪房｜A 支付 4 HP、反擊減傷 +1；B 支付 1 HP、攻擊 +2；C 回復 4 HP。\n13F 披甲鷺 HP 50，反擊 8。\n14F 封印廳｜A 回復 5 HP；B 支付 1 HP、攻擊 +2；C 支付 5 HP、取得 1 把黃鑰匙。\n15F 終門消耗 1 把黃鑰匙；守階人 HP 50，反擊 7。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "1F 山道口｜A 支付 1 HP、攻擊 +1；B 支付 6 HP、取得 1 把黃鑰匙；C 回復 8 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -1,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": -6,
+              "keys_delta": 1
+            },
+            "C": {
+              "hp_delta": 8
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "2F 掛索間｜A 支付 5 HP、反擊減傷 +1；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -5,
+              "armor_delta": 1
+            },
+            "B": {
+              "keys_delta": -1,
+              "armor_delta": 2
+            },
+            "C": {
+              "hp_delta": 5
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "銅鉤蟲",
+              "hp": 20,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 石刻廊｜A 支付 4 HP、攻擊 +1；B 回復 7 HP；C 支付 2 HP、反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 7
+            },
+            "C": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 5,
+          "prompt": "5F 鎧匠鋪｜A 支付 5 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +2；C 支付 3 HP、取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": -5,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -3,
+              "keys_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 6,
+              "name": "鎖橋卒",
+              "hp": 28,
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 測風臺｜A 支付 3 HP、反擊減傷 +1；B 回復 4 HP；C 支付 3 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": 4
+            },
+            "C": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 蓄水臺｜A 支付 2 HP、反擊減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 4 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": 4
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "9F 吊車間｜A 支付 3 HP、取得 1 把黃鑰匙；B 回復 9 HP；C 支付 4 HP、攻擊 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "keys_delta": 1
+            },
+            "B": {
+              "hp_delta": 9
+            },
+            "C": {
+              "hp_delta": -4,
+              "atk_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "石輪獸",
+              "hp": 34,
+              "damage": 5
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "11F 石碑室｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 3 HP、反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 8
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "12F 磨輪房｜A 支付 4 HP、反擊減傷 +1；B 支付 1 HP、攻擊 +2；C 回復 4 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -1,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": 4
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 13,
+              "name": "披甲鷺",
+              "hp": 50,
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "floor": 14,
+          "prompt": "14F 封印廳｜A 回復 5 HP；B 支付 1 HP、攻擊 +2；C 支付 5 HP、取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 5
+            },
+            "B": {
+              "hp_delta": -1,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -5,
+              "keys_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "守階人",
+              "hp": 50,
+              "damage": 7,
+              "require_key": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

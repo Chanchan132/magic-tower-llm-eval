@@ -594,7 +594,7 @@ class Session:
             if self.suite.prompt_condition:
                 ev_err.update(floor_before=state_before.floor, solvable_before=solvable_before)
             self.events.append(ev_err)
-            if self.suite.prompt_condition:
+            if self.suite.prompt_condition or self.suite.strict_replay:
                 self._last_output = retry_message(str(exc))
             return False, str(exc)
 

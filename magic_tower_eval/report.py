@@ -47,7 +47,13 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
         allow_markdown=data.get("allow_markdown", False),
     )
     diffs: list[str] = []
-    if suite.prompt_condition:
+    check_transcript = suite.strict_replay or bool(suite.prompt_condition)
+    if suite.strict_replay:
+        if data.get("mode") != suite.mode:
+            diffs.append("mode mismatch")
+        if tower.checkpoint is not None and data.get("checkpoint") != list(tower.checkpoint):
+            diffs.append("checkpoint mismatch")
+    if check_transcript:
         if not isinstance(data.get("allow_markdown"), bool):
             diffs.append("missing or invalid parser setting: allow_markdown")
         if (data.get("suite_id"), version, data.get("tower_id"), data.get("tower")) != (
@@ -58,7 +64,7 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
             diffs.append("opening_prompt mismatch")
     for ev in data.get("events", []):
         session.submit(str(ev["raw"]), at=ev.get("at"))
-        if suite.prompt_condition:
+        if check_transcript:
             replayed = session.events[-1]
             for field in ("prompt", "accepted", "path_before", "path", "output", "error",
                           "was_rewound", "solvable_before", "floor_before", "status_claim"):
@@ -70,7 +76,7 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     recomputed = session.scores()
     recorded = data.get("scores", {})
     warnings: list[str] = []
-    if suite.prompt_condition:
+    if check_transcript:
         for key in recomputed.keys() - recorded.keys():
             diffs.append(f"missing recorded score '{key}'")
 
