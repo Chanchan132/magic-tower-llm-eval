@@ -62,9 +62,10 @@ function createEngine(board) {
          s.key--;s.last.push("15F 消耗 1 把黃鑰匙開門。");
        }
        const hit=Math.max(0,ev.damage-s.armor), scheduled=Math.floor((ev.hp-1)/s.atk);
+       const beforeHp=s.hp;
        const count=hit?Math.min(scheduled,Math.ceil(s.hp/hit)):scheduled;
        s.hp=Math.max(0,s.hp-hit*count);
-       s.last.push(`${ev.floor}F ${ev.name}反擊 ${count} 次。${s.hp>0?`戰後 HP ${s.hp}。`:"你已戰敗。"}`);
+       s.last.push(`${ev.floor}F ${ev.name}｜反擊 ${count} 次${count>0?` × ${hit} 傷害`:""}｜HP ${beforeHp} → ${s.hp}${s.hp===0?"｜你已戰敗。":""}`);
        if(s.hp===0){s.phase="loss";s.reason=`敗給${ev.name}`;break;}
        if(ev.type==="boss"){s.phase="win";s.reason=`擊敗${ev.name}`;break;}
      }
