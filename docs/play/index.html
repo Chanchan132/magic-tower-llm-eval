@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2522">
+<meta name="description" content="潮燈塔 v0.8 免費試玩：15 層、10 個三擇決策、一次回溯。帶著鑰匙活著點亮塔頂。">
+<title>潮燈塔 v0.8｜十五層魔塔試玩</title>
+<style>
+:root{color-scheme:dark;--bg:#0c2422;--panel:#102e29;--panel2:#133932;--line:#3e6556;--ink:#f6f3e8;--dim:#b3cbbf;--amber:#ffdc8b;--light:#d3e9aa;--warn:#ffd0bf;--shadow:0 20px 60px #03161166}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% -10%,#224c3d 0%,var(--bg) 56%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Microsoft JhengHei","Segoe UI",sans-serif}a{color:var(--light);text-underline-offset:.25em}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button,select{font:inherit}button{cursor:pointer}button[hidden],[hidden]{display:none!important}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:16px 0;font-size:.82rem}.top a{text-decoration:none}.brand{color:var(--amber);font-weight:800;letter-spacing:.13em}.cover{position:relative;padding:33px 0 25px;display:grid;grid-template-columns:1fr 180px;align-items:center;gap:20px}.cover h1{font-family:Georgia,"Noto Serif TC","PMingLiU",serif;font-size:clamp(2.8rem,9vw,5rem);letter-spacing:.04em;line-height:1;margin:7px 0 14px}.tag{color:var(--amber);font-size:.75rem;letter-spacing:.15em;font-weight:800;margin:0}.desc{color:var(--dim);margin:0;font-size:1.02rem}.cover svg{width:100%;height:120px;color:var(--amber)}.play-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,.54fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}.play{padding:22px}.stats{margin:0 0 19px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stats div{padding:9px 10px;border:1px solid var(--line);background:#0b2623;border-radius:9px}.stats dt{font-size:.75rem;color:var(--dim)}.stats dd{margin:0;font-variant-numeric:tabular-nums;font-size:1.55rem;font-weight:800;color:var(--ink);line-height:1.25}.stats div:first-child dd{color:var(--amber)}.stage{padding-top:6px}.stage .tag{color:var(--light)}h2{margin:4px 0 8px;line-height:1.2;font-size:clamp(1.55rem,5vw,2.05rem)}h2:focus{outline:none}.lead{margin:0 0 11px;color:var(--dim);font-size:.9rem}.picks{display:grid;gap:8px}.pick{display:grid;grid-template-columns:34px 1fr 14px;align-items:center;gap:12px;text-align:left;min-height:55px;width:100%;padding:9px 12px;color:var(--ink);background:var(--panel2);border:1px solid #567965;border-radius:10px}.pick:hover{background:#204d40;border-color:var(--light)}.pick .letter{font-weight:850;text-align:center;border-radius:7px;background:var(--light);color:#1a3525;line-height:33px}.pick .arr{color:var(--light);font-size:1.16rem}.sub-actions{margin-top:14px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{min-height:42px;border-radius:8px;padding:8px 14px;color:var(--ink);border:1px solid #709080;background:#16392f;font-weight:750}.btn:hover{background:#235344}.btn-primary{background:var(--amber);color:#2b2615;border-color:var(--amber)}.btn-primary:hover{background:#ffe7ae}.btn:disabled{cursor:not-allowed;color:var(--dim);background:transparent;border-color:var(--line)}.rewind{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#0c2623}.rewind p{margin:0 0 8px;color:var(--dim);font-size:.9rem}label{font-weight:700;font-size:.87rem}select{background:#143b32;color:var(--ink);border-radius:7px;border:1px solid #709080;padding:7px 12px;max-width:100%;margin:0 0 10px}.rew-choices{display:grid;gap:6px}.rew-choices button{text-align:left}.result{border:1px solid var(--line);border-radius:12px;padding:18px;background:#17372d;margin:12px 0}.loss{border-color:#9a6359;background:#352b26}.result button{margin-top:4px}.sidebar{padding:17px 16px;align-self:start}.sidebar h2{font-size:1.08rem}.stairs{list-style:none;padding:0;margin:10px 0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.stairs li{box-sizing:border-box;text-align:center;padding:5px 1px;border:1px solid var(--line);border-radius:6px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:.77rem;white-space:nowrap}.stairs .here{color:#1e2e19;background:var(--light);border-color:var(--light);font-weight:850}.stairs .passed{color:var(--light);background:#173d32}.stairs .decision:not(.passed):not(.here){color:var(--ink)}.sidebar details{border-top:1px solid var(--line);padding:10px 0}.sidebar details p{font-size:.86rem;color:var(--dim);margin:6px 0 2px}.sidebar summary{cursor:pointer;color:var(--light);font-weight:750}.route{padding-left:24px;color:var(--dim);font-size:.84rem;margin:10px 0 4px}.route li{padding:3px 0}.route b{color:var(--ink)}.records{margin-top:18px;border-top:1px solid var(--line);padding-top:13px}.records h3{margin:0;font-size:.88rem;color:var(--light)}.records ul{margin:5px 0 0;padding-left:20px;color:var(--dim);font-size:.86rem}.records li{margin:3px 0}.footer{padding:19px 0 28px;color:var(--dim);font-size:.82rem}.sr{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.wrap{width:calc(100% - 24px)}.play-grid{grid-template-columns:1fr}.play{padding:15px}.cover{padding:24px 0 19px;grid-template-columns:1fr 82px;gap:8px}.cover svg{height:82px}.cover h1{font-size:clamp(2.4rem,10vw,3.7rem)}.desc{font-size:.92rem}.stats dd{font-size:1.35rem}.stats div{padding:7px 6px}.stats dt{font-size:.7rem}.sidebar{box-shadow:none}}@media(max-width:360px){.cover{grid-template-columns:1fr}.cover svg{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="top"><span class="brand">◆　魔塔評測・試玩</span><a href="../">回評測報告 ↗</a></div>
+ <div class="cover"><div><p class="tag">V0.8 PLAYTEST　/　15 層 · 10 次選擇</p><h1>潮燈塔</h1><p class="desc">穿過漲潮的石階，帶著一把鑰匙活著抵達塔頂。你只有一次回溯。</p></div>
+ <svg viewBox="0 0 175 125" fill="none" aria-hidden="true"><circle cx="90" cy="53" r="43" stroke="currentColor" opacity=".3"/><path d="M30 110h115m-95 0h80m-67 0 9-65h35l11 65M66 45h49M73 44V33h33v11m-37-11 20-22 21 22m-29 8h16m-16 24h17v12H81zM81 110V91h17v19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 37l41-17m-40 24 47-7M63 37 25 18m35 27-47-8M29 118h117" stroke="currentColor" opacity=".45" stroke-linecap="round"/><path d="m142 63 4 5-4 5-4-5zM38 63l4 5-4 5-4-5z" fill="currentColor"/></svg></div>
+</header>
+<main class="wrap play-grid">
+ <section class="panel play" aria-label="遊戲區">
+  <dl class="stats" aria-label="目前狀態"><div><dt>生命 HP</dt><dd id="hp">26</dd></div><div><dt>攻擊</dt><dd id="atk">4</dd></div><div><dt>黃鑰匙</dt><dd id="key">1</dd></div><div><dt>反擊減傷</dt><dd id="armor">0</dd></div></dl>
+  <div class="stage" id="stage">
+   <p class="tag" id="step-count"></p><h2 id="floor-title" tabindex="-1">1F 入塔營地</h2>
+   <p class="lead" id="hint"></p><div class="picks" id="choices"></div>
+   <div class="sub-actions"><button class="btn" id="rewind-toggle" type="button" aria-expanded="false" aria-controls="rewind-panel">回溯一次</button><span class="lead" id="rewind-caption"></span></div>
+   <div id="rewind-panel" class="rewind" hidden><p>回到這一層的行動前，改選另一項。這一層之後的進度與資源會被捨棄。</p><label for="rewind-floor">要回到哪一層？</label><br><select id="rewind-floor"></select><div class="rew-choices" id="rewind-choices"></div></div>
+  </div>
+  <div id="result" class="result" hidden><h2 id="result-title" tabindex="-1"></h2><p id="result-text"></p><button class="btn btn-primary" id="restart" type="button">重新開始</button></div>
+  <div class="records"><h3>最新紀錄</h3><ul id="events"></ul></div>
+  <p class="sr" role="status" id="announce" aria-live="polite"></p>
+  <noscript>此試玩版需要啟用瀏覽器的 JavaScript。</noscript>
+ </section>
+ <aside class="panel sidebar" aria-label="塔的地圖及規則">
+  <h2>潮燈塔地圖</h2><ol class="stairs" id="stairs"></ol>
+  <details open><summary>怎麼玩</summary><p>每個決策點選 A、B 或 C，戰鬥會自動結算。你先攻擊，敵人還活著才反擊；反擊傷害扣除你的減傷，最低為 0。15F 終門需要一把黃鑰匙。</p><p>回溯只能在戰敗前用一次，也不能重選原本的動作。想先算好再走，可以打開全塔公告。</p></details>
+  <details><summary>全塔公告（所有選項與敵人）</summary><ol class="route" id="route"></ol></details>
+  <details><summary>本局選擇紀錄</summary><ol class="route" id="history"></ol><p id="empty-history">尚未作出選擇。</p></details>
+ </aside>
+</main>
+<footer class="wrap footer">潮燈塔・v0.8 全程盲玩原型　｜　試玩不需登入，不會上傳操作紀錄。</footer>
+<script>
+const board={"initial_state":{"hp":26,"atk":4,"armor":0,"keys":1},"steps":[{"floor":1,"room":"入塔營地","labels":{"A":"回復 7 HP","B":"支付 3 HP、攻擊 +1","C":"支付 4 HP、取得 1 把黃鑰匙"},"choices":{"A":{"hp_delta":7},"B":{"hp_delta":-3,"atk_delta":1},"C":{"hp_delta":-4,"keys_delta":1}},"after_events":[]},{"floor":2,"room":"潮鎖工坊","labels":{"A":"消耗 1 把黃鑰匙、攻擊 +2","B":"消耗 1 把黃鑰匙、反擊減傷 +2","C":"回復 5 HP"},"choices":{"A":{"atk_delta":2,"keys_delta":-1},"B":{"armor_delta":2,"keys_delta":-1},"C":{"hp_delta":5}},"after_events":[{"type":"battle","floor":3,"name":"銅殼蟹","hp":18,"damage":3}]},{"floor":4,"room":"回音井","labels":{"A":"回復 8 HP","B":"支付 4 HP、攻擊 +1","C":"支付 2 HP、反擊減傷 +1"},"choices":{"A":{"hp_delta":8},"B":{"hp_delta":-4,"atk_delta":1},"C":{"hp_delta":-2,"armor_delta":1}},"after_events":[]},{"floor":5,"room":"鑄潮臺","labels":{"A":"回復 5 HP","B":"支付 3 HP、攻擊 +2","C":"支付 6 HP、取得 1 把黃鑰匙"},"choices":{"A":{"hp_delta":5},"B":{"hp_delta":-3,"atk_delta":2},"C":{"hp_delta":-6,"keys_delta":1}},"after_events":[{"type":"battle","floor":6,"name":"潮甲守","hp":17,"damage":4}]},{"floor":7,"room":"換班亭","labels":{"A":"攻擊 +1","B":"回復 4 HP","C":"支付 2 HP、反擊減傷 +1"},"choices":{"A":{"atk_delta":1},"B":{"hp_delta":4},"C":{"hp_delta":-2,"armor_delta":1}},"after_events":[]},{"floor":8,"room":"水窖","labels":{"A":"回復 8 HP","B":"支付 3 HP、攻擊 +2","C":"支付 3 HP、反擊減傷 +1"},"choices":{"A":{"hp_delta":8},"B":{"hp_delta":-3,"atk_delta":2},"C":{"hp_delta":-3,"armor_delta":1}},"after_events":[]},{"floor":9,"room":"渡鏈橋","labels":{"A":"攻擊 +1","B":"回復 7 HP","C":"支付 8 HP、取得 1 把黃鑰匙"},"choices":{"A":{"atk_delta":1},"B":{"hp_delta":7},"C":{"hp_delta":-8,"keys_delta":1}},"after_events":[{"type":"battle","floor":10,"name":"懸鏈衛","hp":40,"damage":5}]},{"floor":11,"room":"高塔庫房","labels":{"A":"回復 8 HP","B":"支付 2 HP、攻擊 +1","C":"支付 5 HP、反擊減傷 +1"},"choices":{"A":{"hp_delta":8},"B":{"hp_delta":-2,"atk_delta":1},"C":{"hp_delta":-5,"armor_delta":1}},"after_events":[]},{"floor":12,"room":"觀星臺","labels":{"A":"攻擊 +2","B":"支付 1 HP、反擊減傷 +1","C":"回復 2 HP"},"choices":{"A":{"atk_delta":2},"B":{"hp_delta":-1,"armor_delta":1},"C":{"hp_delta":2}},"after_events":[{"type":"battle","floor":13,"name":"霧燈獅","hp":39,"damage":6}]},{"floor":14,"room":"點燈廳","labels":{"A":"回復 8 HP","B":"攻擊 +1","C":"支付 6 HP、取得 1 把黃鑰匙"},"choices":{"A":{"hp_delta":8},"B":{"atk_delta":1},"C":{"hp_delta":-6,"keys_delta":1}},"after_events":[{"type":"boss","floor":15,"name":"潮燈守門人","hp":35,"damage":8,"require_key":true}]}]};
+
+function createEngine(board) {
+ const floors = board.steps.map(s => s.floor);
+ const actions = ["A","B","C"];
+ function replay(path) {
+   const s={floor:floors[0],hp:board.initial_state.hp,atk:board.initial_state.atk,key:board.initial_state.keys,armor:board.initial_state.armor,phase:"play",reason:"",last:[]};
+   for (const [index,code] of path.entries()) {
+     const step=board.steps[index];
+     if(s.phase!=="play"||!step||!Object.hasOwn(step.choices,code))throw new Error("非法路線");
+     const d=step.choices[code];
+     s.floor=step.floor;s.last=[];
+     s.hp+=d.hp_delta||0;s.atk+=d.atk_delta||0;s.key+=d.keys_delta||0;s.armor+=d.armor_delta||0;
+     s.last.push(`${step.floor}F 選了 ${code}：${step.labels[code]}。`);
+     if(s.hp<=0){s.hp=0;s.phase="loss";s.reason="生命歸零";s.last.push("支付代價後，生命歸零。");break;}
+     for(const ev of step.after_events){
+       s.floor=ev.floor;
+       if(ev.type==="boss"&&ev.require_key){
+         if(s.key<=0){s.phase="loss";s.reason="缺少黃鑰匙";s.last.push("15F 終門上鎖，缺少黃鑰匙。");break;}
+         s.key--;s.last.push("15F 消耗 1 把黃鑰匙開門。");
+       }
+       const hit=Math.max(0,ev.damage-s.armor), scheduled=Math.floor((ev.hp-1)/s.atk);
+       const count=hit?Math.min(scheduled,Math.ceil(s.hp/hit)):scheduled;
+       s.hp=Math.max(0,s.hp-hit*count);
+       s.last.push(`${ev.floor}F ${ev.name}反擊 ${count} 次。${s.hp>0?`戰後 HP ${s.hp}。`:"你已戰敗。"}`);
+       if(s.hp===0){s.phase="loss";s.reason=`敗給${ev.name}`;break;}
+       if(ev.type==="boss"){s.phase="win";s.reason=`擊敗${ev.name}`;break;}
+     }
+     if(s.phase==="play"&&board.steps[index+1])s.floor=board.steps[index+1].floor;
+   }
+   return s;
+ }
+ function start(){return {path:[],used:false,changed:null,state:replay([])};}
+ function forward(game,code){
+   if(game.state.phase!=="play"||!actions.includes(code))return null;
+   const path=[...game.path,code];
+   return {...game,path,state:replay(path)};
+ }
+ function rewind(game,floor,code){
+   const i=floors.indexOf(floor);
+   if(game.state.phase!=="play"||game.used||i<0||i>=game.path.length||!actions.includes(code)||game.path[i]===code)return null;
+   const changed={floor,from:game.path[i],to:code};
+   const path=[...game.path.slice(0,i),code];
+   return {path,used:true,changed,state:replay(path)};
+ }
+ return {floors,actions,replay,start,forward,rewind};
+}
+
+
+(() => {
+const e=createEngine(board);
+const $=id=>document.getElementById(id);
+let game=e.start();
+let rewindOpen=false;
+const boss=board.steps.at(-1).after_events.at(-1);
+const stairNumbers=Array.from({length:boss.floor},(_,i)=>i+1);
+const heading=floor=>board.steps[e.floors.indexOf(floor)]?.room||'潮燈塔';
+function appendList(id, items) {
+  $(id).replaceChildren(...items.map(text=>{const item=document.createElement("li");item.textContent=text;return item;}));
+}
+function actionButton(code,label,handler) {
+ const b=document.createElement("button");b.type="button";b.className="pick";
+ const badge=document.createElement("span");badge.className="letter";badge.textContent=code;
+ const desc=document.createElement("span");desc.textContent=label;
+ const arrow=document.createElement("span");arrow.className="arr";arrow.setAttribute("aria-hidden","true");arrow.textContent="›";
+ b.append(badge,desc,arrow); b.addEventListener("click",handler); return b;
+}
+function drawRewind(){
+ if(!rewindOpen)return;
+ const sel=$("rewind-floor");
+ const index=Number(sel.value);
+ const step=board.steps[index];
+ $("rewind-choices").replaceChildren(...e.actions.filter(a=>a!==game.path[index]).map(a=>{
+  const btn=document.createElement("button");btn.type="button";btn.className="btn";btn.textContent=`回到 ${step.floor}F 改選 ${a}：${step.labels[a]}`;
+  btn.addEventListener("click",()=>{const out=e.rewind(game,step.floor,a);if(out){game=out;rewindOpen=false;render(true);}});
+  return btn;
+ }));
+}
+function selectForward(choice){const out=e.forward(game,choice);if(out){game=out;rewindOpen=false;render(true);}}
+function render(focus=false){
+ const s=game.state;const end=s.phase!=="play";
+ for(const k of ["hp","atk","key","armor"])$(k).textContent=s[k];
+ $("stage").hidden=end;$("result").hidden=!end;
+ $("announce").textContent=end?`${s.phase==="win"?"通關":"戰敗"}，剩餘生命 ${s.hp}`:`目前 ${s.floor} 樓，生命 ${s.hp}，攻擊 ${s.atk}，鑰匙 ${s.key}，減傷 ${s.armor}。`;
+ if(end) {
+  $("result").classList.toggle("loss",s.phase==="loss");
+  $("result-title").textContent=s.phase==="win"?"通關：潮燈亮了":"戰敗：潮燈熄了";
+  $("result-text").textContent=s.phase==="win"?`你擊敗了潮燈守門人，剩下 ${s.hp} HP。${game.used?"本局已使用回溯。":"本局沒用到回溯。"}`:`${s.floor}F，${s.reason}。本局已結束，重新開始會回到 1F 並重置所有資源。`;
+ } else {
+  const n=game.path.length, step=board.steps[n];
+  $("step-count").textContent=`第 ${n+1} / ${e.floors.length} 個決策　·　目前 ${step.floor}F`;
+  $("floor-title").textContent=`${step.floor}F ${step.room}`;
+  $("hint").textContent=step.after_events.length?`選完將自動結算 ${step.after_events.map(x=>x.floor+"F "+x.name).join("、")}。`:"選擇一項行動，接著向上走。";
+  $("choices").replaceChildren(...e.actions.map(c=>actionButton(c,step.labels[c],()=>selectForward(c))));
+  $("rewind-toggle").disabled=game.used||n===0;
+  $("rewind-toggle").textContent=rewindOpen?"取消回溯":"回溯一次";
+  $("rewind-toggle").setAttribute("aria-expanded",String(rewindOpen));
+  $("rewind-caption").textContent=game.used?"本局回溯已用完":(n===0?"至少走一步才可回溯":"剩餘 1 次");
+ }
+ $("rewind-panel").hidden=!rewindOpen||end;
+ $("stairs").replaceChildren(...stairNumbers.map(f=>{
+   const li=document.createElement("li");li.textContent=f+"F";
+   if(e.floors.includes(f))li.classList.add("decision");
+   if(f<s.floor)li.classList.add("passed");
+   if(f===s.floor){li.classList.add("here");li.setAttribute("aria-current","step");}
+   return li;
+ }));
+ const news=[];
+ if(game.changed)news.push(`回溯紀錄：${game.changed.floor}F 從 ${game.changed.from} 改選 ${game.changed.to}。`);
+ news.push(...s.last);
+ appendList("events",news.length?news:["尚未行動。"]);
+ appendList("history",game.path.map((c,i)=>`${board.steps[i].floor}F ${board.steps[i].room}：${c} ${board.steps[i].labels[c]}`));
+ $("empty-history").hidden=game.path.length>0;
+ if(focus)(end?$("result-title"):$("floor-title")).focus({preventScroll:true});
+}
+$("rewind-toggle").addEventListener("click",()=>{
+  rewindOpen=!rewindOpen;
+  if(rewindOpen){
+   const sel=$("rewind-floor");
+   sel.replaceChildren(...game.path.map((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${e.floors[i]}F ${heading(e.floors[i])}（原選 ${c}）`;return o;}));
+   sel.selectedIndex=game.path.length-1;
+  }
+  render();
+  if(rewindOpen){drawRewind();$("rewind-floor").focus();}else{$("rewind-toggle").focus();}
+});
+$("rewind-floor").addEventListener("change",drawRewind);
+$("restart").addEventListener("click",()=>{game=e.start();rewindOpen=false;render(true);});
+document.addEventListener("keydown",ev=>{
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.repeat||rewindOpen||ev.target.matches?.("input,select,textarea,[contenteditable=true]"))return;
+ const c=ev.key.toUpperCase();if(e.actions.includes(c)&&game.state.phase==="play"){ev.preventDefault();selectForward(c);}
+});
+const entries=[];
+for(const step of board.steps){
+  entries.push(`${step.floor}F ${step.room}｜`+e.actions.map(c=>`${c} ${step.labels[c]}`).join("；"));
+  for(const ev of step.after_events)entries.push(`${ev.floor}F ${ev.name}｜HP ${ev.hp}、反擊 ${ev.damage}`+(ev.require_key?"；終門耗 1 把黃鑰匙。":"。"));
+}
+appendList("route",entries); render();
+})();
+
+</script>
+</body>
+</html>
