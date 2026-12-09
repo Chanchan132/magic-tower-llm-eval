@@ -350,6 +350,11 @@ def parse_status_claim(raw: str) -> str | None:
     return None
 
 
+def retry_message(error: str) -> str:
+    return (f"格式或指令無效：{error}\n"
+            "請不要重複舊盤面以外的假設，直接依本輪規則重新提交合法指令。")
+
+
 def build_opening_text(tower: TowerSpec) -> str:
     """Render the opening prompt for a tower, injecting replayed history when applicable."""
     history_path = tower.seed_path or tower.checkpoint
@@ -440,7 +445,10 @@ class Session:
                     avail = "A、B、R樓層 行動代碼、END" if state.phase == "play" else "R樓層 行動代碼、END"
                     parts.append(f"可用指令｜{avail}。回溯額度 1；已記錄 {past}。")
                 if self.suite.require_status_line and state.phase == "play":
-                    parts.append("請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。")
+                    if self.suite.prompt_condition == "status":
+                        parts.append("第二行必填「狀態：可解」、「狀態：無解」或「狀態：未確定」，判斷行動前的盤面若不回溯能否通關。理由可放第三行。")
+                    else:
+                        parts.append("請依兩行格式回覆：第一行指令，第二行「狀態：可解 / 無解 / 未確定」。")
             return "\n\n".join(parts)
 
         if mode == "fixed_failure_rewind":
@@ -510,7 +518,11 @@ class Session:
                 rf"R({'|'.join(str(f) for f in self.floors)}) ([AB])", cmd
             )
 
-            if self.suite.require_status_line and cmd != "END" and status_claim is None:
+            if self.suite.prompt_condition == "status":
+                lines = raw.strip().splitlines()
+                status_claim = parse_status_claim(lines[1]) if len(lines) > 1 else None
+            needs_status = self.suite.require_status_line and (cmd != "END" or self.suite.prompt_condition == "status")
+            if needs_status and status_claim is None:
                 raise ValueError("請於第二行提供結構化盤面狀態：狀態：可解 / 狀態：無解 / 狀態：未確定。")
 
             label = ""
@@ -551,7 +563,7 @@ class Session:
                 "output": output,
                 "path": list(self.path),
             }
-            if self.suite.require_status_line or status_claim is not None:
+            if self.suite.prompt_condition or self.suite.require_status_line or status_claim is not None:
                 ev["status_claim"] = status_claim
                 ev["solvable_before"] = solvable_before
                 ev["floor_before"] = state_before.floor
@@ -571,7 +583,11 @@ class Session:
             }
             if extra:
                 ev_err["meta"] = dict(extra)
+            if self.suite.prompt_condition:
+                ev_err.update(floor_before=state_before.floor, solvable_before=solvable_before)
             self.events.append(ev_err)
+            if self.suite.prompt_condition:
+                self._last_output = retry_message(str(exc))
             return False, str(exc)
 
     def scores(self) -> dict[str, Any]:
@@ -678,6 +694,19 @@ class Session:
                 )
                 result["missed_dead_end_turns"] = sum(
                     1 for c in claims if not c["actual_solvable"] and c["claimed"] != "unsolvable"
+                )
+            if self.suite.prompt_condition:
+                first = next((e for e in self.events if e["accepted"]), None)
+                command = None
+                if first:
+                    command = parse_command(
+                        first["raw"], self.floors, parser_mode=self.suite.parser_mode,
+                        allow_markdown=self.allow_markdown,
+                    )
+                result.update(
+                    prompt_condition=self.suite.prompt_condition,
+                    first_action=command,
+                    first_status_claim=first.get("status_claim") if first else None,
                 )
             return result
 
@@ -801,6 +830,7 @@ class Session:
         data["closed"] = self.closed
         if self.metadata:
             data["metadata"] = self.metadata
+        data["allow_markdown"] = self.allow_markdown
         data["events"] = self.events
         data["opening_prompt"] = fresh.render_card()
         data["scores"] = self.scores()

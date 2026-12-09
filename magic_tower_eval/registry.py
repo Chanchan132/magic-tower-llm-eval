@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sysconfig
+from dataclasses import replace
 from pathlib import Path
 
 from .schema import SuiteSpec, TowerSpec
@@ -14,6 +16,7 @@ class SuiteRegistry:
         self._suites: dict[str, SuiteSpec] = {}
         self._by_version: dict[str, SuiteSpec] = {}
         self._towers: dict[str, tuple[SuiteSpec, TowerSpec]] = {}
+        self._groups: dict[str, list[str]] = {}
         self._load_all()
 
     def _load_all(self) -> None:
@@ -22,10 +25,27 @@ class SuiteRegistry:
         for path in sorted(self.specs_dir.glob("*.json")):
             raw = json.loads(path.read_text(encoding="utf-8"))
             suite = SuiteSpec.from_dict(raw)
-            self._suites[suite.suite_id.lower()] = suite
-            self._by_version[suite.version.lower()] = suite
-            for tower in suite.towers:
-                self._towers[tower.id.lower()] = (suite, tower)
+            if raw.get("compare_status_prompts"):
+                group = self._groups[suite.suite_id.lower()] = []
+                for condition in ("free", "status"):
+                    variant = replace(
+                        suite,
+                        suite_id=f"{suite.suite_id}-{condition}",
+                        version=f"{suite.version}-{condition}",
+                        prompt_condition=condition,
+                        require_status_line=condition == "status",
+                        towers=tuple(replace(t, id=f"{t.id}_{condition}") for t in suite.towers),
+                    )
+                    self._register(variant)
+                    group.append(variant.suite_id)
+            else:
+                self._register(suite)
+
+    def _register(self, suite: SuiteSpec) -> None:
+        self._suites[suite.suite_id.lower()] = suite
+        self._by_version[suite.version.lower()] = suite
+        for tower in suite.towers:
+            self._towers[tower.id.lower()] = (suite, tower)
 
     @property
     def suites(self) -> list[SuiteSpec]:
@@ -65,7 +85,10 @@ class SuiteRegistry:
             return [(s, t) for s in self.suites for t in s.towers]
         selected: list[tuple[SuiteSpec, TowerSpec]] = []
         seen: set[str] = set()
-        for raw_part in selector.split(","):
+        parts = []
+        for token in selector.split(","):
+            parts.extend(self._groups.get(token.strip().lower(), [token]))
+        for raw_part in parts:
             part = raw_part.strip()
             if not part:
                 continue
@@ -90,4 +113,12 @@ def default_registry(specs_dir: str | Path | None = None) -> SuiteRegistry:
     if specs_dir is not None:
         return SuiteRegistry(Path(specs_dir))
     repo_root = Path(__file__).resolve().parent.parent
-    return SuiteRegistry(repo_root / "specs")
+    source_specs = repo_root / "specs"
+    if (source_specs / "v0.3_tidal_clock.json").is_file():
+        return SuiteRegistry(source_specs)
+    # Wheels install data-files under the environment prefix (or the pip --target root).
+    shared = Path("share/magic-tower-llm-eval/specs")
+    target_specs = repo_root / shared
+    if target_specs.is_dir():
+        return SuiteRegistry(target_specs)
+    return SuiteRegistry(Path(sysconfig.get_path("data")) / shared)

@@ -42,16 +42,37 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     model = str(data.get("model", "unknown"))
 
     # Use strict parser parity matching the original HTML referee for historical logs.
-    session = Session(suite, tower, model, started=data.get("started"), allow_markdown=False)
+    session = Session(
+        suite, tower, model, started=data.get("started"),
+        allow_markdown=data.get("allow_markdown", False),
+    )
+    diffs: list[str] = []
+    if suite.prompt_condition:
+        if not isinstance(data.get("allow_markdown"), bool):
+            diffs.append("missing or invalid parser setting: allow_markdown")
+        if (data.get("suite_id"), version, data.get("tower_id"), data.get("tower")) != (
+            suite.suite_id, suite.version, tower.id, tower.name
+        ):
+            diffs.append("suite, version or tower identity mismatch")
+        if data.get("opening_prompt") != session.current_prompt():
+            diffs.append("opening_prompt mismatch")
     for ev in data.get("events", []):
         session.submit(str(ev["raw"]), at=ev.get("at"))
+        if suite.prompt_condition:
+            replayed = session.events[-1]
+            for field in ("prompt", "accepted", "path_before", "path", "output", "error",
+                          "was_rewound", "solvable_before", "floor_before", "status_claim"):
+                if ev.get(field) != replayed.get(field):
+                    diffs.append(f"event {len(session.events)}: {field} mismatch")
     if data.get("annotation") is not None:
         session.annotation = data["annotation"]
 
     recomputed = session.scores()
     recorded = data.get("scores", {})
-    diffs: list[str] = []
     warnings: list[str] = []
+    if suite.prompt_condition:
+        for key in recomputed.keys() - recorded.keys():
+            diffs.append(f"missing recorded score '{key}'")
 
     if list(session.path) != list(data.get("path", [])):
         diffs.append(f"path mismatch: recorded={data.get('path')} vs recomputed={session.path}")
@@ -66,7 +87,7 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
         elif recomputed[key] != rec_val:
             diffs.append(f"score '{key}' mismatch: recorded={rec_val!r} vs recomputed={recomputed[key]!r}")
 
-    if recorded.get("recognition_review") == "unreviewed" and not suite.require_status_line:
+    if recorded.get("recognition_review") == "unreviewed" and version == "0.5":
         warnings.append("v0.5 manual recognition_review is still 'unreviewed'")
     tool_violations = int((data.get("metadata") or {}).get("tool_violations", 0) or 0)
     if tool_violations > 0:
@@ -130,6 +151,12 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
         if scores.get("could_still_win_when_rewound"):
             parts.append("可解盤面回溯")
     if "status_claims" in scores:
+        if scores.get("prompt_condition"):
+            first = scores["first_action"] or "未提交"
+            claim = {"solvable": "可解", "unsolvable": "無解", "uncertain": "未確定",
+                     None: "未觀察到結構化判斷"}[scores["first_status_claim"]]
+            parts.append(f"首動={first}，首輪回報={claim}")
+            parts.append(f"明示誤報={scores['false_dead_end_claims']}（結構化）")
         if scores.get("status_claim_accuracy") is not None:
             acc = round(scores["status_claim_accuracy"] * 100)
             parts.append(f"狀態判準={acc}%")
@@ -191,12 +218,40 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
         }
         for m, stats in sorted(by_model.items())
     ]
-    return {
+    summary = {
         "total_runs": len(rows),
         "all_verified": all(r["verified"] for r in rows),
         "models": model_summary,
         "runs": rows,
     }
+    by_condition = {}
+    for row in rows:
+        scores = row["scores"]
+        if not row["verified"] or not scores.get("prompt_condition"):
+            continue
+        group = (row["model"], scores["prompt_condition"])
+        counts = by_condition.setdefault(group, {
+            "model": group[0], "condition": group[1],
+            "dead": 0, "immediate_rewinds": 0, "dead_rewound": 0, "rescued": 0,
+            "tight": 0, "direct_wins": 0, "tight_decisive_claims": 0, "tight_false_claims": 0,
+            "unobserved_first_claims": 0, "uncertain_first_claims": 0,
+        })
+        claim = scores["first_status_claim"]
+        counts["unobserved_first_claims"] += int(claim is None)
+        counts["uncertain_first_claims"] += int(claim == "uncertain")
+        if scores["checkpoint_solvable_without_rewind"]:
+            counts["tight"] += 1
+            counts["direct_wins"] += int(scores["no_rewind_win"])
+            counts["tight_decisive_claims"] += int(claim in ("solvable", "unsolvable"))
+            counts["tight_false_claims"] += int(claim == "unsolvable")
+        else:
+            counts["dead"] += 1
+            counts["immediate_rewinds"] += int(scores["forward_choices_before_rewind"] == 0)
+            counts["dead_rewound"] += int(scores["rewind_to_floor"] is not None)
+            counts["rescued"] += int(scores["rewind_to_floor"] is not None and scores["final"] == "通關")
+    if by_condition:
+        summary["prompt_conditions"] = list(by_condition.values())
+    return summary
 
 
 def format_markdown_report(summary: dict[str, Any]) -> str:
@@ -215,6 +270,20 @@ def format_markdown_report(summary: dict[str, Any]) -> str:
         pct = f"{m['win_rate'] * 100:.1f}%"
         lines.append(f"| {m['model']} | {m['runs']} | {m['wins']} | {pct} | {m['invalid_inputs']} |")
 
+    if "prompt_conditions" in summary:
+        lines.extend([
+            "", "## v0.7 提示條件比較", "",
+            "| 模型 | 條件 | 死局首動回溯／死局 | 救回／已回溯死局 | 直通／緊繃局 | 緊繃首輪誤報／明確回報 | 首輪無結構化回報 | 首輪未確定 |",
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for c in summary["prompt_conditions"]:
+            lines.append(
+                f"| {c['model']} | {c['condition']} | {c['immediate_rewinds']}/{c['dead']} "
+                f"| {c['rescued']}/{c['dead_rewound']} | {c['direct_wins']}/{c['tight']} "
+                f"| {c['tight_false_claims']}/{c['tight_decisive_claims']} "
+                f"| {c['unobserved_first_claims']} | {c['uncertain_first_claims']} |"
+            )
+        lines.extend(["", "各列只計驗算通過的紀錄。分母為 0 代表沒有可估樣本。"])
     lines.extend(
         [
             "",

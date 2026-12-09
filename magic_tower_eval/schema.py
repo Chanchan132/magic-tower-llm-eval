@@ -100,6 +100,7 @@ class SuiteSpec:
     allow_rewind_after_loss: bool = True
     require_status_line: bool = False
     track_min_changes: bool = False
+    prompt_condition: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SuiteSpec:

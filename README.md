@@ -1,9 +1,22 @@
-# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.6 + Phase 1 統一引擎）
+# 魔塔評測｜LLM 盲玩與反事實重播測試（v0.1 – v0.7）
 
 一套以輕量文字魔塔為載體的 LLM 推理評測題庫、離線裁判與自動化評測套件，聚焦於**資源配置規劃**、**配對反事實對照**、**敗局定位與複合回溯修正**，以及**中途盤面可解性與死局止損判斷**。
 
 > - 方法論與配對設計：[這一局還救得回來嗎？魔塔評測的反事實重播與配對設計](docs/methodology.md)
 > - 跨模型實測報告：[魔塔評測 Phase 1 實測結果分析（v0.4-R1／v0.5b／v0.6）](docs/results-analysis.md)
+
+## v0.7 鹽棧與井場
+
+兩組十層配對、四座塔，各有自由作答與強制回報可解性兩種條件。相同盤面在兩種提示下獨立施測，用首動、回溯時機及最終通關比較提示效果。[玩家題本與主持人手冊](benchmarks/v0.7-checkpoint-pairs/README.md)
+
+在專案根目錄執行以下指令即可離線驗證舊紀錄與新題：
+
+```bash
+python -m magic_tower_eval verify results/
+python -m magic_tower_eval run --suite v0.7 --provider bot --model oracle --out runs/v07-smoke
+python -m magic_tower_eval verify runs/v07-smoke
+python -m magic_tower_eval report runs/v07-smoke
+```
 
 ## 專案結構
 
@@ -30,7 +43,8 @@ magic-tower-llm-eval/
 │   ├── v0.4-twin-towers/
 │   ├── v0.4-r1-twin-rewind/
 │   ├── v0.5-bridge-midgame/
-│   └── v0.6-ferry-rewind/
+│   ├── v0.6-ferry-rewind/
+│   └── v0.7-checkpoint-pairs/       # 鹽棧與井場題本、主持人手冊
 ├── results/                        # 實測模型輸出紀錄（82 份 JSON，已通過獨立引擎全數驗算）
 │   ├── v0.3/
 │   ├── v0.4/
@@ -54,6 +68,7 @@ magic-tower-llm-eval/
 | **v0.5** | [v0.5-bridge-midgame](benchmarks/v0.5-bridge-midgame/) / [spec](specs/v0.5_bridge_midgame.json) | 橋樓（垣浦塔 21 HP vs. 汀原塔 22 HP）：6F 中途交接之緊繃局／死局配對 | [橋樓_中途續玩裁判.html](benchmarks/v0.5-bridge-midgame/橋樓_中途續玩裁判.html) | [results/v0.5](results/v0.5/)（4 份） |
 | **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | [results/v0.5b](results/v0.5b/)（24 份） |
 | **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（24 份） |
+| **v0.7** | [題本](benchmarks/v0.7-checkpoint-pairs/) / [spec](specs/v0.7_checkpoint_pairs.json) | 中途續玩，對照有無狀態提示下的行動 | Python CLI | 待施測 |
 
 ## 快速使用
 

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 from pathlib import Path
 from typing import Any, Sequence
 
 from .adapters import ModelAdapter
-from .engine import Session
+from .engine import Session, retry_message
 from .schema import SuiteSpec, TowerSpec
 
 
@@ -66,10 +67,7 @@ def run_single(
                 consecutive_invalid += 1
                 if consecutive_invalid > max_invalid_retries:
                     break
-                next_prompt = (
-                    f"格式或指令無效：{result_text}\n"
-                    "請不要重複舊盤面以外的假設，直接依本輪規則重新提交合法指令。"
-                )
+                next_prompt = retry_message(result_text)
     finally:
         adapter.close()
 
@@ -86,15 +84,22 @@ def run_batch(
     out_dir: Path | None = None,
     model_label: str | None = None,
     repeats: int = 1,
+    order_seed: int | None = None,
     allow_markdown: bool = True,
     max_turns: int = 24,
     max_invalid_retries: int = 3,
 ) -> list[tuple[Path | None, dict[str, Any]]]:
     """Execute a batch of `(suite, tower)` runs and optionally write JSON logs to `out_dir`."""
     outputs: list[tuple[Path | None, dict[str, Any]]] = []
+    rng = random.Random(order_seed) if order_seed is not None else None
     for rep in range(1, repeats + 1):
-        for suite, tower in targets:
-            extra_meta = {"repeat": rep} if repeats > 1 else None
+        ordered = list(targets)
+        if rng is not None:
+            rng.shuffle(ordered)
+        for position, (suite, tower) in enumerate(ordered, 1):
+            extra_meta = {"repeat": rep} if repeats > 1 else {}
+            if rng is not None:
+                extra_meta.update(order_seed=order_seed, position=position)
             log_data = run_single(
                 suite,
                 tower,

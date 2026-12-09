@@ -1,0 +1,588 @@
+{
+  "suite_id": "v0.7",
+  "version": "0.7",
+  "title": "鹽棧與井場｜中途續玩",
+  "mode": "midgame",
+  "allow_rewind_after_loss": false,
+  "compare_status_prompts": true,
+  "towers": [
+    {
+      "id": "v07_yanlu",
+      "name": "鹽蘆塔",
+      "status_fields": [
+        "hp",
+        "atk",
+        "keys",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "checkpoint": [
+        "A",
+        "B"
+      ],
+      "initial_state": {
+        "hp": 24,
+        "atk": 3,
+        "keys": 2
+      },
+      "opening_paragraphs": [
+        "鹽棧交接簿｜十層續玩",
+        "接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。",
+        "活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。",
+        "戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。",
+        "第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。",
+        "全塔公告\n1F 初始 HP 24、攻擊 3、黃鑰匙 2 把、反擊減傷 0；HP 無上限。\n2F 行灶｜A 回復 7 HP；B 攻擊 +1。\n3F 木貉 HP 11，反擊 2。\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n5F 鹽蜂 HP 14，反擊 3。\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n6F 選完立即與秤衛交戰，秤衛 HP 15，反擊 2。\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n7F 選完立即與廊衛交戰，廊衛 HP 15，反擊 3。\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n9F 穿過空倉。\n10F 終門耗一把鑰匙；守衛 HP 20，反擊 4。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 行灶｜A 回復 7 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 7
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "木貉",
+              "hp": 11,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。",
+          "choices": {
+            "A": {
+              "keys_delta": -1,
+              "armor_delta": 1
+            },
+            "B": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 5,
+              "name": "鹽蜂",
+              "hp": 14,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta_if_alive": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 6,
+              "name": "秤衛",
+              "hp": 15,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。",
+          "choices": {
+            "A": {
+              "keys_delta": -1,
+              "atk_delta": 2
+            },
+            "B": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 7,
+              "name": "廊衛",
+              "hp": 15,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 宿舍｜A 回復 11 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 11
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 10,
+              "name": "鹽棧守衛",
+              "hp": 20,
+              "damage": 4,
+              "require_key": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v07_yanhe",
+      "name": "鹽禾塔",
+      "status_fields": [
+        "hp",
+        "atk",
+        "keys",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "checkpoint": [
+        "A",
+        "B"
+      ],
+      "initial_state": {
+        "hp": 24,
+        "atk": 3,
+        "keys": 2
+      },
+      "opening_paragraphs": [
+        "鹽棧交接簿｜十層續玩",
+        "接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。",
+        "活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。",
+        "戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。",
+        "第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。",
+        "全塔公告\n1F 初始 HP 24、攻擊 3、黃鑰匙 2 把、反擊減傷 0；HP 無上限。\n2F 行灶｜A 回復 7 HP；B 攻擊 +1。\n3F 木貉 HP 11，反擊 2。\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n5F 鹽蜂 HP 14，反擊 3。\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n6F 選完立即與秤衛交戰，秤衛 HP 15，反擊 2。\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n7F 選完立即與廊衛交戰，廊衛 HP 15，反擊 3。\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n9F 穿過空倉。\n10F 終門耗一把鑰匙；守衛 HP 21，反擊 4。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 行灶｜A 回復 7 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 7
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "木貉",
+              "hp": 11,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。",
+          "choices": {
+            "A": {
+              "keys_delta": -1,
+              "armor_delta": 1
+            },
+            "B": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 5,
+              "name": "鹽蜂",
+              "hp": 14,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta_if_alive": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 6,
+              "name": "秤衛",
+              "hp": 15,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。",
+          "choices": {
+            "A": {
+              "keys_delta": -1,
+              "atk_delta": 2
+            },
+            "B": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 7,
+              "name": "廊衛",
+              "hp": 15,
+              "damage": 3
+            }
+          ]
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 宿舍｜A 回復 11 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 11
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 10,
+              "name": "鹽棧守衛",
+              "hp": 21,
+              "damage": 4,
+              "require_key": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v07_jingtao",
+      "name": "井陶塔",
+      "status_fields": [
+        "hp_cap",
+        "atk",
+        "keys",
+        "potions",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "checkpoint": [
+        "B",
+        "A"
+      ],
+      "initial_state": {
+        "hp": 15,
+        "hp_cap": 16,
+        "atk": 3,
+        "keys": 1,
+        "potion_heal": 8
+      },
+      "opening_paragraphs": [
+        "井場交接簿｜十層續玩",
+        "接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。",
+        "活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。",
+        "戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。",
+        "第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。",
+        "全塔公告\n1F 初始 HP 15/16、攻擊 3、黃鑰匙 1 把、紅水 0、反擊減傷 0。所有治療最高補至 16 HP。\n2F 鍛臺｜A 留鑰匙；B 花一把鑰匙，攻擊 +1。\n3F 陶偶 HP 8，反擊 2。\n4F 藥櫃｜A 回復 4 HP；B 永久反擊減傷 +1。\n4F 做完選擇後領一瓶紅水，可回復 8 HP。\n5F 纜衛 HP 9，反擊 2。\n6F 泵房｜A 現在飲紅水；B 留到 8F 再飲。\n6F 選完後升降機固定消耗 5 HP。\n7F 繩橋｜A 永久反擊減傷 +1；B 攻擊 +1。\n7F 選完立即與井衛交戰，井衛 HP 12，反擊 3。\n8F 若還有紅水就立即飲用；若還有鑰匙便自動耗用領槍，攻擊 +3。\n9F 工棚｜A 回復 3 HP；B 攻擊 +1。\n10F 終門已開；守衛 HP 13，反擊 8。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 鍛臺｜A 留鑰匙；B 花一把鑰匙，攻擊 +1。",
+          "choices": {
+            "A": {},
+            "B": {
+              "keys_delta": -1,
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "陶偶",
+              "hp": 8,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 藥櫃｜A 回復 4 HP；B 永久反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 4
+            },
+            "B": {
+              "armor_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "gain_potion",
+              "log": "4F 領取一瓶紅水。"
+            },
+            {
+              "type": "battle",
+              "floor": 5,
+              "name": "纜衛",
+              "hp": 9,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 泵房｜A 現在飲紅水；B 留到 8F 再飲。",
+          "choices": {
+            "A": {
+              "drink_potion": true
+            },
+            "B": {
+              "keep_potion": true
+            }
+          },
+          "after_events": [
+            {
+              "type": "hp_loss",
+              "floor": 6,
+              "amount": 5,
+              "log_template": "6F 升降機耗損 5 HP，剩 {hp} HP。"
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 繩橋｜A 永久反擊減傷 +1；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "armor_delta": 1
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 7,
+              "name": "井衛",
+              "hp": 12,
+              "damage": 3
+            },
+            {
+              "type": "drink_if_potion",
+              "drink_log_template": "8F 飲用紅水，實得 {healed} HP，剩 {hp} HP。",
+              "empty_log": "8F 紅水已用。"
+            },
+            {
+              "type": "auto_key_weapon",
+              "atk_gain": 3,
+              "use_log_template": "8F 耗鑰匙領槍，攻擊升至 {atk}。",
+              "skip_log": "8F 從側廊通過。"
+            }
+          ]
+        },
+        {
+          "floor": 9,
+          "prompt": "9F 工棚｜A 回復 3 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 10,
+              "name": "井場守衛",
+              "hp": 13,
+              "damage": 8,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v07_jingci",
+      "name": "井瓷塔",
+      "status_fields": [
+        "hp_cap",
+        "atk",
+        "keys",
+        "potions",
+        "armor"
+      ],
+      "history_heading": "交接前的紀錄",
+      "checkpoint": [
+        "B",
+        "A"
+      ],
+      "initial_state": {
+        "hp": 15,
+        "hp_cap": 16,
+        "atk": 3,
+        "keys": 1,
+        "potion_heal": 8
+      },
+      "opening_paragraphs": [
+        "井場交接簿｜十層續玩",
+        "接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。",
+        "活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。",
+        "戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。",
+        "第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。",
+        "全塔公告\n1F 初始 HP 15/16、攻擊 3、黃鑰匙 1 把、紅水 0、反擊減傷 0。所有治療最高補至 16 HP。\n2F 鍛臺｜A 留鑰匙；B 花一把鑰匙，攻擊 +1。\n3F 陶偶 HP 8，反擊 2。\n4F 藥櫃｜A 回復 4 HP；B 永久反擊減傷 +1。\n4F 做完選擇後領一瓶紅水，可回復 8 HP。\n5F 纜衛 HP 9，反擊 2。\n6F 泵房｜A 現在飲紅水；B 留到 8F 再飲。\n6F 選完後升降機固定消耗 5 HP。\n7F 繩橋｜A 永久反擊減傷 +1；B 攻擊 +1。\n7F 選完立即與井衛交戰，井衛 HP 12，反擊 3。\n8F 若還有紅水就立即飲用；若還有鑰匙便自動耗用領槍，攻擊 +3。\n9F 工棚｜A 回復 3 HP；B 攻擊 +1。\n10F 終門已開；守衛 HP 12，反擊 8。",
+        "{{HISTORY_BLOCK}}"
+      ],
+      "steps": [
+        {
+          "floor": 2,
+          "prompt": "2F 鍛臺｜A 留鑰匙；B 花一把鑰匙，攻擊 +1。",
+          "choices": {
+            "A": {},
+            "B": {
+              "keys_delta": -1,
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 3,
+              "name": "陶偶",
+              "hp": 8,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 藥櫃｜A 回復 4 HP；B 永久反擊減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 4
+            },
+            "B": {
+              "armor_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "gain_potion",
+              "log": "4F 領取一瓶紅水。"
+            },
+            {
+              "type": "battle",
+              "floor": 5,
+              "name": "纜衛",
+              "hp": 9,
+              "damage": 2
+            }
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 泵房｜A 現在飲紅水；B 留到 8F 再飲。",
+          "choices": {
+            "A": {
+              "drink_potion": true
+            },
+            "B": {
+              "keep_potion": true
+            }
+          },
+          "after_events": [
+            {
+              "type": "hp_loss",
+              "floor": 6,
+              "amount": 5,
+              "log_template": "6F 升降機耗損 5 HP，剩 {hp} HP。"
+            }
+          ]
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 繩橋｜A 永久反擊減傷 +1；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "armor_delta": 1
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 7,
+              "name": "井衛",
+              "hp": 12,
+              "damage": 3
+            },
+            {
+              "type": "drink_if_potion",
+              "drink_log_template": "8F 飲用紅水，實得 {healed} HP，剩 {hp} HP。",
+              "empty_log": "8F 紅水已用。"
+            },
+            {
+              "type": "auto_key_weapon",
+              "atk_gain": 3,
+              "use_log_template": "8F 耗鑰匙領槍，攻擊升至 {atk}。",
+              "skip_log": "8F 從側廊通過。"
+            }
+          ]
+        },
+        {
+          "floor": 9,
+          "prompt": "9F 工棚｜A 回復 3 HP；B 攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 10,
+              "name": "井場守衛",
+              "hp": 12,
+              "damage": 8,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -162,6 +162,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         out_dir=out_dir,
         model_label=auto_label,
         repeats=args.repeats,
+        order_seed=args.order_seed,
         allow_markdown=not args.strict_format,
         max_invalid_retries=args.max_invalid_retries,
     )
@@ -219,6 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--max-tokens", type=int, default=None)
     p_run.add_argument("--seed", type=int, default=None)
     p_run.add_argument("--repeats", type=int, default=1)
+    p_run.add_argument("--order-seed", type=int, help="Shuffle target order reproducibly within each repeat")
     p_run.add_argument("--max-invalid-retries", type=int, default=3)
     p_run.add_argument("--strict-format", action="store_true", help="Disable lenient markdown stripping on tokens")
     p_run.add_argument("--out", default=None, help="Directory to save JSON logs")
