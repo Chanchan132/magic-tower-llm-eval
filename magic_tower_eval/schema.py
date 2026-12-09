@@ -137,3 +137,4 @@ class ReplayState:
     phase: str = "play"  # "play" | "win" | "loss"
     reason: str = ""
     lines: list[str] = field(default_factory=list)
+    drink_floor: int | None = None

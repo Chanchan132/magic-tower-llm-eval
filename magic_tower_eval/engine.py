@@ -113,6 +113,11 @@ def replay(tower: TowerSpec, path: Sequence[str]) -> ReplayState:
         effect = step.choices[code]
         extra_note = ""
 
+        if effect.get("drink_before_choice") and state.potions > 0:
+            healed = _drink_potion(state)
+            state.drink_floor = step.floor
+            extra_note = f"先飲用紅水，實際回復 {healed} HP。"
+
         if "coins_set" in effect:
             state.coins = int(effect["coins_set"])
         if "coins_delta" in effect:
@@ -153,6 +158,13 @@ def replay(tower: TowerSpec, path: Sequence[str]) -> ReplayState:
         for ev in step.after_events:
             ev_type = ev["type"]
             if ev_type == "battle":
+                if "entry_loss_percent" in ev:
+                    percent = ev["entry_loss_percent"]
+                    if type(percent) is not int or not 0 < percent < 100:
+                        raise ValueError("entry_loss_percent must be an integer from 1 to 99")
+                    loss = state.hp * percent // 100
+                    state.hp -= loss
+                    state.lines.append(f"{ev['floor']}F {ev['name']}進場扣除 {loss} HP，剩 {state.hp} HP。")
                 _fight(
                     state,
                     int(ev["floor"]),
@@ -804,6 +816,9 @@ class Session:
             "first_attempt": original,
             "first_attempt_first_unsolvable_action_floor": first_lost_floor(self.tower, first),
         }
+        if any(effect.get("drink_before_choice") for step in self.tower.steps for effect in step.choices.values()):
+            out["first_attempt_drink_floor"] = prev.drink_floor
+            out["final_path_drink_floor"] = state.drink_floor
         if self.tower.track_supply_armory:
             out["first_attempt_supply"] = (first[1] == "A") if len(first) >= 2 else None
             out["first_attempt_armory"] = (first[3] == "A") if len(first) >= 4 else None

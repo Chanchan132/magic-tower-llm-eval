@@ -1,0 +1,187 @@
+{
+  "seed": 20261209,
+  "candidate": 2,
+  "full_sequences_per_tower": 531441,
+  "common_undrunk_prefix": "AABACC",
+  "towers": {
+    "J": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 18,
+      "max_hp": 8,
+      "wins_by_drink_floor": {
+        "14": 5,
+        "15": 10,
+        "16": 3
+      },
+      "wins": [
+        {
+          "path": "AABACCBABABC",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "AABACCBABBCC",
+          "hp": 3,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBABAAC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABACCBABABC",
+          "hp": 2,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABACCBABACC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABACCBABBCC",
+          "hp": 3,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBABCBA",
+          "hp": 6,
+          "drink_floor": 16
+        },
+        {
+          "path": "CABACCBABCCA",
+          "hp": 5,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBABCCB",
+          "hp": 4,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBACBCC",
+          "hp": 1,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBACCBA",
+          "hp": 8,
+          "drink_floor": 16
+        },
+        {
+          "path": "CABACCBACCCA",
+          "hp": 3,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBACCCB",
+          "hp": 1,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBCBABC",
+          "hp": 1,
+          "drink_floor": 14
+        },
+        {
+          "path": "CABACCBCBBCC",
+          "hp": 2,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBCBCBA",
+          "hp": 4,
+          "drink_floor": 16
+        },
+        {
+          "path": "CABACCBCBCCA",
+          "hp": 4,
+          "drink_floor": 15
+        },
+        {
+          "path": "CABACCBCBCCB",
+          "hp": 2,
+          "drink_floor": 15
+        }
+      ],
+      "early_wins_without_entry_loss": 571
+    },
+    "L": {
+      "wins_with_empty_bottle": 0,
+      "winning_paths": 13,
+      "max_hp": 6,
+      "wins_by_drink_floor": {
+        "11": 11,
+        "12": 2
+      },
+      "wins": [
+        {
+          "path": "AABACCBBCBBC",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "AABACCBCABBC",
+          "hp": 1,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABACBBAABBC",
+          "hp": 2,
+          "drink_floor": 12
+        },
+        {
+          "path": "CABACBBBACBA",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACBBBBBAC",
+          "hp": 1,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACBBBBBBC",
+          "hp": 3,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACBBBBCBA",
+          "hp": 5,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACBBBBCBB",
+          "hp": 3,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACCBBCBAC",
+          "hp": 2,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACCBBCBBC",
+          "hp": 4,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACCBBCCBA",
+          "hp": 6,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACCBBCCBB",
+          "hp": 4,
+          "drink_floor": 11
+        },
+        {
+          "path": "CABACCBBCCCA",
+          "hp": 1,
+          "drink_floor": 11
+        }
+      ]
+    }
+  }
+}

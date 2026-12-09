@@ -16,6 +16,7 @@ from .engine import (
     min_winning_changes,
     solvable,
 )
+from .manual import play_manual
 from .registry import default_registry
 from .report import build_summary, collect_json_files, format_markdown_report, verify_log_file
 from .runner import run_batch
@@ -52,6 +53,14 @@ def _cmd_list(args: argparse.Namespace) -> int:
             if tower.checkpoint is not None:
                 detail += f", checkpoint={''.join(tower.checkpoint)}, checkpoint_solvable={solvable(tower, tower.checkpoint)}"
             print(f"  - {tower.id} ({tower.name}): {detail}")
+    return 0
+
+
+def _cmd_play(args: argparse.Namespace) -> int:
+    suite, tower = default_registry(args.specs_dir).get_tower(args.tower)
+    if args.out.suffix.lower() != ".json":
+        raise SystemExit("--out must end with .json")
+    play_manual(suite, tower, args.model, args.out)
     return 0
 
 
@@ -203,6 +212,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--specs-dir", default=None, help="Optional custom specs directory")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_play = sub.add_parser("play", help="Play one tower by pasting model replies and save a JSON log")
+    p_play.add_argument("--tower", required=True)
+    p_play.add_argument("--model", required=True)
+    p_play.add_argument("--out", required=True, type=Path)
+    p_play.set_defaults(func=_cmd_play)
 
     p_list = sub.add_parser("list", help="List available benchmark suites and towers")
     p_list.set_defaults(func=_cmd_list)
