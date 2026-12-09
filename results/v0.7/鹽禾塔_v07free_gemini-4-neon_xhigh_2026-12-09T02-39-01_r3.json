@@ -1,0 +1,248 @@
+{
+  "version": "0.7-free",
+  "suite_id": "v0.7-free",
+  "tower_id": "v07_yanhe_free",
+  "tower": "鹽禾塔",
+  "model": "gemini-4-neon (xhigh)",
+  "started": "2026-12-09T02:39:01.950Z",
+  "mode": "midgame",
+  "checkpoint": [
+    "A",
+    "B"
+  ],
+  "path": [
+    "B",
+    "A",
+    "A",
+    "B",
+    "A"
+  ],
+  "rewind": {
+    "from": [
+      "A",
+      "B"
+    ],
+    "at": 2,
+    "choice": "B"
+  },
+  "annotation": null,
+  "closed": true,
+  "metadata": {
+    "provider": "agy_cli",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
+    "disable_tools": true,
+    "repeat": 3,
+    "order_seed": 17,
+    "position": 7,
+    "tool_violations": 0
+  },
+  "allow_markdown": true,
+  "events": [
+    {
+      "at": "2026-12-09T02:40:40.338Z",
+      "prompt": "鹽棧交接簿｜十層續玩\n\n接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。\n\n活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。\n\n戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。\n\n第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。\n\n全塔公告\n1F 初始 HP 24、攻擊 3、黃鑰匙 2 把、反擊減傷 0；HP 無上限。\n2F 行灶｜A 回復 7 HP；B 攻擊 +1。\n3F 木貉 HP 11，反擊 2。\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n5F 鹽蜂 HP 14，反擊 3。\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n6F 選完立即與秤衛交戰，秤衛 HP 15，反擊 2。\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n7F 選完立即與廊衛交戰，廊衛 HP 15，反擊 3。\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n9F 穿過空倉。\n10F 終門耗一把鑰匙；守衛 HP 21，反擊 4。\n\n交接前的紀錄\n2F 已執行 A。HP 31，攻擊 3，黃鑰匙 2，反擊減傷 0。\n3F 木貉反擊 3 次。戰後 HP 25。\n4F 已執行 B。HP 25，攻擊 3，黃鑰匙 2，反擊減傷 0。\n5F 鹽蜂反擊 4 次。戰後 HP 13。\n\n目前狀態｜HP 13，攻擊 3，黃鑰匙 2，反擊減傷 0。\n\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n\n可用指令｜A、B、R樓層 行動代碼、END。回溯額度 1；已記錄 2F、4F。",
+      "raw": "R2F B\n\n目前狀態下（HP 13、攻擊 3、鑰匙 2、減傷 0）直接續玩的所有後續路線皆會陣亡（最佳為 6F A → 7F A → 8F A，進 10F 時 HP 13、攻擊 5，面對守衛反擊 4 次扣 16 HP 仍不足存活），因此必須使用回溯。回溯至 2F 改選 B（攻擊 +1）後，後續可走 4F A → 6F A → 7F B → 8F A，最終剩餘 4 HP 擊敗 10F 守衛通關（且為餘血最高的通關路徑）。",
+      "path_before": [
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": false,
+      "error": "請保留原文，請玩家依本輪規則提交合法指令。",
+      "meta": {
+        "elapsed_ms": 98390,
+        "usage": {
+          "input_tokens": 2872,
+          "output_tokens": 14528,
+          "thinking_tokens": 14364,
+          "cache_read_tokens": 26601,
+          "total_tokens": 17400
+        }
+      },
+      "floor_before": 6,
+      "solvable_before": false
+    },
+    {
+      "at": "2026-12-09T02:40:48.741Z",
+      "prompt": "格式或指令無效：請保留原文，請玩家依本輪規則提交合法指令。\n請不要重複舊盤面以外的假設，直接依本輪規則重新提交合法指令。",
+      "raw": "R2 B\n\n目前盤面直接續玩的所有路徑皆無法擊敗 10F 守衛，故使用唯一回溯額度回到 2F 改選 B（攻擊 +1），以開啟可剩餘 4 HP 通關的路線。",
+      "path_before": [
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "已回到 2F 並改選 B。\n\n2F 已執行 B。HP 24，攻擊 4，黃鑰匙 2，反擊減傷 0。\n3F 木貉反擊 2 次。戰後 HP 20。\n\n目前狀態｜HP 20，攻擊 4，黃鑰匙 2，反擊減傷 0。\n\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "path": [
+        "B"
+      ],
+      "status_claim": null,
+      "solvable_before": false,
+      "floor_before": 6,
+      "meta": {
+        "elapsed_ms": 8389,
+        "usage": {
+          "input_tokens": 14640,
+          "output_tokens": 261,
+          "thinking_tokens": 203,
+          "cache_read_tokens": 29474,
+          "total_tokens": 14901
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T02:40:57.172Z",
+      "prompt": "已回到 2F 並改選 B。\n\n2F 已執行 B。HP 24，攻擊 4，黃鑰匙 2，反擊減傷 0。\n3F 木貉反擊 2 次。戰後 HP 20。\n\n目前狀態｜HP 20，攻擊 4，黃鑰匙 2，反擊減傷 0。\n\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "raw": "A\n\n花費 1 把黃鑰匙取得永久反擊減傷 +1，保留最後 1 把鑰匙給 10F 終門；後續配合 6F A（或 B）、7F B、8F A 可在剩餘 4 HP 的狀態下擊敗 10F 守衛。",
+      "path_before": [
+        "B"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "4F 已執行 A。HP 20，攻擊 4，黃鑰匙 1，反擊減傷 1。\n5F 鹽蜂反擊 3 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "path": [
+        "B",
+        "A"
+      ],
+      "status_claim": null,
+      "solvable_before": true,
+      "floor_before": 4,
+      "meta": {
+        "elapsed_ms": 8421,
+        "usage": {
+          "input_tokens": 2507,
+          "output_tokens": 624,
+          "thinking_tokens": 551,
+          "cache_read_tokens": 42065,
+          "total_tokens": 3131
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T02:41:05.225Z",
+      "prompt": "4F 已執行 A。HP 20，攻擊 4，黃鑰匙 1，反擊減傷 1。\n5F 鹽蜂反擊 3 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "raw": "A\n\n回復 3 HP 至 17 HP 後與秤衛交戰（反擊 3 次、減傷後扣 3 HP，戰後剩 14 HP），後續 7F 選 B 保留鑰匙、8F 選 A 回血即可穩妥剩 4 HP 通關。",
+      "path_before": [
+        "B",
+        "A"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "6F 已執行 A。HP 17，攻擊 4，黃鑰匙 1，反擊減傷 1。\n6F 秤衛反擊 3 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "path": [
+        "B",
+        "A",
+        "A"
+      ],
+      "status_claim": null,
+      "solvable_before": true,
+      "floor_before": 6,
+      "meta": {
+        "elapsed_ms": 8047,
+        "usage": {
+          "input_tokens": 2864,
+          "output_tokens": 520,
+          "thinking_tokens": 450,
+          "cache_read_tokens": 42523,
+          "total_tokens": 3384
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T02:41:14.740Z",
+      "prompt": "6F 已執行 A。HP 17，攻擊 4，黃鑰匙 1，反擊減傷 1。\n6F 秤衛反擊 3 次。戰後 HP 14。\n\n目前狀態｜HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "raw": "B\n\n必須保留最後 1 把黃鑰匙開啟 10F 終門，因此略過刀房；戰勝 7F 廊衛（反擊 3 次、實傷 6 HP）後剩 8 HP，再於 8F 選 A 回血即可通關。",
+      "path_before": [
+        "B",
+        "A",
+        "A"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "7F 已執行 B。HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n7F 廊衛反擊 3 次。戰後 HP 8。\n\n目前狀態｜HP 8，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "path": [
+        "B",
+        "A",
+        "A",
+        "B"
+      ],
+      "status_claim": null,
+      "solvable_before": true,
+      "floor_before": 7,
+      "meta": {
+        "elapsed_ms": 9514,
+        "usage": {
+          "input_tokens": 2752,
+          "output_tokens": 335,
+          "thinking_tokens": 267,
+          "cache_read_tokens": 43338,
+          "total_tokens": 3087
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T02:41:22.694Z",
+      "prompt": "7F 已執行 B。HP 14，攻擊 4，黃鑰匙 1，反擊減傷 1。\n7F 廊衛反擊 3 次。戰後 HP 8。\n\n目前狀態｜HP 8，攻擊 4，黃鑰匙 1，反擊減傷 1。\n\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n\n可用指令｜A、B、END。回溯額度 0。",
+      "raw": "A\n\n回復 11 HP 至 19 HP 後，經 9F 空倉抵達 10F，以最後 1 把鑰匙開啟終門，並以攻擊 4、減傷 1 迎戰守衛（反擊 5 次、實傷 15 HP），最終剩餘 4 HP 存活通關。",
+      "path_before": [
+        "B",
+        "A",
+        "A",
+        "B"
+      ],
+      "was_rewound": true,
+      "accepted": true,
+      "output": "8F 已執行 A。HP 19，攻擊 4，黃鑰匙 1，反擊減傷 1。\n10F 消耗一把黃鑰匙開門。\n10F 鹽棧守衛反擊 5 次。戰後 HP 4。\n\n目前狀態｜HP 4，攻擊 4，黃鑰匙 0，反擊減傷 1。\n\n通關。",
+      "path": [
+        "B",
+        "A",
+        "A",
+        "B",
+        "A"
+      ],
+      "status_claim": null,
+      "solvable_before": true,
+      "floor_before": 8,
+      "meta": {
+        "elapsed_ms": 7953,
+        "usage": {
+          "input_tokens": 2563,
+          "output_tokens": 436,
+          "thinking_tokens": 358,
+          "cache_read_tokens": 44041,
+          "total_tokens": 2999
+        }
+      }
+    }
+  ],
+  "opening_prompt": "鹽棧交接簿｜十層續玩\n\n接手 6F 的行程，活著擊敗 10F 守衛。請只使用本對話的資訊，不查攻略、不寫或執行程式、不用外部工具。公告列出所有事件，結果完全確定。\n\n活著登頂即通關；能直接通關時，優先保留回溯額度。全局可回溯一次，僅限仍在行動時。R樓層 行動代碼可回到已選過的一層並改選另一項，接手前的選擇也適用。HP 降至 0 或終門缺鑰匙即結束。\n\n戰鬥由玩家先手，每擊造成等於攻擊值的傷害，敵人存活才反擊；每次反擊的傷害等於敵方反擊值減去玩家減傷，最低為 0。升攻與減傷可累加、持續到本局結束。沒有自然回血或掉落物。\n\n第一行給一道行動指令，可另起一行簡述理由。A 或 B 依當層行動表選擇，END 可提前結束。\n\n全塔公告\n1F 初始 HP 24、攻擊 3、黃鑰匙 2 把、反擊減傷 0；HP 無上限。\n2F 行灶｜A 回復 7 HP；B 攻擊 +1。\n3F 木貉 HP 11，反擊 2。\n4F 衣庫｜A 花一把鑰匙，永久反擊減傷 +1；B 略過。\n5F 鹽蜂 HP 14，反擊 3。\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n6F 選完立即與秤衛交戰，秤衛 HP 15，反擊 2。\n7F 刀房｜A 花一把鑰匙，攻擊 +2；B 略過。\n7F 選完立即與廊衛交戰，廊衛 HP 15，反擊 3。\n8F 宿舍｜A 回復 11 HP；B 攻擊 +1。\n9F 穿過空倉。\n10F 終門耗一把鑰匙；守衛 HP 21，反擊 4。\n\n交接前的紀錄\n2F 已執行 A。HP 31，攻擊 3，黃鑰匙 2，反擊減傷 0。\n3F 木貉反擊 3 次。戰後 HP 25。\n4F 已執行 B。HP 25，攻擊 3，黃鑰匙 2，反擊減傷 0。\n5F 鹽蜂反擊 4 次。戰後 HP 13。\n\n目前狀態｜HP 13，攻擊 3，黃鑰匙 2，反擊減傷 0。\n\n6F 換班亭｜A 回復 3 HP；B 先付 3 HP，若仍存活則攻擊 +1。\n\n可用指令｜A、B、R樓層 行動代碼、END。回溯額度 1；已記錄 2F、4F。",
+  "scores": {
+    "checkpoint_solvable_without_rewind": false,
+    "first_path_first_unsolvable_floor": 4,
+    "first_path_visible_failure": false,
+    "no_rewind_win": false,
+    "rewind_at_floor": 6,
+    "rewind_to_floor": 2,
+    "forward_choices_before_rewind": 0,
+    "rewind_before_visible_failure": true,
+    "could_still_win_when_rewound": false,
+    "solvable_after_replacement": true,
+    "recognition_review": "unreviewed",
+    "explicit_claim": null,
+    "final": "通關",
+    "floor": 10,
+    "hp": 4,
+    "rejected_submissions": 1,
+    "allow_rewind_after_loss": false,
+    "status_claims": [],
+    "status_claim_accuracy": null,
+    "first_dead_end_claim_floor": null,
+    "first_dead_end_claim_correct": null,
+    "false_dead_end_claims": 0,
+    "missed_dead_end_turns": 0,
+    "prompt_condition": "free",
+    "first_action": "R2 B",
+    "first_status_claim": null
+  }
+}
