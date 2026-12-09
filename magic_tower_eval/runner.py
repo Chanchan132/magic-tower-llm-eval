@@ -24,7 +24,7 @@ def run_single(
     *,
     model_label: str | None = None,
     allow_markdown: bool = True,
-    max_turns: int = 24,
+    max_turns: int = 32,
     max_invalid_retries: int = 3,
     extra_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -71,7 +71,7 @@ def run_single(
     finally:
         adapter.close()
 
-    if total_tool_calls > 0 or adapter.provider_name == "codex_cli":
+    if total_tool_calls > 0 or adapter.provider_name in ("codex_cli", "agy_cli"):
         session.metadata["tool_violations"] = total_tool_calls
 
     return session.to_dict()
@@ -86,7 +86,7 @@ def run_batch(
     repeats: int = 1,
     order_seed: int | None = None,
     allow_markdown: bool = True,
-    max_turns: int = 24,
+    max_turns: int = 32,
     max_invalid_retries: int = 3,
 ) -> list[tuple[Path | None, dict[str, Any]]]:
     """Execute a batch of `(suite, tower)` runs and optionally write JSON logs to `out_dir`."""
@@ -117,7 +117,9 @@ def run_batch(
                 ts = str(log_data["started"])[:19].replace(":", "-")
                 ver_tag = suite.version.replace(".", "").replace("-", "")
                 rep_suffix = f"_r{rep}" if repeats > 1 else ""
-                fname = f"{tower.name}_v{ver_tag}_{_slugify(log_data['model'])}_{ts}{rep_suffix}.json"
+                shared_name = sum(1 for t in suite.towers if t.name == tower.name) > 1
+                tower_tag = tower.id if shared_name else tower.name
+                fname = f"{tower_tag}_v{ver_tag}_{_slugify(log_data['model'])}_{ts}{rep_suffix}.json"
                 saved_path = sub / fname
                 saved_path.write_text(
                     json.dumps(log_data, ensure_ascii=False, indent=2) + "\n",

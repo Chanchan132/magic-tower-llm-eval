@@ -116,7 +116,7 @@ def _normalize_model_name(name: str) -> str:
 
 
 def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
-    if version in ("0.3", "0.4"):
+    if version in ("0.3", "0.4") or version.endswith("-blind") or "first_attempt" in scores:
         parts = [f"首輪={scores.get('first_attempt')}"]
         if scores.get("rewind_floor") is not None:
             parts.append(f"回溯={scores['rewind_floor']}F")
@@ -319,3 +319,4 @@ def format_markdown_report(summary: dict[str, Any]) -> str:
         )
     lines.append("")
     return "\n".join(lines)
+

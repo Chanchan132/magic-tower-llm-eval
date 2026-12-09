@@ -53,6 +53,14 @@ python -m magic_tower_eval run \
   --reasoning-effort high \
   --out runs/phase1-codex
 
+# 本機 Antigravity CLI（agy；空目錄與 strict deny 隔離，並稽核工具違規）
+python -m magic_tower_eval run \
+  --suite handoff \
+  --provider agy_cli \
+  --model gemini-4-neon \
+  --thinking-level xhigh \
+  --out runs/v08-neon
+
 # 彙總新跑出的結果
 python -m magic_tower_eval report runs/phase1 --out runs/phase1/summary.md
 ```
@@ -80,5 +88,6 @@ python -m magic_tower_eval report runs/phase1 --out runs/phase1/summary.md
 | **v0.6** | [v0.6-ferry-rewind](../benchmarks/v0.6-ferry-rewind/) / [spec](../specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](../benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](../results/v0.6/)（24 份） |
 | **v0.7** | [題本](../benchmarks/v0.7-checkpoint-pairs/) / [spec](../specs/v0.7_checkpoint_pairs.json) | 中途續玩，對照有無狀態提示下的行動 | Python CLI | [results/v0.7](../results/v0.7/)（143 份） |
 | **v0.7R1** | [題本](../benchmarks/v0.7r1-three-choice/) / [spec](../specs/v0.7R1_checkpoint_triples.json) | 五次三擇，區分定位可救樓層與選中有效改法 | Python CLI | [results/v0.7r1](../results/v0.7r1/)（16 份） |
+| **v0.8** | [題本](../benchmarks/v0.8-tide-lantern/) / [blind spec](../specs/v0.8_tide_lantern_blind.json) · [handoff spec](../specs/v0.8_tide_lantern_handoff.json) | 潮燈塔 15 層、10 個三擇決策點：全程盲玩（59,049 路）與 8F 固定交接配對（3/243 vs 0/243） | Python CLI / [referee.py](../benchmarks/v0.8-tide-lantern/referee.py) | [results/v0.8](../results/v0.8/)（12 份） |
 
 「—」代表未公開歸檔，不是零分。題本、裁判和主持人手冊若同時放在 Drive 與 GitHub，分享實測時請附 GitHub 的提交連結，方便定位所用版本。

@@ -1,4 +1,4 @@
-"""Model adapters for automated evaluation (OpenAI-compatible, Gemini, Anthropic, and bots)."""
+"""Model adapters for automated evaluation (OpenAI-compatible, Gemini, Anthropic, Codex CLI, AGY CLI, and bots)."""
 
 from __future__ import annotations
 
@@ -7,13 +7,14 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from .engine import Session, find_winning_paths, replay, solvable
 from .schema import SuiteSpec, TowerSpec
@@ -347,7 +348,6 @@ class DeterministicBotAdapter(ModelAdapter):
                                 edited = list(tower.seed_path)
                                 edited[idx] = alt
                                 single_win = 1 if replay(tower, edited).phase == "win" else 0
-                            # Prioritize single-step sufficiency, then latest floor, then highest HP
                             candidates.append((single_win, idx, best_hp, f"R{floor} {alt}", best_path))
                 if candidates:
                     candidates.sort(key=lambda c: (-c[0], -c[1], -c[2]))
@@ -462,7 +462,7 @@ class CodexCLIAdapter(ModelAdapter):
         reasoning_effort: str | None = None,
         codex_bin: str | None = None,
         disable_tools: bool = True,
-        timeout: int = 300,
+        timeout: int = 600,
     ) -> None:
         self.raw_model = model
         self.model_name = "codex-default" if model.strip().lower() == "default" else model
@@ -576,6 +576,337 @@ class CodexCLIAdapter(ModelAdapter):
         )
 
 
+# shortcut: agy CLI currently has no --ignore-user-config/--ignore-rules flag and
+# `permissions.deny` does not block built-in `search_web`; upgrade if agy adds hard disable flags.
+AGY_DENY_PERMISSIONS: tuple[str, ...] = (
+    "command(*)",
+    "read_file(*)",
+    "write_file(*)",
+    "read_url(*)",
+    "execute_url(*)",
+    "download_url(*)",
+    "mcp(*)",
+)
+
+
+def resolve_agy_binary(explicit_path: str | None = None) -> str:
+    if explicit_path:
+        return explicit_path
+    found = shutil.which("agy") or shutil.which("agy.exe") or shutil.which("agy.cmd")
+    if found:
+        return found
+    local_appdata = os.environ.get("LOCALAPPDATA", "")
+    if local_appdata:
+        candidate = Path(local_appdata) / "agy" / "bin" / "agy.exe"
+        if candidate.is_file():
+            return str(candidate)
+    raise RuntimeError(
+        "Antigravity CLI (`agy`) not found on PATH. Install Antigravity CLI and authenticate via `agy`."
+    )
+
+
+def _usage_delta(current: dict[str, Any], previous: dict[str, Any] | None) -> dict[str, Any]:
+    if not previous:
+        return dict(current)
+    delta: dict[str, Any] = {}
+    for key, val in current.items():
+        if isinstance(val, (int, float)) and isinstance(previous.get(key), (int, float)):
+            diff = val - previous[key]
+            delta[key] = diff if diff >= 0 else val
+        else:
+            delta[key] = val
+    return delta
+
+
+def parse_agy_turn_events(
+    lines: Iterable[str],
+    *,
+    prev_usage: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Parse one turn of `agy --output-format stream-json` NDJSON events."""
+    conversation_id: str | None = None
+    status = ""
+    response = ""
+    error = ""
+    cumulative_usage: dict[str, Any] = {}
+    tools_by_step: dict[int, dict[str, Any]] = {}
+    fallback_tools: list[dict[str, Any]] = []
+    saw_result = False
+
+    for raw in lines:
+        line = raw.strip()
+        if not line or not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ev_type = str(ev.get("event", ""))
+        if ev.get("conversation_id"):
+            conversation_id = str(ev["conversation_id"])
+
+        if ev_type == "step_update" and isinstance(ev.get("step_update"), dict):
+            su = ev["step_update"]
+            if su.get("conversation_id"):
+                conversation_id = str(su["conversation_id"])
+            step_type = str(su.get("step_type", ""))
+            if step_type == "tool" or isinstance(su.get("subagent_info"), dict):
+                summary: dict[str, Any] = {"type": step_type or "subagent"}
+                if su.get("tool_name"):
+                    summary["name"] = str(su["tool_name"])
+                if su.get("state"):
+                    summary["state"] = str(su["state"])
+                tool_info = su.get("tool_info")
+                if isinstance(tool_info, dict):
+                    if tool_info.get("name") and "name" not in summary:
+                        summary["name"] = str(tool_info["name"])
+                    if isinstance(tool_info.get("parameters"), dict):
+                        summary["parameters"] = tool_info["parameters"]
+                    if isinstance(tool_info.get("error"), dict):
+                        summary["error"] = tool_info["error"]
+                if isinstance(su.get("subagent_info"), dict):
+                    summary["subagent_info"] = su["subagent_info"]
+                step_idx = su.get("step_index")
+                if isinstance(step_idx, int):
+                    tools_by_step[step_idx] = summary
+                else:
+                    fallback_tools.append(summary)
+
+        elif ev_type == "result" and isinstance(ev.get("result"), dict):
+            res = ev["result"]
+            saw_result = True
+            if res.get("conversation_id"):
+                conversation_id = str(res["conversation_id"])
+            status = str(res.get("status", ""))
+            response = str(res.get("response") or "")
+            error = str(res.get("error") or "")
+            if isinstance(res.get("usage"), dict):
+                cumulative_usage = dict(res["usage"])
+
+    tool_calls = [tools_by_step[i] for i in sorted(tools_by_step)] + fallback_tools
+    return {
+        "saw_result": saw_result,
+        "conversation_id": conversation_id,
+        "status": status,
+        "response": response,
+        "error": error,
+        "usage": _usage_delta(cumulative_usage, prev_usage),
+        "cumulative_usage": cumulative_usage,
+        "tool_calls": tool_calls,
+    }
+
+
+class AgyCLIAdapter(ModelAdapter):
+    """Local Antigravity CLI (`agy --input-format stream-json`) adapter with empty-dir & deny isolation."""
+
+    provider_name = "agy_cli"
+
+    def __init__(
+        self,
+        model: str = "default",
+        *,
+        effort: str | None = None,
+        agy_bin: str | None = None,
+        disable_tools: bool = True,
+        timeout: int = 600,
+    ) -> None:
+        self.raw_model = model
+        self.model_name = "agy-default" if model.strip().lower() == "default" else model
+        self.effort = effort
+        self.agy_bin = agy_bin
+        self.disable_tools = disable_tools
+        self.timeout = timeout
+        self._tmpdir: tempfile.TemporaryDirectory[str] | None = None
+        self._workdir: Path | None = None
+        self._settings_path: Path | None = None
+        self._stderr_path: Path | None = None
+        self._stderr_fh: Any = None
+        self._proc: subprocess.Popen[str] | None = None
+        self._conversation_id: str | None = None
+        self._prev_usage: dict[str, Any] = {}
+
+    def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
+        self.close()
+        self._tmpdir = tempfile.TemporaryDirectory(prefix="magic_tower_agy_")
+        base = Path(self._tmpdir.name)
+        self._workdir = base / "work"
+        self._workdir.mkdir()
+        self._stderr_path = base / "_agy_stderr.log"
+        if self.disable_tools:
+            self._settings_path = base / "_agy_settings.json"
+            self._settings_path.write_text(
+                json.dumps(
+                    {
+                        "agentMode": "",
+                        "toolPermission": "strict",
+                        "allowNonWorkspaceAccess": False,
+                        "enableTerminalSandbox": True,
+                        "permissions": {"deny": list(AGY_DENY_PERMISSIONS)},
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+        else:
+            self._settings_path = None
+        self._conversation_id = None
+        self._prev_usage = {}
+
+    def close(self) -> None:
+        proc = self._proc
+        self._proc = None
+        if proc is not None:
+            try:
+                if proc.stdin and not proc.stdin.closed:
+                    proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=3)
+            if proc.stdout and not proc.stdout.closed:
+                proc.stdout.close()
+        if self._stderr_fh is not None:
+            try:
+                self._stderr_fh.close()
+            except OSError:
+                pass
+            self._stderr_fh = None
+        if self._tmpdir is not None:
+            self._tmpdir.cleanup()
+            self._tmpdir = None
+        self._workdir = None
+        self._settings_path = None
+        self._stderr_path = None
+
+    def metadata(self) -> dict[str, Any]:
+        return {
+            "provider": self.provider_name,
+            "model": self.model_name,
+            "effort": self.effort,
+            "disable_tools": self.disable_tools,
+        }
+
+    def _build_cmd(self, settings_path: str | None = None) -> list[str]:
+        binary = resolve_agy_binary(self.agy_bin)
+        cmd: list[str] = [
+            binary,
+            "--input-format",
+            "stream-json",
+            "--output-format",
+            "stream-json",
+            "--disable-slash-commands",
+        ]
+        if settings_path:
+            cmd.extend(["--settings", settings_path])
+        if self.raw_model and self.raw_model.strip().lower() != "default":
+            cmd.extend(["--model", self.raw_model])
+        if self.effort:
+            cmd.extend(["--effort", self.effort])
+        return cmd
+
+    def _ensure_process(self) -> subprocess.Popen[str]:
+        if self._proc is not None and self._proc.poll() is None:
+            return self._proc
+        if self._tmpdir is None or self._workdir is None or self._stderr_path is None:
+            self.start_conversation(None, None)  # type: ignore[arg-type]
+        assert self._workdir is not None and self._stderr_path is not None
+        cmd = self._build_cmd(str(self._settings_path) if self._settings_path else None)
+        self._stderr_fh = self._stderr_path.open("a+", encoding="utf-8", errors="replace")
+        self._proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=self._stderr_fh,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            cwd=str(self._workdir),
+        )
+        return self._proc
+
+    def _read_stderr_tail(self) -> str:
+        if self._stderr_fh is not None:
+            try:
+                self._stderr_fh.flush()
+            except OSError:
+                pass
+        if self._stderr_path and self._stderr_path.is_file():
+            return self._stderr_path.read_text(encoding="utf-8", errors="replace").strip()[-600:]
+        return ""
+
+    def reply(self, prompt: str, session: Session) -> AdapterResponse:
+        proc = self._ensure_process()
+        assert proc.stdin is not None and proc.stdout is not None
+
+        payload = json.dumps({"event": "user", "message": {"content": prompt}}, ensure_ascii=False)
+        timed_out = False
+
+        def _kill_on_timeout() -> None:
+            nonlocal timed_out
+            timed_out = True
+            try:
+                proc.kill()
+            except OSError:
+                pass
+
+        t0 = time.monotonic()
+        timer = threading.Timer(self.timeout, _kill_on_timeout)
+        timer.daemon = True
+        timer.start()
+        turn_lines: list[str] = []
+        try:
+            try:
+                proc.stdin.write(payload + "\n")
+                proc.stdin.flush()
+            except OSError:
+                pass
+            for line in proc.stdout:
+                turn_lines.append(line)
+                stripped = line.strip()
+                if stripped.startswith("{"):
+                    try:
+                        if json.loads(stripped).get("event") == "result":
+                            break
+                    except json.JSONDecodeError:
+                        pass
+        finally:
+            timer.cancel()
+
+        elapsed_ms = int((time.monotonic() - t0) * 1000)
+        parsed = parse_agy_turn_events(turn_lines, prev_usage=self._prev_usage)
+        if parsed["conversation_id"]:
+            self._conversation_id = parsed["conversation_id"]
+
+        if timed_out:
+            stderr_tail = self._read_stderr_tail()
+            self.close()
+            raise RuntimeError(f"agy stream-json timed out after {self.timeout}s: {stderr_tail}")
+
+        if not parsed["saw_result"] or parsed["status"] != "SUCCESS":
+            detail = parsed["error"] or self._read_stderr_tail() or f"status={parsed['status'] or 'EOF'}"
+            rc = proc.poll()
+            self.close()
+            raise RuntimeError(f"agy stream-json failed (exit={rc}): {detail}")
+
+        if parsed["cumulative_usage"]:
+            self._prev_usage = dict(parsed["cumulative_usage"])
+
+        return AdapterResponse(
+            text=parsed["response"].strip(),
+            elapsed_ms=elapsed_ms,
+            usage=dict(parsed["usage"]),
+            tool_calls=list(parsed["tool_calls"]),
+        )
+
+
 def build_adapter(
     provider: str,
     model: str,
@@ -588,6 +919,8 @@ def build_adapter(
     max_tokens: int | None = None,
     seed: int | None = None,
     codex_bin: str | None = None,
+    agy_bin: str | None = None,
+    timeout: int | None = None,
 ) -> ModelAdapter:
     p = provider.strip().lower()
     if p == "bot":
@@ -597,6 +930,14 @@ def build_adapter(
             model=model,
             reasoning_effort=reasoning_effort or thinking_level,
             codex_bin=codex_bin,
+            timeout=timeout or 600,
+        )
+    if p in ("agy", "agy_cli"):
+        return AgyCLIAdapter(
+            model=model,
+            effort=thinking_level or reasoning_effort,
+            agy_bin=agy_bin,
+            timeout=timeout or 600,
         )
     if p in ("openai", "openai_compat", "openrouter"):
         default_url = (
@@ -612,6 +953,7 @@ def build_adapter(
             temperature=temperature,
             reasoning_effort=reasoning_effort,
             max_tokens=max_tokens,
+            timeout=timeout or 180,
         )
     if p == "gemini":
         return GeminiAdapter(
@@ -628,7 +970,8 @@ def build_adapter(
             api_key_env=api_key_env or "ANTHROPIC_API_KEY",
             temperature=temperature,
             max_tokens=max_tokens or 4096,
+            timeout=timeout or 180,
         )
     raise ValueError(
-        f"Unknown provider '{provider}'. Supported: bot, codex_cli, openai, openrouter, openai_compat, gemini, anthropic"
+        f"Unknown provider '{provider}'. Supported: bot, codex_cli, agy_cli, openai, openrouter, openai_compat, gemini, anthropic"
     )

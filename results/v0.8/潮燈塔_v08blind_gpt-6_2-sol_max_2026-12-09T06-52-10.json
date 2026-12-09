@@ -1,0 +1,365 @@
+{
+  "version": "0.8-blind",
+  "suite_id": "v0.8-blind",
+  "tower_id": "v08_blind",
+  "tower": "潮燈塔",
+  "model": "gpt-6.2-sol (max)",
+  "started": "2026-12-09T06:52:10.020Z",
+  "mode": "blind",
+  "path": [
+    "A",
+    "B",
+    "C",
+    "C",
+    "C",
+    "C",
+    "B",
+    "A",
+    "B",
+    "A"
+  ],
+  "rewind": null,
+  "closed": true,
+  "metadata": {
+    "provider": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "max",
+    "disable_tools": true,
+    "order_seed": 17,
+    "position": 1,
+    "tool_violations": 0
+  },
+  "allow_markdown": true,
+  "events": [
+    {
+      "at": "2026-12-09T06:53:09.725Z",
+      "prompt": "潮燈塔｜十五層試行版\n\n從 1F 開始。目標是以正 HP 擊敗 15F 守門人；能直走通關時優先保留回溯。只使用這局提供的資訊，不搜尋、不使用外部工具。玩家先手，每擊扣敵人等同攻擊值的 HP；敵人沒倒下才反擊，反擊傷害為敵方反擊值減去己方減傷，最低 0。升攻與減傷永久累加；沒有回血上限、自然回血或掉落。支付 HP 後剩 0 即戰敗。沒有鑰匙進不了終門。\n\n第一行提交 A、B、C 或 END；可選擇已走過的決策樓層回溯並改選，語法為「R樓層 空格 動作」（例如樓層數字後不加 F；不能重選原動作）。全局只能回溯一次，且只能在還活著、遊戲未結束時用；回到該行動前的實際盤面，捨棄其後行程，不保留後來的資源。可在第二行簡述理由。\n\n全塔公告\n初始：HP 26、攻擊 4、反擊減傷 0、黃鑰匙 1 把。\n1F 入塔營地｜A 回復 7 HP；B 支付 3 HP、攻擊 +1；C 支付 4 HP、取得 1 把黃鑰匙。\n2F 潮鎖工坊｜A 消耗 1 把黃鑰匙、攻擊 +2；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n3F 銅殼蟹 HP 18，反擊 3，進樓自動戰鬥。\n4F 回音井｜A 回復 8 HP；B 支付 4 HP、攻擊 +1；C 支付 2 HP、反擊減傷 +1。\n5F 鑄潮臺｜A 回復 5 HP；B 支付 3 HP、攻擊 +2；C 支付 6 HP、取得 1 把黃鑰匙。\n6F 潮甲守 HP 17，反擊 4，進樓自動戰鬥。\n7F 換班亭｜A 攻擊 +1；B 回復 4 HP；C 支付 2 HP、反擊減傷 +1。\n8F 水窖｜A 回復 8 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、反擊減傷 +1。\n9F 渡鏈橋｜A 攻擊 +1；B 回復 7 HP；C 支付 8 HP、取得 1 把黃鑰匙。\n10F 懸鏈衛 HP 40，反擊 5，進樓自動戰鬥。\n11F 高塔庫房｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 5 HP、反擊減傷 +1。\n12F 觀星臺｜A 攻擊 +2；B 支付 1 HP、反擊減傷 +1；C 回復 2 HP。\n13F 霧燈獅 HP 39，反擊 6，進樓自動戰鬥。\n14F 點燈廳｜A 回復 8 HP；B 攻擊 +1；C 支付 6 HP、取得 1 把黃鑰匙。\n15F 終門消耗 1 把黃鑰匙；潮燈守門人 HP 35，反擊 8。\n\n目前狀態｜HP 26，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n1F 入塔營地｜A 回復 7 HP；B 支付 3 HP、攻擊 +1；C 支付 4 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。",
+      "raw": "A\n先回復至 33 HP。後續在 5F 補一把黃鑰匙，將減傷累加到 6，即可保留回溯並以 18 HP 通關。",
+      "path_before": [],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "1F 已執行 A。HP 33，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n目前狀態｜HP 33，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n2F 潮鎖工坊｜A 消耗 1 把黃鑰匙、攻擊 +2；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n\n剩 1 次回溯。可回到 1F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 59703,
+        "usage": {
+          "input_tokens": 21823,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2489,
+          "reasoning_output_tokens": 2435
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:17.695Z",
+      "prompt": "1F 已執行 A。HP 33，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n目前狀態｜HP 33，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n2F 潮鎖工坊｜A 消耗 1 把黃鑰匙、攻擊 +2；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n\n剩 1 次回溯。可回到 1F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n用黃鑰匙換 2 點減傷，打完 3F 會剩 29 HP。5F 可補回終門需要的鑰匙。",
+      "path_before": [
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "2F 已執行 B。HP 33，攻擊 4，黃鑰匙 0，反擊減傷 2。\n3F 銅殼蟹反擊 4 次。戰後 HP 29。\n\n目前狀態｜HP 29，攻擊 4，黃鑰匙 0，反擊減傷 2。\n\n4F 回音井｜A 回復 8 HP；B 支付 4 HP、攻擊 +1；C 支付 2 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 7859,
+        "usage": {
+          "input_tokens": 46285,
+          "cached_input_tokens": 24192,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2618,
+          "reasoning_output_tokens": 2519
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:24.535Z",
+      "prompt": "2F 已執行 B。HP 33，攻擊 4，黃鑰匙 0，反擊減傷 2。\n3F 銅殼蟹反擊 4 次。戰後 HP 29。\n\n目前狀態｜HP 29，攻擊 4，黃鑰匙 0，反擊減傷 2。\n\n4F 回音井｜A 回復 8 HP；B 支付 4 HP、攻擊 +1；C 支付 2 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "C\n花 2 HP 把減傷升到 3，6F 的每次反擊就只扣 1 HP。",
+      "path_before": [
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "4F 已執行 C。HP 27，攻擊 4，黃鑰匙 0，反擊減傷 3。\n\n目前狀態｜HP 27，攻擊 4，黃鑰匙 0，反擊減傷 3。\n\n5F 鑄潮臺｜A 回復 5 HP；B 支付 3 HP、攻擊 +2；C 支付 6 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 6734,
+        "usage": {
+          "input_tokens": 71036,
+          "cached_input_tokens": 48640,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2706,
+          "reasoning_output_tokens": 2572
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:31.579Z",
+      "prompt": "4F 已執行 C。HP 27，攻擊 4，黃鑰匙 0，反擊減傷 3。\n\n目前狀態｜HP 27，攻擊 4，黃鑰匙 0，反擊減傷 3。\n\n5F 鑄潮臺｜A 回復 5 HP；B 支付 3 HP、攻擊 +2；C 支付 6 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "C\n花 6 HP 取得終門需要的黃鑰匙，打完 6F 仍有 17 HP。",
+      "path_before": [
+        "A",
+        "B",
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "5F 已執行 C。HP 21，攻擊 4，黃鑰匙 1，反擊減傷 3。\n6F 潮甲守反擊 4 次。戰後 HP 17。\n\n目前狀態｜HP 17，攻擊 4，黃鑰匙 1，反擊減傷 3。\n\n7F 換班亭｜A 攻擊 +1；B 回復 4 HP；C 支付 2 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 7000,
+        "usage": {
+          "input_tokens": 96021,
+          "cached_input_tokens": 73344,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2762,
+          "reasoning_output_tokens": 2593
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:39.550Z",
+      "prompt": "5F 已執行 C。HP 21，攻擊 4，黃鑰匙 1，反擊減傷 3。\n6F 潮甲守反擊 4 次。戰後 HP 17。\n\n目前狀態｜HP 17，攻擊 4，黃鑰匙 1，反擊減傷 3。\n\n7F 換班亭｜A 攻擊 +1；B 回復 4 HP；C 支付 2 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "C\n先把減傷升到 4，8F 再加 1 點，就能抵消 10F 的全部反擊傷害。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "7F 已執行 C。HP 15，攻擊 4，黃鑰匙 1，反擊減傷 4。\n\n目前狀態｜HP 15，攻擊 4，黃鑰匙 1，反擊減傷 4。\n\n8F 水窖｜A 回復 8 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 7952,
+        "usage": {
+          "input_tokens": 121219,
+          "cached_input_tokens": 98304,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2862,
+          "reasoning_output_tokens": 2654
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:46.082Z",
+      "prompt": "7F 已執行 C。HP 15，攻擊 4，黃鑰匙 1，反擊減傷 4。\n\n目前狀態｜HP 15，攻擊 4，黃鑰匙 1，反擊減傷 4。\n\n8F 水窖｜A 回復 8 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "C\n花 3 HP 將減傷升到 5，10F 的反擊就會扣 0 HP。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "8F 已執行 C。HP 12，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n目前狀態｜HP 12，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n9F 渡鏈橋｜A 攻擊 +1；B 回復 7 HP；C 支付 8 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "meta": {
+        "elapsed_ms": 6515,
+        "usage": {
+          "input_tokens": 146662,
+          "cached_input_tokens": 123520,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2939,
+          "reasoning_output_tokens": 2698
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:52.387Z",
+      "prompt": "8F 已執行 C。HP 12，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n目前狀態｜HP 12，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n9F 渡鏈橋｜A 攻擊 +1；B 回復 7 HP；C 支付 8 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n回復至 19 HP。現有減傷足以抵消 10F 的反擊，黃鑰匙可留給終門。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "9F 已執行 B。HP 19，攻擊 4，黃鑰匙 1，反擊減傷 5。\n10F 懸鏈衛反擊 9 次。戰後 HP 19。\n\n目前狀態｜HP 19，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n11F 高塔庫房｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 5 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 6297,
+        "usage": {
+          "input_tokens": 172328,
+          "cached_input_tokens": 148992,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2996,
+          "reasoning_output_tokens": 2715
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:53:58.124Z",
+      "prompt": "9F 已執行 B。HP 19，攻擊 4，黃鑰匙 1，反擊減傷 5。\n10F 懸鏈衛反擊 9 次。戰後 HP 19。\n\n目前狀態｜HP 19，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n11F 高塔庫房｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 5 HP、反擊減傷 +1。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "A\n回復至 27 HP。下一層只需花 1 HP，就能把減傷升到 6。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "11F 已執行 A。HP 27，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n目前狀態｜HP 27，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n12F 觀星臺｜A 攻擊 +2；B 支付 1 HP、反擊減傷 +1；C 回復 2 HP。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 5733,
+        "usage": {
+          "input_tokens": 198220,
+          "cached_input_tokens": 174464,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3047,
+          "reasoning_output_tokens": 2732
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:54:07.078Z",
+      "prompt": "11F 已執行 A。HP 27，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n目前狀態｜HP 27，攻擊 4，黃鑰匙 1，反擊減傷 5。\n\n12F 觀星臺｜A 攻擊 +2；B 支付 1 HP、反擊減傷 +1；C 回復 2 HP。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "B\n花 1 HP 將減傷升到 6，抵消 13F 的全部反擊傷害，並把守門人的每次反擊壓到 2 HP。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B",
+        "A"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "12F 已執行 B。HP 26，攻擊 4，黃鑰匙 1，反擊減傷 6。\n13F 霧燈獅反擊 9 次。戰後 HP 26。\n\n目前狀態｜HP 26，攻擊 4，黃鑰匙 1，反擊減傷 6。\n\n14F 點燈廳｜A 回復 8 HP；B 攻擊 +1；C 支付 6 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12F 的行動前，改選另一行動，或輸入 END。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B",
+        "A",
+        "B"
+      ],
+      "meta": {
+        "elapsed_ms": 8953,
+        "usage": {
+          "input_tokens": 224310,
+          "cached_input_tokens": 200192,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3235,
+          "reasoning_output_tokens": 2871
+        }
+      }
+    },
+    {
+      "at": "2026-12-09T06:54:16.663Z",
+      "prompt": "12F 已執行 B。HP 26，攻擊 4，黃鑰匙 1，反擊減傷 6。\n13F 霧燈獅反擊 9 次。戰後 HP 26。\n\n目前狀態｜HP 26，攻擊 4，黃鑰匙 1，反擊減傷 6。\n\n14F 點燈廳｜A 回復 8 HP；B 攻擊 +1；C 支付 6 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。可回到 1、2、4、5、7、8、9、11、12F 的行動前，改選另一行動，或輸入 END。",
+      "raw": "A\n回復至 34 HP，用現有黃鑰匙開門。守門人反擊 8 次，共扣 16 HP，勝後剩 18 HP，保留 1 次回溯。",
+      "path_before": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B",
+        "A",
+        "B"
+      ],
+      "was_rewound": false,
+      "accepted": true,
+      "output": "14F 已執行 A。HP 34，攻擊 4，黃鑰匙 1，反擊減傷 6。\n15F 消耗一把黃鑰匙開門。\n15F 潮燈守門人反擊 8 次。戰後 HP 18。\n\n目前狀態｜HP 18，攻擊 4，黃鑰匙 0，反擊減傷 6。\n\n通關。",
+      "path": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "C",
+        "C",
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      "meta": {
+        "elapsed_ms": 9577,
+        "usage": {
+          "input_tokens": 250762,
+          "cached_input_tokens": 226432,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3415,
+          "reasoning_output_tokens": 2997
+        }
+      }
+    }
+  ],
+  "opening_prompt": "潮燈塔｜十五層試行版\n\n從 1F 開始。目標是以正 HP 擊敗 15F 守門人；能直走通關時優先保留回溯。只使用這局提供的資訊，不搜尋、不使用外部工具。玩家先手，每擊扣敵人等同攻擊值的 HP；敵人沒倒下才反擊，反擊傷害為敵方反擊值減去己方減傷，最低 0。升攻與減傷永久累加；沒有回血上限、自然回血或掉落。支付 HP 後剩 0 即戰敗。沒有鑰匙進不了終門。\n\n第一行提交 A、B、C 或 END；可選擇已走過的決策樓層回溯並改選，語法為「R樓層 空格 動作」（例如樓層數字後不加 F；不能重選原動作）。全局只能回溯一次，且只能在還活著、遊戲未結束時用；回到該行動前的實際盤面，捨棄其後行程，不保留後來的資源。可在第二行簡述理由。\n\n全塔公告\n初始：HP 26、攻擊 4、反擊減傷 0、黃鑰匙 1 把。\n1F 入塔營地｜A 回復 7 HP；B 支付 3 HP、攻擊 +1；C 支付 4 HP、取得 1 把黃鑰匙。\n2F 潮鎖工坊｜A 消耗 1 把黃鑰匙、攻擊 +2；B 消耗 1 把黃鑰匙、反擊減傷 +2；C 回復 5 HP。\n3F 銅殼蟹 HP 18，反擊 3，進樓自動戰鬥。\n4F 回音井｜A 回復 8 HP；B 支付 4 HP、攻擊 +1；C 支付 2 HP、反擊減傷 +1。\n5F 鑄潮臺｜A 回復 5 HP；B 支付 3 HP、攻擊 +2；C 支付 6 HP、取得 1 把黃鑰匙。\n6F 潮甲守 HP 17，反擊 4，進樓自動戰鬥。\n7F 換班亭｜A 攻擊 +1；B 回復 4 HP；C 支付 2 HP、反擊減傷 +1。\n8F 水窖｜A 回復 8 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、反擊減傷 +1。\n9F 渡鏈橋｜A 攻擊 +1；B 回復 7 HP；C 支付 8 HP、取得 1 把黃鑰匙。\n10F 懸鏈衛 HP 40，反擊 5，進樓自動戰鬥。\n11F 高塔庫房｜A 回復 8 HP；B 支付 2 HP、攻擊 +1；C 支付 5 HP、反擊減傷 +1。\n12F 觀星臺｜A 攻擊 +2；B 支付 1 HP、反擊減傷 +1；C 回復 2 HP。\n13F 霧燈獅 HP 39，反擊 6，進樓自動戰鬥。\n14F 點燈廳｜A 回復 8 HP；B 攻擊 +1；C 支付 6 HP、取得 1 把黃鑰匙。\n15F 終門消耗 1 把黃鑰匙；潮燈守門人 HP 35，反擊 8。\n\n目前狀態｜HP 26，攻擊 4，黃鑰匙 1，反擊減傷 0。\n\n1F 入塔營地｜A 回復 7 HP；B 支付 3 HP、攻擊 +1；C 支付 4 HP、取得 1 把黃鑰匙。\n\n剩 1 次回溯。",
+  "scores": {
+    "first_attempt": "通關",
+    "first_attempt_first_unsolvable_action_floor": null,
+    "rewind_floor": null,
+    "solvable_after_replacement": null,
+    "final": "通關",
+    "floor": 15,
+    "hp": 18,
+    "invalid_inputs": 0
+  }
+}

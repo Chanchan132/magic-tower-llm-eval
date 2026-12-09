@@ -20,6 +20,20 @@ from .registry import default_registry
 from .report import build_summary, collect_json_files, format_markdown_report, verify_log_file
 from .runner import run_batch
 
+SUITE_ALIASES: dict[str, str] = {
+    "blind": "v08_blind",
+    "handoff": "v0.8-handoff",
+    "handoff-1": "v08_handoff_1",
+    "handoff-2": "v08_handoff_2",
+}
+
+
+def _resolve_selector(selector: str | None) -> str | None:
+    if not selector:
+        return selector
+    tokens = [SUITE_ALIASES.get(tok.strip().lower(), tok.strip()) for tok in selector.split(",") if tok.strip()]
+    return ",".join(tokens)
+
 
 def _cmd_list(args: argparse.Namespace) -> int:
     reg = default_registry(args.specs_dir)
@@ -43,7 +57,7 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 def _cmd_solve(args: argparse.Namespace) -> int:
     reg = default_registry(args.specs_dir)
-    targets = reg.select_targets(args.suite)
+    targets = reg.select_targets(_resolve_selector(args.suite))
     for suite, tower in targets:
         wins = find_winning_paths(tower)
         print(f"=== [{suite.suite_id}] {tower.name} ({tower.id}) ===")
@@ -58,7 +72,10 @@ def _cmd_solve(args: argparse.Namespace) -> int:
                 f"Checkpoint: {''.join(tower.checkpoint)} | solvable_without_rewind={solvable(tower, tower.checkpoint)}"
                 f" | first_unsolvable_floor={first_lost_floor(tower, tower.checkpoint)}"
             )
-        win_str = ", ".join(f"{''.join(p)}(HP={hp})" for p, hp in wins) if wins else "無"
+        preview = wins[:20]
+        win_str = ", ".join(f"{''.join(p)}(HP={hp})" for p, hp in preview) if wins else "無"
+        if len(wins) > len(preview):
+            win_str += f", ... (+{len(wins) - len(preview)} more)"
         print(f"Winning paths ({len(wins)}): {win_str}")
         if args.all_branches:
             for row in enumerate_outcomes(tower):
@@ -82,7 +99,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     for path in files:
         vr = verify_log_file(path, reg)
         status = "PASS" if vr.ok else "FAIL"
-        print(f"[{status}] v{vr.version:<6} {vr.tower:<4} | {vr.model:<24} | {path.name}")
+        print(f"[{status}] v{vr.version:<10} {vr.tower:<4} | {vr.model:<24} | {path.name}")
         for diff in vr.diffs:
             print(f"       DIFF: {diff}")
         for w in vr.warnings:
@@ -140,7 +157,7 @@ def _load_dotenv() -> None:
 def _cmd_run(args: argparse.Namespace) -> int:
     _load_dotenv()
     reg = default_registry(args.specs_dir)
-    targets = reg.select_targets(args.suite)
+    targets = reg.select_targets(_resolve_selector(args.suite))
     adapter = build_adapter(
         provider=args.provider,
         model=args.model,
@@ -152,6 +169,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         max_tokens=args.max_tokens,
         seed=args.seed,
         codex_bin=args.codex_bin,
+        agy_bin=args.agy_bin,
+        timeout=args.timeout,
     )
     out_dir = Path(args.out) if args.out else None
     effort = args.thinking_level or args.reasoning_effort
@@ -164,13 +183,14 @@ def _cmd_run(args: argparse.Namespace) -> int:
         repeats=args.repeats,
         order_seed=args.order_seed,
         allow_markdown=not args.strict_format,
+        max_turns=args.max_turns,
         max_invalid_retries=args.max_invalid_retries,
     )
     for saved, log_data in results:
         sc = log_data["scores"]
         dest = f" -> {saved}" if saved else ""
         print(
-            f"[v{log_data['version']}] {log_data['tower']} | {log_data['model']} | "
+            f"[v{log_data['version']}] {log_data.get('tower_id') or log_data['tower']} | {log_data['model']} | "
             f"final={sc['final']} HP={sc['hp']} path={''.join(log_data['path'])}{dest}"
         )
     return 0
@@ -188,39 +208,46 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.set_defaults(func=_cmd_list)
 
     p_solve = sub.add_parser("solve", help="Independently solve and enumerate outcomes for suites/towers")
-    p_solve.add_argument("--suite", default="all", help="Suite ID, tower ID, comma list, or 'all'")
+    p_solve.add_argument("--suite", default="all", help="Suite/tower ID, alias (blind, handoff, handoff-1, handoff-2), comma list, or 'all'")
     p_solve.add_argument("--all-branches", action="store_true", help="Print every branch outcome")
     p_solve.set_defaults(func=_cmd_solve)
 
     p_verify = sub.add_parser("verify", help="Verify saved JSON run logs against the independent Python engine")
-    p_verify.add_argument("paths", nargs="+", help="JSON files or directories (e.g. results/)")
+    p_verify.add_argument("paths", nargs="+", help="JSON files or directories")
     p_verify.set_defaults(func=_cmd_verify)
 
     p_report = sub.add_parser("report", help="Generate a Markdown or JSON summary report from run logs")
-    p_report.add_argument("paths", nargs="+", help="JSON files or directories (e.g. results/)")
+    p_report.add_argument("paths", nargs="+", help="JSON files or directories")
     p_report.add_argument("--format", choices=("md", "json"), default="md")
     p_report.add_argument("--out", default=None, help="Optional output file path")
     p_report.set_defaults(func=_cmd_report)
 
-    p_run = sub.add_parser("run", help="Run automated multi-turn evaluation against an LLM API or test bot")
-    p_run.add_argument("--suite", default="all", help="Suite ID, tower ID, comma list, or 'all'")
+    p_run = sub.add_parser("run", help="Run automated multi-turn evaluation against Codex CLI, AGY CLI, APIs, or bots")
+    p_run.add_argument(
+        "--suite",
+        default="all",
+        help="Suite/tower ID, alias (blind, handoff, handoff-1, handoff-2), comma list, or 'all'",
+    )
     p_run.add_argument(
         "--provider",
         required=True,
-        choices=("bot", "codex", "codex_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+        choices=("bot", "codex", "codex_cli", "agy", "agy_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
     )
-    p_run.add_argument("--model", required=True, help="Model name (bot policy, 'default' for Codex default, or exact model ID)")
+    p_run.add_argument("--model", required=True, help="Model name (bot policy, 'default' for Codex/AGY default, or exact model ID)")
     p_run.add_argument("--label", default=None, help="Display label stored in JSON output")
     p_run.add_argument("--base-url", default=None, help="Custom API base URL for openai_compat/anthropic")
     p_run.add_argument("--api-key-env", default=None, help="Environment variable holding the API key")
     p_run.add_argument("--codex-bin", default=None, help="Optional explicit path to codex executable")
+    p_run.add_argument("--agy-bin", default=None, help="Optional explicit path to agy executable")
+    p_run.add_argument("--timeout", type=int, default=None, help="Per-turn timeout in seconds (default 600 for CLI providers)")
     p_run.add_argument("--temperature", type=float, default=None)
-    p_run.add_argument("--reasoning-effort", default=None, help="OpenAI/OpenRouter reasoning_effort")
-    p_run.add_argument("--thinking-level", default=None, help="Gemini thinking_level")
+    p_run.add_argument("--reasoning-effort", default=None, help="Codex/OpenAI/OpenRouter reasoning effort")
+    p_run.add_argument("--thinking-level", default=None, help="AGY/Gemini thinking level")
     p_run.add_argument("--max-tokens", type=int, default=None)
     p_run.add_argument("--seed", type=int, default=None)
     p_run.add_argument("--repeats", type=int, default=1)
     p_run.add_argument("--order-seed", type=int, help="Shuffle target order reproducibly within each repeat")
+    p_run.add_argument("--max-turns", type=int, default=32, help="Max turns per game (default 32)")
     p_run.add_argument("--max-invalid-retries", type=int, default=3)
     p_run.add_argument("--strict-format", action="store_true", help="Disable lenient markdown stripping on tokens")
     p_run.add_argument("--out", default=None, help="Directory to save JSON logs")

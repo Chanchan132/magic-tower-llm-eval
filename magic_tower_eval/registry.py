@@ -114,7 +114,7 @@ def default_registry(specs_dir: str | Path | None = None) -> SuiteRegistry:
         return SuiteRegistry(Path(specs_dir))
     repo_root = Path(__file__).resolve().parent.parent
     source_specs = repo_root / "specs"
-    if (source_specs / "v0.3_tidal_clock.json").is_file():
+    if source_specs.is_dir() and any(source_specs.glob("*.json")):
         return SuiteRegistry(source_specs)
     # Wheels install data-files under the environment prefix (or the pip --target root).
     shared = Path("share/magic-tower-llm-eval/specs")
@@ -122,3 +122,4 @@ def default_registry(specs_dir: str | Path | None = None) -> SuiteRegistry:
     if target_specs.is_dir():
         return SuiteRegistry(target_specs)
     return SuiteRegistry(Path(sysconfig.get_path("data")) / shared)
+

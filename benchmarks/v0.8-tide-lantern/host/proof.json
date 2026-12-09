@@ -1,0 +1,107 @@
+{
+  "checkpoint": "BBACC",
+  "state": [
+    8,
+    14,
+    5,
+    3,
+    1,
+    "play"
+  ],
+  "full_easy": 427,
+  "full_hard": 334,
+  "first_distribution": {
+    "A": 187,
+    "C": 179,
+    "B": 61
+  },
+  "full_best": "ABCCCCBABA",
+  "full_best_hp": 18,
+  "easy_suffix": [
+    [
+      "CBAAA",
+      1
+    ],
+    [
+      "CBABA",
+      1
+    ],
+    [
+      "CBCBA",
+      1
+    ]
+  ],
+  "hard_continuations": 0,
+  "repair_matrix": [
+    {
+      "floor": 1,
+      "action": "A",
+      "count": 147,
+      "best": "ABCCCCBABA",
+      "hp": 18
+    },
+    {
+      "floor": 1,
+      "action": "C",
+      "count": 145,
+      "best": "CBCACCBABA",
+      "hp": 18
+    },
+    {
+      "floor": 2,
+      "action": "A",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 2,
+      "action": "C",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 4,
+      "action": "B",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 4,
+      "action": "C",
+      "count": 42,
+      "best": "BBCCCCBABA",
+      "hp": 12
+    },
+    {
+      "floor": 5,
+      "action": "A",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 5,
+      "action": "B",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 7,
+      "action": "A",
+      "count": 0,
+      "best": "",
+      "hp": null
+    },
+    {
+      "floor": 7,
+      "action": "B",
+      "count": 0,
+      "best": "",
+      "hp": null
+    }
+  ]
+}
