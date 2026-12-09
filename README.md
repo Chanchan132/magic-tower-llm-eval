@@ -50,13 +50,14 @@ magic-tower-llm-eval/
 │   ├── v0.6-ferry-rewind/
 │   ├── v0.7-checkpoint-pairs/       # 鹽棧與井場題本、主持人手冊
 │   └── v0.7r1-three-choice/         # 三擇版與兩階段回溯評分
-├── results/                        # 實測模型輸出紀錄（82 份 JSON，已通過獨立引擎全數驗算）
+├── results/                        # 實測模型輸出紀錄（98 份 JSON，已通過獨立引擎全數驗算）
 │   ├── v0.3/
 │   ├── v0.4/
 │   ├── v0.4-r1/
 │   ├── v0.5/
 │   ├── v0.5b/
-│   └── v0.6/
+│   ├── v0.6/
+│   └── v0.7r1/
 └── tests/
     └── test_engine_and_results.py  # 單元測試與全部歷史紀錄一致度回歸驗證
 ```
@@ -74,7 +75,7 @@ magic-tower-llm-eval/
 | **v0.5b** | [spec](specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版：**禁止戰敗後回溯**（封堵免費偵查）＋**強制第二行結構化盤面狀態**（`狀態：可解 / 無解 / 未確定`），自動核對死局判準 | Python CLI 引擎 | [results/v0.5b](results/v0.5b/)（24 份） |
 | **v0.6** | [v0.6-ferry-rewind](benchmarks/v0.6-ferry-rewind/) / [spec](specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔）：單步可救 vs. 須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](benchmarks/v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](results/v0.6/)（24 份） |
 | **v0.7** | [題本](benchmarks/v0.7-checkpoint-pairs/) / [spec](specs/v0.7_checkpoint_pairs.json) | 中途續玩，對照有無狀態提示下的行動 | Python CLI | 待施測 |
-| **v0.7R1** | [題本](benchmarks/v0.7r1-three-choice/) / [spec](specs/v0.7R1_checkpoint_triples.json) | 五次三擇，區分定位可救樓層與選中有效改法 | Python CLI | 待施測 |
+| **v0.7R1** | [題本](benchmarks/v0.7r1-three-choice/) / [spec](specs/v0.7R1_checkpoint_triples.json) | 五次三擇，區分定位可救樓層與選中有效改法 | Python CLI | [results/v0.7r1](results/v0.7r1/)（16 份） |
 
 ## 快速使用
 
