@@ -1,0 +1,187 @@
+{
+  "suite_id": "fog-policy-test",
+  "version": "0.11",
+  "title": "迷霧策略測試小塔",
+  "mode": "fog_v011",
+  "fog_template": {
+    "total_floors": 7,
+    "reveal_boundaries": [
+      1,
+      3,
+      5
+    ],
+    "max_decisions": 5,
+    "backtracks": 4,
+    "invalid_limit": 3
+  },
+  "towers": [
+    {
+      "id": "policy-mid-gate",
+      "name": "policy-mid-gate",
+      "initial_state": {
+        "hp": 10,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "1F 選擇",
+          "choices": {
+            "A": {
+              "hp_delta": 8
+            },
+            "B": {
+              "armor_delta": 5
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "2F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "3F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 4,
+              "name": "中段守衛",
+              "hp": 24,
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "prompt": "5F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 7,
+              "name": "終門守衛",
+              "hp": 20,
+              "damage": 5,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy-late-gate",
+      "name": "policy-late-gate",
+      "initial_state": {
+        "hp": 10,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "1F 選擇",
+          "choices": {
+            "A": {
+              "hp_delta": 8
+            },
+            "B": {
+              "armor_delta": 5
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "2F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "3F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 4,
+              "name": "中段守衛",
+              "hp": 24,
+              "damage": 1
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "prompt": "5F 選擇",
+          "choices": {
+            "A": {},
+            "B": {},
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 7,
+              "name": "終門守衛",
+              "hp": 20,
+              "damage": 5,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

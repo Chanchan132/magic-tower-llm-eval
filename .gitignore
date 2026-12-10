@@ -14,3 +14,8 @@ desktop.ini
 # Secrets & local environment
 .env
 .env.*
+
+# Non-public benchmark material
+/runs/
+/private/
+**/host/

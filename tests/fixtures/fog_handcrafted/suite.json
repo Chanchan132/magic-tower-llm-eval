@@ -1,0 +1,753 @@
+{
+  "suite_id": "fog-handcrafted",
+  "version": "0.11",
+  "title": "迷霧測試四塔",
+  "mode": "fog_v011",
+  "fog_template": {
+    "total_floors": 15,
+    "reveal_boundaries": [
+      1,
+      6,
+      11
+    ],
+    "max_decisions": 9,
+    "backtracks": 4,
+    "invalid_limit": 3
+  },
+  "towers": [
+    {
+      "id": "fog-type1",
+      "name": "風盾塔",
+      "initial_state": {
+        "hp": 20,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "入塔：A 減傷 +4；B 黃鑰匙 +2；C HP +2。",
+          "choices": {
+            "A": {
+              "armor_delta": 4
+            },
+            "B": {
+              "keys_delta": 2
+            },
+            "C": {
+              "hp_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "石階：A HP +3；B 攻擊 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "風亭：A HP +3；B 攻擊 +1；C 支付 1 HP、銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -1,
+              "coins_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "安全揭露點：A HP +2；B 支付 2 HP、減傷 +1；C 支付 2 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 7,
+          "prompt": "駐守工房：A HP +6；B 支付 2 HP、攻擊 +3；C 取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 3
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "關前：A HP +2；B 攻擊 +1；C 銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "鐵脊關衛",
+              "hp": 90,
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "安全揭露點：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "霧廊：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 14,
+          "prompt": "燈臺：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "霧燈守門人",
+              "hp": 16,
+              "damage": 1,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog-type2",
+      "name": "雙鑰塔",
+      "initial_state": {
+        "hp": 20,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "入塔：A 減傷 +4；B 黃鑰匙 +2；C HP +2。",
+          "choices": {
+            "A": {
+              "armor_delta": 4
+            },
+            "B": {
+              "keys_delta": 2
+            },
+            "C": {
+              "hp_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "石階：A HP +3；B 攻擊 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "風亭：A HP +3；B 攻擊 +1；C 支付 1 HP、銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -1,
+              "coins_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "安全揭露點：A HP +2；B 支付 2 HP、減傷 +1；C 支付 2 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 7,
+          "prompt": "駐守工房：A HP +6；B 支付 2 HP、攻擊 +3；C 取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 3
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "關前：A HP +2；B 攻擊 +1；C 銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "雙鑰鎖關",
+              "hp": 4,
+              "damage": 0,
+              "admission": [
+                "keys",
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "安全揭露點：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "霧廊：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 14,
+          "prompt": "燈臺：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "霧燈守門人",
+              "hp": 16,
+              "damage": 1,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog-type3-a",
+      "name": "鐵脊塔",
+      "initial_state": {
+        "hp": 20,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "入塔：A 減傷 +4；B 黃鑰匙 +2；C HP +2。",
+          "choices": {
+            "A": {
+              "armor_delta": 4
+            },
+            "B": {
+              "keys_delta": 2
+            },
+            "C": {
+              "hp_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "石階：A HP +3；B 攻擊 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "風亭：A HP +3；B 攻擊 +1；C 支付 1 HP、銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -1,
+              "coins_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "安全揭露點：A HP +2；B 支付 2 HP、減傷 +1；C 支付 2 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 7,
+          "prompt": "駐守工房：A HP +6；B 支付 2 HP、攻擊 +3；C 取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 3
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "關前：A HP +2；B 攻擊 +1；C 銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "鐵脊關衛",
+              "hp": 90,
+              "damage": 6
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "安全揭露點：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "霧廊：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 14,
+          "prompt": "燈臺：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 15,
+              "name": "破甲查驗",
+              "hp": 4,
+              "damage": 0,
+              "admission": [
+                "atk",
+                9
+              ]
+            },
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "霧燈守門人",
+              "hp": 16,
+              "damage": 1,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog-type3-b",
+      "name": "鎖匣塔",
+      "initial_state": {
+        "hp": 20,
+        "atk": 4
+      },
+      "opening_paragraphs": [],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "入塔：A 減傷 +4；B 黃鑰匙 +2；C HP +2。",
+          "choices": {
+            "A": {
+              "armor_delta": 4
+            },
+            "B": {
+              "keys_delta": 2
+            },
+            "C": {
+              "hp_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "石階：A HP +3；B 攻擊 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "風亭：A HP +3；B 攻擊 +1；C 支付 1 HP、銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -1,
+              "coins_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "安全揭露點：A HP +2；B 支付 2 HP、減傷 +1；C 支付 2 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 7,
+          "prompt": "駐守工房：A HP +6；B 支付 2 HP、攻擊 +3；C 取得 1 把黃鑰匙。",
+          "choices": {
+            "A": {
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 3
+            },
+            "C": {
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "關前：A HP +2；B 攻擊 +1；C 銀幣 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "atk_delta": 1
+            },
+            "C": {
+              "coins_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "雙鑰鎖關",
+              "hp": 4,
+              "damage": 0,
+              "admission": [
+                "keys",
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "安全揭露點：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "霧廊：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 14,
+          "prompt": "燈臺：A HP +3；B 減傷 +1；C 銀幣 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {
+              "coins_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 15,
+              "name": "三鑰終門",
+              "hp": 4,
+              "damage": 0,
+              "admission": [
+                "keys",
+                3
+              ]
+            },
+            {
+              "type": "boss",
+              "floor": 15,
+              "name": "霧燈守門人",
+              "hp": 16,
+              "damage": 1,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

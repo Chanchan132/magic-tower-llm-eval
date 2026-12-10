@@ -58,6 +58,8 @@ def _cmd_list(args: argparse.Namespace) -> int:
 
 def _cmd_play(args: argparse.Namespace) -> int:
     suite, tower = default_registry(args.specs_dir).get_tower(args.tower)
+    if suite.mode == "fog_v011":
+        raise SystemExit("Fog suites require the observation-only runner")
     if args.out.suffix.lower() != ".json":
         raise SystemExit("--out must end with .json")
     play_manual(suite, tower, args.model, args.out)
@@ -205,6 +207,29 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_fog_bots(args: argparse.Namespace) -> int:
+    """Run observation-only bots against explicitly selected fog fixtures."""
+    from .fog_bots import BOT_POLICIES
+    from .fog_v011 import MODE, run_fog
+
+    targets = default_registry(args.specs_dir).select_targets(args.suite)
+    if not targets or any(suite.mode != MODE for suite, _ in targets):
+        raise SystemExit("fog-bots requires an explicit v0.11 fog suite or tower")
+    models = BOT_POLICIES if args.bot == "all" else (args.bot,)
+    args.out.mkdir(parents=True, exist_ok=False)
+    for i, (suite, tower) in enumerate(targets, 1):
+        for label in models:
+            log = run_fog(suite, tower, task_id="offline-fog", model=label,
+                          adapter_kind="bot", choose=BOT_POLICIES[label]().choose)
+            path = args.out / f"{i:03d}-{label}.json"
+            path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n",
+                            encoding="utf-8")
+            sc = log["scores"]
+            print(f"{tower.name} | {label}: {sc['outcome']} | HP {sc['final_hp']}"
+                  f" | rewinds {sc['backtracks']} | {path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="magic-tower-eval",
@@ -226,6 +251,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_solve.add_argument("--suite", default="all", help="Suite/tower ID, alias (blind, handoff, handoff-1, handoff-2), comma list, or 'all'")
     p_solve.add_argument("--all-branches", action="store_true", help="Print every branch outcome")
     p_solve.set_defaults(func=_cmd_solve)
+
+    p_fog = sub.add_parser("fog-bots", help="Run observation-only v0.11 offline bot policies")
+    p_fog.add_argument("--suite", required=True, help="Explicit fog suite or tower ID")
+    p_fog.add_argument("--bot", choices=("all", "local-greedy", "cautious", "scout"), default="all")
+    p_fog.add_argument("--out", required=True, type=Path, help="New output directory")
+    p_fog.set_defaults(func=_cmd_fog_bots)
 
     p_verify = sub.add_parser("verify", help="Verify saved JSON run logs against the independent Python engine")
     p_verify.add_argument("paths", nargs="+", help="JSON files or directories")

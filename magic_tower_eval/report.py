@@ -41,6 +41,12 @@ def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     version = str(data["version"])
     model = str(data.get("model", "unknown"))
 
+    if suite.mode == "fog_v011":
+        from .fog_v011 import verify_fog
+        diffs, scores = verify_fog(data, suite, tower)
+        return VerificationResult(path, version, tower.name, model, not diffs,
+                                  diffs=diffs, recomputed_scores=scores)
+
     # Use strict parser parity matching the original HTML referee for historical logs.
     session = Session(
         suite, tower, model, started=data.get("started"),

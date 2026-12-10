@@ -115,6 +115,7 @@ class SuiteSpec:
     track_min_changes: bool = False
     prompt_condition: str | None = None
     strict_replay: bool = False
+    fog_template: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SuiteSpec:
@@ -129,6 +130,7 @@ class SuiteSpec:
             require_status_line=bool(data.get("require_status_line", False)),
             track_min_changes=bool(data.get("track_min_changes", False)),
             strict_replay=bool(data.get("strict_replay", False)),
+            fog_template=data.get("fog_template"),
         )
 
 

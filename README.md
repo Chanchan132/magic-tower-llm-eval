@@ -1,5 +1,10 @@
 # 魔塔評測｜AI 知道什麼時候該回頭嗎？
 
+**[v0.11 迷霧評測 Preview：同樣開局，為什麼一座塔回頭兩次？](benchmarks/v0.11-fog-preview/)**
+
+這是公開示範，不列入正式榜單。可離線重播 Sol max、Astra max 的六局先導紀錄；下方 315 局是既有版本的獨立封存。
+
+
 **繁體中文** · [English](README.en.md) · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
 **[先試玩 20F 殘局](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge)**
