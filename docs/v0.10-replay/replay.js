@@ -12,6 +12,10 @@ const svgEl = (tag, attrs, text) => {
   if (text != null) node.textContent = text;
   return node;
 };
+const disclosure = by('replay-panel');
+by('skip-to-replay').addEventListener('click', () => { disclosure.open = true; });
+if (location.hash === '#replay') disclosure.open = true;
+
 async function setup() {
   const response = await fetch('./data.json');
   if (!response.ok) throw new Error('Replay data unavailable');
@@ -114,6 +118,25 @@ async function setup() {
   by('prev').addEventListener('click', () => { pause(); jump(frame-1); });
   by('restart').addEventListener('click', () => { pause(); jump(0); });
   slider.addEventListener('input', () => { pause(); jump(Number(slider.value)); });
+  disclosure.addEventListener('toggle', () => { if (!disclosure.open) pause(); });
+  const luna = models.findIndex(m => m.label === 'Luna');
+  const terra = models.findIndex(m => m.label === 'Terra');
+  const moments = {
+    luna: [luna, timeline.findIndex((_, f) => get(luna, f).phase === 'play' && get(luna, f).floor === 20)],
+    terra: [terra, timeline.findIndex((_, f) => get(terra, f).rewind)],
+    all: [0, 0],
+  };
+  for (const b of document.querySelectorAll('[data-replay]')) {
+    b.addEventListener('click', () => {
+      const [model, point] = moments[b.dataset.replay];
+      pause();
+      selected = model;
+      disclosure.open = true;
+      jump(point);
+      by('replay-title').focus({preventScroll:true});
+      by('replay').scrollIntoView({block:'start'});
+    });
+  }
   for (const b of by('choices').querySelectorAll('button')) {
     b.addEventListener('click', () => {
       const code = b.dataset.choice;
