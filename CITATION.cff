@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite this repository and identify the benchmark version and run records used."
+title: "Magic Tower LLM Eval"
+type: software
+authors:
+  - name: "Chanchan132"
+repository-code: "https://github.com/Chanchan132/magic-tower-llm-eval"
+url: "https://chanchan132.github.io/magic-tower-llm-eval/"
+license: Apache-2.0
