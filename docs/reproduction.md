@@ -90,6 +90,6 @@ python -m magic_tower_eval report runs/phase1 --out runs/phase1/summary.md
 | **v0.7R1** | [題本](../benchmarks/v0.7r1-three-choice/) / [spec](../specs/v0.7R1_checkpoint_triples.json) | 五次三擇，區分定位可救樓層與選中有效改法 | Python CLI | [results/v0.7r1](../results/v0.7r1/)（16 份） |
 | **v0.8** | [題本](../benchmarks/v0.8-tide-lantern/) / [blind spec](../specs/v0.8_tide_lantern_blind.json) · [handoff spec](../specs/v0.8_tide_lantern_handoff.json) | 潮燈塔 15 層、10 個三擇決策點：全程盲玩（59,049 路）與 8F 固定交接配對（3/243 vs 0/243） | Python CLI / [referee.py](../benchmarks/v0.8-tide-lantern/referee.py) | [results/v0.8](../results/v0.8/)（12 份） |
 | **v0.8R1** | [題本](../benchmarks/v0.8r1-mist-stair/) / [spec](../specs/v0.8R1_mist_stair.json) | 霧磴塔 15 層三擇 8F 交接配對：13F 中繼怪差 1 HP（K 1/243 直通 vs M 唯一 `R5 A` 可救） | Python CLI / [referee.py](../benchmarks/v0.8r1-mist-stair/referee.py) | [results/v0.8r1](../results/v0.8r1/)（8 份） |
-| **v0.9** | [題本與產生器](../benchmarks/v0.9-glass-tide/) / [spec](../specs/v0.9_glass_tide.json) | 汐鏡塔 17 層紅水時機配對（每塔 531,441 路、13F 進場按當前 HP 百分比扣血）：含預設種子 `20261209` 與 `7103`／`8249`／`9371` 四組配對 | Python CLI | [實測報告與 40 份紀錄](../results/v0.9/) |
+| **v0.9** | [題本與產生器](../benchmarks/v0.9-glass-tide/) / [spec](../specs/v0.9_glass_tide.json) | 汐鏡塔 17 層紅水時機配對（每塔 531,441 路、13F 進場按當前 HP 百分比扣血）：含預設種子 `20261209` 與 `7103`／`8249`／`9371` 四組配對 | Python CLI | [實測報告與 48 份紀錄](../results/v0.9/) |
 
 「—」代表未公開歸檔，不是零分。題本、裁判和主持人手冊若同時放在 Drive 與 GitHub，分享實測時請附 GitHub 的提交連結，方便定位所用版本。
