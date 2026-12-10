@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any
 
 
@@ -62,6 +63,13 @@ class TowerSpec:
     choice_log_verb: str = "已執行"
     track_supply_armory: bool = False
 
+    use_hp_thresholds: bool = False
+
+    @cached_property
+    def required_health(self):
+        from .health_threshold import build_threshold
+        return build_threshold(self)
+
     @property
     def floors(self) -> tuple[int, ...]:
         return tuple(step.floor for step in self.steps)
@@ -90,6 +98,7 @@ class TowerSpec:
             history_heading=str(data.get("history_heading", "已結束的本局紀錄")),
             choice_log_verb=str(data.get("choice_log_verb", "已執行")),
             track_supply_armory=bool(data.get("track_supply_armory", False)),
+            use_hp_thresholds=bool(data.get("use_hp_thresholds", False)),
         )
 
 

@@ -24,7 +24,7 @@ def run_single(
     *,
     model_label: str | None = None,
     allow_markdown: bool = True,
-    max_turns: int = 32,
+    max_turns: int | None = None,
     max_invalid_retries: int = 3,
     extra_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -33,6 +33,9 @@ def run_single(
     meta = dict(adapter.metadata())
     if extra_metadata:
         meta.update(extra_metadata)
+
+    if max_turns is None:
+        max_turns = max(32, 2 * len(tower.steps) + max_invalid_retries) if tower.use_hp_thresholds else 32
 
     session = Session(
         suite,
@@ -86,7 +89,7 @@ def run_batch(
     repeats: int = 1,
     order_seed: int | None = None,
     allow_markdown: bool = True,
-    max_turns: int = 32,
+    max_turns: int | None = None,
     max_invalid_retries: int = 3,
 ) -> list[tuple[Path | None, dict[str, Any]]]:
     """Execute a batch of `(suite, tower)` runs and optionally write JSON logs to `out_dir`."""

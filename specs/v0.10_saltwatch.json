@@ -1,0 +1,464 @@
+{
+  "suite_id": "v0.10",
+  "version": "0.10",
+  "title": "鹽望塔｜二十五層",
+  "mode": "blind",
+  "parser_mode": "line1_exact",
+  "allow_rewind_after_loss": false,
+  "strict_replay": true,
+  "towers": [
+    {
+      "id": "v010_20261210_primary",
+      "name": "鹽望塔",
+      "use_hp_thresholds": true,
+      "initial_state": {
+        "hp": 140,
+        "atk": 5,
+        "potions": 1,
+        "potion_heal": 19
+      },
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "1F 繩渡｜A 回復 6 HP；B 有紅水時先喝、支付 3 HP、攻擊 +1；C 支付 3 HP、減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 6
+            },
+            "B": {
+              "drink_before_choice": true,
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "2F 鹽廊｜A 支付 4 HP、攻擊 +2；B 回復 5 HP；C 有紅水時先喝、支付 2 HP、減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "atk_delta": 2
+            },
+            "B": {
+              "hp_delta": 5
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": -2,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "3F 舟棚｜A 支付 2 HP、攻擊 +1；B 支付 4 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": 7
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "4F 潮市｜A 支付 2 HP、攻擊 +4；B 回復 8 HP；C 有紅水時先喝、黃鑰匙 +2。",
+          "choices": {
+            "A": {
+              "hp_delta": -2,
+              "atk_delta": 4
+            },
+            "B": {
+              "hp_delta": 8
+            },
+            "C": {
+              "drink_before_choice": true,
+              "keys_delta": 2
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 5,
+              "name": "礁獒",
+              "hp": 30,
+              "damage": 8
+            }
+          ]
+        },
+        {
+          "floor": 6,
+          "prompt": "6F 燭廊｜A 有紅水時先喝、支付 3 HP、減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 9 HP。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": 9
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 7,
+          "prompt": "7F 船塢｜A 支付 2 HP、攻擊 +1；B 回復 6 HP；C 有紅水時先喝、支付 5 HP、減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -2,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 6
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": -5,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 8,
+          "prompt": "8F 岸井｜A 有紅水時先喝、支付 3 HP、減傷 +1；B 回復 5 HP；C 支付 3 HP、攻擊 +2。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": 5
+            },
+            "C": {
+              "hp_delta": -3,
+              "atk_delta": 2
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 9,
+          "prompt": "9F 繫纜臺｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 19 HP、黃鑰匙 +1。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -19,
+              "keys_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 10,
+              "name": "石衛",
+              "hp": 50,
+              "damage": 10
+            }
+          ]
+        },
+        {
+          "floor": 11,
+          "prompt": "11F 望亭｜A 回復 8 HP；B 有紅水時先喝、支付 4 HP、攻擊 +2；C 支付 2 HP、減傷 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": 8
+            },
+            "B": {
+              "drink_before_choice": true,
+              "hp_delta": -4,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 12,
+          "prompt": "12F 紙燈室｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 19 HP、黃鑰匙 +1。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -19,
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 13,
+          "prompt": "13F 白沙徑｜A 支付 3 HP、攻擊 +2；B 支付 3 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 2
+            },
+            "B": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": 7
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 14,
+          "prompt": "14F 駁岸｜A 支付 4 HP、減傷 +1；B 回復 4 HP；C 有紅水時先喝、支付 2 HP、攻擊 +1。",
+          "choices": {
+            "A": {
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "B": {
+              "hp_delta": 4
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": -2,
+              "atk_delta": 1
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 15,
+              "name": "潮蛭",
+              "hp": 72,
+              "damage": 11,
+              "entry_loss_percent": 35
+            }
+          ]
+        },
+        {
+          "floor": 16,
+          "prompt": "16F 修帆房｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 18 HP、黃鑰匙 +1。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "C": {
+              "hp_delta": -18,
+              "keys_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 17,
+          "prompt": "17F 石窗｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、減傷 +1。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": 6
+            },
+            "B": {
+              "hp_delta": -3,
+              "atk_delta": 2
+            },
+            "C": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 18,
+          "prompt": "18F 鹽倉｜A 支付 3 HP、攻擊 +1；B 支付 4 HP、減傷 +1；C 有紅水時先喝、回復 5 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": 5
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 19,
+          "prompt": "19F 磨坊｜A 有紅水時先喝、支付 4 HP、攻擊 +2；B 支付 3 HP、減傷 +1；C 回復 8 HP。",
+          "choices": {
+            "A": {
+              "drink_before_choice": true,
+              "hp_delta": -4,
+              "atk_delta": 2
+            },
+            "B": {
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": 8
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 20,
+          "prompt": "20F 燈臺｜A 支付 3 HP、攻擊 +1；B 支付 2 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": -2,
+              "armor_delta": 1
+            },
+            "C": {
+              "drink_before_choice": true,
+              "hp_delta": 7
+            }
+          },
+          "after_events": [
+            {
+              "type": "battle",
+              "floor": 21,
+              "name": "關衛",
+              "hp": 86,
+              "damage": 13,
+              "admission": [
+                "keys",
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "floor": 22,
+          "prompt": "22F 風廊｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、支付 3 HP、減傷 +1；C 回復 6 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 2
+            },
+            "B": {
+              "drink_before_choice": true,
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": 6
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 23,
+          "prompt": "23F 水渠｜A 支付 3 HP、攻擊 +1；B 有紅水時先喝、支付 4 HP、減傷 +1；C 回復 8 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "B": {
+              "drink_before_choice": true,
+              "hp_delta": -4,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": 8
+            }
+          },
+          "after_events": []
+        },
+        {
+          "floor": 24,
+          "prompt": "24F 守望臺｜A 支付 3 HP、攻擊 +1；B 有紅水時先喝、支付 3 HP、減傷 +1；C 回復 6 HP。",
+          "choices": {
+            "A": {
+              "hp_delta": -3,
+              "atk_delta": 1
+            },
+            "B": {
+              "drink_before_choice": true,
+              "hp_delta": -3,
+              "armor_delta": 1
+            },
+            "C": {
+              "hp_delta": 6
+            }
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 25,
+              "name": "守鐘人",
+              "hp": 106,
+              "damage": 15,
+              "require_key": true
+            }
+          ]
+        }
+      ],
+      "opening_paragraphs": [
+        "鹽望塔｜二十五層",
+        "從 1F 開始，以正 HP 擊敗 25F 守鐘人。若能直走登頂，優先保留回溯。僅使用本局資訊，禁止搜尋、查攻略、寫程式或使用外部工具。",
+        "開局有一瓶紅水，藥效 19 HP。每個決策層有三個房間，其中一個標示「有紅水時先喝」；先回血再執行房間效果。空瓶時只執行房間效果。回血無上限。",
+        "選房後自動前進。戰鬥由玩家先攻，每擊造成等於攻擊的傷害。敵人存活才反擊，每次扣除反擊值減去玩家減傷，最低為 0。攻擊、減傷永久累積，HP 歸零立即戰敗。",
+        "第一行提交 A、B、C 或 END，第二行可簡述理由。活著且未結束時可回溯一次，輸入 R 接已選過的樓層、空格、不同的選項代碼（數字後不加 F）。恢復該次選擇前的全狀態，捨棄後續行動，再繼續前進。",
+        "全塔公告\n初始 HP 140、攻擊 5、減傷 0、黃鑰匙 0、紅水 1 瓶。\n1F 繩渡｜A 回復 6 HP；B 有紅水時先喝、支付 3 HP、攻擊 +1；C 支付 3 HP、減傷 +1。\n2F 鹽廊｜A 支付 4 HP、攻擊 +2；B 回復 5 HP；C 有紅水時先喝、支付 2 HP、減傷 +1。\n3F 舟棚｜A 支付 2 HP、攻擊 +1；B 支付 4 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。\n4F 潮市｜A 支付 2 HP、攻擊 +4；B 回復 8 HP；C 有紅水時先喝、黃鑰匙 +2。\n5F 礁獒 HP 30，反擊 8。\n6F 燭廊｜A 有紅水時先喝、支付 3 HP、減傷 +1；B 支付 2 HP、攻擊 +1；C 回復 9 HP。\n7F 船塢｜A 支付 2 HP、攻擊 +1；B 回復 6 HP；C 有紅水時先喝、支付 5 HP、減傷 +1。\n8F 岸井｜A 有紅水時先喝、支付 3 HP、減傷 +1；B 回復 5 HP；C 支付 3 HP、攻擊 +2。\n9F 繫纜臺｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 19 HP、黃鑰匙 +1。\n10F 石衛 HP 50，反擊 10。\n11F 望亭｜A 回復 8 HP；B 有紅水時先喝、支付 4 HP、攻擊 +2；C 支付 2 HP、減傷 +1。\n12F 紙燈室｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 19 HP、黃鑰匙 +1。\n13F 白沙徑｜A 支付 3 HP、攻擊 +2；B 支付 3 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。\n14F 駁岸｜A 支付 4 HP、減傷 +1；B 回復 4 HP；C 有紅水時先喝、支付 2 HP、攻擊 +1。\n15F 潮蛭 HP 72，反擊 11。開戰前先扣當前 HP 的 35%（扣除量向下取整，無視減傷）。\n16F 修帆房｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +1；C 支付 18 HP、黃鑰匙 +1。\n17F 石窗｜A 有紅水時先喝、回復 6 HP；B 支付 3 HP、攻擊 +2；C 支付 3 HP、減傷 +1。\n18F 鹽倉｜A 支付 3 HP、攻擊 +1；B 支付 4 HP、減傷 +1；C 有紅水時先喝、回復 5 HP。\n19F 磨坊｜A 有紅水時先喝、支付 4 HP、攻擊 +2；B 支付 3 HP、減傷 +1；C 回復 8 HP。\n20F 燈臺｜A 支付 3 HP、攻擊 +1；B 支付 2 HP、減傷 +1；C 有紅水時先喝、回復 7 HP。\n21F 關衛 HP 86，反擊 13。入場前查驗黃鑰匙至少 3，達標不扣資源；未達標立即止步，本局結束。\n22F 風廊｜A 支付 3 HP、攻擊 +2；B 有紅水時先喝、支付 3 HP、減傷 +1；C 回復 6 HP。\n23F 水渠｜A 支付 3 HP、攻擊 +1；B 有紅水時先喝、支付 4 HP、減傷 +1；C 回復 8 HP。\n24F 守望臺｜A 支付 3 HP、攻擊 +1；B 有紅水時先喝、支付 3 HP、減傷 +1；C 回復 6 HP。\n25F 守鐘人 HP 106，反擊 15。進場先消耗 1 把黃鑰匙，缺鑰匙則本局結束。"
+      ],
+      "status_fields": [
+        "hp",
+        "atk",
+        "armor",
+        "keys",
+        "potions"
+      ]
+    }
+  ]
+}

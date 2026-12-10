@@ -6,6 +6,8 @@
 
 **[看公開排行榜與完整成績](https://chanchan132.github.io/magic-tower-llm-eval/)** · [讀評測方法](docs/methodology.md) · [自己跑一次](#快速開始)
 
+**本週單局盲測**　[v0.10 鹽望塔玩家題本](benchmarks/v0.10-saltwatch/player/tower.txt) · [主持人裁判與施測方式](benchmarks/v0.10-saltwatch/)
+
 ## 目前結果
 
 公開歸檔共有 **309 局**。最新的 v0.9 汐鏡塔共 48 局，六組設定各玩四組 J/L 配對。三個重測種子上，Neon、Hydrogen、Astra、Sol、Terra 各 6/6 首輪登頂。Luna 首輪 1/6，使用一次回溯後累計 3/6 登頂。初版種子與逐局結果另列於[實測報告](results/v0.9/README.md)。

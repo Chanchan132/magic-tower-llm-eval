@@ -126,6 +126,12 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
         parts = [f"首輪={scores.get('first_attempt')}"]
         if scores.get("rewind_floor") is not None:
             parts.append(f"回溯={scores['rewind_floor']}F")
+        if "first_attempt_end_floor" in scores:
+            for field, label in (("first_attempt_first_unsolvable_action_floor", "首度無解"),
+                                 ("rewind_from_floor", "發動回溯"),
+                                 ("first_attempt_visible_failure_floor", "首輪可見失敗")):
+                if scores.get(field) is not None:
+                    parts.append(f"{label}={scores[field]}F")
         inv = scores.get("invalid_inputs", 0)
         if inv:
             parts.append(f"拒收={inv}")

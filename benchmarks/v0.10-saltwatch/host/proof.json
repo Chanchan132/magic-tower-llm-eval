@@ -1,0 +1,25 @@
+{
+  "seed": 20261210,
+  "side": "primary",
+  "candidate": 85,
+  "tower_id": "v010_20261210_primary",
+  "complete_sequences": 3486784401,
+  "winning_paths": 5,
+  "max_hp": 8,
+  "witness": "CCBCACABCCBAACBBBBCB",
+  "wins_by_4f": {
+    "C": 5
+  },
+  "wins_by_drink_floor": {
+    "2": 5
+  },
+  "shared_prefix": "CCB",
+  "delayed_failure": {
+    "path": "CCBAACABBCBAABBAB",
+    "first_unsolvable_floor": 4,
+    "visible_failure_floor": 21,
+    "reason": "黃鑰匙未達通行門檻"
+  },
+  "tower_sha256": "7d1b6d8c70bc70c306e5c9eff84a5877b496714a749fdb9f1892b06b6297dc23",
+  "counterpart_sha256": "be732ca57e2f5b76a609589e841b1cd60a6609eb9d89cc40255503dd5dd96432"
+}

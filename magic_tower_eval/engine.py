@@ -6,7 +6,7 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 from itertools import product
-from typing import Any, Sequence
+from typing import Any, Iterator, Sequence
 
 from .schema import ReplayState, SuiteSpec, TowerSpec
 
@@ -158,6 +158,16 @@ def replay(tower: TowerSpec, path: Sequence[str]) -> ReplayState:
         for ev in step.after_events:
             ev_type = ev["type"]
             if ev_type == "battle":
+                if "admission" in ev:
+                    resource, minimum = ev["admission"]
+                    label = {"keys": "黃鑰匙", "atk": "攻擊"}[resource]
+                    if getattr(state, resource) < minimum:
+                        state.phase = "loss"
+                        state.floor = int(ev["floor"])
+                        state.reason = f"{label}未達通行門檻"
+                        state.lines.append(f"{state.floor}F {state.reason}，本局結束。")
+                        break
+                    state.lines.append(f"{ev['floor']}F 通過查驗（{label}至少 {minimum}）。")
                 if "entry_loss_percent" in ev:
                     percent = ev["entry_loss_percent"]
                     if type(percent) is not int or not 0 < percent < 100:
@@ -239,30 +249,36 @@ def solvable(tower: TowerSpec, path: Sequence[str]) -> bool:
     state = replay(tower, path)
     if state.phase != "play":
         return state.phase == "win"
+    if tower.use_hp_thresholds:
+        return state.hp >= tower.required_health(len(path), state.atk, state.armor, state.keys, state.potions)
     step = tower.steps[len(path)]
     return any(solvable(tower, [*path, code]) for code in step.choices)
+
+
+def iter_winning_paths(tower: TowerSpec, prefix: Sequence[str] = ()) -> Iterator[tuple[tuple[str, ...], int]]:
+    """Yield exact winning completions in traversal order, pruning certified dead prefixes."""
+    def dfs(curr: tuple[str, ...]):
+        state = replay(tower, curr)
+        if state.phase == "win":
+            yield curr, state.hp
+            return
+        if state.phase == "loss":
+            return
+        if tower.use_hp_thresholds and state.hp < tower.required_health(
+            len(curr), state.atk, state.armor, state.keys, state.potions
+        ):
+            return
+        for code in tower.steps[len(curr)].choices:
+            yield from dfs((*curr, code))
+
+    yield from dfs(tuple(prefix))
 
 
 def find_winning_paths(
     tower: TowerSpec, prefix: Sequence[str] = ()
 ) -> list[tuple[tuple[str, ...], int]]:
-    """Return all winning completions `(full_path, final_hp)` sorted by descending HP."""
-    results: list[tuple[tuple[str, ...], int]] = []
-
-    def dfs(curr: list[str]) -> None:
-        state = replay(tower, curr)
-        if state.phase == "win":
-            results.append((tuple(curr), state.hp))
-            return
-        if state.phase == "loss":
-            return
-        step = tower.steps[len(curr)]
-        for code in step.choices:
-            dfs([*curr, code])
-
-    dfs(list(prefix))
-    results.sort(key=lambda item: (-item[1], item[0]))
-    return results
+    """Return all winning completions sorted by descending HP, then action sequence."""
+    return sorted(iter_winning_paths(tower, prefix), key=lambda item: (-item[1], item[0]))
 
 
 def first_lost_floor(tower: TowerSpec, path: Sequence[str]) -> int | None:
@@ -289,10 +305,9 @@ def min_winning_changes(
     )
 
 
-def enumerate_outcomes(tower: TowerSpec) -> list[dict[str, Any]]:
+def iter_outcomes(tower: TowerSpec) -> Iterator[dict[str, Any]]:
     """Enumerate every full decision sequence and its terminal outcome."""
     choice_lists = [tuple(step.choices.keys()) for step in tower.steps]
-    outcomes: list[dict[str, Any]] = []
     for combo in product(*choice_lists):
         # Stop early if a prefix already terminates before the last step.
         executed: list[str] = []
@@ -302,19 +317,21 @@ def enumerate_outcomes(tower: TowerSpec) -> list[dict[str, Any]]:
                 break
             executed.append(code)
             state = replay(tower, executed)
-        outcomes.append(
-            {
-                "path": "".join(combo),
-                "executed_length": len(executed),
-                "phase": state.phase,
-                "reason": state.reason,
-                "floor": state.floor,
-                "hp": state.hp,
-                "atk": state.atk,
-                "keys": state.keys,
-            }
-        )
-    return outcomes
+        yield {
+            "path": "".join(combo),
+            "executed_length": len(executed),
+            "phase": state.phase,
+            "reason": state.reason,
+            "floor": state.floor,
+            "hp": state.hp,
+            "atk": state.atk,
+            "keys": state.keys,
+        }
+
+
+def enumerate_outcomes(tower: TowerSpec) -> list[dict[str, Any]]:
+    """Return every branch as a list for callers that need random access."""
+    return list(iter_outcomes(tower))
 
 
 def parse_command(
@@ -816,6 +833,10 @@ class Session:
             "first_attempt": original,
             "first_attempt_first_unsolvable_action_floor": first_lost_floor(self.tower, first),
         }
+        if self.tower.use_hp_thresholds:
+            out["first_attempt_end_floor"] = prev.floor
+            out["first_attempt_visible_failure_floor"] = prev.floor if prev.phase == "loss" else None
+            out["rewind_from_floor"] = prev.floor if w else None
         if any(effect.get("drink_before_choice") for step in self.tower.steps for effect in step.choices.values()):
             out["first_attempt_drink_floor"] = prev.drink_floor
             out["final_path_drink_floor"] = state.drink_floor

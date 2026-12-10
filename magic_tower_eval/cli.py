@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .adapters import build_adapter
 from .engine import (
-    enumerate_outcomes,
+    iter_outcomes,
     find_winning_paths,
     first_lost_floor,
     min_winning_changes,
@@ -87,7 +87,7 @@ def _cmd_solve(args: argparse.Namespace) -> int:
             win_str += f", ... (+{len(wins) - len(preview)} more)"
         print(f"Winning paths ({len(wins)}): {win_str}")
         if args.all_branches:
-            for row in enumerate_outcomes(tower):
+            for row in iter_outcomes(tower):
                 print(
                     f"  {row['path']} -> {row['phase']} ({row['reason']}) @ {row['floor']}F"
                     f" | HP={row['hp']} ATK={row['atk']} KEYS={row['keys']}"
@@ -262,7 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--seed", type=int, default=None)
     p_run.add_argument("--repeats", type=int, default=1)
     p_run.add_argument("--order-seed", type=int, help="Shuffle target order reproducibly within each repeat")
-    p_run.add_argument("--max-turns", type=int, default=32, help="Max turns per game (default 32)")
+    p_run.add_argument("--max-turns", type=int, help="Override the turn budget (32 for legacy towers; allows a full rewind on long towers)")
     p_run.add_argument("--max-invalid-retries", type=int, default=3)
     p_run.add_argument("--strict-format", action="store_true", help="Disable lenient markdown stripping on tokens")
     p_run.add_argument("--out", default=None, help="Directory to save JSON logs")
