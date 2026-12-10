@@ -1,6 +1,6 @@
 # 魔塔評測｜AI 知道什麼時候該回頭嗎？
 
-**[v0.11 迷霧評測 Preview：同樣開局，為什麼一座塔回頭兩次？](benchmarks/v0.11-fog-preview/)**
+**[v0.11 迷霧評測 Preview：同樣開局，為什麼一座塔回頭兩次？](benchmarks/v0.11-fog-preview/)** · [技術筆記](docs/tech_note.md)
 
 這是公開示範，不列入正式榜單。可離線重播 Sol max、Astra max 的六局先導紀錄；下方 315 局是既有版本的獨立封存。
 
