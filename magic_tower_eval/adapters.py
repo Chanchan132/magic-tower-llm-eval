@@ -1,4 +1,4 @@
-"""Model adapters for automated evaluation (OpenAI-compatible, Gemini, Anthropic, Codex CLI, AGY CLI, and bots)."""
+"""Model adapters for automated evaluation (OpenAI-compatible, Gemini, Anthropic, Codex CLI, AGY CLI, Claude Code CLI, and bots)."""
 
 from __future__ import annotations
 
@@ -224,8 +224,106 @@ class GeminiAdapter(ModelAdapter):
         return AdapterResponse(text=text, elapsed_ms=elapsed_ms, usage=usage)
 
 
+def _post_sse(
+    url: str,
+    headers: dict[str, str],
+    payload: dict[str, Any],
+    *,
+    timeout: int = 600,
+    max_retries: int = 4,
+) -> dict[str, Any]:
+    """POST a streaming Messages request and rebuild the final message from SSE events (stdlib only)."""
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    last_err: Exception | None = None
+    for attempt in range(max_retries):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return _collect_sse_message(resp)
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:600]
+            if exc.code in (429, 500, 502, 503, 504, 529) and attempt + 1 < max_retries:
+                time.sleep(min(2 ** (attempt + 2), 60))
+                last_err = RuntimeError(f"HTTP {exc.code}: {detail}")
+                continue
+            raise RuntimeError(f"HTTP {exc.code} from {url}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt + 1 < max_retries:
+                time.sleep(min(2 ** (attempt + 2), 60))
+                last_err = exc
+                continue
+            raise RuntimeError(f"Network error calling {url}: {exc}") from exc
+    raise RuntimeError(f"Exhausted retries calling {url}: {last_err}")
+
+
+def _collect_sse_message(lines: Iterable[bytes]) -> dict[str, Any]:
+    message: dict[str, Any] = {}
+    blocks: dict[int, dict[str, Any]] = {}
+    partial_json: dict[int, str] = {}
+    event_data: list[str] = []
+
+    def handle(data: str) -> None:
+        nonlocal message
+        ev = json.loads(data)
+        etype = ev.get("type")
+        if etype == "message_start":
+            message = dict(ev.get("message") or {})
+        elif etype == "content_block_start":
+            blocks[int(ev["index"])] = dict(ev.get("content_block") or {})
+        elif etype == "content_block_delta":
+            idx = int(ev["index"])
+            delta = ev.get("delta") or {}
+            blk = blocks.setdefault(idx, {})
+            dtype = delta.get("type")
+            if dtype == "text_delta":
+                blk["text"] = blk.get("text", "") + str(delta.get("text", ""))
+            elif dtype == "thinking_delta":
+                blk["thinking"] = blk.get("thinking", "") + str(delta.get("thinking", ""))
+            elif dtype == "signature_delta":
+                blk["signature"] = blk.get("signature", "") + str(delta.get("signature", ""))
+            elif dtype == "input_json_delta":
+                partial_json[idx] = partial_json.get(idx, "") + str(delta.get("partial_json", ""))
+        elif etype == "message_delta":
+            delta = ev.get("delta") or {}
+            for key in ("stop_reason", "stop_sequence", "stop_details"):
+                if key in delta:
+                    message[key] = delta[key]
+            if isinstance(ev.get("usage"), dict):
+                usage = dict(message.get("usage") or {})
+                usage.update(ev["usage"])
+                message["usage"] = usage
+        elif etype == "error":
+            err = ev.get("error") or {}
+            raise RuntimeError(f"Stream error: {err.get('type')}: {err.get('message')}")
+
+    for raw in lines:
+        line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
+        if not line:
+            if event_data:
+                handle("\n".join(event_data))
+                event_data = []
+            continue
+        if line.startswith("data:"):
+            event_data.append(line[5:].lstrip())
+    if event_data:
+        handle("\n".join(event_data))
+
+    for idx, raw_json in partial_json.items():
+        try:
+            blocks[idx]["input"] = json.loads(raw_json) if raw_json else {}
+        except json.JSONDecodeError:
+            blocks[idx]["input"] = {}
+    message["content"] = [blocks[i] for i in sorted(blocks)]
+    return message
+
+
 class AnthropicAdapter(ModelAdapter):
-    """Stdlib Anthropic Messages API adapter."""
+    """Stdlib Anthropic Messages API adapter (adaptive thinking + `output_config.effort`, streamed).
+
+    The full assistant content (including thinking blocks) is appended back to the history each turn,
+    so preserved thinking stays valid across the multi-turn game. Refusal fallbacks are deliberately
+    NOT enabled: a benchmark run must be answered by the named model only.
+    """
 
     provider_name = "anthropic"
 
@@ -235,19 +333,17 @@ class AnthropicAdapter(ModelAdapter):
         *,
         base_url: str = "https://api.anthropic.com/v1/messages",
         api_key_env: str = "ANTHROPIC_API_KEY",
-        temperature: float | None = None,
-        max_tokens: int = 4096,
-        thinking_budget_tokens: int | None = None,
-        timeout: int = 180,
+        effort: str | None = None,
+        max_tokens: int = 64000,
+        timeout: int = 1800,
     ) -> None:
         self.model_name = model
         self.base_url = base_url
         self.api_key_env = api_key_env
-        self.temperature = temperature
+        self.effort = effort
         self.max_tokens = max_tokens
-        self.thinking_budget_tokens = thinking_budget_tokens
         self.timeout = timeout
-        self._messages: list[dict[str, str]] = []
+        self._messages: list[dict[str, Any]] = []
 
     def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
         self._messages = []
@@ -256,44 +352,246 @@ class AnthropicAdapter(ModelAdapter):
         return {
             "provider": self.provider_name,
             "model": self.model_name,
-            "temperature": self.temperature,
+            "effort": self.effort,
+            "thinking": "adaptive",
             "max_tokens": self.max_tokens,
-            "thinking_budget_tokens": self.thinking_budget_tokens,
+            "tools": "none",
         }
 
-    def reply(self, prompt: str, session: Session) -> AdapterResponse:
+    def _headers(self) -> dict[str, str]:
         api_key = os.environ.get(self.api_key_env, "")
-        if not api_key:
-            raise RuntimeError(f"Missing API key in environment variable '{self.api_key_env}'.")
+        auth_token = os.environ.get("ANTHROPIC_AUTH_TOKEN", "")
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream",
+            "anthropic-version": "2023-06-01",
+        }
+        if api_key:
+            headers["x-api-key"] = api_key
+        elif auth_token:
+            headers["Authorization"] = f"Bearer {auth_token}"
+        else:
+            raise RuntimeError(
+                f"Missing API key: set '{self.api_key_env}' (or ANTHROPIC_AUTH_TOKEN) in the environment or .env."
+            )
+        return headers
 
+    def reply(self, prompt: str, session: Session) -> AdapterResponse:
+        headers = self._headers()
         self._messages.append({"role": "user", "content": prompt})
         payload: dict[str, Any] = {
             "model": self.model_name,
             "max_tokens": self.max_tokens,
             "messages": self._messages,
+            "thinking": {"type": "adaptive"},
+            "stream": True,
         }
-        if self.temperature is not None:
-            payload["temperature"] = self.temperature
-        if self.thinking_budget_tokens is not None:
-            payload["thinking"] = {
-                "type": "enabled",
-                "budget_tokens": self.thinking_budget_tokens,
-            }
+        if self.effort:
+            payload["output_config"] = {"effort": self.effort}
 
-        headers = {
-            "Content-Type": "application/json",
-            "x-api-key": api_key,
-            "anthropic-version": "2023-06-01",
-        }
         t0 = time.monotonic()
-        data = _post_json(self.base_url, headers, payload, timeout=self.timeout)
+        try:
+            data = _post_sse(self.base_url, headers, payload, timeout=self.timeout)
+        except Exception:
+            self._messages.pop()
+            raise
         elapsed_ms = int((time.monotonic() - t0) * 1000)
-        blocks = data.get("content") or []
-        text = "\n".join(
-            str(b.get("text", "")) for b in blocks if isinstance(b, dict) and b.get("type") == "text"
-        ).strip()
-        self._messages.append({"role": "assistant", "content": text})
-        return AdapterResponse(text=text, elapsed_ms=elapsed_ms, usage=dict(data.get("usage") or {}))
+        blocks = [b for b in (data.get("content") or []) if isinstance(b, dict)]
+        stop_reason = data.get("stop_reason")
+        if stop_reason == "refusal":
+            details = data.get("stop_details") or {}
+            self._messages.pop()
+            raise RuntimeError(f"Model refused (category={details.get('category')}): {details.get('explanation')}")
+        text = "\n".join(str(b.get("text", "")) for b in blocks if b.get("type") == "text").strip()
+        self._messages.append({"role": "assistant", "content": blocks or [{"type": "text", "text": text}]})
+        usage = dict(data.get("usage") or {})
+        usage["stop_reason"] = stop_reason
+        tool_calls = [{"type": str(b.get("type")), "name": b.get("name")} for b in blocks if b.get("type") == "tool_use"]
+        return AdapterResponse(text=text, elapsed_ms=elapsed_ms, usage=usage, tool_calls=tool_calls)
+
+
+def resolve_claude_binary(explicit_path: str | None = None) -> str:
+    if explicit_path:
+        return explicit_path
+    found = shutil.which("claude") or shutil.which("claude.exe") or shutil.which("claude.cmd")
+    if found:
+        return found
+    for candidate in (
+        Path.home() / ".local" / "bin" / "claude",
+        Path.home() / ".claude" / "local" / "claude",
+        Path(os.environ.get("APPDATA", "")) / "npm" / "claude.cmd",
+    ):
+        if str(candidate) and candidate.is_file():
+            return str(candidate)
+    raise RuntimeError(
+        "Claude Code CLI (`claude`) not found on PATH. Install Claude Code and sign in via `claude` (/login)."
+    )
+
+
+def parse_claude_stream_json(stdout: str) -> dict[str, Any]:
+    """Parse `claude -p --output-format stream-json --verbose` output for one turn."""
+    session_id: str | None = None
+    result_text = ""
+    last_assistant_text = ""
+    usage: dict[str, Any] = {}
+    tool_calls: list[dict[str, Any]] = []
+    errors: list[str] = []
+    is_error = False
+    saw_result = False
+    extra: dict[str, Any] = {}
+
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("session_id"):
+            session_id = str(ev["session_id"])
+        etype = ev.get("type")
+        if etype == "assistant" and isinstance(ev.get("message"), dict):
+            texts = []
+            for blk in ev["message"].get("content") or []:
+                if not isinstance(blk, dict):
+                    continue
+                if blk.get("type") == "text":
+                    texts.append(str(blk.get("text", "")))
+                elif blk.get("type") in ("tool_use", "server_tool_use", "mcp_tool_use"):
+                    tool_calls.append({"type": str(blk.get("type")), "name": blk.get("name")})
+            if texts:
+                last_assistant_text = "\n".join(texts)
+        elif etype == "result":
+            saw_result = True
+            is_error = bool(ev.get("is_error"))
+            result_text = str(ev.get("result") or "")
+            if isinstance(ev.get("usage"), dict):
+                usage = dict(ev["usage"])
+            for key in ("total_cost_usd", "num_turns", "duration_ms", "duration_api_ms", "subtype", "modelUsage"):
+                if key in ev:
+                    extra[key] = ev[key]
+            if is_error:
+                errors.append(str(ev.get("subtype") or "") + ": " + str(ev.get("result") or ev.get("errors") or ""))
+    if extra:
+        usage.update(extra)
+    return {
+        "session_id": session_id,
+        "text": result_text or last_assistant_text,
+        "usage": usage,
+        "tool_calls": tool_calls,
+        "errors": errors,
+        "is_error": is_error,
+        "saw_result": saw_result,
+    }
+
+
+class ClaudeCodeCLIAdapter(ModelAdapter):
+    """Local Claude Code CLI (`claude -p` + `--resume`) adapter with empty-dir & no-tools isolation.
+
+    Every built-in tool is removed (`--tools ""`), MCP servers / plugins / user & project settings are not
+    loaded, and the working directory is a fresh empty temp dir. Tool-use blocks are still audited from the
+    stream and counted as violations.
+    """
+
+    provider_name = "claude_code_cli"
+
+    def __init__(
+        self,
+        model: str = "default",
+        *,
+        effort: str | None = None,
+        claude_bin: str | None = None,
+        disable_tools: bool = True,
+        timeout: int = 1800,
+    ) -> None:
+        self.raw_model = model
+        self.model_name = "claude-code-default" if model.strip().lower() == "default" else model
+        self.effort = effort
+        self.claude_bin = claude_bin
+        self.disable_tools = disable_tools
+        self.timeout = timeout
+        self._session_id: str | None = None
+        self._started = False
+        self._tmpdir: tempfile.TemporaryDirectory[str] | None = None
+
+    def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
+        self.close()
+        self._tmpdir = tempfile.TemporaryDirectory(prefix="magic_tower_claude_")
+        import uuid
+
+        self._session_id = str(uuid.uuid4())
+        self._started = False
+
+    def close(self) -> None:
+        if self._tmpdir is not None:
+            self._tmpdir.cleanup()
+            self._tmpdir = None
+
+    def metadata(self) -> dict[str, Any]:
+        return {
+            "provider": self.provider_name,
+            "model": self.model_name,
+            "effort": self.effort,
+            "disable_tools": self.disable_tools,
+        }
+
+    def _build_cmd(self) -> list[str]:
+        cmd = [
+            resolve_claude_binary(self.claude_bin),
+            "-p",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--strict-mcp-config",
+            "--setting-sources",
+            "",
+            "--permission-mode",
+            "default",
+        ]
+        if self.disable_tools:
+            cmd.extend(["--tools", ""])
+        if self.raw_model and self.raw_model.strip().lower() != "default":
+            cmd.extend(["--model", self.raw_model])
+        if self.effort:
+            cmd.extend(["--effort", self.effort])
+        if self._started:
+            cmd.extend(["--resume", str(self._session_id)])
+        else:
+            cmd.extend(["--session-id", str(self._session_id)])
+        return cmd
+
+    def reply(self, prompt: str, session: Session) -> AdapterResponse:
+        if self._tmpdir is None:
+            self.start_conversation(session.suite, session.tower)
+        assert self._tmpdir is not None
+        workdir = self._tmpdir.name
+        cmd = self._build_cmd()
+        t0 = time.monotonic()
+        proc = subprocess.run(
+            cmd,
+            input=prompt,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=workdir,
+            timeout=self.timeout,
+        )
+        elapsed_ms = int((time.monotonic() - t0) * 1000)
+        parsed = parse_claude_stream_json(proc.stdout or "")
+        if parsed["session_id"]:
+            self._session_id = parsed["session_id"]
+        if proc.returncode != 0 or parsed["is_error"] or not parsed["saw_result"]:
+            detail = "; ".join(parsed["errors"]) or (proc.stderr or proc.stdout or "").strip()[:600]
+            raise RuntimeError(f"claude -p failed (exit={proc.returncode}): {detail}")
+        self._started = True
+        return AdapterResponse(
+            text=str(parsed["text"]).strip(),
+            elapsed_ms=elapsed_ms,
+            usage=dict(parsed["usage"]),
+            tool_calls=list(parsed["tool_calls"]),
+        )
 
 
 class DeterministicBotAdapter(ModelAdapter):
@@ -920,6 +1218,7 @@ def build_adapter(
     seed: int | None = None,
     codex_bin: str | None = None,
     agy_bin: str | None = None,
+    claude_bin: str | None = None,
     timeout: int | None = None,
 ) -> ModelAdapter:
     p = provider.strip().lower()
@@ -968,10 +1267,17 @@ def build_adapter(
             model=model,
             base_url=base_url or "https://api.anthropic.com/v1/messages",
             api_key_env=api_key_env or "ANTHROPIC_API_KEY",
-            temperature=temperature,
-            max_tokens=max_tokens or 4096,
-            timeout=timeout or 180,
+            effort=reasoning_effort or thinking_level,
+            max_tokens=max_tokens or 64000,
+            timeout=timeout or 1800,
+        )
+    if p in ("claude", "claude_code", "claude_code_cli"):
+        return ClaudeCodeCLIAdapter(
+            model=model,
+            effort=reasoning_effort or thinking_level,
+            claude_bin=claude_bin,
+            timeout=timeout or 1800,
         )
     raise ValueError(
-        f"Unknown provider '{provider}'. Supported: bot, codex_cli, agy_cli, openai, openrouter, openai_compat, gemini, anthropic"
+        f"Unknown provider '{provider}'. Supported: bot, codex_cli, agy_cli, claude_code_cli, openai, openrouter, openai_compat, gemini, anthropic"
     )

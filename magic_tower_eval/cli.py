@@ -181,6 +181,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         seed=args.seed,
         codex_bin=args.codex_bin,
         agy_bin=args.agy_bin,
+        claude_bin=args.claude_bin,
         timeout=args.timeout,
     )
     out_dir = Path(args.out) if args.out else None
@@ -402,7 +403,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument(
         "--provider",
         required=True,
-        choices=("bot", "codex", "codex_cli", "agy", "agy_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+        choices=("bot", "codex", "codex_cli", "agy", "agy_cli", "claude", "claude_code", "claude_code_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
     )
     p_run.add_argument("--model", required=True, help="Model name (bot policy, 'default' for Codex/AGY default, or exact model ID)")
     p_run.add_argument("--label", default=None, help="Display label stored in JSON output")
@@ -410,9 +411,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--api-key-env", default=None, help="Environment variable holding the API key")
     p_run.add_argument("--codex-bin", default=None, help="Optional explicit path to codex executable")
     p_run.add_argument("--agy-bin", default=None, help="Optional explicit path to agy executable")
+    p_run.add_argument("--claude-bin", default=None, help="Optional explicit path to Claude Code `claude` executable")
     p_run.add_argument("--timeout", type=int, default=None, help="Per-turn timeout in seconds (default 600 for CLI providers)")
     p_run.add_argument("--temperature", type=float, default=None)
-    p_run.add_argument("--reasoning-effort", default=None, help="Codex/OpenAI/OpenRouter reasoning effort")
+    p_run.add_argument("--reasoning-effort", default=None, help="Codex/OpenAI/OpenRouter reasoning effort; Anthropic/Claude Code effort (low..max)")
     p_run.add_argument("--thinking-level", default=None, help="AGY/Gemini thinking level")
     p_run.add_argument("--max-tokens", type=int, default=None)
     p_run.add_argument("--seed", type=int, default=None)

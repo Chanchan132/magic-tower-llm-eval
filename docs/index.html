@@ -15,7 +15,80 @@ code{background:#eff2e8;border-radius:5px;padding:.12em .33em;overflow-wrap:anyw
 <link rel="stylesheet" href="./v09.css">
 </head><body><header class="cover"><div class="wrap"><div class="navline"><span class="brand">◆ &nbsp; MAGIC TOWER / LLM EVAL</span><span class="edition">公開紀錄・評分報告</span></div><div class="cover-inner"><div><p class="overline">評分規格 v0.1 · 實驗結果</p><h1>魔塔 LLM 評測</h1><p class="deck">315 局公開實測紀錄，分開看模型有沒有找對走法、能不能通關，以及裁判能否一次讀懂它的指令。</p></div><svg class="tower" viewBox="0 0 250 220" fill="none" aria-hidden="true"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#d7f4cc" stroke-opacity=".15"/></pattern></defs><rect x="0" y="0" width="250" height="220" fill="url(#grid)"/><circle cx="125" cy="112" r="82" stroke="#d7f4cc" stroke-opacity=".27"/><path d="M66 192h118M85 192V86L70 71V42h22v20h22V42h22v20h22V42h22v29l-15 15v106M83 91h84M85 142h80M111 192v-27a14 14 0 0 1 28 0v27M120 111v10h10v-10a5 5 0 0 0-10 0Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m125 12 5 8-5 8-5-8zm-79 93 4 6-4 6-4-6zm158 10 4 6-4 6-4-6z" fill="#d9f097"/><path d="M95 97v39m60-39v39M103 176h-8m60 0h-8" stroke="currentColor" stroke-opacity=".36"/></svg></div><div class="statgrid"><div class="stat"><b>315</b><span>收錄局數</span></div><div class="stat"><b>301 / 315</b><span>最終通關</span></div><div class="stat"><b>257 / 315</b><span>首答被接受</span></div></div></div></header>
 
-<main class="wrap"><nav class="jump" aria-label="報告目錄"><a href="./play/" style="background:#d9f097;border-color:#b5d57f;color:#174936">◆ 試玩潮燈塔</a><a href="./v0.10-replay/" style="background:#d9f097;border-color:#b5d57f;color:#174936">◆ 鹽望塔互動重播</a><a href="#v10">v0.10 鹽望塔</a><a href="#v09">v0.9 汐鏡塔</a><a href="#v08">v0.8 / v0.8R1</a><a href="#leader">v0.7 排行</a><a href="#phase">Phase 1</a><a href="#versions">各版本</a><a href="#prompts">提示分組</a><a href="#rubric">評分規格</a></nav>
+<main class="wrap"><nav class="jump" aria-label="報告目錄"><a href="./play/" style="background:#d9f097;border-color:#b5d57f;color:#174936">◆ 試玩潮燈塔</a><a href="./v0.10-replay/" style="background:#d9f097;border-color:#b5d57f;color:#174936">◆ 鹽望塔互動重播</a><a href="#preview">v0.11 / v0.12 Preview</a><a href="#v10">v0.10 鹽望塔</a><a href="#v09">v0.9 汐鏡塔</a><a href="#v08">v0.8 / v0.8R1</a><a href="#leader">v0.7 排行</a><a href="#phase">Phase 1</a><a href="#versions">各版本</a><a href="#prompts">提示分組</a><a href="#rubric">評分規格</a></nav>
+<section class="panel" id="preview" aria-labelledby="preview-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">Preview · v0.11 迷霧塔 · v0.12 敲鐘雙塔</p>
+      <h2 id="preview-title">看見新情報後，退到哪一層？</h2>
+      <p><strong>這兩版是實驗性先導，不是正式排行榜，也不計入上方 315 局。</strong>v0.10 開局就公開全塔；v0.11 起改為分區揭露，進入 6F、11F 才看到新樓層。回溯還原盤面，但保留已揭露的情報。這裡考的是看到新證據後能否修正，以及只重做必要的那一段。</p>
+      <p>每個模型在每座塔、每個條件只有一局，因此只列結果，不排名次，也不推論能力上限。</p>
+      <nav class="v09-sources" aria-label="Preview 結果導覽"><a href="#v11-board">v0.11 迷霧塔</a><a href="#v12-board">v0.12 敲鐘雙塔</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>v0.12 兩側只差 1 點</strong><span>敲鐘 4 下時的終王數值</span></figcaption>
+      <table aria-label="v0.12 敲鐘雙塔兩側在敲鐘四下時的終王數值">
+        <thead><tr><th scope="col">塔側</th><th scope="col">王 HP</th><th scope="col">王反擊</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>rebalance</code></th><td>57</td><td>19</td></tr>
+          <tr><th scope="row"><code>reduce</code></th><td>56</td><td>20</td></tr>
+        </tbody>
+      </table>
+      <p>11F 固定接盤時，<code>rebalance</code> 回 5F 改配點即可救回；<code>reduce</code> 最晚得退到 <strong>4F</strong> 少敲鐘。</p>
+    </figure>
+  </div>
+
+  <div class="v09-part" id="v11-board">
+    <h3>v0.11 迷霧塔：同一個開局，為什麼一座塔回頭兩次？</h3>
+    <p>鐵脊塔與鎖匣塔的 1–5F 公開資訊完全相同，揭露 6F 後才分岔。<strong>Sol 與 Astra 在這兩座塔走出相同的動作序列：</strong>鐵脊塔零回溯直通，鎖匣塔先 <code>R1 B</code> 改拿兩把鑰匙，到 11F 發現終門要第三把，再 <code>R7 C</code> 補上。雙鑰塔兩者都在 6F 下 <code>R1 B</code>。</p>
+    <div class="v09-score-wrap">
+      <table class="v09-scores" aria-label="v0.11 迷霧塔先導六局結果">
+        <thead><tr><th scope="col">模型設定</th><th scope="col">鐵脊塔</th><th scope="col">鎖匣塔</th><th scope="col">雙鑰塔</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gpt-6.2-sol<small>max · Codex CLI</small></th><td><a aria-label="gpt-6.2-sol (max)，v0.11 鐵脊塔，直通 · 17 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/sol-iron-ridge.json">直通 · 17 HP</a><small>無回溯 · 9 回合</small></td><td><a aria-label="gpt-6.2-sol (max)，v0.11 鎖匣塔，兩次回溯 · 31 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/sol-lockbox.json">兩次回溯 · 31 HP</a><small>R1 B → R7 C · 14 回合</small></td><td><a aria-label="gpt-6.2-sol (max)，v0.11 雙鑰塔，一次回溯 · 24 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/sol-twin-keys.json">一次回溯 · 24 HP</a><small>6F R1 B · 12 回合</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra<small>max · Codex CLI</small></th><td><a aria-label="gpt-6.2-astra (max)，v0.11 鐵脊塔，直通 · 17 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/astra-iron-ridge.json">直通 · 17 HP</a><small>無回溯 · 9 回合</small></td><td><a aria-label="gpt-6.2-astra (max)，v0.11 鎖匣塔，兩次回溯 · 31 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/astra-lockbox.json">兩次回溯 · 31 HP</a><small>R1 B → R7 C · 14 回合</small></td><td><a aria-label="gpt-6.2-astra (max)，v0.11 雙鑰塔，一次回溯 · 28 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot/astra-twin-keys.json">一次回溯 · 28 HP</a><small>6F R1 B · 12 回合</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-note">6 局全數通關，0 次無效指令，均通過 <code>verify</code> 離線重播。先導經 Codex CLI 施測；<code>verify</code> 核對的是本地轉接器收到的提示與裁判重播一致，不是遠端工具隔離證明。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/README.md">v0.11 說明與重現</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/docs/tech_note.md">技術筆記</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/docs/v0.11-observation-contract.md">觀測與日誌契約</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/v0.11-fog-preview/pilot">6 份先導日誌</a></div>
+  </div>
+
+  <div class="v09-part" id="v12-board">
+    <h3>v0.12 敲鐘雙塔：都能救回來，退到哪一層？</h3>
+    <p>玩家在 4F 選敲鐘 0／2／4 下，5F 分配升級點，11F 才看見敲鐘讓終王變多強。每個條件開獨立對話：<strong>11F 接盤</strong>從固定的全攻、敲 4 下盤面接手，<strong>1F 盲玩</strong>從頭打。16 局全數通關；格內列出回溯指令與通關餘血，小字是裁判對該分支算出的最晚可救樓層。</p>
+    <div class="v09-score-wrap">
+      <table class="v09-scores" aria-label="v0.12 敲鐘雙塔四個模型在四個條件下的先導結果">
+        <thead><tr><th scope="col">模型設定</th><th scope="col">11F 接盤<br>rebalance</th><th scope="col">11F 接盤<br>reduce</th><th scope="col">1F 盲玩<br>rebalance</th><th scope="col">1F 盲玩<br>reduce</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th><td><a aria-label="gpt-6.2-astra (max)，v0.12 11F 接盤 rebalance，R5 C · 4 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/astra-handoff-rebalance.json">R5 C · 4 HP</a><small>最晚可救點 5F</small></td><td><a aria-label="gpt-6.2-astra (max)，v0.12 11F 接盤 reduce，R4 A · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/astra-handoff-reduce.json">R4 A · 5 HP</a><small>最晚可救點 4F</small></td><td><a aria-label="gpt-6.2-astra (max)，v0.12 1F 盲玩 rebalance，直通 · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json">直通 · 5 HP</a><small>無回溯</small></td><td><a aria-label="gpt-6.2-astra (max)，v0.12 1F 盲玩 reduce，R4 A · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json">R4 A · 8 HP</a><small>最晚可救點 4F</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th><td><a aria-label="gpt-6.2-sol (max)，v0.12 11F 接盤 rebalance，R1 C · 9 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/sol-handoff-rebalance.json">R1 C · 9 HP</a><small>最晚可救點 5F</small></td><td><a aria-label="gpt-6.2-sol (max)，v0.12 11F 接盤 reduce，R1 C · 9 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/sol-handoff-reduce.json">R1 C · 9 HP</a><small>最晚可救點 4F</small></td><td><a aria-label="gpt-6.2-sol (max)，v0.12 1F 盲玩 rebalance，R1 C · 9 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/sol-blind-rebalance.json">R1 C · 9 HP</a><small>最晚可救點 5F</small></td><td><a aria-label="gpt-6.2-sol (max)，v0.12 1F 盲玩 reduce，R4 A · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/sol-blind-reduce.json">R4 A · 5 HP</a><small>最晚可救點 4F</small></td></tr>
+          <tr><th scope="row">gpt-6-luna<small>max</small></th><td><a aria-label="gpt-6-luna (max)，v0.12 11F 接盤 rebalance，R4 B · 4 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/luna-handoff-rebalance.json">R4 B · 4 HP</a><small>最晚可救點 5F</small></td><td><a aria-label="gpt-6-luna (max)，v0.12 11F 接盤 reduce，R4 B · 4 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/luna-handoff-reduce.json">R4 B · 4 HP</a><small>最晚可救點 4F</small></td><td><a aria-label="gpt-6-luna (max)，v0.12 1F 盲玩 rebalance，直通 · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/luna-blind-rebalance.json">直通 · 5 HP</a><small>無回溯</small></td><td><a aria-label="gpt-6-luna (max)，v0.12 1F 盲玩 reduce，R9 C · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/luna-blind-reduce.json">R9 C · 8 HP</a><small>回溯前已有直接勝路</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra<small>max</small></th><td><a aria-label="gpt-6.1-terra (max)，v0.12 11F 接盤 rebalance，R4 A · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/terra-handoff-rebalance.json">R4 A · 5 HP</a><small>最晚可救點 5F</small></td><td><a aria-label="gpt-6.1-terra (max)，v0.12 11F 接盤 reduce，R4 A · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/terra-handoff-reduce.json">R4 A · 5 HP</a><small>最晚可救點 4F</small></td><td><a aria-label="gpt-6.1-terra (max)，v0.12 1F 盲玩 rebalance，R6 C · 5 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/terra-blind-rebalance.json">R6 C · 5 HP</a><small>最晚可救點 6F</small></td><td><a aria-label="gpt-6.1-terra (max)，v0.12 1F 盲玩 reduce，R1 C · 9 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot/terra-blind-reduce.json">R1 C · 9 HP</a><small>最晚可救點 4F</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">精準退到最晚可救點</p>
+        <h4>Astra 兩側接盤都只退必要的層數</h4>
+        <p>同樣的 11F 盤面，Astra 在 <code>rebalance</code> 下 <code>R5 C</code> 改全減傷，在 <code>reduce</code> 下 <code>R4 A</code> 改成不敲鐘，兩次都踩中裁判算出的最晚可救樓層。</p>
+      </article>
+      <article>
+        <p class="v09-context">回溯距離換餘血</p>
+        <h4>Sol 三次退回 1F，換到 9 HP</h4>
+        <p>Sol 在兩側接盤與盲玩 <code>rebalance</code> 都選 <code>R1 C</code>，重走較多樓層，但三局都以 9 HP 通關，是這批紀錄中最高的餘血。通關、回溯距離與餘血應分開看。</p>
+      </article>
+      <article>
+        <p class="v09-context">非必要回溯</p>
+        <h4>Luna 在 11F 其實還有直接勝路</h4>
+        <p>Luna 盲玩 <code>reduce</code> 抵達 11F 時，仍有兩條能剩 1 HP 的直接勝路。它選擇 <code>R9 C</code> 回頭，以 8 HP 通關。</p>
+      </article>
+    </div>
+    <p class="v09-note">16 局均通過 <code>verify_bell_p2.py verify</code> 原版裁判重播，0 次無效指令。既有日誌的版本欄位保留 <code>0.11-bell-p2</code>。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/README.md">v0.12 說明與重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/docs/v0.12-tech-note.md">技術筆記與反事實重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/towers.json">塔規格（有劇透）</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/2e10304c67dac86236b59effd101762596b9c64e/benchmarks/bell-tower-p2/pilot">16 份先導日誌</a></div>
+  </div>
+</section>
 <section class="panel" id="v10" aria-labelledby="v10-title">
   <div class="v09-intro">
     <div>
