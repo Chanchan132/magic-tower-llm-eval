@@ -2,7 +2,7 @@
 
 **[v0.12-preview 敲鐘雙塔](benchmarks/bell-tower-p2/)** · [技術筆記](docs/v0.12-tech-note.md) · [16 局先導重播](benchmarks/bell-tower-p2/pilot/)
 
-兩座塔只在敲鐘四下時有不同的終王數值。模型在 11F 得知差異後，能否判斷該繼續走，或須退到哪一層才能救回？
+**P2 是公開示範與重播題，不納入未公開盲測或正式排行榜。** 兩座塔只在敲鐘四下時有不同的終王數值。模型在 11F 得知差異後，能否判斷該繼續走，或須退到哪一層才能救回？
 
 **[v0.11 迷霧評測 Preview：同樣開局，為什麼一座塔回頭兩次？](benchmarks/v0.11-fog-preview/)** · [技術筆記](docs/tech_note.md)
 
