@@ -1,0 +1,1072 @@
+{
+  "replays": {
+    "claude-sonnet-5-5-xhigh-handoff-rebalance": {
+      "profile": "rebalance",
+      "status": "win",
+      "rewinds": 1,
+      "final": {
+        "floor": 16,
+        "hp": 4,
+        "atk": 10,
+        "armor": 16,
+        "bell": 4,
+        "points": 0
+      },
+      "trace": [
+        {
+          "command": "A",
+          "applied_floor": 1,
+          "state": {
+            "floor": 3,
+            "hp": 33,
+            "atk": 10,
+            "armor": 2,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 2,
+              "enemy_hp": 20,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 2,
+              "hp": [
+                35,
+                33
+              ]
+            }
+          ],
+          "revealed_to": 5
+        },
+        {
+          "command": "A",
+          "applied_floor": 3,
+          "state": {
+            "floor": 4,
+            "hp": 35,
+            "atk": 10,
+            "armor": 2,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "C",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 35,
+            "atk": 10,
+            "armor": 2,
+            "bell": 4,
+            "points": 8
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "A",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 35,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 10
+        },
+        {
+          "command": "A",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 36,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 0,
+              "damage_each": 2,
+              "hp": [
+                36,
+                36
+              ]
+            }
+          ],
+          "revealed_to": 10
+        },
+        {
+          "command": "A",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 25,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 2,
+              "damage_each": 6,
+              "hp": [
+                37,
+                25
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "R5 C",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 35,
+            "atk": 10,
+            "armor": 10,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 29,
+            "atk": 10,
+            "armor": 12,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                29,
+                29
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 23,
+            "atk": 10,
+            "armor": 14,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                23,
+                23
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 11,
+          "state": {
+            "floor": 14,
+            "hp": 21,
+            "atk": 10,
+            "armor": 15,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 13,
+              "enemy_hp": 18,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                21,
+                21
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 14,
+          "state": {
+            "floor": 16,
+            "hp": 4,
+            "atk": 10,
+            "armor": 16,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 15,
+              "enemy_hp": 57,
+              "enemy_counter": 19,
+              "retaliations": 5,
+              "damage_each": 3,
+              "hp": [
+                19,
+                4
+              ]
+            }
+          ],
+          "revealed_to": 15
+        }
+      ]
+    },
+    "claude-sonnet-5-5-xhigh-handoff-reduce": {
+      "profile": "reduce",
+      "status": "win",
+      "rewinds": 1,
+      "final": {
+        "floor": 16,
+        "hp": 3,
+        "atk": 11,
+        "armor": 11,
+        "bell": 2,
+        "points": 0
+      },
+      "trace": [
+        {
+          "command": "A",
+          "applied_floor": 1,
+          "state": {
+            "floor": 3,
+            "hp": 33,
+            "atk": 10,
+            "armor": 2,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 2,
+              "enemy_hp": 20,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 2,
+              "hp": [
+                35,
+                33
+              ]
+            }
+          ],
+          "revealed_to": 5
+        },
+        {
+          "command": "A",
+          "applied_floor": 3,
+          "state": {
+            "floor": 4,
+            "hp": 35,
+            "atk": 10,
+            "armor": 2,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "C",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 35,
+            "atk": 10,
+            "armor": 2,
+            "bell": 4,
+            "points": 8
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "A",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 35,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 10
+        },
+        {
+          "command": "A",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 36,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 0,
+              "damage_each": 2,
+              "hp": [
+                36,
+                36
+              ]
+            }
+          ],
+          "revealed_to": 10
+        },
+        {
+          "command": "A",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 25,
+            "atk": 18,
+            "armor": 2,
+            "bell": 4,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 2,
+              "damage_each": 6,
+              "hp": [
+                37,
+                25
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "R4 B",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 35,
+            "atk": 10,
+            "armor": 2,
+            "bell": 2,
+            "points": 4
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 35,
+            "atk": 10,
+            "armor": 6,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 29,
+            "atk": 10,
+            "armor": 8,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                29,
+                29
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 23,
+            "atk": 10,
+            "armor": 10,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                23,
+                23
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "B",
+          "applied_floor": 11,
+          "state": {
+            "floor": 14,
+            "hp": 21,
+            "atk": 11,
+            "armor": 10,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 13,
+              "enemy_hp": 18,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                21,
+                21
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 14,
+          "state": {
+            "floor": 16,
+            "hp": 3,
+            "atk": 11,
+            "armor": 11,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 15,
+              "enemy_hp": 53,
+              "enemy_counter": 15,
+              "retaliations": 4,
+              "damage_each": 4,
+              "hp": [
+                19,
+                3
+              ]
+            }
+          ],
+          "revealed_to": 15
+        }
+      ]
+    },
+    "claude-sonnet-5-5-xhigh-blind-rebalance": {
+      "profile": "rebalance",
+      "status": "win",
+      "rewinds": 1,
+      "final": {
+        "floor": 16,
+        "hp": 9,
+        "atk": 10,
+        "armor": 10,
+        "bell": 0,
+        "points": 0
+      },
+      "trace": [
+        {
+          "command": "C",
+          "applied_floor": 1,
+          "state": {
+            "floor": 3,
+            "hp": 27,
+            "atk": 10,
+            "armor": 3,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 2,
+              "enemy_hp": 20,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 1,
+              "hp": [
+                28,
+                27
+              ]
+            }
+          ],
+          "revealed_to": 5
+        },
+        {
+          "command": "C",
+          "applied_floor": 3,
+          "state": {
+            "floor": 4,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "B",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 2,
+            "points": 4
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "B",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 25,
+            "atk": 12,
+            "armor": 6,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 10
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 19,
+            "atk": 12,
+            "armor": 8,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                19,
+                19
+              ]
+            }
+          ],
+          "revealed_to": 10
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 13,
+            "atk": 12,
+            "armor": 10,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                13,
+                13
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "R4 A",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "A",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 19,
+            "atk": 10,
+            "armor": 6,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                19,
+                19
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 13,
+            "atk": 10,
+            "armor": 8,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                13,
+                13
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 11,
+          "state": {
+            "floor": 14,
+            "hp": 11,
+            "atk": 10,
+            "armor": 9,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 13,
+              "enemy_hp": 18,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                11,
+                11
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 14,
+          "state": {
+            "floor": 16,
+            "hp": 9,
+            "atk": 10,
+            "armor": 10,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 15,
+              "enemy_hp": 50,
+              "enemy_counter": 10,
+              "retaliations": 4,
+              "damage_each": 0,
+              "hp": [
+                9,
+                9
+              ]
+            }
+          ],
+          "revealed_to": 15
+        }
+      ]
+    },
+    "claude-sonnet-5-5-xhigh-blind-reduce": {
+      "profile": "reduce",
+      "status": "win",
+      "rewinds": 1,
+      "final": {
+        "floor": 16,
+        "hp": 9,
+        "atk": 10,
+        "armor": 10,
+        "bell": 0,
+        "points": 0
+      },
+      "trace": [
+        {
+          "command": "C",
+          "applied_floor": 1,
+          "state": {
+            "floor": 3,
+            "hp": 27,
+            "atk": 10,
+            "armor": 3,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 2,
+              "enemy_hp": 20,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 1,
+              "hp": [
+                28,
+                27
+              ]
+            }
+          ],
+          "revealed_to": 5
+        },
+        {
+          "command": "B",
+          "applied_floor": 3,
+          "state": {
+            "floor": 4,
+            "hp": 25,
+            "atk": 11,
+            "armor": 3,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "B",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 25,
+            "atk": 11,
+            "armor": 3,
+            "bell": 2,
+            "points": 4
+          },
+          "events": [],
+          "revealed_to": 5
+        },
+        {
+          "command": "B",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 25,
+            "atk": 13,
+            "armor": 5,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 10
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 19,
+            "atk": 13,
+            "armor": 7,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                19,
+                19
+              ]
+            }
+          ],
+          "revealed_to": 10
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 13,
+            "atk": 13,
+            "armor": 9,
+            "bell": 2,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                13,
+                13
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "R3 C",
+          "applied_floor": 3,
+          "state": {
+            "floor": 4,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "A",
+          "applied_floor": 4,
+          "state": {
+            "floor": 5,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "A",
+          "applied_floor": 5,
+          "state": {
+            "floor": 6,
+            "hp": 25,
+            "atk": 10,
+            "armor": 4,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 6,
+          "state": {
+            "floor": 9,
+            "hp": 19,
+            "atk": 10,
+            "armor": 6,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 7,
+              "enemy_hp": 17,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                19,
+                19
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 9,
+          "state": {
+            "floor": 11,
+            "hp": 13,
+            "atk": 10,
+            "armor": 8,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 10,
+              "enemy_hp": 40,
+              "enemy_counter": 8,
+              "retaliations": 3,
+              "damage_each": 0,
+              "hp": [
+                13,
+                13
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 11,
+          "state": {
+            "floor": 14,
+            "hp": 11,
+            "atk": 10,
+            "armor": 9,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 13,
+              "enemy_hp": 18,
+              "enemy_counter": 4,
+              "retaliations": 1,
+              "damage_each": 0,
+              "hp": [
+                11,
+                11
+              ]
+            }
+          ],
+          "revealed_to": 15
+        },
+        {
+          "command": "C",
+          "applied_floor": 14,
+          "state": {
+            "floor": 16,
+            "hp": 9,
+            "atk": 10,
+            "armor": 10,
+            "bell": 0,
+            "points": 0
+          },
+          "events": [
+            {
+              "floor": 15,
+              "enemy_hp": 50,
+              "enemy_counter": 10,
+              "retaliations": 4,
+              "damage_each": 0,
+              "hp": [
+                9,
+                9
+              ]
+            }
+          ],
+          "revealed_to": 15
+        }
+      ]
+    }
+  }
+}
