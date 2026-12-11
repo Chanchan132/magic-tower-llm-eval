@@ -21,7 +21,7 @@
 .v09-outcomes { margin: 1.2em 0; }
 .v09-outcomes figcaption { font-weight: 700; font-size: .88rem; }
 .v09-bar { display: grid; grid-template-columns: 42fr 2fr 4fr; gap: 2px; margin: 7px 0; height: 10px; overflow: hidden; border-radius: 6px; }
-.v09-bar.v10-bar { grid-template-columns: 4fr 1fr 1fr; }
+.v09-bar.v10-bar { grid-template-columns: 8fr 1fr 1fr; }
 .v09-outcomes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 3px 20px; padding: 0; margin: 0; font-size: .86rem; }
 .v09-outcomes li { display: flex; align-items: center; gap: 5px; }
 .v09-outcomes li i { width: 9px; height: 9px; border-radius: 2px; }
@@ -44,6 +44,7 @@
 .v09-cases article { padding: 14px 16px; border: 1px solid var(--line); border-top: 3px solid #659175; border-radius: 3px 3px 10px 10px; background: #fbfcf7; }
 .v09-cases article:nth-child(2) { border-top-color: #668897; }
 .v09-cases article:nth-child(3) { border-top-color: #b28b50; }
+.v09-cases article:nth-child(4) { border-top-color: #8a6f9e; }
 .v09-cases p { font-size: .94rem; }
 .v09-cases .v09-context { margin: 0; color: var(--muted); font-weight: 700; font-size: .8rem; }
 #v09 .v09-opening, :is(#v10, #preview) .v09-opening { max-width: none; background: #eff4e9; padding: 12px 16px; border-radius: 8px; }
@@ -75,3 +76,13 @@
   #preview .v09-scores thead th:first-child { width: 24%; }
   #preview .v09-scores td { white-space: normal; overflow-wrap: anywhere; font-size: .84rem; }
 }
+
+/* Model-family group rows inside result tables */
+#preview .v09-scores tr.v09-group th, #v10 .v09-scores tr.v09-group th { background: #eef3ea; color: var(--muted); text-align: left; font-size: .76rem; letter-spacing: .08em; font-weight: 800; padding: 6px 12px; }
+#v12-board .v09-scores thead th:first-child { width: 24%; }
+#preview .v09-scores tbody tr:not(.v09-group):hover, #v10 .v09-scores tbody tr:hover { background: #f4f8ef; }
+.v09-intro .v09-opening { margin-top: 4px; font-size: .92rem; }
+/* v0.12 has four case cards: 2 x 2, or one row on wide screens */
+#v12-board .v09-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1180px) { #v12-board .v09-cases { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { #v12-board .v09-cases { grid-template-columns: 1fr; } }
