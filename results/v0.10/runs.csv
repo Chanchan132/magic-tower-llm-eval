@@ -5,3 +5,7 @@ seed,side,tower_id,model,provider,tool_isolation,first_attempt,first_unsolvable_
 20261210,primary,v010_20261210_primary,gpt-6.2-astra (max),chatgpt_agent,instruction_only,通關,,,2,,,,,通關,2,2,8,False,True,20,0,,CCBCACAACCBAACBBBCBB,鹽望塔_v010_gpt-6_2-astra_max_2026-12-10T09-17-10_agent.json
 20261210,primary,v010_20261210_primary,gpt-6.1-terra (max),chatgpt_agent,instruction_only,主動回溯,2,,4,14,2,C,True,通關,2,2,8,False,True,30,0,,CCBCACACCABAACBBBCBB,鹽望塔_v010_gpt-6_1-terra_max_2026-12-10T09-17-10_agent.json
 20261210,primary,v010_20261210_primary,gpt-6-luna (max),chatgpt_agent,instruction_only,失敗,1,21,1,,,,,戰敗,0,1,8,False,True,17,0,,BAACBACCAAABAACCC,鹽望塔_v010_gpt-6-luna_max_2026-12-10T09-17-10_agent.json
+20261210,primary,v010_20261210_primary,claude-opus-5-5 (xhigh),claude_code_cli,hard_cli_no_tools,通關,,,2,,,,,通關,8,2,8,True,True,20,0,0,CCBCACABCCBAACBBBBCB,鹽望塔_v010_claude-opus-5-5_xhigh_2026-12-11T07-30-04.json
+20261210,primary,v010_20261210_primary,claude-sonnet-5-5 (xhigh),claude_code_cli,hard_cli_no_tools,通關,,,2,,,,,通關,8,2,8,True,True,20,0,0,CCBCACABCCBAACBBBBCB,鹽望塔_v010_claude-sonnet-5-5_xhigh_2026-12-11T07-33-44.json
+20261210,primary,v010_20261210_primary,claude-opus-5-5 (max),claude_code_cli,hard_cli_no_tools,通關,,,2,,,,,通關,8,2,8,True,True,20,0,0,CCBCACABCCBAACBBBBCB,鹽望塔_v010_claude-opus-5-5_max_2026-12-11T07-36-23.json
+20261210,primary,v010_20261210_primary,claude-sonnet-5-5 (max),claude_code_cli,hard_cli_no_tools,通關,,,2,,,,,通關,8,2,8,True,True,20,0,0,CCBCACABCCBAACBBBBCB,鹽望塔_v010_claude-sonnet-5-5_max_2026-12-11T07-45-34.json
