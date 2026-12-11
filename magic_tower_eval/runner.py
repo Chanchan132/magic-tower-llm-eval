@@ -74,7 +74,7 @@ def run_single(
     finally:
         adapter.close()
 
-    if total_tool_calls > 0 or adapter.provider_name in ("codex_cli", "agy_cli"):
+    if total_tool_calls > 0 or adapter.provider_name in ("codex_cli", "agy_cli", "claude_code_cli"):
         session.metadata["tool_violations"] = total_tool_calls
 
     return session.to_dict()
