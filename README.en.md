@@ -2,6 +2,8 @@
 
 **[v0.12-preview · Bell Tower](benchmarks/bell-tower-p2/)** · [Technical note (繁體中文)](docs/v0.12-tech-note.md) · [16 pilot runs](benchmarks/bell-tower-p2/pilot/)
 
+**P2 is a public demonstration and replay fixture.** Its published specs and solutions exclude it from held-out evaluations and the formal leaderboard.
+
 **[v0.11 Fog Preview: same opening, different decisions](benchmarks/v0.11-fog-preview/)**
 
 Experimental preview, not a leaderboard. Six replayable pilot logs are separate from the earlier archive.
