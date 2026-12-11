@@ -231,6 +231,81 @@ def _cmd_fog_bots(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_fog_run(args: argparse.Namespace) -> int:
+    """Run v0.11 fog towers through a model adapter (one isolated multi-turn dialogue per tower)."""
+    from .fog_v011 import MODE, run_fog
+
+    _load_dotenv()
+    reg = default_registry(args.specs_dir)
+    targets = [(s, t) for s, t in reg.select_targets(_resolve_selector(args.suite)) if s.mode == MODE]
+    if not targets:
+        raise SystemExit("fog-run requires an explicit v0.11 fog suite or tower (use --specs-dir for fixtures)")
+    adapter = build_adapter(
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+        api_key_env=args.api_key_env,
+        reasoning_effort=args.reasoning_effort,
+        thinking_level=args.thinking_level,
+        max_tokens=args.max_tokens,
+        codex_bin=args.codex_bin,
+        agy_bin=args.agy_bin,
+        claude_bin=args.claude_bin,
+        timeout=args.timeout,
+    )
+    effort = args.thinking_level or args.reasoning_effort
+    label = args.label or (f"{adapter.model_name} ({effort})" if effort else adapter.model_name)
+    slug = args.slug or adapter.model_name.replace(".", "_").replace("/", "_")
+    args.out.mkdir(parents=True, exist_ok=True)
+    for suite, tower in targets:
+        out_file = args.out / f"{slug}-{tower.id}.json"
+        if out_file.is_file():
+            print(f"[{tower.id}] SKIP (already exists: {out_file.name})", flush=True)
+            continue
+        adapter.start_conversation(suite, tower)
+        turn_stats: list[dict] = []
+
+        def choose(messages: list[dict[str, str]], _stats: list[dict] = turn_stats, _tower=tower) -> str:
+            # Stateful adapters keep the dialogue: send system + first observation once, then only the new observation.
+            if not _stats:
+                prompt = messages[0]["content"] + "\n\n" + messages[-1]["content"]
+            else:
+                prompt = messages[-1]["content"]
+            resp = adapter.reply(prompt, None)  # type: ignore[arg-type]
+            _stats.append({
+                "turn": len(_stats) + 1,
+                "first_line": resp.text.splitlines()[0].strip() if resp.text.strip() else "",
+                "elapsed_ms": resp.elapsed_ms,
+                "usage": resp.usage,
+                "tool_calls": resp.tool_calls,
+            })
+            print(f"[{_tower.id}] turn {len(_stats)}: {_stats[-1]['first_line']!r} ({resp.elapsed_ms}ms)", flush=True)
+            return resp.text
+
+        try:
+            log = run_fog(suite, tower, task_id=args.task_id, model=label, choose=choose, adapter_kind="llm")
+        finally:
+            adapter.close()
+        out_file.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        telem = {
+            "provider": adapter.provider_name,
+            "model": label,
+            "tower_id": tower.id,
+            "tool_violations": sum(len(t["tool_calls"]) for t in turn_stats),
+            "turns": turn_stats,
+        }
+        (args.out / f"telemetry-{slug}-{tower.id}.json").write_text(
+            json.dumps(telem, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        sc = log["scores"]
+        print(
+            f"[{tower.id}] DONE outcome={sc['outcome']} hp={sc['final_hp']} backtracks={sc['backtracks']} "
+            f"turns={sc['accepted_turns']} invalid={sc['invalid_inputs']} tools={telem['tool_violations']}",
+            flush=True,
+        )
+    return 0
+
+
 def _cmd_bell_p2(args: argparse.Namespace) -> int:
     """Run or audit Bell Tower P2 (bell-pair-p2) using the v0.11 observation contract."""
     from .bell_p2 import (
@@ -262,6 +337,7 @@ def _cmd_bell_p2(args: argparse.Namespace) -> int:
         seed=args.seed,
         codex_bin=args.codex_bin,
         agy_bin=args.agy_bin,
+        claude_bin=args.claude_bin,
         timeout=args.timeout,
     )
     effort = args.thinking_level or args.reasoning_effort
@@ -358,13 +434,36 @@ def build_parser() -> argparse.ArgumentParser:
     p_fog.add_argument("--out", required=True, type=Path, help="New output directory")
     p_fog.set_defaults(func=_cmd_fog_bots)
 
+    p_fogrun = sub.add_parser("fog-run", help="Run v0.11 fog towers through a model adapter")
+    p_fogrun.add_argument("--suite", required=True, help="Fog suite/tower ID or comma list")
+    p_fogrun.add_argument(
+        "--provider",
+        required=True,
+        choices=("codex", "codex_cli", "agy", "agy_cli", "claude", "claude_code", "claude_code_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+    )
+    p_fogrun.add_argument("--model", required=True)
+    p_fogrun.add_argument("--label", default=None)
+    p_fogrun.add_argument("--slug", default=None)
+    p_fogrun.add_argument("--task-id", default="v011-paired-blind", help="Opaque public task label stored in the log")
+    p_fogrun.add_argument("--base-url", default=None)
+    p_fogrun.add_argument("--api-key-env", default=None)
+    p_fogrun.add_argument("--codex-bin", default=None)
+    p_fogrun.add_argument("--agy-bin", default=None)
+    p_fogrun.add_argument("--claude-bin", default=None)
+    p_fogrun.add_argument("--timeout", type=int, default=None)
+    p_fogrun.add_argument("--reasoning-effort", default=None)
+    p_fogrun.add_argument("--thinking-level", default=None)
+    p_fogrun.add_argument("--max-tokens", type=int, default=None)
+    p_fogrun.add_argument("--out", type=Path, required=True)
+    p_fogrun.set_defaults(func=_cmd_fog_run)
+
     p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
     p_bell.add_argument("--spec", type=Path, default=None, help="Path to P2 towers.json (default bundled copy)")
     p_bell.add_argument("--profiles", default="rebalance,reduce", help="Comma-separated profiles (rebalance,reduce)")
     p_bell.add_argument("--modes", default="handoff,blind", help="Comma-separated modes (handoff,blind)")
     p_bell.add_argument(
         "--provider",
-        choices=("codex", "codex_cli", "agy", "agy_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+        choices=("codex", "codex_cli", "agy", "agy_cli", "claude", "claude_code", "claude_code_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
         default=None,
     )
     p_bell.add_argument("--model", default=None)
@@ -374,6 +473,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bell.add_argument("--api-key-env", default=None)
     p_bell.add_argument("--codex-bin", default=None)
     p_bell.add_argument("--agy-bin", default=None)
+    p_bell.add_argument("--claude-bin", default=None)
     p_bell.add_argument("--timeout", type=int, default=600)
     p_bell.add_argument("--temperature", type=float, default=None)
     p_bell.add_argument("--reasoning-effort", default=None)
