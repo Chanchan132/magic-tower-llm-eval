@@ -37,6 +37,18 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
     data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("mode") == "bell_p2":
+        from .bell_p2 import verify_bell_p2
+        diffs, scores = verify_bell_p2(data)
+        return VerificationResult(
+            path,
+            str(data.get("version", "0.11-bell-p2")),
+            str(data.get("tower", data.get("profile", "bell-p2"))),
+            str(data.get("model", "unknown")),
+            not diffs,
+            diffs=diffs,
+            recomputed_scores=scores,
+        )
     suite, tower = registry.resolve_from_log(data)
     version = str(data["version"])
     model = str(data.get("model", "unknown"))

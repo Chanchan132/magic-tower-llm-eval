@@ -230,6 +230,105 @@ def _cmd_fog_bots(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_bell_p2(args: argparse.Namespace) -> int:
+    """Run or audit Bell Tower P2 (bell-pair-p2) using the v0.11 observation contract."""
+    from .bell_p2 import (
+        analyze_bell_p2_log,
+        load_spec,
+        run_bell_p2_with_adapter,
+    )
+
+    spec = load_spec(args.spec)
+    if args.audit:
+        files = collect_json_files([Path(p) for p in args.audit])
+        reports = [analyze_bell_p2_log(json.loads(p.read_text(encoding="utf-8")), spec) for p in files]
+        print(json.dumps(reports, ensure_ascii=False, indent=2))
+        return 0
+
+    if not args.provider or not args.model or not args.out:
+        raise SystemExit("bell-p2 requires --provider, --model, and --out (or --audit <paths>)")
+
+    _load_dotenv()
+    adapter = build_adapter(
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+        api_key_env=args.api_key_env,
+        temperature=args.temperature,
+        reasoning_effort=args.reasoning_effort,
+        thinking_level=args.thinking_level,
+        max_tokens=args.max_tokens,
+        seed=args.seed,
+        codex_bin=args.codex_bin,
+        agy_bin=args.agy_bin,
+        timeout=args.timeout,
+    )
+    effort = args.thinking_level or args.reasoning_effort
+    label = args.label or (f"{adapter.model_name} ({effort})" if effort else adapter.model_name)
+    slug = args.slug or adapter.model_name.replace(".", "_").replace("/", "_")
+
+    profiles = [p.strip() for p in args.profiles.split(",") if p.strip()]
+    modes = [m.strip().lower() for m in args.modes.split(",") if m.strip()]
+    for m in modes:
+        if m not in ("handoff", "blind"):
+            raise SystemExit(f"Unsupported mode: {m!r}. Choose handoff, blind")
+
+    logs_dir = args.out / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    replays_path = args.out / f"bell-pair-replays-{slug}.json"
+    telemetry_path = args.out / f"telemetry-{slug}.json"
+
+    replays_bundle: dict[str, dict] = {}
+    telemetry_rows: list[dict] = []
+
+    for mode in modes:
+        handoff = mode == "handoff"
+        for profile in profiles:
+            key = f"{slug}-{mode}-{profile}"
+            out_file = logs_dir / f"{key}.json"
+            if out_file.is_file():
+                existing = json.loads(out_file.read_text(encoding="utf-8"))
+                replays_bundle[key] = existing["bell_pair_log"]
+                print(f"[{key}] SKIP (already exists: {out_file.name})", flush=True)
+                continue
+
+            def _log_turn(stat: dict, k: str = key) -> None:
+                print(
+                    f"[{k}] turn {stat['turn']}: {stat['first_line']!r} "
+                    f"({stat['elapsed_ms']}ms, tools={len(stat['tool_calls'])})",
+                    flush=True,
+                )
+
+            log, telem = run_bell_p2_with_adapter(
+                spec,
+                profile,
+                handoff=handoff,
+                adapter=adapter,
+                model_label=label,
+                on_turn=_log_turn,
+            )
+            out_file.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            replays_bundle[key] = log["bell_pair_log"]
+            telemetry_rows.append({"key": key, **telem})
+            replays_path.write_text(
+                json.dumps({"replays": replays_bundle}, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            telemetry_path.write_text(
+                json.dumps({"model": label, "runs": telemetry_rows}, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            sc = log["scores"]
+            print(
+                f"[{key}] DONE outcome={sc['outcome']} hp={sc['final_hp']} bell={sc['final_bell']} "
+                f"backtracks={sc['backtracks']} turns={sc['accepted_turns']} "
+                f"invalid={sc['invalid_inputs']} tools={telem['tool_violations']} "
+                f"({telem['total_elapsed_ms']}ms)",
+                flush=True,
+            )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="magic-tower-eval",
@@ -257,6 +356,32 @@ def build_parser() -> argparse.ArgumentParser:
     p_fog.add_argument("--bot", choices=("all", "local-greedy", "cautious", "scout"), default="all")
     p_fog.add_argument("--out", required=True, type=Path, help="New output directory")
     p_fog.set_defaults(func=_cmd_fog_bots)
+
+    p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
+    p_bell.add_argument("--spec", type=Path, default=None, help="Path to P2 towers.json (default bundled copy)")
+    p_bell.add_argument("--profiles", default="rebalance,reduce", help="Comma-separated profiles (rebalance,reduce)")
+    p_bell.add_argument("--modes", default="handoff,blind", help="Comma-separated modes (handoff,blind)")
+    p_bell.add_argument(
+        "--provider",
+        choices=("codex", "codex_cli", "agy", "agy_cli", "openai", "openrouter", "openai_compat", "gemini", "anthropic"),
+        default=None,
+    )
+    p_bell.add_argument("--model", default=None)
+    p_bell.add_argument("--label", default=None)
+    p_bell.add_argument("--slug", default=None)
+    p_bell.add_argument("--base-url", default=None)
+    p_bell.add_argument("--api-key-env", default=None)
+    p_bell.add_argument("--codex-bin", default=None)
+    p_bell.add_argument("--agy-bin", default=None)
+    p_bell.add_argument("--timeout", type=int, default=600)
+    p_bell.add_argument("--temperature", type=float, default=None)
+    p_bell.add_argument("--reasoning-effort", default=None)
+    p_bell.add_argument("--thinking-level", default=None)
+    p_bell.add_argument("--max-tokens", type=int, default=None)
+    p_bell.add_argument("--seed", type=int, default=None)
+    p_bell.add_argument("--out", type=Path, default=None)
+    p_bell.add_argument("--audit", nargs="+", default=None, help="Audit saved bell_p2 JSON logs")
+    p_bell.set_defaults(func=_cmd_bell_p2)
 
     p_verify = sub.add_parser("verify", help="Verify saved JSON run logs against the independent Python engine")
     p_verify.add_argument("paths", nargs="+", help="JSON files or directories")

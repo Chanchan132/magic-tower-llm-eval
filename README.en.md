@@ -1,5 +1,7 @@
 # Magic Tower LLM Eval: When should an AI turn back?
 
+**[v0.12-preview · Bell Tower](benchmarks/bell-tower-p2/)** · [Technical note (繁體中文)](docs/v0.12-tech-note.md) · [16 pilot runs](benchmarks/bell-tower-p2/pilot/)
+
 **[v0.11 Fog Preview: same opening, different decisions](benchmarks/v0.11-fog-preview/)**
 
 Experimental preview, not a leaderboard. Six replayable pilot logs are separate from the earlier archive.
