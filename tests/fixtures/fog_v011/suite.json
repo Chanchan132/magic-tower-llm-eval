@@ -1,0 +1,326 @@
+{
+  "suite_id": "fog-contract-test",
+  "version": "0.11",
+  "title": "迷霧契約測試塔",
+  "mode": "fog_v011",
+  "fog_template": {
+    "total_floors": 7,
+    "reveal_boundaries": [
+      1,
+      3,
+      5
+    ],
+    "max_decisions": 6,
+    "backtracks": 4,
+    "invalid_limit": 3
+  },
+  "towers": [
+    {
+      "id": "fog-fixture-a",
+      "name": "fog-fixture-a",
+      "initial_state": {
+        "hp": 12,
+        "atk": 3
+      },
+      "opening_paragraphs": [
+        "這段私有宿主文字絕不應外送"
+      ],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "起點",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "keys_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "準備",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 2
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "銅色標記",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "門前",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "hp_delta": -99
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 5,
+          "prompt": "藍色標記",
+          "choices": {
+            "A": {
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 7,
+              "name": "終門守衛",
+              "hp": 7,
+              "damage": 2,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog-fixture-b",
+      "name": "fog-fixture-b",
+      "initial_state": {
+        "hp": 12,
+        "atk": 3
+      },
+      "opening_paragraphs": [
+        "這段私有宿主文字絕不應外送"
+      ],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "起點",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "keys_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "準備",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 2
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "銀色標記",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "門前",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "hp_delta": -99
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 5,
+          "prompt": "金色標記",
+          "choices": {
+            "A": {
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "後段額外選擇",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 7,
+              "name": "終門守衛",
+              "hp": 7,
+              "damage": 2,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fog-fixture-a-late",
+      "name": "fog-fixture-a-late",
+      "initial_state": {
+        "hp": 12,
+        "atk": 3
+      },
+      "opening_paragraphs": [
+        "這段私有宿主文字絕不應外送"
+      ],
+      "steps": [
+        {
+          "floor": 1,
+          "prompt": "起點",
+          "choices": {
+            "A": {
+              "hp_delta": 2
+            },
+            "B": {
+              "keys_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 2,
+          "prompt": "準備",
+          "choices": {
+            "A": {
+              "hp_delta": 3
+            },
+            "B": {
+              "hp_delta": -2,
+              "atk_delta": 2
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 3,
+          "prompt": "銅色標記",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 4,
+          "prompt": "門前",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "hp_delta": -99
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 5,
+          "prompt": "金色標記",
+          "choices": {
+            "A": {
+              "atk_delta": 1
+            },
+            "B": {
+              "hp_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": []
+        },
+        {
+          "floor": 6,
+          "prompt": "後段額外選擇",
+          "choices": {
+            "A": {
+              "hp_delta": 1
+            },
+            "B": {
+              "armor_delta": 1
+            },
+            "C": {}
+          },
+          "after_events": [
+            {
+              "type": "boss",
+              "floor": 7,
+              "name": "終門守衛",
+              "hp": 7,
+              "damage": 2,
+              "require_key": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

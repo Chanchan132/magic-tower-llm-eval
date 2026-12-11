@@ -29,6 +29,8 @@ def run_single(
     extra_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run one fresh multi-turn dialogue for `(suite, tower)` and return serialized log dict."""
+    if suite.mode == "fog_v011":
+        raise ValueError("Fog suites require the observation-only runner")
     label = model_label or adapter.model_name
     meta = dict(adapter.metadata())
     if extra_metadata:

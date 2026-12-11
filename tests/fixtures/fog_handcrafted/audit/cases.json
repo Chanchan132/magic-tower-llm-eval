@@ -1,0 +1,8 @@
+{
+  "type1": {"tower": "fog-type1", "forward_opening": "AAA", "trap_opening": "CAA"},
+  "type2": {"tower": "fog-type2", "handoff_opening": "AAA"},
+  "type3": [
+    {"tower": "fog-type3-a", "handoff_opening": "BAA"},
+    {"tower": "fog-type3-b", "handoff_opening": "AAA"}
+  ]
+}

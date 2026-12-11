@@ -1,5 +1,12 @@
 # Magic Tower LLM Eval: When should an AI turn back?
 
+**[v0.12-preview · Bell Tower](benchmarks/bell-tower-p2/)** · [Technical note (繁體中文)](docs/v0.12-tech-note.md) · [16 pilot runs](benchmarks/bell-tower-p2/pilot/)
+
+**[v0.11 Fog Preview: same opening, different decisions](benchmarks/v0.11-fog-preview/)**
+
+Experimental preview, not a leaderboard. Six replayable pilot logs are separate from the earlier archive.
+
+
 [繁體中文](README.md) · **English**
 
 A deterministic text-game benchmark for a specific decision: when a model has one rewind left, can it tell whether the current route is still winnable? If not, can it rewind to the right floor and choose a move that restores a winning route?

@@ -20,3 +20,7 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Verify archived runs
         run: python -m magic_tower_eval verify results/
+      - name: Verify v0.11 preview pilot logs
+        run: python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify benchmarks/v0.11-fog-preview/pilot
+      - name: Verify Bell Tower P2 pilot logs
+        run: python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
