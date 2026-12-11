@@ -4,10 +4,10 @@ Verifies any saved `bell_p2` JSON run log against BOTH:
   1. The v0.11 observation/prompt/hash contract (`magic_tower_eval.bell_p2.verify_bell_p2`)
   2. The original untouched `bell_pair.py` referee (`bell_pair.verify_log`)
 
-Usage:
-  py -3 -X utf8 verify_bell_p2.py self-test
-  py -3 -X utf8 verify_bell_p2.py verify <file_or_dir> [...]
-  py -3 -X utf8 verify_bell_p2.py audit <file_or_dir> [...]
+Usage (from the repository root):
+  python benchmarks/bell-tower-p2/verify_bell_p2.py self-test
+  python benchmarks/bell-tower-p2/verify_bell_p2.py verify <file_or_dir> [...]
+  python benchmarks/bell-tower-p2/verify_bell_p2.py audit <file_or_dir> [...]
 """
 
 from __future__ import annotations
@@ -18,9 +18,10 @@ from pathlib import Path
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parent
-REFEREE_DIR = ROOT / "benchmarks" / "bell-tower-p2"
+REFEREE_DIR = Path(__file__).resolve().parent
+ROOT = REFEREE_DIR.parents[1]
 sys.path.insert(0, str(REFEREE_DIR))
+sys.path.insert(1, str(ROOT))
 
 import bell_pair  # noqa: E402
 from magic_tower_eval.bell_p2 import (  # noqa: E402
@@ -40,7 +41,7 @@ def _cmd_self_test(_: argparse.Namespace) -> int:
     spec = load_spec(SPEC_PATH)
 
     # 2. Run contract, zero-leakage, 5F zero-point, and tamper-rejection tests
-    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern="test_bell_p2*.py")
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern="test_bell_p2.py")
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
     if not result.wasSuccessful():

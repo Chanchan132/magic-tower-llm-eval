@@ -26,7 +26,7 @@ class BellP2V011Tests(unittest.TestCase):
         self.spec = load_spec()
 
     def test_empty_replay_bundle_fails(self) -> None:
-        script = Path(__file__).resolve().parents[1] / "verify_bell_p2.py"
+        script = Path(__file__).resolve().parents[1] / "benchmarks" / "bell-tower-p2" / "verify_bell_p2.py"
         with tempfile.TemporaryDirectory() as tmp:
             replay = Path(tmp) / "empty.json"
             replay.write_text('{"replays": {}}', encoding="utf-8")

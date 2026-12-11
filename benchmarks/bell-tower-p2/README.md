@@ -11,9 +11,9 @@
 從倉庫根目錄使用 Python 3.11 或更新版本執行。以下命令可離線運作。
 
 ```sh
-python verify_bell_p2.py self-test
-python verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
-python verify_bell_p2.py audit benchmarks/bell-tower-p2/pilot
+python benchmarks/bell-tower-p2/verify_bell_p2.py self-test
+python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
+python benchmarks/bell-tower-p2/verify_bell_p2.py audit benchmarks/bell-tower-p2/pilot
 ```
 
 第二行先重建每回合的公開觀測、對話、動作與分數，再用原版裁判重播內嵌日誌。第三行列出每次回溯前能否直接通關、該分支最晚可救的樓層，以及所選改動後的最高餘血。樓層資訊尚未完全公開時，審計將當時的可解性標為未知，另記完整資訊下的結果。
