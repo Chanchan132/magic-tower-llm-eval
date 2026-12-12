@@ -1,8 +1,10 @@
-# 魔塔評測 · Magic Tower LLM Eval
+# 魔塔評測｜AI 知道什麼時候該回頭嗎？
 
 **繁體中文** · [English](README.en.md) · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
-**AI 在第 2 層做了錯誤決定，走到第 14 層還能找出該改哪一步嗎？**
+<a name="這個評測在測什麼"></a>
+
+**如果第 2 層的一個選擇已經斷送勝路，AI 走到第 14 層還能找出該改哪一步嗎？**
 
 這是一套測試語言模型長程規劃與修正行為的文字遊戲。玩家每回合選一個行動，裁判按固定規則結算。即使玩家還活著，之前的選擇也可能已經讓所有直走路線都無法通關。
 
@@ -10,11 +12,17 @@
 
 [![鹽望塔 20F，37 HP、三把鑰匙和最後一次回溯。你會繼續走嗎？](docs/assets/saltwatch-20f.png)](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge)
 
+<a name="目前結果"></a>
+
 ## 一局怎麼讀？
 
 在 [v0.10 鹽望塔](results/v0.10/) 的一局紀錄中，Terra 在 2F 選擇加攻，當下還能繼續爬塔，但已經沒有直走勝路。到 14F，它提交 `R2 C`，回到 2F 改喝紅水，最後以 2 HP 登頂。
 
 離線裁判能核對**何時失去勝路、何時回頭、改了哪一步**。模型何時意識到錯誤，單靠行動紀錄無從判定。[看反事實重播方法](docs/methodology.md)
+
+在[潮燈塔的配對實驗](https://chanchan132.github.io/magic-tower-llm-eval/#v08)中，同一段開局只改守門人 1 HP。一局還有 3 條直走勝路，另一局必須回頭。配對測試可以檢查模型是否在仍有勝算時也動用了回溯。
+
+## 到哪裡找什麼
 
 | 我想… | 從這裡開始 |
 | --- | --- |
@@ -26,7 +34,7 @@
 
 v0.3–v0.10 的歷史紀錄按版本分列。v0.11、v0.12 為公開先導示範，已公布解答，單獨列出，不納入正式排名。
 
-## 離線驗算
+## 快速開始
 
 在專案根目錄使用 Python 3.11 以上。以下指令只重播已存紀錄，不需第三方套件或 API 金鑰。
 

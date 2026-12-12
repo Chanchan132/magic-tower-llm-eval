@@ -99,10 +99,15 @@ def build():
     assert luna['floor'] == 20 and all(s['floor'] == 21 and s['phase'] == 'loss' for s in luna_options)
     assert rescue(luna['path']) == dict(total=32,commands=['R1 C'])
     assert rescue(terra['path']) == dict(total=22,commands=['R2 C'])
-    path = ROOT / 'docs/v0.10-replay/data.json'
-    path.write_text(json.dumps(dict(models=models,timeline=timeline,marks=marks,
-        puzzle=dict(luna=luna, branches=luna_options, lunaRescue=rescue(luna['path']),terraRescue=rescue(terra['path'])),
-        source=SOURCE), ensure_ascii=False,separators=(',',':'))+'\n', encoding='utf-8')
+    return dict(models=models, timeline=timeline, marks=marks,
+                puzzle=dict(luna=luna, branches=luna_options,
+                            lunaRescue=rescue(luna['path']), terraRescue=rescue(terra['path'])),
+                source=SOURCE)
+
+
+def render():
+    return json.dumps(build(), ensure_ascii=False, separators=(',', ':')) + '\n'
+
 
 if __name__ == '__main__':
-    build()
+    (ROOT / 'docs/v0.10-replay/data.json').write_text(render(), encoding='utf-8')

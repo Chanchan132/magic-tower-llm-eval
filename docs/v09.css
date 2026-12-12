@@ -14,21 +14,21 @@
 .v09-pair figcaption strong { color: var(--pine); font-size: 1.05rem; }
 .v09-pair figcaption span, .v09-pair p { color: #455848; font-size: .85rem; }
 .v09-pair table { margin: 10px 0; }
-.v09-pair :is(th, td) { background: #f7faf3; border: 2px solid #eaf2e6; padding: 5px; text-align: center; }
+.v09-pair :is(th, td) { background: #f7faf3; border: 2px solid #eaf2e6; padding: 5px; text-align: center; white-space: normal; }
 .v09-pair thead th { background: transparent; font-size: .8rem; }
 .v09-pair tbody .v09-viable { background: #c8dfb8; color: #163f2c; font-weight: 750; }
 .v09-part { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 25px; }
 .v09-outcomes { margin: 1.2em 0; }
 .v09-outcomes figcaption { font-weight: 700; font-size: .88rem; }
 .v09-bar { display: grid; grid-template-columns: 42fr 2fr 4fr; gap: 2px; margin: 7px 0; height: 10px; overflow: hidden; border-radius: 6px; }
-.v09-bar.v10-bar { grid-template-columns: 4fr 1fr 1fr; }
+.v09-bar.v10-bar { grid-template-columns: 8fr 1fr 1fr; }
 .v09-outcomes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 3px 20px; padding: 0; margin: 0; font-size: .86rem; }
 .v09-outcomes li { display: flex; align-items: center; gap: 5px; }
 .v09-outcomes li i { width: 9px; height: 9px; border-radius: 2px; }
 .v09-bar i:first-child, .v09-outcomes li:first-child i { background: #286448; }
 .v09-bar i:nth-child(2), .v09-outcomes li:nth-child(2) i { background: #b8771e; }
 .v09-bar i:last-child, .v09-outcomes li:last-child i { background: #738078; }
-.v09-score-wrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.v09-score-wrap { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
 #v09 .v09-scores, :is(#v10, #preview) .v09-scores { table-layout: fixed; }
 #v09 .v09-scores thead th:first-child, :is(#v10, #preview) .v09-scores thead th:first-child { width: 35%; }
 #v09 .v09-scores td, #v09 .v09-scores thead th:not(:first-child), :is(#v10, #preview) .v09-scores td, :is(#v10, #preview) .v09-scores thead th:not(:first-child) { text-align: center; }

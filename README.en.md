@@ -1,8 +1,10 @@
-# Magic Tower LLM Eval
+# Magic Tower LLM Eval: When should an AI turn back?
 
 [繁體中文](README.md) · **English** · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
-**If a decision on floor 2 makes victory impossible, can an agent still find the right fix on floor 14?**
+<a name="what-the-benchmark-measures"></a>
+
+**If a decision on floor 2 rules out every forward path to victory, can an agent still find the right fix on floor 14?**
 
 Magic Tower is a deterministic text game for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
 
@@ -10,11 +12,15 @@ Magic Tower is a deterministic text game for studying planning and recovery. A p
 
 The games and most field notes are in Traditional Chinese. The CLI, raw JSON and linked CSV files are available for independent analysis.
 
+<a name="a-concrete-example-v010-saltwatch-tower"></a>
+
 ## Read a trace
 
 In one [Saltwatch run](results/v0.10/), Terra took an attack upgrade on floor 2. The player was still alive, but every forward route now lost. On floor 14, it issued `R2 C`, rewound to floor 2, drank the potion and finished with 2 HP.
 
 The referee can identify **when the last winning route disappeared, when the agent acted and whether its repair worked**. A trace alone cannot tell us when the agent noticed the problem.
+
+The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/#v08) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
 
 | Goal | Start here |
 | --- | --- |
