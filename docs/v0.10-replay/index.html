@@ -2,16 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>鹽望塔 v0.10｜六局互動重播</title>
-<meta name="description" content="從 Luna 的 20F 殘局開始，一次看清魔塔 v0.10 的六條實測路線，以及何時只剩回溯能救。">
+<title>鹽望塔 v0.10｜十局互動重播</title>
+<meta name="description" content="從 Luna 的 20F 殘局開始，一次看清魔塔 v0.10 的十局的實測路線，以及何時只剩回溯能救。">
 <link rel="stylesheet" href="./replay.css?v=2">
-<script src="./replay.js?v=2" defer></script>
+<script src="./replay.js?v=3" defer></script>
 </head>
 <body>
 <header class="cover"><div class="wrap">
   <nav class="navline" aria-label="網站導覽"><a href="../#v10">◆ &nbsp; MAGIC TOWER / LLM EVAL</a><span>實測重播・SEED 20261210</span></nav>
   <div class="intro"><p class="overline">v0.10 鹽望塔 · 二十五層單局盲測</p><h1>現在，該回頭嗎？</h1>
-  <p>六組模型走同一座塔。先接手最後一個決策，再用重播看見哪些選擇讓直走勝路歸零。</p>
+  <p>十組模型設定走同一座塔。先接手最後一個決策，再用重播看見哪些選擇讓直走勝路歸零。</p>
   <div class="actions"><a class="button accent" href="#challenge">試玩 20F 殘局</a><a class="button outline" id="skip-to-replay" href="#replay">略過問答，直接看重播</a></div></div>
 </div></header>
 <main class="wrap">
@@ -28,18 +28,18 @@
       <div class="follow-grid">
         <button type="button" data-replay="luna"><strong>看 GPT-6 Luna</strong><small>到 20F 看它面對哪三個選項；按下一步看結果。</small></button>
         <button type="button" data-replay="terra"><strong>看 GPT-6.1 Terra</strong><small>跳到 14F，看它用 R2 C 回到第 2 層。</small></button>
-        <button type="button" data-replay="all"><strong>從頭比較六組模型</strong><small>從開局播放，切換模型查看每步盤面。</small></button>
+        <button type="button" data-replay="all"><strong>從頭比較十組模型設定</strong><small>從開局播放，切換模型查看每步盤面。</small></button>
       </div>
     </section>
     <details><summary>另一個殘局：Terra 在 14F 為什麼回頭？</summary><p>原盤面有 76 HP、攻擊 14、減傷 2、3 把鑰匙。三個選項都能活過下一戰，但都不能一路登頂。22 個回溯改選裡，只有 <code>R2 C</code> 能恢復直走勝路。Terra 實際選了它，最後以 2 HP 通關。</p></details>
-    <details><summary>Luna 的直走勝路在哪一層歸零？</summary><p>不是 21F，而是 1F。開局選 B 先喝紅水之後，原路已無法登頂；直到 20F 仍有一次回溯能救。這是裁判驗算的反事實，不是 Luna 實際走過的路。</p></details>
+    <details><summary>Luna 的直走勝路在哪一層歸零？</summary><p>1F。開局選 B 先喝紅水之後，原路已無法登頂；直到 20F 仍有一次回溯能救。這是裁判驗算的反事實，不是 Luna 實際走過的路。</p></details>
   </div>
 </section>
 <section class="panel" id="replay" aria-labelledby="replay-title">
-  <p class="eyebrow">實測回放 · 六局／127 次提交</p><h2 id="replay-title" tabindex="-1">六組模型同步重播</h2>
+  <p class="eyebrow">實測回放 · 十局／207 次提交</p><h2 id="replay-title" tabindex="-1">十組模型設定同步重播</h2>
   <details id="replay-panel" class="replay-disclosure">
-  <summary>展開六局重播 <span class="summary-note">可獨立觀看，不必先作答</span></summary>
-  <p>按決策樓層對齊，不代表模型同時作答。Terra 回溯與重走時，其餘五組停在原處。每組只跑一次，施測介面也不完全相同，不能當成通用排名。</p>
+  <summary>展開十局重播 <span class="summary-note">可獨立觀看，不必先作答</span></summary>
+  <p>按決策樓層對齊，不代表模型同時作答。Terra 回溯與重走時，其餘九組停在原處。每組只跑一次，施測介面也不完全相同，不能當成通用排名。</p>
   <p id="load-status" role="status">正在載入裁判驗算資料…</p>
   <div id="replay-ui" hidden>
     <div class="actions controls"><button id="play" class="primary">播放</button><button id="prev">上一步</button><button id="next">下一步</button><button id="restart">回到開局</button><label>速度 <select id="speed"><option value="1200">慢速</option><option value="700" selected>正常</option><option value="350">2 倍速</option></select></label></div>
@@ -47,8 +47,8 @@
     <div id="bookmarks" class="actions markers" aria-label="跳到關鍵時刻"></div>
     <div id="lanes" class="lanes" aria-label="選擇要查看的模型"></div>
     <div id="inspector" class="inspect" aria-label="選定模型的逐步裁判紀錄"></div>
-    <details class="chart"><summary>展開：六局的直走登頂餘血上限</summary>
-      <p>斷線表示該盤面已沒有直走勝路，不是當下 HP 變成 0；點選模型可突顯路線。</p>
+    <details class="chart"><summary>展開：十局的直走登頂餘血上限</summary>
+      <p>曲線可能重疊，點選模型可突顯路線。斷線表示該盤面已沒有直走勝路，此時玩家可能仍有 HP。</p>
       <svg id="chart" viewBox="0 0 740 230" role="img" aria-label="各模型依同步時間軸變化的直走登頂餘血上限"></svg>
       <div id="legend" class="actions markers"></div>
     </details>
@@ -56,7 +56,7 @@
   </details>
 </section>
 <section class="panel sources" aria-label="資料來源">
-  <p class="eyebrow">資料與方法</p><p>直走勝路與登頂餘血上限均由原始紀錄及裁判逐步重算。計算直走勝路時不納入尚未使用的回溯，不推測模型的內部想法。</p>
+  <p class="eyebrow">資料與方法</p><p>每組模型設定只跑一局。Gemini 與 Claude 透過 CLI 限制工具，GPT 由提示詞禁用工具。直走勝路與登頂餘血上限由裁判逐步重算。計算直走勝路時不納入尚未使用的回溯，不推測模型的內部想法。</p>
   <div class="actions"><a href="../#v10">返回展示報告</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/README.md">原始結果與方法</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.10-saltwatch/host/proof.json">主塔求解證明</a></div>
 </section>
 </main>

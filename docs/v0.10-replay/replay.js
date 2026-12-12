@@ -17,7 +17,7 @@ by('skip-to-replay').addEventListener('click', () => { disclosure.open = true; }
 if (location.hash === '#replay') disclosure.open = true;
 
 async function setup() {
-  const response = await fetch('./data.json');
+  const response = await fetch('./data.json?v=3');
   if (!response.ok) throw new Error('Replay data unavailable');
   const {models, timeline, marks, puzzle} = await response.json();
   const last = timeline.length - 1;
@@ -101,7 +101,7 @@ async function setup() {
     const path = el('p','目前路線：');
     path.append(el('code',s.path || '尚未選擇'));
     const title = s.rewind ? s.sourceFloor+'F 回溯 '+s.command : s.sourceFloor ? s.sourceFloor+'F 選 '+s.command : '開局';
-    by('inspector').replaceChildren(el('h3',m.label+' · '+title),
+    by('inspector').replaceChildren(el('h3',m.model+' · '+title),
       el('p',progress(s)+'｜HP '+s.hp+'、攻擊 '+s.attack+'、減傷 '+s.armor+'、黃鑰匙 '+s.keys+'、紅水 '+s.potion),
       path,list,link);
     chart();
