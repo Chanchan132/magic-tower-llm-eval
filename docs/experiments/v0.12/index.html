@@ -67,6 +67,12 @@
 
   <div class="v09-part" id="v12-board">
     <h3>八組設定的接盤與盲玩紀錄</h3>
+    <p class="v09-opening" lang="en">
+      <strong>GPT-6.2 Astra (max) · Two runs from floor 1</strong><br>
+      Astra saw the same prompts and made the same choices through floor 10. Floor 11 revealed the final boss’s stats.
+      In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json#L424-L426">rebalance</a>, four winning paths remained. Astra continued without rewinding and won with 5 HP.
+      In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json#L424-L426">reduce</a>, ringing the bell four times on floor 4 had already made a rewind necessary. Astra’s first move after the reveal was to rewind to floor 4 (<code>R4 A</code>). It won with 8 HP.
+    </p>
     <p><strong>11F 接盤</strong>的兩欄適合直接比較。每一側的八組設定收到相同的開場提示，接手同一段敲四下鐘、點數全加攻的歷史，直走都會輸。<strong>1F 盲玩</strong>由各模型自己決定敲鐘與配點，抵達 11F 時的盤面可能不同。</p>
     <p class="v09-note">32 份紀錄均通關，通過觀測驗證與原版裁判重播，無效指令 0 次。回合數不含接盤前的指令。「最晚可救」指該分支能靠一次改選恢復勝路的最晚樓層。<span class="swipe-note">向左滑動可查看 1F 盲玩。</span><a href="#pilot-notes">† 重跑或重複施測，‡ 另有不同重播版本</a>。</p>
     <div class="v09-score-wrap" tabindex="0" role="region" aria-label="八組設定在敲鐘塔兩側的固定接盤與盲玩結果，窄螢幕可左右捲動">
