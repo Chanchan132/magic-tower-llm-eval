@@ -30,7 +30,7 @@ The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/#v08)
 | Study decisions under partial information | [v0.11 Fog](benchmarks/v0.11-fog-preview/) · [v0.12 Bell Tower](benchmarks/bell-tower-p2/) |
 | Review the implementation | [Methods](docs/methodology.md) · [Engine](magic_tower_eval/) · [Specs](specs/) · [Tests](tests/) |
 
-The historical archive covers v0.3–v0.10. Rules, tools and samples vary across versions. The v0.11 and v0.12 pilots are public examples with published solutions, excluded from rankings and held-out tests.
+The historical archive covers v0.3–v0.10. Rules, tools and samples vary across versions. The 50 verified v0.11 and v0.12 pilot logs compare GPT and Claude by rewind point, turns and HP. Some conditions were rerun. These public examples are excluded from rankings and held-out tests.
 
 ## Verify locally
 
