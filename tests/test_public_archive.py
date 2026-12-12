@@ -1,5 +1,6 @@
 """The public roll-up, run links and interactive replay must match the archive."""
 from collections import defaultdict
+import json
 import re
 import unittest
 from urllib.parse import unquote
@@ -47,6 +48,34 @@ class PublicArchiveTests(unittest.TestCase):
             files = (ROOT / "results" / version).glob("*.json")
             self.assertCountEqual([unquote(link) for link in links],
                                   [p.relative_to(ROOT).as_posix() for p in files])
+
+    def test_pilot_coverage_and_links(self):
+        for anchor, folder, n in [("v11-board", "v0.11-fog-preview", 18),
+                                  ("v12-board", "bell-tower-p2", 32)]:
+            base = ROOT / "benchmarks" / folder
+            expected = sorted(p.name for p in (base / "pilot").glob("*.json"))
+            self.assertEqual(len(expected), n)
+            html = self.report.split(f'id="{anchor}"', 1)[1].split("</table>", 1)[0]
+            links = re.findall(r'href="[^"]+/pilot/([^"]+\.json)"', html)
+            self.assertCountEqual(links, expected)
+            table = (base / "README.md").read_text(encoding="utf-8").split("<!-- pilots:start -->")[1]
+            links = re.findall(r'\]\(pilot/([^)]+\.json)\)', table.split("<!-- pilots:end -->")[0])
+            self.assertCountEqual(links, expected)
+
+    def test_pilot_comparisons_use_the_same_observation(self):
+        fog = ROOT / "benchmarks/v0.11-fog-preview/pilot"
+        opus, sonnet = [json.loads((fog / f"claude-{name}-fog-type3-b.json")
+                                  .read_text(encoding="utf-8"))["events"]
+                        for name in ("opus-5-5-xhigh", "sonnet-5-5-max")]
+        self.assertEqual([e["command"] for e in opus[:9]], [e["command"] for e in sonnet[:9]])
+        self.assertEqual(opus[9]["obs_hash"], sonnet[9]["obs_hash"])
+        self.assertEqual((opus[9]["command"], sonnet[9]["command"]), ("R7 C", "R2 A"))
+        bell = ROOT / "benchmarks/bell-tower-p2/pilot"
+        for side in ("rebalance", "reduce"):
+            runs = [json.loads(p.read_text(encoding="utf-8"))
+                    for p in bell.glob(f"*-handoff-{side}.json")]
+            self.assertEqual(len(runs), 8)
+            self.assertEqual(len({r["events"][0]["prompt_hash"] for r in runs}), 1)
 
     def test_saltwatch_replay(self):
         public = (ROOT / "docs/v0.10-replay/data.json").read_text(encoding="utf-8")

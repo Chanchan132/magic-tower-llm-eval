@@ -36,6 +36,7 @@ python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted report ben
 
 # v0.12 敲鐘雙塔同時核對 P2 原版裁判
 python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
+python benchmarks/bell-tower-p2/verify_bell_p2.py audit benchmarks/bell-tower-p2/pilot
 python -m magic_tower_eval report benchmarks/bell-tower-p2/pilot
 ```
 
@@ -110,5 +111,5 @@ python -m magic_tower_eval report runs/v07-smoke
 
 1. 先核對本次要發布的逐局 JSON 與對應的版本、種子、模型設定。歷史版本的日誌放在 `results/<版本>/`。先導題只使用各自的 `pilot/` 目錄。
 2. 若更新鹽望塔，先同步 `results/v0.10/runs.csv` 與報告，再執行 `python -m scripts.build_saltwatch_replay` 更新瀏覽器逐步重播。新增模型時也要在該腳本補上顯示名稱與顏色。
-3. 執行 `python -m scripts.update_archive`。它從歷史日誌更新結果索引、展示頁的歸檔統計和 v0.9、v0.10 百分制分列。新增版本時請一併登記題型。各版案例文字、詳細表格與 CSV 仍需隨實驗更新。
-4. 用 `python -m scripts.update_archive --check` 檢查生成區塊，再執行本頁的重播指令和單元測試。統計只讀取保存的結果，重播才會核對裁判邏輯。
+3. 執行 `python -m scripts.update_archive`。它從歷史日誌更新結果索引、展示頁的歸檔統計和 v0.9、v0.10 百分制分列。新增版本時請一併登記題型。同一指令也從兩個先導目錄重建 GitHub 與展示頁的逐局表。相同模型設定與條件有多份日誌時會停止，請保留所有嘗試，說明採用紀錄的依據並更新重跑標記。案例文字與 CSV 仍需隨實驗更新。
+4. 用 `python -m scripts.update_archive --check` 檢查生成區塊，再執行本頁的重播指令和單元測試。歷史總數取自保存的結果。先導表會重算觀測與回溯，敲鐘塔的原版裁判驗證仍要另跑。

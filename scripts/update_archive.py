@@ -12,6 +12,8 @@ from html import escape
 import json
 from pathlib import Path
 
+from scripts.pilot_tables import BELL, FOG, pilot_tables
+
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
     "v0.10": "鹽望塔 · 長程規劃",
@@ -103,9 +105,14 @@ def replace_block(text, name, content):
 
 def changes():
     logs = load_archive()
+    fog, fog_md = pilot_tables(ROOT, FOG)
+    bell, bell_md = pilot_tables(ROOT, BELL)
     for target, blocks in [
         ("results/README.md", {"archive": index_table(logs)}),
-        ("docs/index.html", {"stats": stats(logs), "blind": blind_rows(logs)}),
+        (f"benchmarks/{FOG}/README.md", {"pilots": fog_md}),
+        (f"benchmarks/{BELL}/README.md", {"pilots": bell_md}),
+        ("docs/index.html", {"stats": stats(logs), "blind": blind_rows(logs),
+                             "fog-pilots": fog, "bell-pilots": bell}),
     ]:
         path = ROOT / target
         original = text = path.read_text(encoding="utf-8")
@@ -121,6 +128,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for path, text in changes():
         if args.check:
-            parser.error(f"{path.name} is stale. Run python -m scripts.update_archive")
+            parser.error(f"{path.relative_to(ROOT)} is stale. Run python -m scripts.update_archive")
         path.write_text(text, encoding="utf-8")
         print(f"Updated {path.relative_to(ROOT)}")

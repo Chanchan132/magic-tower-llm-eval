@@ -70,8 +70,22 @@
   .v09-part { margin-top: 20px; padding-top: 18px; }
 }
 
-/* v0.11 / v0.12 preview: wider tables need wrapping cells on phones */
+/* Keep moves, HP and the audit note readable together in the pilot tables. */
+#preview .v09-scores { min-width: 690px; }
+#preview .v09-scores thead th:first-child { width: 23%; }
+#preview .v09-scores :is(th, td) { white-space: normal; padding: 10px 8px; }
+#preview .v09-scores tbody td { font-size: .94rem; }
+#preview .v09-scores small { margin-top: 4px; }
+#preview .v09-scores th:first-child { position: sticky; left: 0; border-right: 1px solid var(--line); }
+#preview .v09-scores tbody th { background: var(--surface); }
+#preview .v09-scores tbody tr:nth-child(even) th { background: #f8faf4; }
+#preview .swipe-note { display: none; }
+@media (max-width: 759px) {
+  #preview .swipe-note { display: inline; }
+}
 @media (max-width: 670px) {
-  #preview .v09-scores thead th:first-child { width: 24%; }
-  #preview .v09-scores td { white-space: normal; overflow-wrap: anywhere; font-size: .84rem; }
+  #preview .v09-scores { min-width: 590px; }
+  #preview .v09-scores thead th:first-child { width: 20%; }
+  #preview .v09-scores tbody th { font-size: .8rem; overflow-wrap: anywhere; }
+  #preview .v09-scores tbody td { font-size: .85rem; }
 }

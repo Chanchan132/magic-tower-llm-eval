@@ -28,24 +28,20 @@
 - [v0.10 鹽望塔逐局 CSV](v0.10/runs.csv) · [v0.9 汐鏡塔逐局 CSV](v0.9/runs.csv) · [v0.7 提示對照分數](../docs/v07-scores.csv)
 - [早期配對分析](../docs/results-analysis.md) 僅比較相同條件。v0.1、v0.2 僅存題本，沒有逐局歸檔。
 
-## 先導實驗 · 另列
+<a name="先導實驗--另列"></a>
 
-先導題已公開解答，供研究與重播。下列日誌跟隨各自的裁判保存，未計入上表，也不納入正式排行榜。
+## 先導實驗
 
-| 題組 | 規則與施測 | 主線日誌 |
-| --- | --- | --- |
-| v0.11 迷霧塔 | [分區揭露](../benchmarks/v0.11-fog-preview/) | [6 局](../benchmarks/v0.11-fog-preview/pilot/) |
-| v0.12 敲鐘雙塔 | [敲鐘與配點](../benchmarks/bell-tower-p2/) | [16 局](../benchmarks/bell-tower-p2/pilot/) |
+同一題組的 GPT 與 Claude 在同一張表比較。題目與解答均已公開，這 50 份紀錄不計入上方歷史總數或正式榜單。每個條件只列一份完整逐局檔。
 
-<details>
-<summary>其他公開紀錄 · Claude 先導補測</summary>
+| 題組與共同分析 | GPT | Claude | 全部逐局日誌 |
+| --- | ---: | ---: | ---: |
+| [v0.11 迷霧塔](../benchmarks/v0.11-fog-preview/) | 6 | 12 | [18](../benchmarks/v0.11-fog-preview/pilot/) |
+| [v0.12 敲鐘雙塔](../benchmarks/bell-tower-p2/) | 16 | 16 | [32](../benchmarks/bell-tower-p2/pilot/) |
 
-以下連結固定在另一分支的提交 `55c49e5`，供追溯來源。這 28 局不在上述主線日誌中。
+50 份日誌都通關且通過重播。**同樣通關，有的路線省回合，有的保留較多 HP。** 敲鐘雙塔固定接盤中，Astra max 與 Sonnet xhigh 都只退到最晚可救層。Sol max 與 Opus xhigh 都退回 1F，兩側都以 9 HP 通關。
 
-- [迷霧塔 12 局](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/v0.11-fog-preview/claude-runs) 的逐局檔名以 `claude-` 開頭，請排除同目錄的 `telemetry-` 檔。
-- [敲鐘雙塔 16 局](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/logs) 曾有並行覆寫和重跑，部分逐局檔與合併重播、遙測檔不一致。請先讀[執行紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)，不要據此推估首試通關率或運算成本。
-
-</details>
+**資料來源與限制。** Claude 的[迷霧塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/v0.11-fog-preview/claude-runs)和[敲鐘雙塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/logs)共 28 份逐局檔原樣收錄自 `55c49e5`。部分條件遇到中斷或並行重跑，表格採最後保存的完整逐局檔。合併重播與遙測不重複計入。Sonnet max 兩個條件另有不同重播，詳見[差異說明](../benchmarks/bell-tower-p2/README.md#重跑與版本差異)與[施測紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)。請勿將保存紀錄的通關比例解讀為首次嘗試的成功率。
 
 ## 新增紀錄
 
