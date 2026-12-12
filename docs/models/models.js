@@ -1,0 +1,175 @@
+'use strict';
+const byId = id => document.getElementById(id);
+const versions = new Map([
+  ['v0.12', '敲鐘雙塔'], ['v0.11', '迷霧塔'], ['v0.10', '鹽望塔'], ['v0.9', '汐鏡塔'],
+  ['v0.8r1', '霧磴塔'], ['v0.8', '潮燈塔'], ['v0.7r1', '鹽棧與井場'], ['v0.7', '鹽棧與井場'],
+  ['v0.6', '渡口'], ['v0.5b', '橋樓'], ['v0.5', '橋樓'], ['v0.4-r1', '雙塔回溯'],
+  ['v0.4', '弦月與石英'], ['v0.3', '潮鐘塔']
+]);
+const studies = new Map([['v0.3','v0.4'],['v0.4-r1','v0.4'],['v0.5b','v0.5'],['v0.8r1','v0.8']]);
+const controls = ['v','mode','vendor','effort','sort'];
+const rawBase = 'https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/';
+const pretty = v => v.replace('r1', 'R1');
+const names = {gpt:'GPT',gemini:'Gemini',claude:'Claude'};
+const modelName = name => name.replace('5-5','5.5').split('-').map(
+  part => names[part] || part.charAt(0).toUpperCase()+part.slice(1)
+).join(' ');
+const el = (tag, text = '', cls = '') => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  item.className = cls;
+  return item;
+};
+const mean = values => values.length ? values.reduce((a,b) => a+b,0) / values.length : null;
+const number = n => n === null ? '—' : n.toLocaleString('zh-TW',{maximumFractionDigits:2});
+const won = r => r.outcome === '通關';
+const rewinds = r => r.moves.filter(m => m.startsWith('R'));
+function metric(runs, handoff, historic) {
+  if (handoff) return runs.filter(r => r.hit).length;
+  if (historic) return runs.filter(r => r.first).length;
+  return runs.filter(r => won(r) && !rewinds(r).length).length;
+}
+
+function trace(run) {
+  const row = el('div', '', 'trace');
+  const name = el('div');
+  name.append(el('strong', run.tower + (run.note || '')),el('small',run.first?'首答接受':'首答未接受'));
+  const score = el('div', run.outcome+' · '+run.hp+' HP');
+  score.append(el('small',run.moves.length+' 回合 · '+rewinds(run).length+' 次回溯'));
+  const path = el('div');
+  const moves = el('code');
+  run.moves.forEach((m,i) => {
+    if (i) moves.append(' → ');
+    moves.append(el('span',m,m.startsWith('R')?'flag':''));
+  });
+  if (rewinds(run).length) {
+    moves.title = 'R 後的數字是回到的樓層，字母是改選的選項';
+  }
+  path.append(moves);
+  if (run.directBefore) path.append(el('small','回溯前仍可直通'));
+  else if (run.latest && run.directBefore === false) path.append(el('small','最晚可救 '+run.latest+'F'));
+  const link = el('a','原始紀錄 ↗');
+  link.setAttribute('aria-label',modelName(run.model)+' '+run.effort+'，'+run.tower+' 原始紀錄');
+  link.href = rawBase + run.path;
+  row.append(name,score,path,link);
+  return row;
+}
+
+function draw(rows, version, mode, sort) {
+  const handoff = version === 'v0.12' && mode === '11F 接盤';
+  const pilot = ['v0.12','v0.11'].includes(version);
+  const historic = !pilot && !mode.includes('盲玩');
+  const focus = handoff ? '最晚層救回' : historic ? '首答接受' : '無回溯通關';
+  const columns = ['模型設定','最終通關',focus,'平均回合','通關餘血'];
+  const groups = new Map();
+  for (const row of rows) {
+    const id = row.model+' '+row.effort;
+    if (!groups.has(id)) groups.set(id,[]);
+    groups.get(id).push(row);
+  }
+  const list = Array.from(groups, ([key,runs]) => ({
+    key, runs, wins:runs.filter(won).length,
+    hp:mean(runs.filter(won).map(r => r.hp)), turns:mean(runs.map(r => r.moves.length))
+  }));
+  list.sort((a,b) => {
+    const diff = sort === 'turns' ? a.turns-b.turns :
+      sort === 'wins' ? b.wins/b.runs.length - a.wins/a.runs.length :
+      sort === 'hp' ? (b.hp ?? -1)-(a.hp ?? -1) : 0;
+    return diff || a.key.localeCompare(b.key);
+  });
+  const maxTurns = Math.max(1,...list.map(e => e.turns));
+  byId('summary').textContent = pretty(version)+' · '+mode+'　'+list.length+' 組設定／'+rows.length+' 局';
+  byId('pilot-note').hidden = !pilot;
+  byId('fog-note').hidden = version !== 'v0.11';
+  byId('bell-note').hidden = version !== 'v0.12';
+  byId('study').href = '../experiments/'+(studies.get(version)||version)+'/';
+  const title = el('div','','grid grid-title');
+  title.setAttribute('aria-hidden','true');
+  title.append(...columns.map(c => el('span',c)));
+  const board = byId('board');
+  board.replaceChildren(title);
+  for (const {runs,wins,hp,turns} of list) {
+    const first = runs[0], n = runs.length;
+    const detail = el('details');
+    const summary = el('summary','','grid');
+    const mark = runs.some(r => r.note==='‡') ? '‡' : runs.some(r => r.note || r.settingNote) ? '†' : '';
+    const name = el('span',modelName(first.model),'model-name');
+    name.append(el('em',first.effort+mark));
+    summary.append(name);
+    const values = [wins+'/'+n, metric(runs,handoff,historic)+'/'+n, number(turns), number(hp)];
+    summary.setAttribute('aria-label', name.textContent+'，'+values.map((v,i)=>columns[i+1]+' '+v).join('，')+'，逐局紀錄');
+    values.forEach((value,i) => {
+      const item = el('span','','value');
+      item.append(el('small',columns[i+1]));
+      if (i === 2) {
+        item.classList.add('turn-val');
+        const bar=el('i');
+        bar.style.setProperty('--fill',turns/maxTurns*100+'%');
+        item.append(bar);
+      }
+      item.append(el('b',value));
+      summary.append(item);
+    });
+    detail.append(summary);
+    for (const run of runs) detail.append(trace(run));
+    board.append(detail);
+  }
+  const explain = handoff ? '「最晚層救回」表示首次回溯選中該盤面最晚仍可修正的樓層，且實際改選恢復了勝路。' :
+    historic ? '首答接受表示第一筆提交可以執行。' : '無回溯通關指全程未回頭就登頂。';
+  byId('definition').textContent = explain+'平均回合計入每局有效指令，含回溯與重走，不含固定前綴。長條以目前畫面最長的平均回合為基準。通關餘血只平均成功局的 HP，未通關顯示「—」。'+
+    (version==='v0.7' ? '本表包含所有重測，各設定題數與重複次數有差異。七個共同條件的首輪分數另見實驗頁。' :
+    '各塔門檻與施測工具有差異，跨塔平均不能作為通用能力排名。');
+}
+
+function options(id, entries, desired) {
+  const select = byId(id);
+  select.replaceChildren(...entries.map(([value,text]) => new Option(text,value)));
+  if (entries.some(([value])=>value===desired)) select.value=desired;
+  return select.value;
+}
+function start(all) {
+  function filter(params) {
+    const version = options('v',Array.from(versions,([v,t])=>[v,pretty(v)+' '+t]),params.get('v'));
+    let rows = all.filter(r => r.v === version);
+    for (const field of ['mode','vendor','effort']) {
+      const choices = Array.from(new Set(rows.map(r => r[field]))).sort().map(v=>[v,v]);
+      if (field !== 'mode') choices.unshift(['','全部']);
+      const fallback = field === 'mode' && version === 'v0.12' ? '11F 接盤' : '';
+      const value = options(field,choices,params.get(field) || fallback);
+      if (value) rows = rows.filter(r => r[field] === value);
+    }
+    const sort = byId('sort');
+    sort.value=params.get('sort') || 'name';
+    if (!sort.value) sort.value='name';
+    draw(rows,version,byId('mode').value,sort.value);
+  }
+  function change(e) {
+    const params = new URLSearchParams();
+    if (e.target.id !== 'reset') {
+      for (const field of controls) {
+        const value = byId(field).value;
+        if (value && value !== 'name') params.set(field,value);
+      }
+      if (e.target.id === 'v') params.delete('mode');
+      filter(params);
+      for (const field of ['mode','vendor','effort']) {
+        if (byId(field).value) params.set(field,byId(field).value);
+        else params.delete(field);
+      }
+    } else filter(params);
+    history.replaceState(null,'', location.pathname+(params.size?'?'+params:''));
+  }
+  for (const field of controls) byId(field).addEventListener('change',change);
+  byId('reset').addEventListener('click',change);
+  filter(new URLSearchParams(location.search));
+  byId('loading').hidden=true;
+  byId('comparison').hidden=false;
+}
+fetch('runs.json').then(response => {
+  if (!response.ok) throw Error('Missing model index');
+  return response.json();
+}).then(start).catch(() => {
+  const a=el('a','改看各版靜態成績表');
+  a.href='../experiments/';
+  byId('loading').replaceChildren('無法讀取逐局索引，請重新整理或',a,'。');
+});

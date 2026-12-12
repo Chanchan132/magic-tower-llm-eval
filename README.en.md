@@ -8,7 +8,7 @@
 
 Magic Tower is a deterministic text game for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
 
-[**Try the floor 20 challenge**](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge) · [Interactive results](https://chanchan132.github.io/magic-tower-llm-eval/) · [Run archive](results/) · [Tasks and referees](benchmarks/)
+[**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/method/)
 
 The games and most field notes are in Traditional Chinese. The CLI, raw JSON and linked CSV files are available for independent analysis.
 
@@ -20,7 +20,7 @@ In one [Saltwatch run](results/v0.10/), Terra took an attack upgrade on floor 2.
 
 The referee can identify **when the last winning route disappeared, when the agent acted and whether its repair worked**. A trace alone cannot tell us when the agent noticed the problem.
 
-The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/#v08) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
+The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
 
 | Goal | Start here |
 | --- | --- |

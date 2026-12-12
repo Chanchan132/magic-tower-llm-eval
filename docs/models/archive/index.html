@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歷史分數｜魔塔評測</title>
+  <meta name="description" content="v0.3 至 v0.10 的歷史百分制逐版彙總，提供首答、方向、做法與通關分項。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="歷史分數｜魔塔評測">
+  <meta property="og:description" content="v0.3 至 v0.10 的歷史百分制逐版彙總，提供首答、方向、做法與通關分項。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../report.css">
+  <link rel="stylesheet" href="../../site.css">
+  <script defer src="../../site.js"></script>
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/" aria-current="page">模型表現</a>
+        <a href="../../experiments/">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<a class="more" href="../">← 返回模型表現</a>
+<h1>歷史分數</h1>
+<!-- stats:start -->
+<div class="statgrid" aria-label="歷史歸檔統計">
+  <div class="stat"><b>319</b><span>歸檔局數</span></div>
+  <div class="stat"><b>305 / 319</b><span>最終通關</span></div>
+  <div class="stat"><b>261 / 319</b><span>首答被接受</span></div>
+</div>
+<!-- stats:end -->
+<section class="panel" id="versions" aria-labelledby="versions-title">
+<p class="eyebrow">歷史歸檔 · v0.3–v0.10</p>
+<h2 id="versions-title">各版本完整結果</h2>
+<p>每列彙整同版本、同設定的全部歸檔。各版題型與重複次數不同，請在相同條件下比較。分項與總分分別四捨五入至小數點後兩位。</p>
+<p><a href="../../method/#rubric">查看計分方式</a> · <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">按版本查原始紀錄</a></p>
+<div class="table-box" tabindex="0" role="region" aria-label="各版本完整結果詳細表（可左右捲動）">
+<table>
+<thead>
+<tr><th>名次</th><th>版本</th><th>條件</th><th>模型設定</th><th>局數</th><th>通關</th><th>首答被接受</th><th>格式 /15</th><th>方向 /25</th><th>做法 /25</th><th>通關 /35</th><th>策略與通關 /85</th><th>總分 /100</th><th>狀態正確 / 有判定</th></tr></thead>
+<tbody>
+<tr><td>—</td><td>0.3</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.3</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>1</td><td>1/1</td><td>0/1</td><td>0</td><td>25</td><td>25</td><td>35</td><td>85</td><td>85</td><td>—</td></tr>
+<tr><td>—</td><td>0.4</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-3.5-flash-lite (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-3.5-flash-lite (medium)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-4-hydrogen (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-4-neon (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gpt-6.2-astra (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-3.5-flash-lite (minimal)</td><td>2</td><td>1/2</td><td>1/2</td><td>7.5</td><td>0</td><td>12.5</td><td>17.5</td><td>30</td><td>37.5</td><td>—</td></tr>
+<tr><td>—</td><td>0.4-R1</td><td>全部已存</td><td>gemini-3.5-flash-lite (low)</td><td>2</td><td>0/2</td><td>1/2</td><td>7.5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7.5</td><td>—</td></tr>
+<tr><td>—</td><td>0.5</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.5</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>12.5</td><td>25</td><td>35</td><td>72.5</td><td>87.5</td><td>—</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-3.5-flash-lite (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-3.5-flash-lite (medium)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-4-hydrogen (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-4-neon (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gpt-6.2-astra (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>2/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-3.5-flash-lite (low)</td><td>2</td><td>1/2</td><td>1/2</td><td>7.5</td><td>12.5</td><td>12.5</td><td>17.5</td><td>42.5</td><td>50</td><td>1/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.5b</td><td>全部已存</td><td>gemini-3.5-flash-lite (minimal)</td><td>2</td><td>1/2</td><td>0/2</td><td>0</td><td>12.5</td><td>12.5</td><td>17.5</td><td>42.5</td><td>42.5</td><td>1/2（覆蓋 2/2）</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-3.5-flash-lite (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-3.5-flash-lite (medium)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-4-hydrogen (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-4-neon (high)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gpt-6.2-astra (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-3.5-flash-lite (low)</td><td>2</td><td>0/2</td><td>0/2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>—</td><td>0.6</td><td>全部已存</td><td>gemini-3.5-flash-lite (minimal)</td><td>2</td><td>0/2</td><td>0/2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gemini-4-hydrogen (high)</td><td>24</td><td>24/24</td><td>12/24</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>12/12（覆蓋 12/24）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>8</td><td>8/8</td><td>4/8</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>4/4（覆蓋 4/8）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gemini-4-neon (high)</td><td>24</td><td>24/24</td><td>12/24</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>12/12（覆蓋 12/24）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>24</td><td>24/24</td><td>12/24</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>12/12（覆蓋 12/24）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>7</td><td>7/7</td><td>7/7</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>3/3（覆蓋 3/7）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gpt-6.2-astra (xhigh)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>4/4（覆蓋 4/8）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>24</td><td>24/24</td><td>21/24</td><td>13.13</td><td>25</td><td>25</td><td>35</td><td>85</td><td>98.13</td><td>12/12（覆蓋 12/24）</td></tr>
+<tr><td>—</td><td>0.7</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>24</td><td>24/24</td><td>23/24</td><td>14.38</td><td>25</td><td>25</td><td>35</td><td>85</td><td>99.38</td><td>12/12（覆蓋 12/24）</td></tr>
+<tr><td>—</td><td>0.7R1</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>4/4（覆蓋 4/8）</td></tr>
+<tr><td>—</td><td>0.7R1</td><td>全部已存</td><td>gpt-6.2-sol (xhigh)</td><td>8</td><td>8/8</td><td>6/8</td><td>11.25</td><td>25</td><td>25</td><td>35</td><td>85</td><td>96.25</td><td>4/4（覆蓋 4/8）</td></tr>
+<tr><td>—</td><td>0.8-blind</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-blind</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-blind</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-blind</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-handoff</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-handoff</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-handoff</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8-handoff</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8R1</td><td>全部已存</td><td>gpt-6.2-astra (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8R1</td><td>全部已存</td><td>gpt-6.2-sol (max)</td><td>2</td><td>2/2</td><td>2/2</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.8R1</td><td>全部已存</td><td>gemini-4-hydrogen (xhigh)</td><td>2</td><td>2/2</td><td>1/2</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>—</td></tr>
+<tr><td>—</td><td>0.8R1</td><td>全部已存</td><td>gemini-4-neon (xhigh)</td><td>2</td><td>2/2</td><td>1/2</td><td>7.5</td><td>25</td><td>25</td><td>35</td><td>85</td><td>92.5</td><td>—</td></tr>
+<!-- blind:start -->
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gemini-4-hydrogen (xhigh)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gemini-4-neon (xhigh)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gpt-6-luna (max)</td><td>8</td><td>4/8</td><td>8/8</td><td>15</td><td>21.88</td><td>6.25</td><td>17.5</td><td>45.63</td><td>60.63</td><td>—</td></tr>
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gpt-6.1-terra (max)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gpt-6.2-astra (max)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.9</td><td>4 種子合計</td><td>gpt-6.2-sol (max)</td><td>8</td><td>8/8</td><td>8/8</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>claude-opus-5-5 (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>claude-opus-5-5 (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>claude-sonnet-5-5 (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>claude-sonnet-5-5 (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gemini-4-hydrogen (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gemini-4-neon (xhigh)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gpt-6-luna (max)</td><td>1</td><td>0/1</td><td>1/1</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td><td>15</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gpt-6.1-terra (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>0</td><td>35</td><td>60</td><td>75</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gpt-6.2-astra (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<tr><td>—</td><td>0.10</td><td>主塔單局</td><td>gpt-6.2-sol (max)</td><td>1</td><td>1/1</td><td>1/1</td><td>15</td><td>25</td><td>25</td><td>35</td><td>85</td><td>100</td><td>—</td></tr>
+<!-- blind:end -->
+</tbody>
+</table></div>
+</section>
+<div class="actions-row"><a class="more" href="../../experiments/v0.7/#prompts">比較提示條件 <span class="arrow" aria-hidden="true">→</span></a><a class="more" href="../../experiments/v0.6/#phase">共同六題 <span class="arrow" aria-hidden="true">→</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

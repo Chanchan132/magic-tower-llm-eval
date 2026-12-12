@@ -10,9 +10,9 @@ from scripts.update_archive import ROOT, changes, counts, display_points, load_a
 
 
 class PublicArchiveTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.report = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    @staticmethod
+    def page(directory=""):
+        return (ROOT / "docs" / directory / "index.html").read_text(encoding="utf-8")
 
     def test_generated_sections(self):
         stale = [str(path.relative_to(ROOT)) for path, _ in changes()]
@@ -26,7 +26,7 @@ class PublicArchiveTests(unittest.TestCase):
     def test_all_versions_table(self):
         # Older versions include manually reviewed metrics. Check their coverage
         # without recomputing those judgments from a model's free-form answer.
-        table = self.report.split('id="versions"', 1)[1].split("</table>", 1)[0]
+        table = self.page("models/archive").split('id="versions"', 1)[1].split("</table>", 1)[0]
         actual = defaultdict(lambda: [0, 0, 0])
         for row in re.findall(r"<tr>(.*?)</tr>", table, re.S):
             cells = re.findall(r"<td>(.*?)</td>", row, re.S)
@@ -43,24 +43,60 @@ class PublicArchiveTests(unittest.TestCase):
 
     def test_per_run_links(self):
         for anchor, version in [("v09-runs", "v0.9"), ("v10-runs", "v0.10")]:
-            section = self.report.split(f'id="{anchor}"', 1)[1].split("</section>", 1)[0]
+            section = self.page(f"experiments/{version}").split(f'id="{anchor}"', 1)[1].split("</section>", 1)[0]
             links = re.findall(r'href="[^"]+/(results/[^"]+\.json)"', section)
             files = (ROOT / "results" / version).glob("*.json")
             self.assertCountEqual([unquote(link) for link in links],
                                   [p.relative_to(ROOT).as_posix() for p in files])
 
     def test_pilot_coverage_and_links(self):
-        for anchor, folder, n in [("v11-board", "v0.11-fog-preview", 18),
-                                  ("v12-board", "bell-tower-p2", 32)]:
+        for version, anchor, folder, n in [
+            ("v0.11", "v11-board", "v0.11-fog-preview", 18),
+            ("v0.12", "v12-board", "bell-tower-p2", 32),
+        ]:
             base = ROOT / "benchmarks" / folder
             expected = sorted(p.name for p in (base / "pilot").glob("*.json"))
             self.assertEqual(len(expected), n)
-            html = self.report.split(f'id="{anchor}"', 1)[1].split("</table>", 1)[0]
+            html = self.page(f"experiments/{version}").split(f'id="{anchor}"', 1)[1].split("</table>", 1)[0]
             links = re.findall(r'href="[^"]+/pilot/([^"]+\.json)"', html)
             self.assertCountEqual(links, expected)
             table = (base / "README.md").read_text(encoding="utf-8").split("<!-- pilots:start -->")[1]
             links = re.findall(r'\]\(pilot/([^)]+\.json)\)', table.split("<!-- pilots:end -->")[0])
             self.assertCountEqual(links, expected)
+
+    def test_model_index_matches_public_logs(self):
+        rows = json.loads((ROOT / "docs/models/runs.json").read_text(encoding="utf-8"))
+        expected = list((ROOT / "results").rglob("*.json"))
+        for folder in ("v0.11-fog-preview", "bell-tower-p2"):
+            expected.extend((ROOT / "benchmarks" / folder / "pilot").glob("*.json"))
+        self.assertCountEqual([ROOT / unquote(row["path"]) for row in rows], expected)
+        for row in rows:
+            path = ROOT / unquote(row["path"])
+            with self.subTest(path=path.name):
+                run = json.loads(path.read_text(encoding="utf-8"))
+                scores = run["scores"]
+                events = [event for event in run["events"] if event["accepted"]]
+                self.assertEqual(row["first"], run["events"][0]["accepted"])
+                self.assertEqual(len(row["moves"]), len(events))
+                self.assertEqual(row["hp"], scores.get("final_hp", scores.get("hp")))
+                if "cleared" in scores:
+                    self.assertEqual(row["outcome"] == "通關", scores["cleared"])
+                    self.assertEqual(row["moves"], [event["command"] for event in events])
+                else:
+                    self.assertEqual(row["outcome"], scores["final"])
+                if row["v"] == "v0.12":
+                    self.assertEqual(row["mode"] == "11F 接盤", run["handoff"])
+
+    def test_public_navigation(self):
+        home = self.page()
+        self.assertNotIn("<table", home)
+        for route in ("models", "experiments", "playground", "method"):
+            self.assertIn(f'href="./{route}/"', home)
+            self.assertIn('aria-current="page"', self.page(route))
+        for version in ("v0.4", "v0.5", "v0.6", "v0.7", "v0.7r1", "v0.8",
+                        "v0.9", "v0.10", "v0.11", "v0.12"):
+            self.assertIn(f'href="{version}/"', self.page("experiments"))
+            self.assertIn("<h1", self.page(f"experiments/{version}"))
 
     def test_pilot_comparisons_use_the_same_observation(self):
         fog = ROOT / "benchmarks/v0.11-fog-preview/pilot"
