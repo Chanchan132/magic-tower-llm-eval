@@ -1,0 +1,28 @@
+# 文件索引
+
+[首頁](../README.md) · [題本與裁判](../benchmarks/) · [成績歸檔](../results/) · [線上報告](https://chanchan132.github.io/magic-tower-llm-eval/)
+
+## 參與評測
+
+- [施測與重現指南](reproduction.md) 包含離線重播、Bot 測試、外部模型與各版本的驗證指令。
+- [評測方法](methodology.md) 以實例說明死局、緊繃局與反事實重播。
+- [百分制說明](https://chanchan132.github.io/magic-tower-llm-eval/#rubric) 分列格式、方向、做法與通關。這是展示頁的評分方式，CLI 報表保留裁判原始指標。
+
+## 依研究問題查閱
+
+| 問題 | 報告 | 可重播資料 |
+| --- | --- | --- |
+| 一步就能救，還是得改兩步？ | [早期配對實驗](results-analysis.md) | [v0.6 渡口](../results/v0.6/) |
+| 要求回報狀態會改變行動嗎？ | [v0.7 提示對照](https://chanchan132.github.io/magic-tower-llm-eval/#prompts) | [逐局分數 CSV](v07-scores.csv) |
+| 要留著回溯，還是立刻用掉？ | [v0.8 與 v0.8R1](https://chanchan132.github.io/magic-tower-llm-eval/#v08) | [潮燈塔](../results/v0.8/) · [霧磴塔](../results/v0.8r1/) |
+| 敵人數值改變後，喝藥時機會跟著變嗎？ | [v0.9 汐鏡塔](../results/v0.9/README.md) | [四組種子 CSV](../results/v0.9/runs.csv) |
+| 早期失誤在哪一層才造成戰敗？ | [v0.10 鹽望塔](../results/v0.10/README.md) | [主塔 CSV](../results/v0.10/runs.csv) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/) |
+
+## 分區揭露實驗 · Preview
+
+| 版本 | 設計與方法 | 裁判與先導日誌 |
+| --- | --- | --- |
+| v0.11 迷霧塔 | [技術筆記](tech_note.md) · [觀測與日誌契約](v0.11-observation-contract.md) · [手工塔驗收](v0.11-handcrafted-audit.md) | [執行說明](../benchmarks/v0.11-fog-preview/) · [pilot](../benchmarks/v0.11-fog-preview/pilot/) |
+| v0.12 敲鐘雙塔 | [敲鐘、配點與回溯範圍](v0.12-tech-note.md) | [執行說明](../benchmarks/bell-tower-p2/) · [pilot](../benchmarks/bell-tower-p2/pilot/) |
+
+這兩組公開題用來檢查資訊揭露與重播。評讀時請保留當時可見的資訊，避免將後來才揭露的門檻視為玩家早就應該知道的條件。
