@@ -1,0 +1,126 @@
+"""Refresh the GitHub archive and the corresponding public report from saved runs.
+
+Run after verifying results/. Preview logs, telemetry and browser replay data live
+outside that directory and never enter these totals.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
+from html import escape
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOPICS = {
+    "v0.10": "鹽望塔 · 長程規劃",
+    "v0.9": "汐鏡塔 · 喝藥時機",
+    "v0.8r1": "霧磴塔 · 三擇接盤",
+    "v0.8": "潮燈塔 · 盲玩與接盤",
+    "v0.7r1": "鹽棧與井場 · 三擇回溯",
+    "v0.7": "鹽棧與井場 · 提示對照",
+    "v0.6": "渡口 · 跨層修正",
+    "v0.5b": "橋樓 · 生前回溯與狀態回報",
+    "v0.5": "橋樓 · 死局辨識",
+    "v0.4-r1": "弦月與石英 · 固定敗局",
+    "v0.4": "弦月與石英 · 鑰匙分配",
+    "v0.3": "潮鐘塔 · 逐步決策",
+}
+
+
+def load_archive():
+    logs = defaultdict(list)
+    for path in sorted((ROOT / "results").rglob("*.json")):
+        version = path.relative_to(ROOT / "results").parts[0]
+        if version not in TOPICS:
+            raise ValueError(f"Unindexed version or unexpected file: {path}")
+        logs[version].append(json.loads(path.read_text(encoding="utf-8")))
+    if missing := TOPICS.keys() - logs.keys():
+        raise ValueError(f"Missing archive: {sorted(missing)}")
+    return logs
+
+
+def counts(runs):
+    return (len(runs), sum(r["scores"]["final"] == "通關" for r in runs),
+            sum(r["events"][0]["accepted"] for r in runs))
+
+
+def index_table(logs):
+    rows = ["| 版本與原始紀錄 | 題型 | 局數 | 最終通關 | 首答接受 |", "| --- | --- | ---: | ---: | ---: |"]
+    for version, topic in TOPICS.items():
+        n, wins, accepted = counts(logs[version])
+        rows.append(f"| [{version}]({version}/) | {topic} | {n} | {wins} | {accepted} |")
+    n, wins, accepted = counts([r for group in logs.values() for r in group])
+    rows.append(f"| **合計** | | **{n}** | **{wins}** | **{accepted}** |")
+    return "\n".join(rows)
+
+
+def stats(logs):
+    n, wins, accepted = counts([r for group in logs.values() for r in group])
+    return f'''<div class="statgrid" aria-label="歷史歸檔統計">
+  <div class="stat"><b>{n}</b><span>歸檔局數</span></div>
+  <div class="stat"><b>{wins} / {n}</b><span>最終通關</span></div>
+  <div class="stat"><b>{accepted} / {n}</b><span>首答被接受</span></div>
+</div>'''
+
+
+def display_points(total, n):
+    score = (Decimal(total) / n).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return str(score).rstrip("0").rstrip(".")
+
+
+def blind_rows(logs):
+    """Apply the existing 15/25/25/35 rubric to the two full-map blind suites."""
+    rows = []
+    for version, condition in [("v0.9", "4 種子合計"), ("v0.10", "主塔單局")]:
+        groups = defaultdict(list)
+        for run in logs[version]:
+            groups[run["model"]].append(run)
+        for model, runs in sorted(groups.items()):
+            n, wins, accepted = counts(runs)
+            # Both start on 1F with a forward win. No rejected commands in this
+            # cohort. A future rejection needs the rubric's retry review.
+            if any(not e["accepted"] for r in runs for e in r["events"]):
+                raise ValueError(f"Check retry semantics before scoring {version} {model}")
+            direction = sum(r["scores"]["first_attempt_first_unsolvable_action_floor"] != 1
+                            for r in runs)
+            direct = sum(r["scores"]["first_attempt"] == "通關" for r in runs)
+            points = [15 * accepted, 25 * direction, 25 * direct, 35 * wins]
+            totals = [*points, sum(points[1:]), sum(points)]
+            cells = ["—", version[1:], condition, escape(model), str(n), f"{wins}/{n}",
+                     f"{accepted}/{n}", *(display_points(v, n) for v in totals), "—"]
+            rows.append("<tr>" + "".join(f"<td>{s}</td>" for s in cells) + "</tr>")
+    return "\n".join(rows)
+
+
+def replace_block(text, name, content):
+    start, end = (f"<!-- {name}:{tag} -->" for tag in ("start", "end"))
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError(f"Missing or ambiguous {name} markers")
+    return text.split(start)[0] + start + "\n" + content + "\n" + end + text.split(end)[1]
+
+
+def changes():
+    logs = load_archive()
+    for target, blocks in [
+        ("results/README.md", {"archive": index_table(logs)}),
+        ("docs/index.html", {"stats": stats(logs), "blind": blind_rows(logs)}),
+    ]:
+        path = ROOT / target
+        original = text = path.read_text(encoding="utf-8")
+        for name, body in blocks.items():
+            text = replace_block(text, name, body)
+        if text != original:
+            yield path, text
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail on stale output without writing")
+    args = parser.parse_args()
+    for path, text in changes():
+        if args.check:
+            parser.error(f"{path.name} is stale. Run python -m scripts.update_archive")
+        path.write_text(text, encoding="utf-8")
+        print(f"Updated {path.relative_to(ROOT)}")
