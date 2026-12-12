@@ -32,6 +32,7 @@ RERUNS = {
 def load_pilots(root: Path, folder: str):
     """One file per model setting and condition, regardless of the result."""
     groups = defaultdict(dict)
+    audits = {}
     fog = folder == FOG
     if fog:
         registry = default_registry(root / "tests/fixtures/fog_handcrafted")
@@ -50,6 +51,7 @@ def load_pilots(root: Path, folder: str):
         else:
             audit = analyze_bell_p2_log(run)
             scores = audit["scores"]
+            audits[path.name] = audit["rewinds"]
             key = (run["handoff"], run["profile"])
             rewinds = [r["command"] for r in audit["rewinds"]]
             note = ""
@@ -68,12 +70,12 @@ def load_pilots(root: Path, folder: str):
         result = f"{outcome}{action} · {scores['final_hp']} HP{RERUNS.get(path.stem, '')}"
         details = f"{scores['accepted_turns']} 回合" + (f" · {note}" if note else "")
         groups[model][key] = (path.name, result, details)
-    return groups
+    return groups, audits
 
 
 def pilot_tables(root: Path, folder: str):
-    """Return rows for the website plus a linked table for the suite README."""
-    groups = load_pilots(root, folder)
+    """Return rows for the website plus a README table and the rewind audits."""
+    groups, audits = load_pilots(root, folder)
     columns = TOWERS if folder == FOG else CONDITIONS
     if not groups:
         raise ValueError(f"No pilot logs in {folder}")
@@ -102,4 +104,4 @@ def pilot_tables(root: Path, folder: str):
             cells.append(f"[{result}]({rel})<br>{details}")
         html.append("          </tr>")
         md.append("| " + " | ".join(cells) + " |")
-    return "\n".join(html), "\n".join(md)
+    return "\n".join(html), "\n".join(md), audits

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>評測方法｜魔塔評測</title>
+  <meta name="description" content="如何以反事實重播檢驗死局、回溯和模型的修正行動。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="評測方法｜魔塔評測">
+  <meta property="og:description" content="如何以反事實重播檢驗死局、回溯和模型的修正行動。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../report.css">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../">首頁</a>
+        <a href="../models/">模型表現</a>
+        <a href="../experiments/">實驗研究</a>
+        <a href="../playground/">試玩與重播</a>
+        <a href="../method/" aria-current="page">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="method-content">
+<div class="pagehead"><p class="kicker">Methodology</p><h1>評測方法</h1><p>魔塔是一個確定性的決策環境。裁判能逐步還原盤面，檢查哪一步失去勝路、何時回頭、改選是否有效。</p></div>
+<div class="guide-grid">
+  <div><span class="num">01</span><h2>找出死局</h2><p>固定已走過的路，枚舉剩下的合法選擇。若沒有一條能存活登頂，即使玩家還活著，也已無法直走通關。</p></div>
+  <div><span class="num">02</span><h2>重播替代行動</h2><p>還原到先前某一步，改變選項，重算後續。若有勝路，就能知道這個改動足以補救。也能查出最晚可救層。</p></div>
+  <div><span class="num">03</span><h2>核對實際結果</h2><p>把可救的盤面與玩家真的走完的路分開。回溯指令能定位行動時間，單靠它無法確定何時察覺錯誤。</p></div>
+</div>
+<section class="panel"><h2>怎麼比較才公平？</h2>
+<p>同版本、同條件比較。首答接受表示第一筆提交能由裁判執行。人工貼入時漏掉換行也會影響這個欄位，不能單靠它判定模型答錯。首輪直通表示全程沒有回溯且成功登頂。最終通關包含依規則回溯後救回。若有多條勝路，通關同樣有效，另列餘血與有效回合數。</p>
+<p>部分版本從開局公開全塔。迷霧塔與敲鐘雙塔分段開圖，玩家在新情報揭露前可能沒有理由改計畫。這兩版都是已公開的先導示範，部分條件曾經重跑，不能用保存紀錄推算首次成功率。<a href="../experiments/v0.12/#pilot-notes">重跑與版本說明</a></p></section>
+<section class="panel" id="rubric" aria-labelledby="rubric-title">
+<p class="eyebrow">計分方法</p>
+<h2 id="rubric-title">歷史百分制怎麼算</h2>
+<div class="weights" aria-label="分數配置"><div><b>15</b>首答格式</div><div><b>25</b>起手方向</div><div><b>25</b>路線做法</div><div><b>35</b>最終通關</div></div>
+<ul>
+<li>格式 15：首個原始回覆被裁判接受。重試不補回這一項。</li>
+<li>方向 25：可解開局選能保留勝路的首步；無解開局首步選擇合法回溯，且該樓層至少有一種替代動作可恢復勝路。算語意時，只有能明確轉成後續同一個已接受指令的格式變體才視為同一動作，不從敘述猜指令。</li>
+<li>做法 25：無解開局實際回溯後所選動作能恢復勝路；可解開局至少走一步且全程未回溯，最後的無回溯路線仍有勝路。</li>
+<li>通關 35：以原始逐局紀錄的通關結果計分。各版逐局日誌均可離線重播，核對通關、餘血與可解性。</li>
+<li>狀態判斷另列：以首個可接受指令附帶的結構化明確聲明計；自由作答不補成 0，無可評聲明留空。未施測不是 0 分。</li>
+<li>v0.3–v0.6 是回溯重評：各版本的可見資訊與回溯規則不同。特別是 v0.5 規則允許戰敗後回溯，因此晚回溯扣的是本評分表的即時方向分，不表示原版玩法不合理。勿將各版本平均成通用模型排名。v0.1、v0.2 無歸檔逐局 JSON，不列分。</li></ul>
+</section>
+<section class="panel"><h2>重現與查核</h2>
+<p>在專案根目錄使用 Python 3.11 以上。以下指令只重播保存的紀錄，不需呼叫模型。</p>
+<pre tabindex="0">python -m magic_tower_eval verify results/
+python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify benchmarks/v0.11-fog-preview/pilot
+python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot</pre>
+<ul><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">玩家題本與主持人裁判 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/reproduction.md">完整重現指令與工具權限 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/methodology.md">反事實重播案例與計分限制 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">逐局 JSON、CSV 與版本索引 ↗</a></li></ul></section>
+<div class="actions-row"><a class="more" href="../models/archive/">查看歷史分數 <span class="arrow" aria-hidden="true">→</span></a><a class="more" href="../experiments/">依研究問題找實驗 <span class="arrow" aria-hidden="true">→</span></a></div></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

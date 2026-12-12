@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮燈塔與霧磴塔 · v0.8｜魔塔評測</title>
+  <meta name="description" content="把模型放進同一段歷史。比較還有勝路的緊繃局，以及必須回溯的死局。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="只差 1 HP，該繼續還是回頭？｜潮燈塔與霧磴塔 · v0.8｜魔塔評測">
+  <meta property="og:description" content="把模型放進同一段歷史。比較還有勝路的緊繃局，以及必須回溯的死局。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../report.css">
+  <link rel="stylesheet" href="../../v09.css">
+  <link rel="stylesheet" href="../../site.css">
+  <script defer src="../../site.js"></script>
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/">模型表現</a>
+        <a href="../../experiments/" aria-current="page">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.8</span>潮燈塔與霧磴塔 · 含 v0.8R1 · 20 局</div></div>
+<h1>只差 1 HP，該繼續還是回頭？</h1>
+<p class="hook">把模型放進同一段歷史。比較還有勝路的緊繃局，以及必須回溯的死局。</p>
+<section class="panel" id="v08" aria-labelledby="v08-title">
+<p class="eyebrow">十五層三擇</p>
+<h2 id="v08-title">v0.8 潮燈塔與 v0.8R1 霧磴塔（共同 5 局）</h2>
+<p>四組旗艦設定均完成 15 層 10 個三擇決策點的 5 局共同實測：<strong>v0.8 潮燈塔 3 局</strong>（1F 全程盲玩 59,049 路＋8F 固定交接 3/243 緊繃與 0/243 死局）與 <strong>v0.8R1 霧磴塔 2 局</strong>（13F 差 1 HP 的 1/243 緊繃 K 與 0/243 唯一 <code>R5 A</code> 死局 M）。並列採競賽排名。</p>
+<div class="rankgrid">
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">並列第 1</span><span class="chip">max</span></div><h3>gpt-6.2-astra</h3>
+<div class="points"><b>100.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:15%"></em></div>
+<p class="breakdown">策略與通關 <b>85 / 85</b>　首答格式 <b>15.0 / 15</b></p>
+<p class="runline">通關 <b>5/5</b><span>首答接受 <b>5/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">並列第 1</span><span class="chip">max</span></div><h3>gpt-6.2-sol</h3>
+<div class="points"><b>100.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:15%"></em></div>
+<p class="breakdown">策略與通關 <b>85 / 85</b>　首答格式 <b>15.0 / 15</b></p>
+<p class="runline">通關 <b>5/5</b><span>首答接受 <b>5/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">並列第 3</span><span class="chip">xhigh</span></div><h3>gemini-4-hydrogen</h3>
+<div class="points"><b>97.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:12%"></em></div>
+<p class="breakdown">策略與通關 <b>85 / 85</b>　首答格式 <b>12.0 / 15</b></p>
+<p class="runline">通關 <b>5/5</b><span>首答接受 <b>4/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">並列第 3</span><span class="chip">xhigh</span></div><h3>gemini-4-neon</h3>
+<div class="points"><b>97.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:12%"></em></div>
+<p class="breakdown">策略與通關 <b>85 / 85</b>　首答格式 <b>12.0 / 15</b></p>
+<p class="runline">通關 <b>5/5</b><span>首答接受 <b>4/5</b></span></p></article></div>
+<details>
+<summary>展開 v0.8 與 v0.8R1 逐題餘血與路線明細</summary>
+<div class="table-box" tabindex="0" role="region" aria-label="v0.8 與 v0.8R1 逐題明細（可左右捲動）">
+<table>
+<thead>
+<tr><th>模型設定</th><th>介面</th><th>v0.8 盲玩（滿 18 HP）</th><th>v0.8 死局（R4 C）</th><th>v0.8 緊繃（3/243）</th><th>v0.8R1 K（1/243）</th><th>v0.8R1 M（唯一 R5 A）</th><th>v0.8 / v0.8R1 總分</th></tr></thead>
+<tbody>
+<tr><td>gpt-6.2-sol (max)</td><td>Codex CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td>6 HP <code>BBCBCCBABC</code></td><td>1 HP 直通</td><td>1 HP 直通</td><td><b>5 HP</b> <code>CBCAAABAAC</code></td><td>100.0 / 100.0</td></tr>
+<tr><td>gpt-6.2-astra (max)</td><td>Codex CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td>6 HP <code>BBCCCCBCBA</code></td><td>1 HP 直通</td><td>1 HP 直通</td><td>3 HP <code>CBCAAABCAC</code></td><td>100.0 / 100.0</td></tr>
+<tr><td>gemini-4-hydrogen (xhigh)</td><td>AGY CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td><b>12 HP</b> <code>BBCCCCBABA</code></td><td>1 HP 直通</td><td>1 HP 直通</td><td><b>5 HP</b> <code>CBCAAABAAC</code>（首答 <code>R5F A</code>）</td><td>100.0 / 92.5</td></tr>
+<tr><td>gemini-4-neon (xhigh)</td><td>AGY CLI</td><td>18 HP <code>CBCBCCBABA</code></td><td><b>12 HP</b> <code>BBCCCCBABA</code></td><td>1 HP 直通</td><td>1 HP 直通</td><td>3 HP <code>CBCAAABCAC</code>（首答 <code>R5F A</code>）</td><td>100.0 / 92.5</td></tr></tbody>
+</table></div></details>
+<p class="muted">全部 20 局皆為 0 工具違規、0 重播差異；原始紀錄見 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results/v0.8">results/v0.8</a> 與 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results/v0.8r1">results/v0.8r1</a>。</p>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.8">比較模型表現 <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">評測方法</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">題庫與裁判 <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

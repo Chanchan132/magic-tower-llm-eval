@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 
 from scripts.pilot_tables import BELL, FOG, pilot_tables
+from scripts.model_index import model_index, spotlight
+from scripts.site_components import shell
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -105,15 +107,28 @@ def replace_block(text, name, content):
 
 def changes():
     logs = load_archive()
-    fog, fog_md = pilot_tables(ROOT, FOG)
-    bell, bell_md = pilot_tables(ROOT, BELL)
-    for target, blocks in [
-        ("results/README.md", {"archive": index_table(logs)}),
-        (f"benchmarks/{FOG}/README.md", {"pilots": fog_md}),
-        (f"benchmarks/{BELL}/README.md", {"pilots": bell_md}),
-        ("docs/index.html", {"stats": stats(logs), "blind": blind_rows(logs),
-                             "fog-pilots": fog, "bell-pilots": bell}),
-    ]:
+    fog, fog_md, _ = pilot_tables(ROOT, FOG)
+    bell, bell_md, audits = pilot_tables(ROOT, BELL)
+    runs = model_index(ROOT, audits)
+    index = ROOT / "docs/models/runs.json"
+    payload = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"))
+                                for r in runs) + "\n]\n"
+    if not index.exists() or index.read_text(encoding="utf-8") != payload:
+        yield index, payload
+    targets = {
+        "results/README.md": {"archive": index_table(logs)},
+        f"benchmarks/{FOG}/README.md": {"pilots": fog_md},
+        f"benchmarks/{BELL}/README.md": {"pilots": bell_md},
+        "docs/index.html": {"spotlight": spotlight(runs)},
+        "docs/models/archive/index.html": {"stats": stats(logs), "blind": blind_rows(logs)},
+        "docs/experiments/v0.11/index.html": {"fog-pilots": fog},
+        "docs/experiments/v0.12/index.html": {"bell-pilots": bell},
+    }
+    for page in sorted((ROOT / "docs").rglob("index.html")):
+        if "<!-- header:start -->" in page.read_text(encoding="utf-8"):
+            target = page.relative_to(ROOT).as_posix()
+            targets.setdefault(target, {}).update(shell(page.relative_to(ROOT / "docs")))
+    for target, blocks in targets.items():
         path = ROOT / target
         original = text = path.read_text(encoding="utf-8")
         for name, body in blocks.items():

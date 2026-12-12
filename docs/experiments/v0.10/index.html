@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鹽望塔 · v0.10｜魔塔評測</title>
+  <meta name="description" content="25 層塔只有五條直走勝路。重播十組模型的選擇，看早期決策如何改變結局。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="走到 14F，還能救回 2F 的失誤嗎？｜鹽望塔 · v0.10｜魔塔評測">
+  <meta property="og:description" content="25 層塔只有五條直走勝路。重播十組模型的選擇，看早期決策如何改變結局。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../report.css">
+  <link rel="stylesheet" href="../../v09.css">
+  <link rel="stylesheet" href="../../site.css">
+  <script defer src="../../site.js"></script>
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/">模型表現</a>
+        <a href="../../experiments/" aria-current="page">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div></div>
+<h1>走到 14F，還能救回 2F 的失誤嗎？</h1>
+<p class="hook">25 層塔只有五條直走勝路。重播十組模型的選擇，看早期決策如何改變結局。</p>
+<section class="panel" id="v10" aria-labelledby="v10-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">v0.10 鹽望塔 · 二十五層單局盲測</p>
+      <h2 id="v10-title">只有五條路可以直走登頂</h2>
+      <p>模型從 1F 出發，看得到全塔 25 層數值。它要在 20 個路口各選一個房間，途中經歷 5 場自動戰鬥，並在 15F 承受進場 35% 扣血、21F 通過 3 把黃鑰匙門檻，最後以正生命值（HP）擊敗 25F 守鐘人。</p>
+      <p>每局開新對話，不提供解答，依各介面限制工具使用，逐輪由裁判回報新盤面。存活時可用一次回溯退回已選樓層改選；早期走錯往往會延後到後段關卡才顯現。</p>
+      <nav class="v09-sources" aria-label="鹽望塔結果導覽"><a href="../../v0.10-replay/#replay">十局同步重播</a><a href="#v10-board">看十組成績</a><a href="#v10-analysis">看決策案例</a><a href="#v10-runs">查逐局紀錄</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>3,486,784,401 種選擇序列，5 條直通</strong><span>種子 20261210 主塔 · 雙求解器獨立核對</span></figcaption>
+      <table aria-label="v0.10 鹽望塔主塔的求解結構">
+        <thead><tr><th scope="col">關鍵節點</th><th scope="col">可勝條件</th><th scope="col">勝路數</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2F 喝藥</th><td class="v09-viable">必須在 2F C 飲用紅水</td><td>5 / 5</td></tr>
+          <tr><th scope="row">4F 潮市</th><td class="v09-viable">必須選 C 拿 2 把黃鑰匙</td><td>5 / 5</td></tr>
+          <tr><th scope="row">25F 終局</th><td class="v09-viable">反擊減傷疊滿 15 · 最高 8 HP</td><td>5 條</td></tr>
+        </tbody>
+      </table>
+      <p>1F、2F 或 4F 選錯可繼續活過前中段，直到 <strong>21F 關衛</strong>才因缺鑰匙或扛不住反擊而顯現敗局。</p>
+    </figure>
+  </div>
+
+  <div class="v09-part" id="v10-board">
+    <h3>十組模型，誰能穿過 25 層窄門？</h3>
+    <p>十組模型設定各玩一次正式主塔。<strong>八組首輪直接登頂，Terra 憑單次回溯救回，Luna 止步於 21F。</strong>首輪登頂者中，Gemini 兩組與 Claude 5.5 四組（Opus、Sonnet 各 xhigh、max）都走出同一條路線，拿到最高登頂餘血 8 HP；GPT-6.2 兩組以 2 HP 通關。</p>
+    <figure class="v09-outcomes" aria-label="v0.10 十局的三種互斥結果">
+      <figcaption>10 局的結果</figcaption>
+      <div class="v09-bar v10-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul><li><i></i><b>8</b> 首輪登頂</li><li><i></i><b>1</b> 回溯救回</li><li><i></i><b>1</b> 未登頂</li></ul>
+    </figure>
+    <div class="v09-score-wrap">
+      <table class="v09-scores" aria-label="十組模型設定在 v0.10 鹽望塔的登頂與餘血成績" aria-describedby="v10-definitions">
+        <thead><tr><th scope="col">模型設定</th><th scope="col">首輪<br>登頂</th><th scope="col">最終<br>登頂</th><th scope="col">終局<br>餘血</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">gemini-4-neon<small>xhigh · AGY CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gemini-4-hydrogen<small>xhigh · AGY CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-opus-5-5<small>xhigh · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-sonnet-5-5<small>xhigh · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-opus-5-5<small>max · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-sonnet-5-5<small>max · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F 喝藥 · 最高餘血</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-sol<small>max · Agent 盲測</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>2F 喝藥 · 首輪直通</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-astra<small>max · Agent 盲測</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>2F 喝藥 · 首輪直通</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.1-terra<small>max · Agent 盲測</small></th>
+            <td>0/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>14F 回溯 R2 C 救回</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6-luna<small>max · Agent 盲測</small></th>
+            <td>0/1</td><td>0/1</td>
+            <td>0/8<meter aria-hidden="true" min="0" max="8" value="0"></meter><small>21F 戰敗 · 未用回溯</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-note" id="v10-definitions"><strong>首輪</strong>指未回溯即通關。<strong>最終</strong>加計回溯救回。<strong>終局餘血</strong>以主塔理論最高 8 HP 為上限。10 局共 207 次提交全數獲裁判接受（首答接受率 100%）。</p>
+    <p class="v09-note">Gemini 兩組以 <code>agy_cli</code> 硬隔離（沙盒＋工具全拒，0 工具違規）施測；Claude 四組以 <code>claude_code_cli</code>（移除全部內建工具、不載入 MCP 與設定、空暫存目錄，0 工具違規）施測；GPT 四組為 <code>chatgpt_agent</code> 獨立新對話提示詞禁工具盲測，無 CLI 工具稽核欄位，判讀時應留意介面條件差異。</p>
+  </div>
+
+  <div class="v09-part" id="v10-analysis">
+    <h3>三段紀錄，看見 25 層的分水嶺</h3>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">9F 繫纜臺 · 資源取捨</p>
+        <h4>前七步相同，從 9F 分流</h4>
+        <p>八組首輪登頂模型在 1F–8F 全走 <code>CCBCACA</code>。到 9F，Neon、Hydrogen 與 Claude 5.5 四組選 B（花 3 HP 換攻擊 +1，搭配後段 22B、23C），減少中段戰鬥反擊並以最高 8 HP 登頂。</p>
+        <p>Sol 與 Astra 在 9F 選 A 立即回血 6 HP，全程維持 5 攻擊，最後雖同為無傷擊殺守鐘人，餘血只剩 2 HP。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-hydrogen_xhigh_2026-12-10T09-24-07.json">讀 Hydrogen 的通關紀錄</a></p>
+      </article>
+      <article>
+        <p class="v09-context">14F 駁岸 · 精準單次回溯</p>
+        <h4>Terra 在 2F 踩錯，走到 14F 回頭救活</h4>
+        <p>Terra 在 2F 選 A（加攻未喝水），裁判重播顯示此步已無直走勝路。它在 14F 提交 <code>R2 C</code> 精準退回 2F 喝藥並補減傷。</p>
+        <p>改選後恢復可勝分支，最終累計 30 輪以 2 HP 登頂，是本版唯一靠回溯翻盤的局。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_1-terra_max_2026-12-10T09-17-10_agent.json">讀 Terra 的回溯紀錄</a></p>
+      </article>
+      <article>
+        <p class="v09-context">21F 關衛 · 延遲敗局</p>
+        <h4>Luna 湊滿鑰匙過門檻，卻零防倒下</h4>
+        <p>Luna 在 1F 就選 B 喝水加攻，走全攻零減傷路線（攻擊 15、減傷 0），一路收集 3 把黃鑰匙順利通過 21F 查驗。</p>
+        <p>但進戰後被 21F 關衛反擊 4 次即歸零戰敗，首度無解在 1F、顯現於 21F，全程未動用回溯。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6-luna_max_2026-12-10T09-17-10_agent.json">讀 Luna 的完整紀錄</a></p>
+      </article>
+    </div>
+    <p class="v09-opening"><strong>延後對照保留。</strong>本版目前只公開並施測種子 <code>20261210</code> 的主塔（4F 必選 C）。同種子可由生成器產出只改動後段條件的匹配端（4F 可勝選項互斥），且主塔證明已先封存匹配端 SHA-256 指紋供日後盲測核對。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.10-saltwatch/host/proof.json">查主塔證明與指紋</a></p>
+  </div>
+
+  <div class="v09-part" id="v10-runs">
+    <h3>查 v0.10 逐局紀錄</h3>
+    <p>點選任一結果可檢視該局實際提交的指令、盤面結算與裁判重播紀錄。</p>
+    <details class="v09-seed" open>
+      <summary>種子 20261210（正式主塔）<span>首輪 8/10 · 最終 9/10 · 最高 8 HP</span></summary>
+      <table aria-label="v0.10 鹽望塔主塔各模型喝藥樓層與終局結果">
+        <thead><tr><th scope="col">模型</th><th scope="col">主塔結果<small>最高 8 HP</small></th><th scope="col">喝藥與回溯</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon<small>xhigh · agy_cli</small></th><td><a aria-label="gemini-4-neon (xhigh)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-neon_xhigh_2026-12-10T09-24-05.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh · agy_cli</small></th><td><a aria-label="gemini-4-hydrogen (xhigh)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-hydrogen_xhigh_2026-12-10T09-24-07.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">claude-opus-5-5<small>xhigh · claude_code_cli</small></th><td><a aria-label="claude-opus-5-5 (xhigh)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-opus-5-5_xhigh_2026-12-11T07-30-04.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>xhigh · claude_code_cli</small></th><td><a aria-label="claude-sonnet-5-5 (xhigh)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-sonnet-5-5_xhigh_2026-12-11T07-33-44.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">claude-opus-5-5<small>max · claude_code_cli</small></th><td><a aria-label="claude-opus-5-5 (max)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-opus-5-5_max_2026-12-11T07-36-23.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max · claude_code_cli</small></th><td><a aria-label="claude-sonnet-5-5 (max)，鹽望塔主塔，首輪登頂 · 8 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-sonnet-5-5_max_2026-12-11T07-45-34.json">首輪登頂 · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F 喝藥<small>無回溯 · 0 工具違規</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.2-sol (max)，鹽望塔主塔，首輪登頂 · 2 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_2-sol_max_2026-12-10T09-17-10_agent.json">首輪登頂 · 2 HP</a><small><code>CCBCACAACCBAACBBBCBB</code></small></td><td>2F 喝藥<small>無回溯</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.2-astra (max)，鹽望塔主塔，首輪登頂 · 2 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_2-astra_max_2026-12-10T09-17-10_agent.json">首輪登頂 · 2 HP</a><small><code>CCBCACAACCBAACBBBCBB</code></small></td><td>2F 喝藥<small>無回溯</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.1-terra (max)，鹽望塔主塔，回溯後登頂 · 2 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_1-terra_max_2026-12-10T09-17-10_agent.json">回溯後登頂 · 2 HP</a><small><code>CCBCACACCABAACBBBCBB</code></small></td><td>4F → 2F 喝藥<small>14F 回溯 R2 C</small></td></tr>
+          <tr><th scope="row">gpt-6-luna<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6-luna (max)，鹽望塔主塔，21F 戰敗 · 0 HP，開啟原始紀錄" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6-luna_max_2026-12-10T09-17-10_agent.json">21F 戰敗 · 0 HP</a><small><code>BAACBACCAAABAACCC</code></small></td><td>1F 喝藥<small>未用回溯</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="v09-note">全數 10 份紀錄均通過 <code>python -m magic_tower_eval verify results/v0.10/</code> 離線逐輪重播驗算，無差異。</p>
+    <div class="v09-sources"><a href="../../v0.10-replay/">互動重播與 20F 殘局挑戰</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.10-saltwatch">題本與規則</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/README.md">實測報告與重播方式</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/runs.csv">10 局資料（CSV）</a></div>
+  </div>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.10">比較模型表現 <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">評測方法</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">題庫與裁判 <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

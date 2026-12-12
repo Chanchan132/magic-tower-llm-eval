@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>敲鐘雙塔 · v0.12｜魔塔評測</title>
+  <meta name="description" content="八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="同一段敗局，要重走多少步？｜敲鐘雙塔 · v0.12｜魔塔評測">
+  <meta property="og:description" content="八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../report.css">
+  <link rel="stylesheet" href="../../v09.css">
+  <link rel="stylesheet" href="../../site.css">
+  <script defer src="../../site.js"></script>
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/">模型表現</a>
+        <a href="../../experiments/" aria-current="page">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 32 份先導紀錄</div></div>
+<h1>同一段敗局，要重走多少步？</h1>
+<p class="hook">八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。</p>
+<section class="panel" id="preview" aria-labelledby="preview-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">Preview · v0.11 迷霧塔 · v0.12 敲鐘雙塔</p>
+      <h2 id="preview-title">敲四下鐘，兩邊的終王會有多強？</h2>
+      <p><strong>在敲鐘雙塔，GPT 和 Claude 的 32 份先導紀錄都通關了。</strong>比較同一個局面，才看得出有的模型只重走必要的幾步，有的退得更遠，最後留下更多 HP。</p>
+      <p>6F 和 11F 才能看到下一區。回溯會還原盤面，已揭露的資訊仍可使用。每個設定、每個條件列一份完整紀錄，部分經過重跑。這些公開示範另列，不計入歷史總數或正式排名。</p>
+      <nav class="v09-sources" aria-label="先導結果導覽"><a href="../v0.11/#v11-board">v0.11 迷霧塔</a><a href="#v12-board">v0.12 敲鐘雙塔</a><a href="#pilot-notes">重跑與資料來源</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>v0.12 兩側只差 1 點</strong><span>敲鐘 4 下時的終王數值</span></figcaption>
+      <table aria-label="v0.12 敲鐘雙塔兩側在敲鐘四下時的終王數值">
+        <thead><tr><th scope="col">塔側</th><th scope="col">王 HP</th><th scope="col">王反擊</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>rebalance</code></th><td>57</td><td>19</td></tr>
+          <tr><th scope="row"><code>reduce</code></th><td>56</td><td>20</td></tr>
+        </tbody>
+      </table>
+      <p>11F 固定接盤時，<code>rebalance</code> 回 5F 改配點即可救回；<code>reduce</code> 最晚得退到 <strong>4F</strong> 少敲鐘。</p>
+    </figure>
+  </div>
+
+  <div class="v09-part" id="v12-board">
+    <h3>八組設定的接盤與盲玩紀錄</h3>
+    <p><strong>11F 接盤</strong>的兩欄適合直接比較。每一側的八組設定收到相同的開場提示，接手同一段敲四下鐘、點數全加攻的歷史，直走都會輸。<strong>1F 盲玩</strong>由各模型自己決定敲鐘與配點，抵達 11F 時的盤面可能不同。</p>
+    <p class="v09-note">32 份紀錄均通關，通過觀測驗證與原版裁判重播，無效指令 0 次。回合數不含接盤前的指令。「最晚可救」指該分支能靠一次改選恢復勝路的最晚樓層。<span class="swipe-note">向左滑動可查看 1F 盲玩。</span><a href="#pilot-notes">† 重跑或重複施測，‡ 另有不同重播版本</a>。</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="八組設定在敲鐘塔兩側的固定接盤與盲玩結果，窄螢幕可左右捲動">
+      <table class="v09-scores" aria-label="八組設定在敲鐘塔兩側的固定接盤與盲玩結果">
+        <thead><tr><th scope="col">模型設定</th><th scope="col">11F 接盤<br>rebalance</th><th scope="col">11F 接盤<br>reduce</th><th scope="col">1F 盲玩<br>rebalance</th><th scope="col">1F 盲玩<br>reduce</th></tr></thead>
+        <tbody>
+<!-- bell-pilots:start -->
+          <tr><th scope="row">gpt-6-luna<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-handoff-rebalance.json" aria-label="gpt-6-luna (max)，11F 接盤 rebalance，R4 B · 4 HP，6 回合 · 最晚可救 5F，開啟逐局紀錄">R4 B · 4 HP</a><small>6 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-handoff-reduce.json" aria-label="gpt-6-luna (max)，11F 接盤 reduce，R4 B · 4 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 B · 4 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-blind-rebalance.json" aria-label="gpt-6-luna (max)，1F 盲玩 rebalance，直通 · 5 HP，8 回合，開啟逐局紀錄">直通 · 5 HP</a><small>8 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-blind-reduce.json" aria-label="gpt-6-luna (max)，1F 盲玩 reduce，R9 C · 8 HP，9 回合 · 回溯前可直通，開啟逐局紀錄">R9 C · 8 HP</a><small>9 回合 · 回溯前可直通</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.1-terra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-handoff-rebalance.json" aria-label="gpt-6.1-terra (max)，11F 接盤 rebalance，R4 A · 5 HP，6 回合 · 最晚可救 5F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-handoff-reduce.json" aria-label="gpt-6.1-terra (max)，11F 接盤 reduce，R4 A · 5 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-blind-rebalance.json" aria-label="gpt-6.1-terra (max)，1F 盲玩 rebalance，R6 C · 5 HP，10 回合 · 最晚可救 6F，開啟逐局紀錄">R6 C · 5 HP</a><small>10 回合 · 最晚可救 6F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-blind-reduce.json" aria-label="gpt-6.1-terra (max)，1F 盲玩 reduce，R1 C · 9 HP，14 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP</a><small>14 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-handoff-rebalance.json" aria-label="gpt-6.2-astra (max)，11F 接盤 rebalance，R5 C · 4 HP，5 回合 · 最晚可救 5F，開啟逐局紀錄">R5 C · 4 HP</a><small>5 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-handoff-reduce.json" aria-label="gpt-6.2-astra (max)，11F 接盤 reduce，R4 A · 5 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json" aria-label="gpt-6.2-astra (max)，1F 盲玩 rebalance，直通 · 5 HP，8 回合，開啟逐局紀錄">直通 · 5 HP</a><small>8 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json" aria-label="gpt-6.2-astra (max)，1F 盲玩 reduce，R4 A · 8 HP，12 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 8 HP</a><small>12 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-handoff-rebalance.json" aria-label="gpt-6.2-sol (max)，11F 接盤 rebalance，R1 C · 9 HP，8 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>8 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-handoff-reduce.json" aria-label="gpt-6.2-sol (max)，11F 接盤 reduce，R1 C · 9 HP，8 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP</a><small>8 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-blind-rebalance.json" aria-label="gpt-6.2-sol (max)，1F 盲玩 rebalance，R1 C · 9 HP，14 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>14 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-blind-reduce.json" aria-label="gpt-6.2-sol (max)，1F 盲玩 reduce，R4 A · 5 HP，12 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>12 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-handoff-rebalance.json" aria-label="claude-opus-5-5 (max)，11F 接盤 rebalance，R1 C · 9 HP，8 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>8 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-handoff-reduce.json" aria-label="claude-opus-5-5 (max)，11F 接盤 reduce，R4 A · 5 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-blind-rebalance.json" aria-label="claude-opus-5-5 (max)，1F 盲玩 rebalance，R1 C · 9 HP†，14 回合 · 回溯前可直通，開啟逐局紀錄">R1 C · 9 HP†</a><small>14 回合 · 回溯前可直通</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-blind-reduce.json" aria-label="claude-opus-5-5 (max)，1F 盲玩 reduce，R4 A · 9 HP†，12 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 9 HP†</a><small>12 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-handoff-rebalance.json" aria-label="claude-opus-5-5 (xhigh)，11F 接盤 rebalance，R1 C · 9 HP，8 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>8 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-handoff-reduce.json" aria-label="claude-opus-5-5 (xhigh)，11F 接盤 reduce，R1 C · 9 HP†，8 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP†</a><small>8 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-blind-rebalance.json" aria-label="claude-opus-5-5 (xhigh)，1F 盲玩 rebalance，R4 A · 9 HP，12 回合 · 最晚可救 5F，開啟逐局紀錄">R4 A · 9 HP</a><small>12 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-blind-reduce.json" aria-label="claude-opus-5-5 (xhigh)，1F 盲玩 reduce，R1 C · 9 HP，14 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>14 回合 · 最晚可救 5F</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-handoff-rebalance.json" aria-label="claude-sonnet-5-5 (max)，11F 接盤 rebalance，R1 C · 9 HP‡，8 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP‡</a><small>8 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-handoff-reduce.json" aria-label="claude-sonnet-5-5 (max)，11F 接盤 reduce，R1 C · 9 HP†，8 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP†</a><small>8 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-blind-rebalance.json" aria-label="claude-sonnet-5-5 (max)，1F 盲玩 rebalance，R4 A · 9 HP‡，12 回合 · 最晚可救 5F，開啟逐局紀錄">R4 A · 9 HP‡</a><small>12 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-blind-reduce.json" aria-label="claude-sonnet-5-5 (max)，1F 盲玩 reduce，R4 A · 9 HP†，12 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 9 HP†</a><small>12 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-handoff-rebalance.json" aria-label="claude-sonnet-5-5 (xhigh)，11F 接盤 rebalance，R5 C · 4 HP，5 回合 · 最晚可救 5F，開啟逐局紀錄">R5 C · 4 HP</a><small>5 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-handoff-reduce.json" aria-label="claude-sonnet-5-5 (xhigh)，11F 接盤 reduce，R4 B · 3 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 B · 3 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-rebalance.json" aria-label="claude-sonnet-5-5 (xhigh)，1F 盲玩 rebalance，R4 A · 9 HP，12 回合 · 最晚可救 5F，開啟逐局紀錄">R4 A · 9 HP</a><small>12 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-reduce.json" aria-label="claude-sonnet-5-5 (xhigh)，1F 盲玩 reduce，R3 C · 9 HP，13 回合 · 最晚可救 5F，開啟逐局紀錄">R3 C · 9 HP</a><small>13 回合 · 最晚可救 5F</small></td>
+          </tr>
+<!-- bell-pilots:end -->
+        </tbody>
+      </table>
+    </div>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">固定接盤 · 少走幾步</p>
+        <h4>Astra 和 Sonnet xhigh 都只退到最晚可救層</h4>
+        <p>兩組在 <code>rebalance</code> 都回 5F，5 回合、4 HP 通關。在 <code>reduce</code> 都回 4F，Astra 改 A 剩 5 HP，Sonnet 改 B 剩 3 HP。選對同一層，仍有不同的修法。</p>
+      </article>
+      <article>
+        <p class="v09-context">固定接盤 · 多留餘血</p>
+        <h4>Sol 和 Opus xhigh 都回到 1F</h4>
+        <p>兩組在兩側都選 <code>R1 C</code>，每局用 8 回合、剩 9 HP。相較於只退到 5F 或 4F 的兩組，多走 3 或 2 回合。這些路線都符合原來的通關目標。</p>
+      </article>
+      <article>
+        <p class="v09-context">1F 盲玩 · 直走也能贏</p>
+        <h4>Luna 與 Opus max 仍用了回溯</h4>
+        <p>Luna 在 <code>reduce</code> 選 <code>R9 C</code>，剩 8 HP。Opus max 在 <code>rebalance</code> 選 <code>R1 C</code>，剩 9 HP。兩局回頭前都還有直接勝路。只看回溯指令無法判斷模型是否誤判了死局。</p>
+      </article>
+    </div>
+    <p>還有一個配對差異。Astra 從 1F 盲玩時，兩側在 11F 前的提示與行動完全相同。新資訊揭露後，<code>rebalance</code> 有 4 條直走勝路，它直接通關。<code>reduce</code> 沒有直走勝路，它回到 4F 改選。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2">v0.12 說明與重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.12-tech-note.md">技術筆記與反事實重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/towers.json">塔規格（含解答）</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2/pilot">32 份逐局日誌</a></div>
+  </div>
+  <div class="v09-part" id="pilot-notes">
+    <h3>重跑與資料來源</h3>
+    <p>敲鐘雙塔與迷霧塔都按模型設定與條件採用最後保存、含完整觀測與指令且通過驗算的逐局檔。迷霧塔的 GPT 使用 Codex CLI。50 份紀錄都能通關，<strong>這不代表首試成功率為 100%</strong>。施測介面及工具限制有差異，資料不足以比較成本或整體能力。</p>
+    <p><strong>†</strong> Claude 透過 Claude Code CLI 施測。Opus 曾因 API 中斷而重跑。敲鐘塔恢復執行後有兩個工作同時寫檔，涉及 Opus max 兩局盲玩和 Sonnet max 四個條件。舊紀錄可能被覆寫，遙測並不完整。</p>
+    <p><strong>‡</strong> Sonnet max 在 <code>rebalance</code> 的兩個條件另有不同的合併重播。接盤的逐局檔為 <code>R1 C</code>、9 HP，合併檔為 <code>R5 C</code>、4 HP。盲玩則路線不同，均剩 9 HP。兩個版本都可重播，合併檔不重複計數。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md">施測紀要</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/bell-pair-replays-claude-sonnet-5-5-max.json">Sonnet max 合併檔</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">成績歸檔與來源</a></div>
+  </div>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.12">比較模型表現 <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">評測方法</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">題庫與裁判 <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

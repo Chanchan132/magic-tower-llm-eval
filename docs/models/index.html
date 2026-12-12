@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型表現｜魔塔評測</title>
+  <meta name="description" content="按版本、遊玩模式、廠商與推理強度比較模型。展開每組設定，查閱逐局路線、回溯與通關結果。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="模型表現｜魔塔評測">
+  <meta property="og:description" content="按版本、遊玩模式、廠商與推理強度比較模型。展開每組設定，查閱逐局路線、回溯與通關結果。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="models.css">
+  <script defer src="../site.js"></script>
+  <script defer src="models.js"></script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../">首頁</a>
+        <a href="../models/" aria-current="page">模型表現</a>
+        <a href="../experiments/">實驗研究</a>
+        <a href="../playground/">試玩與重播</a>
+        <a href="../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container">
+  <div class="pagehead">
+    <p class="kicker">Model comparison</p>
+    <div class="row-heading">
+      <h1>模型表現</h1><a href="archive/" class="more">歷史百分制成績 <span aria-hidden="true">→</span></a>
+    </div>
+    <p>選擇同一版本和遊玩模式，再比較模型怎麼走。展開模型名稱查看逐局指令。像 <code>R5 C</code> 就是回到 5F 改選 C。</p>
+  </div>
+  <noscript><p>互動篩選需要 JavaScript。也可以直接查看<a href="../experiments/">各版研究與靜態成績表</a>。</p></noscript>
+  <p id="loading" role="status">正在讀取逐局紀錄…</p>
+  <div id="comparison" hidden>
+    <div class="filters">
+      <label>實驗版本<select id="v"></select></label>
+      <label>遊玩模式<select id="mode"></select></label>
+      <label>廠商<select id="vendor"></select></label>
+      <label>推理強度<select id="effort"></select></label>
+      <button id="reset" type="button">重設</button>
+    </div>
+    <div class="context">
+      <span id="summary" role="status"></span>
+      <label>排序
+        <select id="sort">
+          <option value="name">模型名稱</option>
+          <option value="turns">平均回合少到多</option>
+          <option value="hp">平均餘血高到低</option>
+          <option value="wins">通關比例高到低</option>
+        </select>
+      </label>
+    </div>
+    <p id="pilot-note" class="notice">先導實驗每個條件各列一份紀錄，無法估計首試成功率。
+      <span id="fog-note">† 標示這組設定曾重跑，原紀要未指明是哪座塔。<a href="../experiments/v0.11/#v11-board">詳見註記</a></span>
+      <span id="bell-note">† 曾重跑或重複施測，‡ 另有不同重播。<a href="../experiments/v0.12/#pilot-notes">詳見註記</a></span>
+    </p>
+    <div class="results" id="board"></div>
+    <p class="note" id="definition"></p>
+    <div class="actions-row">
+      <a href="../experiments/" class="button-link main" id="study">閱讀這組實驗 <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="../method/" class="button-link">評測方法</a>
+      <a class="more" href="runs.json" download="magic-tower-runs.json">下載全部逐局索引 ↓</a>
+    </div>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -8,7 +8,7 @@
 
 這是一套測試語言模型長程規劃與修正行為的文字遊戲。玩家每回合選一個行動，裁判按固定規則結算。即使玩家還活著，之前的選擇也可能已經讓所有直走路線都無法通關。
 
-[**試玩 20F 殘局**](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge) · [看互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [查逐局成績](results/) · [找題本與裁判](benchmarks/)
+[**評測首頁**](https://chanchan132.github.io/magic-tower-llm-eval/) · [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
 
 [![鹽望塔 20F，37 HP、三把鑰匙和最後一次回溯。你會繼續走嗎？](docs/assets/saltwatch-20f.png)](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge)
 
@@ -20,7 +20,7 @@
 
 離線裁判能核對**何時失去勝路、何時回頭、改了哪一步**。模型何時意識到錯誤，單靠行動紀錄無從判定。[看反事實重播方法](docs/methodology.md)
 
-在[潮燈塔的配對實驗](https://chanchan132.github.io/magic-tower-llm-eval/#v08)中，同一段開局只改守門人 1 HP。一局還有 3 條直走勝路，另一局必須回頭。配對測試可以檢查模型是否在仍有勝算時也動用了回溯。
+在[潮燈塔的配對實驗](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/)中，同一段開局只改守門人 1 HP。一局還有 3 條直走勝路，另一局必須回頭。配對測試可以檢查模型是否在仍有勝算時也動用了回溯。
 
 ## 到哪裡找什麼
 

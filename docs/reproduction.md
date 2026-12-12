@@ -23,7 +23,7 @@ python -m magic_tower_eval run --suite v0.5b --provider bot --model oracle --out
 python -m magic_tower_eval run --suite v0.5b --provider bot --model stubborn --out runs/v05b-stubborn
 ```
 
-CLI 的 `report` 是原始指標彙整；公開展示頁另外套用了百分制，定義見[評分規格](https://chanchan132.github.io/magic-tower-llm-eval/#rubric)。若輸出 JSON 摘要，請不要放進待驗證的逐局目錄，避免 `verify` 把摘要當成一局。
+CLI 的 `report` 彙整原始指標。網站的歷史成績另列百分制，定義見[評分規格](https://chanchan132.github.io/magic-tower-llm-eval/method/#rubric)。若輸出 JSON 摘要，請不要放進待驗證的逐局目錄，避免 `verify` 把摘要當成一局。
 
 ## 分區揭露先導
 
@@ -111,5 +111,7 @@ python -m magic_tower_eval report runs/v07-smoke
 
 1. 先核對本次要發布的逐局 JSON 與對應的版本、種子、模型設定。歷史版本的日誌放在 `results/<版本>/`。先導題只使用各自的 `pilot/` 目錄。
 2. 若更新鹽望塔，先同步 `results/v0.10/runs.csv` 與報告，再執行 `python -m scripts.build_saltwatch_replay` 更新瀏覽器逐步重播。新增模型時也要在該腳本補上顯示名稱與顏色。
-3. 執行 `python -m scripts.update_archive`。它從歷史日誌更新結果索引、展示頁的歸檔統計和 v0.9、v0.10 百分制分列。新增版本時請一併登記題型。同一指令也從兩個先導目錄重建 GitHub 與展示頁的逐局表。相同模型設定與條件有多份日誌時會停止，請保留所有嘗試，說明採用紀錄的依據並更新重跑標記。案例文字與 CSV 仍需隨實驗更新。
+3. 執行 `python -m scripts.update_archive`。它更新 `docs/models/runs.json`、首頁案例圖、各頁導覽、結果索引、歷史統計與 v0.9、v0.10 百分制分列。新增版本時請在 `scripts/update_archive.py` 登記題型，在 `scripts/model_index.py` 和 `docs/models/models.js` 設定模式與實驗連結。同一指令也從兩個先導目錄重建 GitHub 與展示頁的逐局表。相同模型設定與條件有多份日誌時會停止，請保留所有嘗試，說明採用紀錄的依據並更新重跑標記。案例文字與 CSV 仍需隨實驗更新。
 4. 用 `python -m scripts.update_archive --check` 檢查生成區塊，再執行本頁的重播指令和單元測試。歷史總數取自保存的結果。先導表會重算觀測與回溯，敲鐘塔的原版裁判驗證仍要另跑。
+
+在專案根目錄執行 `python -m http.server 8000 --directory docs`，可開啟 [本機網站](http://localhost:8000/) 測試逐局篩選與重播。比較頁需要透過 HTTP 讀取 JSON。更新舊版文章連結時請保留 `docs/site.js` 的錨點轉址。共用導覽與頁尾由 `scripts/site_components.py` 產生。
