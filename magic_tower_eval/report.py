@@ -139,7 +139,19 @@ def _normalize_model_name(name: str) -> str:
     return cleaned
 
 
+def _result_fields(scores: dict[str, Any]) -> tuple[str | None, int | None]:
+    """Normalize the display fields only. Preserve the referee's raw score schema."""
+    if "cleared" not in scores:
+        return scores.get("final"), scores.get("hp")
+    labels = {"loss": "戰敗", "invalid_limit": "無效指令達上限", "turn_limit": "回合達上限"}
+    outcome = scores.get("outcome")
+    final = "通關" if scores["cleared"] else labels.get(outcome, outcome or "未結束")
+    return final, scores.get("final_hp")
+
+
 def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
+    if "cleared" in scores:
+        return f"有效回合 {scores['accepted_turns']}，回溯 {scores['backtracks']} 次"
     if version in ("0.3", "0.4") or version.endswith("-blind") or "first_attempt" in scores:
         parts = [f"首輪={scores.get('first_attempt')}"]
         if scores.get("rewind_floor") is not None:
@@ -167,6 +179,9 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
             floors = ",".join(f"{f}F" for f in scores["changed_decision_floors"])
             parts.append(f"實際改動=[{floors}] (最少={scores.get('minimum_seed_changes_to_win')})")
         return "；".join(parts)
+
+    if "checkpoint_solvable_without_rewind" not in scores:
+        return ""
 
     # midgame: 0.5 / 0.5b
     parts = [
@@ -212,7 +227,8 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
         vr = verify_log_file(path, registry)
         scores = vr.recomputed_scores
         model_norm = _normalize_model_name(vr.model)
-        won = scores.get("final") == "通關"
+        final, hp = _result_fields(scores)
+        won = final == "通關"
         invalid = int(scores.get("invalid_inputs", scores.get("rejected_submissions", 0)) or 0)
 
         by_model[model_norm]["runs"] += 1
@@ -231,8 +247,8 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
                 "tower": vr.tower,
                 "model": model_norm,
                 "raw_model": vr.model,
-                "final": scores.get("final"),
-                "hp": scores.get("hp"),
+                "final": final,
+                "hp": hp,
                 "path": "".join(data.get("path", [])),
                 "verified": vr.ok,
                 "note": note,
