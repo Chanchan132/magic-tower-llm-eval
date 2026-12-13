@@ -35,7 +35,7 @@ TOPICS = {
 
 def load_archive():
     logs = defaultdict(list)
-    for path in sorted((ROOT / "results").rglob("*.json")):
+    for path in sorted((ROOT / "results").rglob("*.json"), key=lambda p: p.as_posix()):
         version = path.relative_to(ROOT / "results").parts[0]
         if version not in TOPICS:
             raise ValueError(f"Unindexed version or unexpected file: {path}")
@@ -144,5 +144,5 @@ if __name__ == "__main__":
     for path, text in changes():
         if args.check:
             parser.error(f"{path.relative_to(ROOT)} is stale. Run python -m scripts.update_archive")
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")
         print(f"Updated {path.relative_to(ROOT)}")

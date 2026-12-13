@@ -36,7 +36,7 @@ def load_pilots(root: Path, folder: str):
     fog = folder == FOG
     if fog:
         registry = default_registry(root / "tests/fixtures/fog_handcrafted")
-    for path in sorted((root / "benchmarks" / folder / "pilot").glob("*.json")):
+    for path in sorted((root / "benchmarks" / folder / "pilot").glob("*.json"), key=lambda p: p.as_posix()):
         run = json.loads(path.read_text(encoding="utf-8"))
         model = run["model"]
         if fog:

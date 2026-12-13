@@ -47,10 +47,10 @@ def command(event):
 def model_index(root: Path, bell_audits):
     folders = [("v0.12", root / "benchmarks" / BELL / "pilot"),
                ("v0.11", root / "benchmarks" / FOG / "pilot")]
-    folders.extend((p.name, p) for p in sorted((root / "results").iterdir()) if p.is_dir())
+    folders.extend((p.name, p) for p in sorted((root / "results").iterdir(), key=lambda p: p.as_posix()) if p.is_dir())
     rows = []
     for version, directory in folders:
-        for path in sorted(directory.rglob("*.json")):
+        for path in sorted(directory.rglob("*.json"), key=lambda p: p.as_posix()):
             r = json.loads(path.read_text(encoding="utf-8"))
             s = r["scores"]
             model = ALIASES.get(r["model"], r["model"])
