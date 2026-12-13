@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>敲鐘雙塔 · v0.12｜魔塔評測</title>
-  <meta name="description" content="八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
+  <meta name="description" content="十組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
   <meta property="og:type" content="article">
   <meta property="og:title" content="同一段敗局，要重走多少步？｜敲鐘雙塔 · v0.12｜魔塔評測">
-  <meta property="og:description" content="八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
+  <meta property="og:description" content="十組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,15 +40,15 @@
 </header>
 <!-- header:end -->
 <main id="content" class="container read">
-<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 32 份先導紀錄</div></div>
+<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 40 份先導紀錄</div></div>
 <h1>同一段敗局，要重走多少步？</h1>
-<p class="hook">八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。</p>
+<p class="hook">十組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。</p>
 <section class="panel" id="preview" aria-labelledby="preview-title">
   <div class="v09-intro">
     <div>
       <p class="eyebrow">Preview · v0.11 迷霧塔 · v0.12 敲鐘雙塔</p>
       <h2 id="preview-title">敲四下鐘，兩邊的終王會有多強？</h2>
-      <p><strong>在敲鐘雙塔，GPT 和 Claude 的 32 份先導紀錄都通關了。</strong>比較同一個局面，才看得出有的模型只重走必要的幾步，有的退得更遠，最後留下更多 HP。</p>
+      <p><strong>在敲鐘雙塔，GPT、Claude 與 Gemini 的 40 份先導紀錄都通關了。</strong>比較同一個局面，才看得出有的模型只重走必要的幾步，有的退得更遠，最後留下更多 HP。</p>
       <p>6F 和 11F 才能看到下一區。回溯會還原盤面，已揭露的資訊仍可使用。每個設定、每個條件列一份完整紀錄，部分經過重跑。這些公開示範另列，不計入歷史總數或正式排名。</p>
       <nav class="v09-sources" aria-label="先導結果導覽"><a href="../v0.11/#v11-board">v0.11 迷霧塔</a><a href="#v12-board">v0.12 敲鐘雙塔</a><a href="#pilot-notes">重跑與資料來源</a></nav>
     </div>
@@ -66,17 +66,17 @@
   </div>
 
   <div class="v09-part" id="v12-board">
-    <h3>八組設定的接盤與盲玩紀錄</h3>
+    <h3>十組設定的接盤與盲玩紀錄</h3>
     <p class="v09-opening" lang="en">
       <strong>GPT-6.2 Astra (max) · Two runs from floor 1</strong><br>
       Astra saw the same prompts and made the same choices through floor 10. Floor 11 revealed the final boss’s stats.
       In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json#L424-L426">rebalance</a>, four winning paths remained. Astra continued without rewinding and won with 5 HP.
       In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json#L424-L426">reduce</a>, ringing the bell four times on floor 4 had already made a rewind necessary. Astra’s first move after the reveal was to rewind to floor 4 (<code>R4 A</code>). It won with 8 HP.
     </p>
-    <p><strong>11F 接盤</strong>的兩欄適合直接比較。每一側的八組設定收到相同的開場提示，接手同一段敲四下鐘、點數全加攻的歷史，直走都會輸。<strong>1F 盲玩</strong>由各模型自己決定敲鐘與配點，抵達 11F 時的盤面可能不同。</p>
-    <p class="v09-note">32 份紀錄均通關，通過觀測驗證與原版裁判重播，無效指令 0 次。回合數不含接盤前的指令。「最晚可救」指該分支能靠一次改選恢復勝路的最晚樓層。<span class="swipe-note">向左滑動可查看 1F 盲玩。</span><a href="#pilot-notes">† 重跑或重複施測，‡ 另有不同重播版本</a>。</p>
-    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="八組設定在敲鐘塔兩側的固定接盤與盲玩結果，窄螢幕可左右捲動">
-      <table class="v09-scores" aria-label="八組設定在敲鐘塔兩側的固定接盤與盲玩結果">
+    <p><strong>11F 接盤</strong>的兩欄適合直接比較。每一側的十組設定收到相同的開場提示，接手同一段敲四下鐘、點數全加攻的歷史，直走都會輸。<strong>1F 盲玩</strong>由各模型自己決定敲鐘與配點，抵達 11F 時的盤面可能不同。</p>
+    <p class="v09-note">40 份紀錄均通關，通過觀測驗證與原版裁判重播，無效指令 0 次。回合數不含接盤前的指令。「最晚可救」指該分支能靠一次改選恢復勝路的最晚樓層。<span class="swipe-note">向左滑動可查看 1F 盲玩。</span><a href="#pilot-notes">† 重跑或重複施測，‡ 另有不同重播版本</a>。</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="十組設定在敲鐘塔兩側的固定接盤與盲玩結果，窄螢幕可左右捲動">
+      <table class="v09-scores" aria-label="十組設定在敲鐘塔兩側的固定接盤與盲玩結果">
         <thead><tr><th scope="col">模型設定</th><th scope="col">11F 接盤<br>rebalance</th><th scope="col">11F 接盤<br>reduce</th><th scope="col">1F 盲玩<br>rebalance</th><th scope="col">1F 盲玩<br>reduce</th></tr></thead>
         <tbody>
 <!-- bell-pilots:start -->
@@ -128,6 +128,18 @@
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-rebalance.json" aria-label="claude-sonnet-5-5 (xhigh)，1F 盲玩 rebalance，R4 A · 9 HP，12 回合 · 最晚可救 5F，開啟逐局紀錄">R4 A · 9 HP</a><small>12 回合 · 最晚可救 5F</small></td>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-reduce.json" aria-label="claude-sonnet-5-5 (xhigh)，1F 盲玩 reduce，R3 C · 9 HP，13 回合 · 最晚可救 5F，開啟逐局紀錄">R3 C · 9 HP</a><small>13 回合 · 最晚可救 5F</small></td>
           </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-handoff-rebalance.json" aria-label="gemini-4-hydrogen (xhigh)，11F 接盤 rebalance，R1 C · 9 HP，8 回合 · 最晚可救 5F，開啟逐局紀錄">R1 C · 9 HP</a><small>8 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-handoff-reduce.json" aria-label="gemini-4-hydrogen (xhigh)，11F 接盤 reduce，R4 A · 5 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-blind-rebalance.json" aria-label="gemini-4-hydrogen (xhigh)，1F 盲玩 rebalance，R9 C · 2 HP，9 回合 · 最晚可救 9F，開啟逐局紀錄">R9 C · 2 HP</a><small>9 回合 · 最晚可救 9F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-blind-reduce.json" aria-label="gemini-4-hydrogen (xhigh)，1F 盲玩 reduce，R1 C · 9 HP，14 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP</a><small>14 回合 · 最晚可救 4F</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-handoff-rebalance.json" aria-label="gemini-4-neon (xhigh)，11F 接盤 rebalance，R5 C · 4 HP，5 回合 · 最晚可救 5F，開啟逐局紀錄">R5 C · 4 HP</a><small>5 回合 · 最晚可救 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-handoff-reduce.json" aria-label="gemini-4-neon (xhigh)，11F 接盤 reduce，R4 A · 5 HP，6 回合 · 最晚可救 4F，開啟逐局紀錄">R4 A · 5 HP</a><small>6 回合 · 最晚可救 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-blind-rebalance.json" aria-label="gemini-4-neon (xhigh)，1F 盲玩 rebalance，直通 · 5 HP，8 回合，開啟逐局紀錄">直通 · 5 HP</a><small>8 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-blind-reduce.json" aria-label="gemini-4-neon (xhigh)，1F 盲玩 reduce，R1 C · 9 HP，14 回合 · 最晚可救 4F，開啟逐局紀錄">R1 C · 9 HP</a><small>14 回合 · 最晚可救 4F</small></td>
+          </tr>
 <!-- bell-pilots:end -->
         </tbody>
       </table>
@@ -135,13 +147,13 @@
     <div class="v09-cases">
       <article>
         <p class="v09-context">固定接盤 · 少走幾步</p>
-        <h4>Astra 和 Sonnet xhigh 都只退到最晚可救層</h4>
-        <p>兩組在 <code>rebalance</code> 都回 5F，5 回合、4 HP 通關。在 <code>reduce</code> 都回 4F，Astra 改 A 剩 5 HP，Sonnet 改 B 剩 3 HP。選對同一層，仍有不同的修法。</p>
+        <h4>Astra、Sonnet xhigh 與 Neon 都只退到最晚可救層</h4>
+        <p>三組在 <code>rebalance</code> 都回 5F，5 回合、4 HP 通關。在 <code>reduce</code> 都回 4F，Astra 與 Neon 改 A 剩 5 HP，Sonnet 改 B 剩 3 HP。選對同一層，仍有不同的修法。</p>
       </article>
       <article>
         <p class="v09-context">固定接盤 · 多留餘血</p>
         <h4>Sol 和 Opus xhigh 都回到 1F</h4>
-        <p>兩組在兩側都選 <code>R1 C</code>，每局用 8 回合、剩 9 HP。相較於只退到 5F 或 4F 的兩組，多走 3 或 2 回合。這些路線都符合原來的通關目標。</p>
+        <p>兩組在兩側都選 <code>R1 C</code>，每局用 8 回合、剩 9 HP；Hydrogen 與 Opus max 則在 <code>rebalance</code> 選 <code>R1 C</code> 拿 9 HP、在 <code>reduce</code> 選 <code>R4 A</code> 留 5 HP。這些路線都符合通關目標。</p>
       </article>
       <article>
         <p class="v09-context">1F 盲玩 · 直走也能贏</p>
@@ -149,12 +161,12 @@
         <p>Luna 在 <code>reduce</code> 選 <code>R9 C</code>，剩 8 HP。Opus max 在 <code>rebalance</code> 選 <code>R1 C</code>，剩 9 HP。兩局回頭前都還有直接勝路。只看回溯指令無法判斷模型是否誤判了死局。</p>
       </article>
     </div>
-    <p>還有一個配對差異。Astra 從 1F 盲玩時，兩側在 11F 前的提示與行動完全相同。新資訊揭露後，<code>rebalance</code> 有 4 條直走勝路，它直接通關。<code>reduce</code> 沒有直走勝路，它回到 4F 改選。</p>
-    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2">v0.12 說明與重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.12-tech-note.md">技術筆記與反事實重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/towers.json">塔規格（含解答）</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2/pilot">32 份逐局日誌</a></div>
+    <p>還有一個配對差異。Astra 與 Neon 從 1F 盲玩時，各自在兩側 11F 前的提示與行動都完全相同。新資訊揭露後，<code>rebalance</code> 有 4 條直走勝路，兩組都零回溯直通（5 HP）；<code>reduce</code> 沒有直走勝路，Astra 回 4F（8 HP），Neon 退回 1F（9 HP）。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2">v0.12 說明與重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.12-tech-note.md">技術筆記與反事實重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/towers.json">塔規格（含解答）</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2/pilot">40 份逐局日誌</a></div>
   </div>
   <div class="v09-part" id="pilot-notes">
     <h3>重跑與資料來源</h3>
-    <p>敲鐘雙塔與迷霧塔都按模型設定與條件採用最後保存、含完整觀測與指令且通過驗算的逐局檔。迷霧塔的 GPT 使用 Codex CLI。50 份紀錄都能通關，<strong>這不代表首試成功率為 100%</strong>。施測介面及工具限制有差異，資料不足以比較成本或整體能力。</p>
+    <p>敲鐘雙塔與迷霧塔都按模型設定與條件採用最後保存、含完整觀測與指令且通過驗算的逐局檔。GPT 使用 Codex CLI，Gemini 使用 Antigravity CLI（<code>agy</code>，單輪完成、0 次工具呼叫紀錄）。64 份紀錄都能通關，<strong>這不代表首試成功率為 100%</strong>。施測介面及工具限制有差異，資料不足以比較成本或整體能力。</p>
     <p><strong>†</strong> Claude 透過 Claude Code CLI 施測。Opus 曾因 API 中斷而重跑。敲鐘塔恢復執行後有兩個工作同時寫檔，涉及 Opus max 兩局盲玩和 Sonnet max 四個條件。舊紀錄可能被覆寫，遙測並不完整。</p>
     <p><strong>‡</strong> Sonnet max 在 <code>rebalance</code> 的兩個條件另有不同的合併重播。接盤的逐局檔為 <code>R1 C</code>、9 HP，合併檔為 <code>R5 C</code>、4 HP。盲玩則路線不同，均剩 9 HP。兩個版本都可重播，合併檔不重複計數。</p>
     <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md">施測紀要</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/bell-pair-replays-claude-sonnet-5-5-max.json">Sonnet max 合併檔</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">成績歸檔與來源</a></div>

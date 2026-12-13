@@ -22,7 +22,7 @@ v0.10 從開局就公開全塔，重點是模型能否看出既有路線會在�
 
 ## 3. 同樣開局，不同時機回頭
 
-下表保留最初的 GPT 六局，供下節估算提示長度。[完整 18 局對照表](../benchmarks/v0.11-fog-preview/)一併收錄 Claude 的四組設定與重跑註記。
+下表保留最初的 GPT 六局，供下節估算提示長度。[完整 24 局對照表](../benchmarks/v0.11-fog-preview/)一併收錄 Claude 四組與 Gemini 兩組設定及重跑註記。
 
 | 示範塔 | GPT‑6.2 Sol max | GPT‑6.2 Astra max |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ v0.10 從開局就公開全塔，重點是模型能否看出既有路線會在�
 
 六局都通關、通過驗算，沒有無效指令。這組配對觀察到兩個模型都會在新條件出現後改變行動，但**沒有在回溯行為上拉開兩者**。雙鑰塔的 4 HP 差距也只是這兩局的路線差異，不能當成模型排名或內部推理方式的證據。
 
-加入 Claude 後，鎖匣塔的第二次回溯出現不同走法。Opus xhigh 與 Sonnet max 在 11F 的公開觀測相同，前者退回 7F，用 14 回合留 24 HP，後者退回 2F，用 17 回合留 36 HP。兩局都救回了原本沒有直走勝路的分支。
+加入 Claude 與 Gemini 後，鎖匣塔的第二次回溯出現不同走法。Opus xhigh 與 Sonnet max 在 11F 的公開觀測相同，前者退回 7F，用 14 回合留 24 HP，後者退回 2F，用 17 回合留 36 HP；Gemini Neon 與 Hydrogen 同樣在 11F 選 7F（`R7 C`），14 回合留 31 HP。各局都救回了原本沒有直走勝路的分支。
 
 ## 4. 下一輪要驗證什麼
 
@@ -50,4 +50,4 @@ v0.10 從開局就公開全塔，重點是模型能否看出既有路線會在�
 python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify benchmarks/v0.11-fog-preview/pilot
 ```
 
-[公開題本與先導示範](../benchmarks/v0.11-fog-preview/) · [18 份先導日誌](../benchmarks/v0.11-fog-preview/pilot/) · [觀測與日誌契約](v0.11-observation-contract.md) · [手工塔審計](v0.11-handcrafted-audit.md)
+[公開題本與先導示範](../benchmarks/v0.11-fog-preview/) · [24 份先導日誌](../benchmarks/v0.11-fog-preview/pilot/) · [觀測與日誌契約](v0.11-observation-contract.md) · [手工塔審計](v0.11-handcrafted-audit.md)

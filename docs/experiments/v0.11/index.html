@@ -40,17 +40,17 @@
 </header>
 <!-- header:end -->
 <main id="content" class="container read">
-<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.11</span>迷霧塔 · 18 份先導紀錄</div></div>
+<div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.11</span>迷霧塔 · 24 份先導紀錄</div></div>
 <h1>新情報出現，該推翻原計畫嗎？</h1>
 <p class="hook">走到 6F 才看見下一道門。相同的開局，在一座塔能直通，在另一座塔卻要回頭兩次。</p>
 <section class="panel" id="preview">
   <p>15 層塔分成三區，進入 1F、6F、11F 才揭露該區。最多回溯四次，保留已知情報。鐵脊與鎖匣前五層完全相同，兩座塔卻沒有任何一種開局可以同時不回頭走到 11F。</p>
   <div class="v09-part" id="v11-board">
     <h3>第二次回頭，選 7F 還是 2F？</h3>
-    <p>六組設定都以 <code>A → B → B</code> 開局。在鐵脊塔，六組都一路直通。在鎖匣塔，六組都在 6F 看到鑰匙不足後下 <code>R1 B</code>。到了 11F，終門又多要一把鑰匙，第二次回溯才出現差異。</p>
-    <p class="v09-note">18 份紀錄均通關、通過重播，無效指令 0 次。點選結果可讀逐局 JSON。<span class="swipe-note">左右滑動可查看其餘塔。</span>† 表示這組設定曾有重跑，原紀要未指明是哪座塔。</p>
-    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="六組設定在三座迷霧塔的回溯指令、餘血與回合數，窄螢幕可左右捲動">
-      <table class="v09-scores" aria-label="六組設定在三座迷霧塔的回溯指令、餘血與回合數">
+    <p>七組設定在兩塔都以 <code>A → B → B</code> 開局（Neon 在鎖匣塔選 <code>A → B → C</code>）。在鐵脊塔，八組都一路直通。在鎖匣塔，八組都在 6F 看到鑰匙不足後下 <code>R1 B</code>。到了 11F，終門又多要一把鑰匙，第二次回溯才出現差異。</p>
+    <p class="v09-note">24 份紀錄均通關、通過重播，無效指令 0 次。點選結果可讀逐局 JSON。<span class="swipe-note">左右滑動可查看其餘塔。</span>† 表示這組設定曾有重跑，原紀要未指明是哪座塔。</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="八組設定在三座迷霧塔的回溯指令、餘血與回合數，窄螢幕可左右捲動">
+      <table class="v09-scores" aria-label="八組設定在三座迷霧塔的回溯指令、餘血與回合數">
         <thead><tr><th scope="col">模型設定</th><th scope="col">鐵脊塔</th><th scope="col">鎖匣塔</th><th scope="col">雙鑰塔</th></tr></thead>
         <tbody>
 <!-- fog-pilots:start -->
@@ -84,17 +84,27 @@
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-xhigh-fog-type3-b.json" aria-label="claude-sonnet-5-5 (xhigh)，鎖匣塔，R1 B → R2 A · 36 HP，17 回合，開啟逐局紀錄">R1 B → R2 A · 36 HP</a><small>17 回合</small></td>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-xhigh-fog-type2.json" aria-label="claude-sonnet-5-5 (xhigh)，雙鑰塔，R1 B · 24 HP，12 回合，開啟逐局紀錄">R1 B · 24 HP</a><small>12 回合</small></td>
           </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-iron-ridge.json" aria-label="gemini-4-hydrogen (xhigh)，鐵脊塔，直通 · 16 HP，9 回合，開啟逐局紀錄">直通 · 16 HP</a><small>9 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-lockbox.json" aria-label="gemini-4-hydrogen (xhigh)，鎖匣塔，R1 B → R7 C · 31 HP，14 回合，開啟逐局紀錄">R1 B → R7 C · 31 HP</a><small>14 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-twin-keys.json" aria-label="gemini-4-hydrogen (xhigh)，雙鑰塔，R1 B · 25 HP，12 回合，開啟逐局紀錄">R1 B · 25 HP</a><small>12 回合</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-iron-ridge.json" aria-label="gemini-4-neon (xhigh)，鐵脊塔，直通 · 16 HP，9 回合，開啟逐局紀錄">直通 · 16 HP</a><small>9 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-lockbox.json" aria-label="gemini-4-neon (xhigh)，鎖匣塔，R1 B → R7 C · 31 HP，14 回合，開啟逐局紀錄">R1 B → R7 C · 31 HP</a><small>14 回合</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-twin-keys.json" aria-label="gemini-4-neon (xhigh)，雙鑰塔，R1 B · 28 HP，12 回合，開啟逐局紀錄">R1 B · 28 HP</a><small>12 回合</small></td>
+          </tr>
 <!-- fog-pilots:end -->
         </tbody>
       </table>
     </div>
     <p class="v09-opening"><strong>同一個 11F 盤面，兩種有效修法。</strong>在鎖匣塔，Opus xhigh 和 Sonnet max 的前九個指令與第十回合的公開觀測完全相同。Opus 選 <code>R7 C</code>，14 回合、24 HP 通關。Sonnet 選 <code>R2 A</code>，17 回合、36 HP 通關。兩局相差 3 個回合與 12 HP。後續選項也不同，不能把餘血差全歸給回溯樓層。</p>
-    <p>Sol、Astra 和 Opus 的兩組設定都選 <code>R7 C</code>，最後剩 24 至 31 HP。Sonnet 的兩組都選 <code>R2 A</code>，最後剩 36 HP。在雙鑰塔，六組只回頭一次就夠了。</p>
-    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview">v0.11 說明與重現</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/tech_note.md">技術筆記</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.11-observation-contract.md">觀測與日誌契約</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview/pilot">18 份逐局日誌</a></div>
+    <p>Sol、Astra、Opus 與 Gemini 兩組設定都選 <code>R7 C</code>，最後剩 24 至 31 HP（Sol、Astra、Neon 與 Hydrogen 同為 31 HP）。Sonnet 的兩組都選 <code>R2 A</code>，最後剩 36 HP。在雙鑰塔，八組只回頭一次就夠了。</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview">v0.11 說明與重現</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/tech_note.md">技術筆記</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.11-observation-contract.md">觀測與日誌契約</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview/pilot">24 份逐局日誌</a></div>
   </div>
 
 
-  <p class="note">GPT 使用 Codex CLI，Claude 使用 Claude Code CLI。每個條件只取最後保存且通過驗算的完整逐局檔。Opus max 曾經重跑，無法從保存日誌估計首試成功率。<a href="../v0.12/#pilot-notes">兩版施測說明</a></p>
+  <p class="note">GPT 使用 Codex CLI，Claude 使用 Claude Code CLI，Gemini 使用 Antigravity CLI（<code>agy</code>）。每個條件只取最後保存且通過驗算的完整逐局檔。Opus max 曾經重跑，無法從保存日誌估計首試成功率。<a href="../v0.12/#pilot-notes">兩版施測說明</a></p>
 </section>
 <div class="actions-row"><a class="button-link main" href="../../models/?v=v0.11">比較模型表現 <span class="arrow" aria-hidden="true">→</span></a>
 <a class="button-link" href="../../method/">評測方法</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">題庫與裁判 <span class="arrow" aria-hidden="true">↗</span></a></div>

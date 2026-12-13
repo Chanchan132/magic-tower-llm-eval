@@ -51,8 +51,8 @@ class PublicArchiveTests(unittest.TestCase):
 
     def test_pilot_coverage_and_links(self):
         for version, anchor, folder, n in [
-            ("v0.11", "v11-board", "v0.11-fog-preview", 18),
-            ("v0.12", "v12-board", "bell-tower-p2", 32),
+            ("v0.11", "v11-board", "v0.11-fog-preview", 24),
+            ("v0.12", "v12-board", "bell-tower-p2", 40),
         ]:
             base = ROOT / "benchmarks" / folder
             expected = sorted(p.name for p in (base / "pilot").glob("*.json"))
@@ -110,7 +110,7 @@ class PublicArchiveTests(unittest.TestCase):
         for side in ("rebalance", "reduce"):
             runs = [json.loads(p.read_text(encoding="utf-8"))
                     for p in bell.glob(f"*-handoff-{side}.json")]
-            self.assertEqual(len(runs), 8)
+            self.assertEqual(len(runs), 10)
             self.assertEqual(len({r["events"][0]["prompt_hash"] for r in runs}), 1)
 
     def test_saltwatch_replay(self):

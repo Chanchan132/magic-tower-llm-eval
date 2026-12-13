@@ -32,16 +32,16 @@
 
 ## 先導實驗
 
-同一題組的 GPT 與 Claude 在同一張表比較。題目與解答均已公開，這 50 份紀錄不計入上方歷史總數或正式榜單。每個條件只列一份完整逐局檔。
+同一題組的 GPT、Claude 與 Gemini 在同一張表比較。題目與解答均已公開，這 64 份紀錄不計入上方歷史總數或正式榜單。每個條件只列一份完整逐局檔。
 
-| 題組與共同分析 | GPT | Claude | 全部逐局日誌 |
-| --- | ---: | ---: | ---: |
-| [v0.11 迷霧塔](../benchmarks/v0.11-fog-preview/) | 6 | 12 | [18](../benchmarks/v0.11-fog-preview/pilot/) |
-| [v0.12 敲鐘雙塔](../benchmarks/bell-tower-p2/) | 16 | 16 | [32](../benchmarks/bell-tower-p2/pilot/) |
+| 題組與共同分析 | GPT | Claude | Gemini | 全部逐局日誌 |
+| --- | ---: | ---: | ---: | ---: |
+| [v0.11 迷霧塔](../benchmarks/v0.11-fog-preview/) | 6 | 12 | 6 | [24](../benchmarks/v0.11-fog-preview/pilot/) |
+| [v0.12 敲鐘雙塔](../benchmarks/bell-tower-p2/) | 16 | 16 | 8 | [40](../benchmarks/bell-tower-p2/pilot/) |
 
-50 份日誌都通關且通過重播。**同樣通關，有的路線省回合，有的保留較多 HP。** 敲鐘雙塔固定接盤中，Astra max 與 Sonnet xhigh 都只退到最晚可救層。Sol max 與 Opus xhigh 都退回 1F，兩側都以 9 HP 通關。
+64 份日誌都通關且通過重播。**同樣通關，有的路線省回合，有的保留較多 HP。** 敲鐘雙塔固定接盤中，Astra max、Sonnet xhigh 與 Neon xhigh 都只退到最晚可救層。Sol max 與 Opus xhigh 兩側都退回 1F 以 9 HP 通關；Hydrogen xhigh 在 `rebalance` 退回 1F 拿 9 HP，在 `reduce` 退到 4F 留 5 HP。
 
-**資料來源與限制。** Claude 的[迷霧塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/v0.11-fog-preview/claude-runs)和[敲鐘雙塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/logs)共 28 份逐局檔原樣收錄自 `55c49e5`。部分條件遇到中斷或並行重跑，表格採最後保存的完整逐局檔。合併重播與遙測不重複計入。Sonnet max 兩個條件另有不同重播，詳見[差異說明](../benchmarks/bell-tower-p2/README.md#重跑與版本差異)與[施測紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)。請勿將保存紀錄的通關比例解讀為首次嘗試的成功率。
+**資料來源與限制。** Claude 的[迷霧塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/v0.11-fog-preview/claude-runs)和[敲鐘雙塔](https://github.com/Chanchan132/magic-tower-llm-eval/tree/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/logs)共 28 份逐局檔原樣收錄自 `55c49e5`。部分條件遇到中斷或並行重跑，表格採最後保存的完整逐局檔。合併重播與遙測不重複計入。Sonnet max 兩個條件另有不同重播，詳見[差異說明](../benchmarks/bell-tower-p2/README.md#重跑與版本差異)與[施測紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)。Gemini 的 14 份逐局檔透過本機 Antigravity CLI（`agy`）無工具隔離設定單輪跑完，0 次無效指令、0 次工具呼叫紀錄（`agy` 目前無法硬性封鎖內建 `search_web`，此處僅為本地事件稽核）。請勿將保存紀錄的通關比例解讀為首次嘗試的成功率。
 
 ## 新增紀錄
 
