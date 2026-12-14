@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magic-tower-llm-eval"
-version = "0.13.0"
+version = "0.13.1"
 description = "Magic Tower counterfactual replay, dead-end recognition and risk evaluation for LLMs"
 readme = "README.md"
 license = "Apache-2.0"

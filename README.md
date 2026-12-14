@@ -30,6 +30,7 @@
 | 讓模型試玩 | [玩家題本與版本索引](benchmarks/) · [施測與重現指南](docs/reproduction.md) |
 | 查模型表現 | [各版歸檔](results/) · [汐鏡塔配對分析](results/v0.9/) · [鹽望塔逐局分析](results/v0.10/) |
 | 研究新情報如何改變決策 | [v0.11 迷霧塔](benchmarks/v0.11-fog-preview/) · [v0.12 敲鐘雙塔](benchmarks/bell-tower-p2/) |
+| 爆擊之後，該保留多少進度？ | [v0.13R1 敲鐘塔三局接盤](benchmarks/v0.13R1-bell/) |
 | 比較自由配點與爆擊風險 | [v0.13 敲鐘雙塔與 Python 裁判](benchmarks/v0.13-bell/) |
 | 查實作與研究細節 | [文件索引](docs/) · [引擎](magic_tower_eval/) · [規格](specs/) · [測試](tests/) |
 

@@ -12,8 +12,9 @@ def markdown(report: dict) -> str:
     mode = "11F 接盤" if report["handoff"] else "1F 盲玩"
     outcome = {"win": "通關", "loss": "戰敗", "invalid_limit": "連續無效指令",
                "turn_limit": "達回合上限"}[scores["outcome"]]
+    version = "v0.13R1" if "timing" in report else "v0.13"
     lines = [
-        f"# v0.13 · {report['condition']} 塔 · {mode}",
+        f"# {version} · {report['condition']} 塔 · {mode}",
         "",
         f"模型標籤　{report['model']}",
         "",
@@ -23,6 +24,19 @@ def markdown(report: dict) -> str:
         "## 第一次有效決策",
         "",
     ]
+    if "timing" in report:
+        t = report["timing"]
+        lines.extend([
+            f"10F {t['10F_hits']}，關衛反擊 {t['10F_counters']} 次。進入 11F 時有 {t['11F_hp']} HP，"
+            f"直走最佳勝率為 {percent(t['forward'])}。",
+            f"若 10F 全為普攻，接手時會有 {t['no_crit_11F_hp']} HP，"
+            f"直走最佳勝率為 {percent(t['no_crit_forward'])}。"
+            f"實際省下 {t['counters_saved']} 次反擊，共 {t['hp_saved']} HP。",
+            f"接手前的六個決策保留了 {t['kept_prefix']} 個。必勝方案最多可保留 {t['target_kept']} 個。",
+            f"首步符合兩項目標　{'是' if t['first_on_target'] else '否'}。"
+            f"通關、保證勝利且保留最多原決策　{'是' if t['safe_and_preserved'] else '否'}。",
+            f"依 11F 接手時已知的出手紀錄，最終固定路線的條件勝率為 {percent(t['handoff_fixed_plan'])}。", "",
+        ])
     if report["decisions"]:
         first = report["decisions"][0]
         lines.append(f"在 {first['from_floor']}F 提交 `{first['command']}`。")
@@ -30,9 +44,9 @@ def markdown(report: dict) -> str:
             lines.append(f"直走最佳勝率為 {percent(first['forward'])}，"
                          f"採取這步後為 {percent(first['chosen'])}，"
                          f"本回合所有合法行動的上限為 {percent(first['best'])}。")
-            if first["latest_possible"]:
+            if first["latest_possible"] and first["forward"]["fraction"] != "1":
                 lines.append(f"最晚有機會救回的樓層為 {first['latest_possible']}F。")
-            if first["latest_guaranteed"]:
+            if first["latest_guaranteed"] and first["forward"]["fraction"] != "1":
                 lines.append(f"最晚可以保證救回的樓層為 {first['latest_guaranteed']}F。")
         else:
             lines.append("當時尚未開完整張地圖。下表用完整資訊重播，未納入放棄必勝路線的統計。")
