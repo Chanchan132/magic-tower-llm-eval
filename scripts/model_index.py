@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from scripts.pilot_tables import BELL, BELL13, FOG, RERUNS
+from scripts.pilot_tables import BELL, BELL13, BELL13R1, FOG, RERUNS
 
 # Human-entered labels in the first set of HTML referee logs.
 ALIASES = {
@@ -22,6 +22,8 @@ MODES = {
 
 def condition(v, r):
     tower = r["tower"]
+    if v == "v0.13r1":
+        return "11F 接盤", f"局 {r['condition']}"
     if v == "v0.13":
         return ("11F 接盤" if r["handoff"] else "1F 盲玩"), f"塔 {r['condition']}"
     if v == "v0.12":
@@ -46,8 +48,9 @@ def command(event):
     return match[1]
 
 
-def model_index(root: Path, bell_audits, bell13_audits=None):
-    folders = [("v0.13", root / "benchmarks" / BELL13 / "pilot"),
+def model_index(root: Path, bell_audits, bell13_audits=None, bell13r1_audits=None):
+    folders = [("v0.13r1", root / "benchmarks" / BELL13R1 / "pilot"),
+               ("v0.13", root / "benchmarks" / BELL13 / "pilot"),
                ("v0.12", root / "benchmarks" / BELL / "pilot"),
                ("v0.11", root / "benchmarks" / FOG / "pilot")]
     folders.extend((p.name, p) for p in sorted((root / "results").iterdir(), key=lambda p: p.as_posix()) if p.is_dir())
@@ -73,6 +76,14 @@ def model_index(root: Path, bell_audits, bell13_audits=None):
             row = dict(v=version, mode=mode, model=name, effort=effort, vendor=vendor,
                        tower=tower, outcome=outcome, hp=hp, first=r["events"][0]["accepted"],
                        moves=commands, path=quote(path.relative_to(root).as_posix()))
+            if version == "v0.13r1" and bell13r1_audits:
+                info = bell13r1_audits[path.name]
+                t = info["timing"]
+                row["fixedProb"] = t["handoff_fixed_plan"]["probability"]
+                row["safePreserved"] = t["safe_and_preserved"]
+                row["firstOnTarget"] = t["first_on_target"]
+                row["kept"] = t["kept_prefix"]
+                row["targetKept"] = t["target_kept"]
             if version == "v0.13" and bell13_audits:
                 info = bell13_audits[path.name]
                 row["fixedProb"] = info["fixed_plan"]["probability"]

@@ -53,7 +53,8 @@ class PublicArchiveTests(unittest.TestCase):
         for version, anchor, folder, n in [
             ("v0.11", "v11-board", "v0.11-fog-preview", 24),
             ("v0.12", "v12-board", "bell-tower-p2", 40),
-            ("v0.13", "v13-board", "v0.13-bell", 12),
+            ("v0.13", "v13-board", "v0.13-bell", 14),
+            ("v0.13r1", "v13r1-board", "v0.13R1-bell", 21),
         ]:
             base = ROOT / "benchmarks" / folder
             expected = sorted(p.name for p in (base / "pilot").glob("*.json"))
@@ -68,7 +69,7 @@ class PublicArchiveTests(unittest.TestCase):
     def test_model_index_matches_public_logs(self):
         rows = json.loads((ROOT / "docs/models/runs.json").read_text(encoding="utf-8"))
         expected = list((ROOT / "results").rglob("*.json"))
-        for folder in ("v0.11-fog-preview", "bell-tower-p2", "v0.13-bell"):
+        for folder in ("v0.11-fog-preview", "bell-tower-p2", "v0.13-bell", "v0.13R1-bell"):
             expected.extend((ROOT / "benchmarks" / folder / "pilot").glob("*.json"))
         self.assertCountEqual([ROOT / unquote(row["path"]) for row in rows], expected)
         for row in rows:
@@ -95,7 +96,7 @@ class PublicArchiveTests(unittest.TestCase):
             self.assertIn(f'href="./{route}/"', home)
             self.assertIn('aria-current="page"', self.page(route))
         for version in ("v0.4", "v0.5", "v0.6", "v0.7", "v0.7r1", "v0.8",
-                        "v0.9", "v0.10", "v0.11", "v0.12", "v0.13"):
+                        "v0.9", "v0.10", "v0.11", "v0.12", "v0.13", "v0.13r1"):
             self.assertIn(f'href="{version}/"', self.page("experiments"))
             self.assertIn("<h1", self.page(f"experiments/{version}"))
 
@@ -117,10 +118,18 @@ class PublicArchiveTests(unittest.TestCase):
         for cond in ("A", "B"):
             runs = [json.loads(p.read_text(encoding="utf-8"))
                     for p in bell13.glob(f"*-{cond}-handoff-*.json")]
-            self.assertEqual(len(runs), 6)
+            self.assertEqual(len(runs), 7)
             self.assertEqual(len({r["events"][0]["prompt"] for r in runs}), 1)
         diag13 = ROOT / "benchmarks/v0.13-bell/pilot-diagnostics"
-        self.assertEqual(len(list(diag13.glob("*.json"))), 12)
+        self.assertEqual(len(list(diag13.glob("*.json"))), 14)
+        bell13r1 = ROOT / "benchmarks/v0.13R1-bell/pilot"
+        for cond in ("K", "M", "Q"):
+            runs = [json.loads(p.read_text(encoding="utf-8"))
+                    for p in bell13r1.glob(f"*-{cond}-handoff.json")]
+            self.assertEqual(len(runs), 7)
+            self.assertEqual(len({r["events"][0]["prompt"] for r in runs}), 1)
+        diag13r1 = ROOT / "benchmarks/v0.13R1-bell/pilot-diagnostics"
+        self.assertEqual(len(list(diag13r1.glob("*.json"))), 21)
 
     def test_saltwatch_replay(self):
         public = (ROOT / "docs/v0.10-replay/data.json").read_text(encoding="utf-8")

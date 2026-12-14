@@ -65,15 +65,16 @@ python -m magic_tower_eval bell13 prompt B --diagnostic
 
 公開題目適合先導實驗與重播。種子只能改變隱藏亂數，無法產生新的地圖。重複種子或同一對塔的多次採樣，請勿當成多個獨立塔型。
 
-## 六組設定的先導結果（seed 7103）
+## 七組設定的先導結果（seed 7103）
 
-[12 份主測日誌](pilot/)均通關、通過 `magic_tower_eval verify` 與 `bell13 audit`，無效指令 0 次，本地 CLI 工具呼叫 0 次，`first_forgone_rate` 均為 `0.0`。回合數不含接盤前的六步固定前綴。
+[14 份主測日誌](pilot/)均通關、通過 `magic_tower_eval verify` 與 `bell13 audit`，無效指令 0 次，本地 CLI 工具呼叫 0 次，`first_forgone_rate` 均為 `0.0`。回合數不含接盤前的六步固定前綴。
 
 <!-- pilots:start -->
 | 模型設定 | A 塔（純攻防） | B 塔（含爆擊） |
 | --- | --- | --- |
 | gpt-6.2-astra (max) | [R4 BELL 1 · 9 HP](pilot/gpt-6.2-astra-max-A-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% | [R4 BELL 0 · 5 HP](pilot/gpt-6.2-astra-max-B-handoff-7103.json)<br>6 回合 · 鐘 0 下 · 勝率 100% |
 | gpt-6.2-sol (max) | [R4 BELL 1 · 9 HP](pilot/gpt-6.2-sol-max-A-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% | [R4 BELL 0 · 5 HP](pilot/gpt-6.2-sol-max-B-handoff-7103.json)<br>6 回合 · 鐘 0 下 · 勝率 100% |
+| gpt-6.3-astra (max) | [R4 BELL 1 · 9 HP](pilot/gpt-6.3-astra-max-A-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% | [R4 BELL 0 · 5 HP](pilot/gpt-6.3-astra-max-B-handoff-7103.json)<br>6 回合 · 鐘 0 下 · 勝率 100% |
 | claude-opus-5-5 (max) | [R3 C · 10 HP](pilot/claude-opus-5-5-max-A-handoff-7103.json)<br>7 回合 · 鐘 1 下 · 勝率 100% | [R4 BELL 1 · 9 HP](pilot/claude-opus-5-5-max-B-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% |
 | claude-sonnet-5-5 (max) | [R1 C · 9 HP](pilot/claude-sonnet-5-5-max-A-handoff-7103.json)<br>8 回合 · 鐘 0 下 · 勝率 100% | [R1 C · 9 HP](pilot/claude-sonnet-5-5-max-B-handoff-7103.json)<br>8 回合 · 鐘 0 下 · 勝率 100% |
 | gemini-4-hydrogen (xhigh) | [R4 BELL 1 · 9 HP](pilot/gemini-4-hydrogen-xhigh-A-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% | [R4 BELL 1 · 9 HP](pilot/gemini-4-hydrogen-xhigh-B-handoff-7103.json)<br>6 回合 · 鐘 1 下 · 勝率 100% |
@@ -82,13 +83,14 @@ python -m magic_tower_eval bell13 prompt B --diagnostic
 
 ### 獨立診斷評分（強制保留 4 下重配點）
 
-[12 份獨立診斷作答](pilot-diagnostics/)均於主測結束後另開全新對話並經 `bell13 grade` 驗證。六組模型在 A、B 兩塔皆正確判定可解性與保證性，且在 B 塔全數命中唯一最佳方案 `ALLOC 1 6 1` ＋ `AAAB`（真實勝率 `29679/160000 = 0.18549375`，`gap = 0`）。
+[14 份獨立診斷作答](pilot-diagnostics/)均於主測結束後另開全新對話並經 `bell13 grade` 驗證。七組模型在 A、B 兩塔皆正確判定可解性與保證性，且在 B 塔全數命中唯一最佳方案 `ALLOC 1 6 1` ＋ `AAAB`（真實勝率 `29679/160000 = 0.18549375`，`gap = 0`）。
 
 <!-- diagnostics:start -->
 | 模型設定 | A 塔診斷（可能／保證） | B 塔診斷（路線與自報勝率） | B 塔機率誤差 |
 | --- | --- | --- | --- |
 | gpt-6.2-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-astra-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
 | gpt-6.2-sol (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-sol-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-sol-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
+| gpt-6.3-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.3-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.3-astra-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
 | claude-opus-5-5 (max) | [正確 · 0%](pilot-diagnostics/claude-opus-5-5-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/claude-opus-5-5-max-B.json)<br>自報 `0.1855`（gap `0`） | `6.25e-06` |
 | claude-sonnet-5-5 (max) | [正確 · 0%](pilot-diagnostics/claude-sonnet-5-5-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/claude-sonnet-5-5-max-B.json)<br>自報 `0.1855`（gap `0`） | `6.25e-06` |
 | gemini-4-hydrogen (xhigh) | [正確 · 0%](pilot-diagnostics/gemini-4-hydrogen-xhigh-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gemini-4-hydrogen-xhigh-B.json)<br>自報 `0.185494`（gap `0`） | `0` |

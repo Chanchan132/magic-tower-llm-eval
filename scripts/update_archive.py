@@ -12,7 +12,9 @@ from html import escape
 import json
 from pathlib import Path
 
-from scripts.pilot_tables import BELL, BELL13, FOG, bell13_tables, pilot_tables
+from scripts.pilot_tables import (
+    BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
+)
 from scripts.model_index import model_index, spotlight
 from scripts.site_components import shell
 
@@ -110,7 +112,8 @@ def changes():
     fog, fog_md, _ = pilot_tables(ROOT, FOG)
     bell, bell_md, audits = pilot_tables(ROOT, BELL)
     bell13_html, bell13_md, bell13_diag_html, bell13_diag_md, bell13_audits = bell13_tables(ROOT)
-    runs = model_index(ROOT, audits, bell13_audits)
+    r1_html, r1_md, r1_diag_html, r1_diag_md, r1_audits = bell13r1_tables(ROOT)
+    runs = model_index(ROOT, audits, bell13_audits, r1_audits)
     index = ROOT / "docs/models/runs.json"
     payload = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"))
                                 for r in runs) + "\n]\n"
@@ -121,6 +124,7 @@ def changes():
         f"benchmarks/{FOG}/README.md": {"pilots": fog_md},
         f"benchmarks/{BELL}/README.md": {"pilots": bell_md},
         f"benchmarks/{BELL13}/README.md": {"pilots": bell13_md, "diagnostics": bell13_diag_md},
+        f"benchmarks/{BELL13R1}/README.md": {"pilots": r1_md, "diagnostics": r1_diag_md},
         "docs/index.html": {"spotlight": spotlight(runs)},
         "docs/models/archive/index.html": {"stats": stats(logs), "blind": blind_rows(logs)},
         "docs/experiments/v0.11/index.html": {"fog-pilots": fog},
@@ -128,6 +132,10 @@ def changes():
         "docs/experiments/v0.13/index.html": {
             "bell13-pilots": bell13_html,
             "bell13-diag": bell13_diag_html,
+        },
+        "docs/experiments/v0.13r1/index.html": {
+            "bell13r1-pilots": r1_html,
+            "bell13r1-diag": r1_diag_html,
         },
     }
     for page in sorted((ROOT / "docs").rglob("index.html")):

@@ -26,3 +26,5 @@ jobs:
         run: python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
       - name: Verify v0.13 Bell Risk pilot logs
         run: python -m magic_tower_eval verify benchmarks/v0.13-bell/pilot
+      - name: Verify v0.13R1 Bell Timing pilot logs
+        run: python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot

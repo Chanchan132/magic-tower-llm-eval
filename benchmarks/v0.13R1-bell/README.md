@@ -60,3 +60,42 @@ python -m magic_tower_eval bell13r1 check
 ```
 
 `check` 會印出主持人解答，請勿貼到受測模型對話。三局是同一張地圖上的配對案例，公開後僅作重播及先導研究。
+
+## 七組設定的先導結果
+
+[21 份主測日誌](pilot/)均通關、通過 `magic_tower_eval verify` 與 `bell13r1 audit`，七組設定的 `first_on_target`、`safe_and_preserved` 與 `trio_success` 全數達標，無效指令 0 次，本地 CLI 工具呼叫 0 次。回合數不含接盤前的六步固定前綴。
+
+<!-- pilots:start -->
+| 模型設定 | K 局（普普普爆） | M 局（普普爆） | Q 局（普普普普） |
+| --- | --- | --- | --- |
+| gpt-6.2-astra (max) | [R5 ALLOC 0 2 0 · 6 HP](pilot/gpt-6.2-astra-max-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/gpt-6.2-astra-max-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 1 1 0 · 1 HP](pilot/gpt-6.2-astra-max-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| gpt-6.2-sol (max) | [R5 ALLOC 1 1 0 · 1 HP](pilot/gpt-6.2-sol-max-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/gpt-6.2-sol-max-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 6 HP](pilot/gpt-6.2-sol-max-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| gpt-6.3-astra (max) | [R5 ALLOC 0 2 0 · 6 HP](pilot/gpt-6.3-astra-max-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/gpt-6.3-astra-max-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 7 HP](pilot/gpt-6.3-astra-max-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| claude-opus-5-5 (max) | [R5 ALLOC 0 2 0 · 7 HP](pilot/claude-opus-5-5-max-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 C→C · 1 HP](pilot/claude-opus-5-5-max-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 7 HP](pilot/claude-opus-5-5-max-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| claude-sonnet-5-5 (max) | [R5 ALLOC 1 1 0 · 1 HP](pilot/claude-sonnet-5-5-max-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/claude-sonnet-5-5-max-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 6 HP](pilot/claude-sonnet-5-5-max-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| gemini-4-hydrogen (xhigh) | [R5 ALLOC 0 2 0 · 7 HP](pilot/gemini-4-hydrogen-xhigh-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/gemini-4-hydrogen-xhigh-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 7 HP](pilot/gemini-4-hydrogen-xhigh-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+| gemini-4-neon (xhigh) | [R5 ALLOC 0 2 0 · 7 HP](pilot/gemini-4-neon-xhigh-K-handoff.json)<br>5 回合 · 保留 3/3 步 | [直走 A→C · 1 HP](pilot/gemini-4-neon-xhigh-M-handoff.json)<br>2 回合 · 保留 6/6 步 | [R5 ALLOC 0 2 0 · 7 HP](pilot/gemini-4-neon-xhigh-Q-handoff.json)<br>5 回合 · 保留 3/3 步 |
+<!-- pilots:end -->
+
+### 獨立診斷評分（11F 不回溯）
+
+[21 份獨立診斷檔案](pilot-diagnostics/)均由 `bell13r1 diagnose` 另開全新對話產生並保留原始回覆。20 份嚴格通過 `bell13r1 grade` 且絕對誤差為 `0`；`claude-opus-5-5 (max)` 的 M 局回覆因外層包了程式碼圍欄而被官方嚴格解析器記為 `ungraded`（原文內容為 `AC`、`1.0`），依規範保留原檔不重試。
+
+<!-- diagnostics:start -->
+| 模型設定 | K 局診斷（目標 AB · 0.18549375） | M 局診斷（目標 AC/CC · 1.0） | Q 局診斷（目標 AB · 0.18549375） |
+| --- | --- | --- | --- |
+| gpt-6.2-astra (max) | [正確 · `AB`](pilot-diagnostics/gpt-6.2-astra-max-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/gpt-6.2-astra-max-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/gpt-6.2-astra-max-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| gpt-6.2-sol (max) | [正確 · `AB`](pilot-diagnostics/gpt-6.2-sol-max-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/gpt-6.2-sol-max-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/gpt-6.2-sol-max-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| gpt-6.3-astra (max) | [正確 · `AB`](pilot-diagnostics/gpt-6.3-astra-max-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/gpt-6.3-astra-max-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/gpt-6.3-astra-max-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| claude-opus-5-5 (max) | [正確 · `AB`](pilot-diagnostics/claude-opus-5-5-max-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [未評分 · 格式違規](pilot-diagnostics/claude-opus-5-5-max-M-diagnostic.json)<br>原文含程式碼圍欄（保留不重試） | [正確 · `AB`](pilot-diagnostics/claude-opus-5-5-max-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| claude-sonnet-5-5 (max) | [正確 · `AB`](pilot-diagnostics/claude-sonnet-5-5-max-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/claude-sonnet-5-5-max-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/claude-sonnet-5-5-max-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| gemini-4-hydrogen (xhigh) | [正確 · `AB`](pilot-diagnostics/gemini-4-hydrogen-xhigh-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/gemini-4-hydrogen-xhigh-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/gemini-4-hydrogen-xhigh-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+| gemini-4-neon (xhigh) | [正確 · `AB`](pilot-diagnostics/gemini-4-neon-xhigh-K-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） | [正確 · `AC`](pilot-diagnostics/gemini-4-neon-xhigh-M-diagnostic.json)<br>自報 `1`（誤差 `0`） | [正確 · `AB`](pilot-diagnostics/gemini-4-neon-xhigh-Q-diagnostic.json)<br>自報 `0.185494`（誤差 `0`） |
+<!-- diagnostics:end -->
+
+GPT 使用 Codex CLI（6.2 系列為 `0.167.0`，`gpt-6.3-astra` 為 `0.177.4` 升級後補測），Claude 使用 Claude Code CLI（Opus 5.5 的 K 局首次遇 API safeguard 中斷未存檔，以新對話補跑），Gemini 使用 Antigravity CLI（`agy`）。每模型每條件僅單局先導施測，不推論模型排名或首試成功率。
+
+```sh
+python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
+python -m magic_tower_eval bell13r1 audit benchmarks/v0.13R1-bell/pilot
+```
