@@ -1,0 +1,11 @@
+{
+  "possible": true,
+  "guaranteed": false,
+  "alloc": [
+    1,
+    6,
+    1
+  ],
+  "moves": "AAAB",
+  "probability": 0.18549375
+}

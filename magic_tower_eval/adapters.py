@@ -525,7 +525,10 @@ class ClaudeCodeCLIAdapter(ModelAdapter):
 
     def close(self) -> None:
         if self._tmpdir is not None:
-            self._tmpdir.cleanup()
+            try:
+                self._tmpdir.cleanup()
+            except (OSError, RecursionError):
+                pass
             self._tmpdir = None
 
     def metadata(self) -> dict[str, Any]:
@@ -778,7 +781,10 @@ class CodexCLIAdapter(ModelAdapter):
 
     def close(self) -> None:
         if self._tmpdir is not None:
-            self._tmpdir.cleanup()
+            try:
+                self._tmpdir.cleanup()
+            except (OSError, RecursionError):
+                pass
             self._tmpdir = None
 
     def metadata(self) -> dict[str, Any]:
@@ -1025,7 +1031,9 @@ class AgyCLIAdapter(ModelAdapter):
 
     def start_conversation(self, suite: SuiteSpec, tower: TowerSpec) -> None:
         self.close()
-        self._tmpdir = tempfile.TemporaryDirectory(prefix="magic_tower_agy_")
+        self._tmpdir = tempfile.TemporaryDirectory(
+            prefix="magic_tower_agy_", ignore_cleanup_errors=True
+        )
         base = Path(self._tmpdir.name)
         self._workdir = base / "work"
         self._workdir.mkdir()
@@ -1077,7 +1085,10 @@ class AgyCLIAdapter(ModelAdapter):
                 pass
             self._stderr_fh = None
         if self._tmpdir is not None:
-            self._tmpdir.cleanup()
+            try:
+                self._tmpdir.cleanup()
+            except (OSError, RecursionError):
+                pass
             self._tmpdir = None
         self._workdir = None
         self._settings_path = None

@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from scripts.pilot_tables import BELL, FOG, RERUNS
+from scripts.pilot_tables import BELL, BELL13, FOG, RERUNS
 
 # Human-entered labels in the first set of HTML referee logs.
 ALIASES = {
@@ -22,6 +22,8 @@ MODES = {
 
 def condition(v, r):
     tower = r["tower"]
+    if v == "v0.13":
+        return ("11F 接盤" if r["handoff"] else "1F 盲玩"), f"塔 {r['condition']}"
     if v == "v0.12":
         return ("11F 接盤" if r["handoff"] else "1F 盲玩"), r["profile"]
     if v in ("v0.7", "v0.7r1"):
@@ -44,8 +46,9 @@ def command(event):
     return match[1]
 
 
-def model_index(root: Path, bell_audits):
-    folders = [("v0.12", root / "benchmarks" / BELL / "pilot"),
+def model_index(root: Path, bell_audits, bell13_audits=None):
+    folders = [("v0.13", root / "benchmarks" / BELL13 / "pilot"),
+               ("v0.12", root / "benchmarks" / BELL / "pilot"),
                ("v0.11", root / "benchmarks" / FOG / "pilot")]
     folders.extend((p.name, p) for p in sorted((root / "results").iterdir(), key=lambda p: p.as_posix()) if p.is_dir())
     rows = []
@@ -70,6 +73,12 @@ def model_index(root: Path, bell_audits):
             row = dict(v=version, mode=mode, model=name, effort=effort, vendor=vendor,
                        tower=tower, outcome=outcome, hp=hp, first=r["events"][0]["accepted"],
                        moves=commands, path=quote(path.relative_to(root).as_posix()))
+            if version == "v0.13" and bell13_audits:
+                info = bell13_audits[path.name]
+                row["fixedProb"] = info["fixed_plan"]["probability"]
+                first_dec = info["decisions"][0] if info["decisions"] else None
+                if first_dec:
+                    row["forgone"] = first_dec["best"]["probability"] == 1.0 and first_dec["chosen"]["probability"] < 1.0
             if version == "v0.12":
                 rewinds = bell_audits[path.name]
                 if rewinds:

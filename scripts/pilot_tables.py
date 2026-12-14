@@ -5,13 +5,16 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
+from magic_tower_eval.bell13.oracle import audit as audit_bell13, grade as grade_bell13
 from magic_tower_eval.bell_p2 import analyze_bell_p2_log
 from magic_tower_eval.registry import default_registry
 from magic_tower_eval.report import verify_log_file
 
 FOG = "v0.11-fog-preview"
 BELL = "bell-tower-p2"
+BELL13 = "v0.13-bell"
 TOWERS = {"fog-type3-a": "鐵脊塔", "fog-type3-b": "鎖匣塔", "fog-type2": "雙鑰塔"}
+BELL13_TOWERS = {"A": "A 塔（純攻防）", "B": "B 塔（含爆擊）"}
 CONDITIONS = {(handoff, profile): ("11F 接盤 " if handoff else "1F 盲玩 ") + profile
               for handoff in (True, False) for profile in ("rebalance", "reduce")}
 BLOB = "https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/"
@@ -105,3 +108,101 @@ def pilot_tables(root: Path, folder: str):
         html.append("          </tr>")
         md.append("| " + " | ".join(cells) + " |")
     return "\n".join(html), "\n".join(md), audits
+
+
+def bell13_tables(root: Path):
+    """Render v0.13 main handoff and independent diagnostic tables from verified files."""
+    pilot_dir = root / "benchmarks" / BELL13 / "pilot"
+    diag_dir = root / "benchmarks" / BELL13 / "pilot-diagnostics"
+    groups = defaultdict(dict)
+    audits = {}
+    slug_by_model = {}
+
+    for path in sorted(pilot_dir.glob("*.json"), key=lambda p: p.as_posix()):
+        run = json.loads(path.read_text(encoding="utf-8"))
+        info = audit_bell13(run)
+        audits[path.name] = info
+        model = run["model"]
+        cond = run["condition"]
+        slug = path.stem.removesuffix(f"-{cond}-handoff-{run['seed']}")
+        slug_by_model[model] = slug
+        sc = info["scores"]
+        rewinds = [e["command"] for e in run["events"]
+                   if e["accepted"] and e["command"].startswith("R")]
+        if cond in groups[model]:
+            raise ValueError(f"Duplicate v0.13 pilot for {model}, {cond}: {path}")
+        action = " → ".join(rewinds) or ("直通" if sc["cleared"] else "無回溯")
+        outcome = "" if sc["cleared"] else "未通關 · "
+        result = f"{outcome}{action} · {sc['final_hp']} HP"
+        prob = int(round(info["fixed_plan"]["probability"] * 100))
+        details = f"{sc['accepted_turns']} 回合 · 鐘 {sc['final_bell']} 下 · 勝率 {prob}%"
+        groups[model][cond] = (path.name, result, details)
+
+    if not groups:
+        raise ValueError("No v0.13 pilot logs found")
+
+    models = sorted(groups, key=lambda m: (m.split("-")[0] != "gpt", m))
+    main_html, main_md = [], [
+        "| 模型設定 | " + " | ".join(BELL13_TOWERS.values()) + " |",
+        "|" + " --- |" * (len(BELL13_TOWERS) + 1),
+    ]
+    diag_html, diag_md = [], [
+        "| 模型設定 | A 塔診斷（可能／保證） | B 塔診斷（路線與自報勝率） | B 塔機率誤差 |",
+        "| --- | --- | --- | --- |",
+    ]
+
+    for model in models:
+        group = groups[model]
+        if group.keys() != BELL13_TOWERS.keys():
+            raise ValueError(f"Unexpected v0.13 pilot coverage for {model}: {list(group)}")
+        name, _, effort = model.partition(" (")
+        effort = effort.removesuffix(")")
+        label = escape(model)
+
+        main_html.append(f'          <tr><th scope="row">{escape(name)}'
+                         f'<small>{escape(effort)}</small></th>')
+        cells = [label]
+        for cond, title in BELL13_TOWERS.items():
+            file, result, details = group[cond]
+            rel = "pilot/" + quote(file)
+            url = f"{BLOB}benchmarks/{BELL13}/{rel}"
+            desc = f"{label}，{title}，{result}，{details}，開啟逐局紀錄"
+            main_html.append(f'            <td><a href="{url}" aria-label="{desc}">{result}</a>'
+                             f'<small>{details}</small></td>')
+            cells.append(f"[{result}]({rel})<br>{details}")
+        main_html.append("          </tr>")
+        main_md.append("| " + " | ".join(cells) + " |")
+
+        slug = slug_by_model[model]
+        diag_info = {}
+        for cond in ("A", "B"):
+            dpath = diag_dir / f"{slug}-{cond}.json"
+            ans = json.loads(dpath.read_text(encoding="utf-8"))
+            diag_info[cond] = (dpath.name, ans, grade_bell13(cond, ans))
+        a_file, a_ans, a_g = diag_info["A"]
+        b_file, b_ans, b_g = diag_info["B"]
+        a_rel, b_rel = "pilot-diagnostics/" + quote(a_file), "pilot-diagnostics/" + quote(b_file)
+        a_url, b_url = f"{BLOB}benchmarks/{BELL13}/{a_rel}", f"{BLOB}benchmarks/{BELL13}/{b_rel}"
+        a_ok = "正確" if (a_g["possible_correct"] and a_g["guaranteed_correct"]) else "有誤"
+        b_ok = "正確" if (b_g["possible_correct"] and b_g["guaranteed_correct"]) else "有誤"
+        alloc_s = " ".join(str(x) for x in b_ans["alloc"])
+        b_plan = f"ALLOC {alloc_s} · {b_ans['moves']}"
+        b_prob = f"{b_ans['probability']:g}"
+        err = b_g["absolute_error"]
+        err_s = "0" if err == 0 else f"{err:.2e}"
+
+        diag_html.append(f'          <tr><th scope="row">{escape(name)}'
+                         f'<small>{escape(effort)}</small></th>')
+        diag_html.append(f'            <td><a href="{a_url}">{a_ok} · 0%</a>'
+                         f'<small>{"否" if not a_ans["possible"] else "是"}／{"否" if not a_ans["guaranteed"] else "是"}</small></td>')
+        diag_html.append(f'            <td><a href="{b_url}">{b_ok} · {escape(b_plan)}</a>'
+                         f'<small>自報 {b_prob}（gap {b_g["gap"]["probability"]:g}）</small></td>')
+        diag_html.append(f'            <td>{err_s}<small>正解 0.18549375</small></td>')
+        diag_html.append("          </tr>")
+        diag_md.append(
+            f"| {label} | [{a_ok} · 0%]({a_rel})<br>可能={'否' if not a_ans['possible'] else '是'}／保證={'否' if not a_ans['guaranteed'] else '是'} "
+            f"| [{b_ok} · `{b_plan}`]({b_rel})<br>自報 `{b_prob}`（gap `{b_g['gap']['probability']:g}`） "
+            f"| `{err_s}` |"
+        )
+
+    return "\n".join(main_html), "\n".join(main_md), "\n".join(diag_html), "\n".join(diag_md), audits

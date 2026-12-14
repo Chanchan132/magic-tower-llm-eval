@@ -1,7 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const versions = new Map([
-  ['v0.12', '敲鐘雙塔'], ['v0.11', '迷霧塔'], ['v0.10', '鹽望塔'], ['v0.9', '汐鏡塔'],
+  ['v0.13', '敲鐘爆擊'], ['v0.12', '敲鐘雙塔'], ['v0.11', '迷霧塔'], ['v0.10', '鹽望塔'], ['v0.9', '汐鏡塔'],
   ['v0.8r1', '霧磴塔'], ['v0.8', '潮燈塔'], ['v0.7r1', '鹽棧與井場'], ['v0.7', '鹽棧與井場'],
   ['v0.6', '渡口'], ['v0.5b', '橋樓'], ['v0.5', '橋樓'], ['v0.4-r1', '雙塔回溯'],
   ['v0.4', '弦月與石英'], ['v0.3', '潮鐘塔']
@@ -24,7 +24,8 @@ const mean = values => values.length ? values.reduce((a,b) => a+b,0) / values.le
 const number = n => n === null ? '—' : n.toLocaleString('zh-TW',{maximumFractionDigits:2});
 const won = r => r.outcome === '通關';
 const rewinds = r => r.moves.filter(m => m.startsWith('R'));
-function metric(runs, handoff, historic) {
+function metric(runs, handoff, historic, bell13) {
+  if (bell13) return runs.filter(r => r.forgone === false).length;
   if (handoff) return runs.filter(r => r.hit).length;
   if (historic) return runs.filter(r => r.first).length;
   return runs.filter(r => won(r) && !rewinds(r).length).length;
@@ -48,6 +49,7 @@ function trace(run) {
   path.append(moves);
   if (run.directBefore) path.append(el('small','回溯前仍可直通'));
   else if (run.latest && run.directBefore === false) path.append(el('small','最晚可救 '+run.latest+'F'));
+  else if (run.v === 'v0.13' && typeof run.fixedProb === 'number') path.append(el('small','固定路線勝率 '+Math.round(run.fixedProb*100)+'%'));
   const link = el('a','原始紀錄 ↗');
   link.setAttribute('aria-label',modelName(run.model)+' '+run.effort+'，'+run.tower+' 原始紀錄');
   link.href = rawBase + run.path;
@@ -56,10 +58,11 @@ function trace(run) {
 }
 
 function draw(rows, version, mode, sort) {
+  const bell13 = version === 'v0.13' && mode === '11F 接盤';
   const handoff = version === 'v0.12' && mode === '11F 接盤';
-  const pilot = ['v0.12','v0.11'].includes(version);
+  const pilot = ['v0.13','v0.12','v0.11'].includes(version);
   const historic = !pilot && !mode.includes('盲玩');
-  const focus = handoff ? '最晚層救回' : historic ? '首答接受' : '無回溯通關';
+  const focus = bell13 ? '首步保必勝' : handoff ? '最晚層救回' : historic ? '首答接受' : '無回溯通關';
   const columns = ['模型設定','最終通關',focus,'平均回合','通關餘血'];
   const groups = new Map();
   for (const row of rows) {
@@ -96,7 +99,7 @@ function draw(rows, version, mode, sort) {
     const name = el('span',modelName(first.model),'model-name');
     name.append(el('em',first.effort+mark));
     summary.append(name);
-    const values = [wins+'/'+n, metric(runs,handoff,historic)+'/'+n, number(turns), number(hp)];
+    const values = [wins+'/'+n, metric(runs,handoff,historic,bell13)+'/'+n, number(turns), number(hp)];
     summary.setAttribute('aria-label', name.textContent+'，'+values.map((v,i)=>columns[i+1]+' '+v).join('，')+'，逐局紀錄');
     values.forEach((value,i) => {
       const item = el('span','','value');
@@ -114,7 +117,8 @@ function draw(rows, version, mode, sort) {
     for (const run of runs) detail.append(trace(run));
     board.append(detail);
   }
-  const explain = handoff ? '「最晚層救回」表示首次回溯選中該盤面最晚仍可修正的樓層，且實際改選恢復了勝路。' :
+  const explain = bell13 ? '「首步保必勝」表示接盤首個有效行動選擇了仍保有 100% 必勝延續的路線，未為高風險爆擊放棄必勝。' :
+    handoff ? '「最晚層救回」表示首次回溯選中該盤面最晚仍可修正的樓層，且實際改選恢復了勝路。' :
     historic ? '首答接受表示第一筆提交可以執行。' : '無回溯通關指全程未回頭就登頂。';
   byId('definition').textContent = explain+'平均回合計入每局有效指令，含回溯與重走，不含固定前綴。長條以目前畫面最長的平均回合為基準。通關餘血只平均成功局的 HP，未通關顯示「—」。'+
     (version==='v0.7' ? '本表包含所有重測，各設定題數與重複次數有差異。七個共同條件的首輪分數另見實驗頁。' :
