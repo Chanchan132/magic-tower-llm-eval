@@ -4,6 +4,7 @@ from copy import deepcopy
 from fractions import Fraction
 from functools import lru_cache
 import io
+import json
 from itertools import product
 from math import comb
 from pathlib import Path
@@ -216,6 +217,14 @@ class Bell13Tests(unittest.TestCase):
         self.assertTrue(row["possible_correct"] and row["guaranteed_correct"])
         with self.assertRaises(ValueError):
             grade("B", dict(answer, alloc=[1, 6, True]))
+
+    def test_grade_cli_tower_before_answer(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as stdout:
+            path = Path(tmp)/"answer.json"
+            path.write_text(json.dumps(dict(possible=True, guaranteed=False, alloc=[1, 6, 1],
+                                           moves="AAAB", probability=float(P))), encoding="utf-8")
+            self.assertEqual(main(["bell13", "grade", "B", str(path)]), 0)
+            self.assertEqual(json.loads(stdout.getvalue())["optimum"]["fraction"], str(P))
 
     def test_strict_replay(self):
         r = Run("B", 5, "x")

@@ -29,11 +29,11 @@ def register(sub: argparse._SubParsersAction) -> None:
     show = commands.add_parser("prompt", help="Print only the opening player text")
     show.add_argument("--diagnostic", action="store_true", help="Separate post-test question")
     answer = commands.add_parser("grade", help="Grade a separate post-test JSON response")
-    answer.add_argument("response", type=Path)
     play = commands.add_parser("play", help="Interactive referee or one command per stdin line")
     auto = commands.add_parser("run", help="Run through a model adapter, one dialogue per tower")
     for p in (show, answer, play):
         p.add_argument("tower", choices=["A", "B"])
+    answer.add_argument("response", type=Path)
     for p in (show, play, auto):
         p.add_argument("--blind", action="store_true", help="Start from 1F instead of 11F")
     for p in (play, auto):
