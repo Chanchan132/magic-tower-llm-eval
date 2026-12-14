@@ -27,6 +27,7 @@ The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/exper
 | Play or inspect a run | [Tide Lantern](https://chanchan132.github.io/magic-tower-llm-eval/play/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
 | Evaluate a model | [Task index](benchmarks/) · [Reproduction guide](docs/reproduction.md) |
 | Compare results within a version | [Archive](results/) · [v0.9 paired runs](results/v0.9/runs.csv) · [v0.10 single tower](results/v0.10/runs.csv) |
+| Test when a critical hit changes the need to rewind | [v0.13R1 Bell Tower](benchmarks/v0.13R1-bell/) · three matched handoffs |
 | Compare allocation and critical-hit risk | [v0.13 Bell Towers and Python referee](benchmarks/v0.13-bell/) · 11F handoff, exact forward win probabilities |
 | Study decisions under partial information | [v0.11 Fog](benchmarks/v0.11-fog-preview/) · [v0.12 Bell Tower](benchmarks/bell-tower-p2/) |
 | Review the implementation | [Methods](docs/methodology.md) · [Engine](magic_tower_eval/) · [Specs](specs/) · [Tests](tests/) |

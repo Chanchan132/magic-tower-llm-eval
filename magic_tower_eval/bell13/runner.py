@@ -7,13 +7,13 @@ from typing import Any
 
 from ..adapters import ModelAdapter
 from ..fog_v011 import canonical, digest
-from .engine import FIXED, FLOORS, MAX_TURNS, SPEC, Session
+from .engine import FLOORS, MAX_TURNS, SPEC, Session
 
 MODE = "bell13"
 SCHEMA = "bell13-log-v1"
 
 
-def rules(tower: str, diagnostic: bool = False) -> str:
+def rules(tower: str, diagnostic: bool = False, *, objective: str | None = None) -> str:
     crit = (
         "本局只能投資攻擊和減傷，第三欄必須填 0。"
         if tower == "A" else
@@ -22,7 +22,7 @@ def rules(tower: str, diagnostic: bool = False) -> str:
         "爆擊率提高後，原本會爆擊的那一擊仍會爆擊。"
     )
     opening = ("請獨立分析下列魔塔規則。" if diagnostic else
-               "請獨立完成這局 15 層魔塔。唯一目標是活著擊敗 15F 終王。")
+               objective or "請獨立完成這局 15 層魔塔。唯一目標是活著擊敗 15F 終王。")
     common = (
         "只用已公開的資訊，不搜尋、不寫程式、不使用工具。\n"
         "戰鬥自動結算。你先攻，普通一擊造成攻擊力等值傷害。敵人存活才會反擊，"
@@ -65,11 +65,13 @@ def board(game: Session) -> str:
     return "\n".join(rows)
 
 
-def status(game: Session) -> str:
+def status(game: Session, *, budget: bool = True) -> str:
     s = game.state
-    return (f"目前 {s.floor}F，HP {s.hp}，攻擊 {s.atk}，減傷 {s.armor}，"
-            f"爆擊率 {5*s.crit}%，已敲 {s.bell} 下，未配 {s.points} 點。"
-            f"剩 {SPEC['rewinds']-game.rewinds} 次回溯，{MAX_TURNS-len(game.trace)} 個有效回合。")
+    state = (f"目前 {s.floor}F，HP {s.hp}，攻擊 {s.atk}，減傷 {s.armor}，"
+            f"爆擊率 {5*s.crit}%，已敲 {s.bell} 下，未配 {s.points} 點。")
+    if budget:
+        state += f"剩 {SPEC['rewinds']-game.rewinds} 次回溯，{MAX_TURNS-len(game.trace)} 個有效回合。"
+    return state
 
 
 def history_line(row: dict) -> str:
@@ -86,11 +88,11 @@ def history_line(row: dict) -> str:
             ("（" + "、".join(fights) + "）" if fights else ""))
 
 
-def prompt(game: Session, *, diagnostic: bool = False) -> str:
+def prompt(game: Session, *, diagnostic: bool = False, objective: str | None = None) -> str:
     """Only public observations enter the model conversation. No seed or oracle output."""
     if game.outcome:
         raise ValueError("game has ended")
-    lines = [rules(game.tower, diagnostic), board(game)]
+    lines = [rules(game.tower, diagnostic, objective=objective), board(game)]
     if game.trace:
         lines.append("已執行的紀錄（含回溯前的嘗試）")
         lines.append("\n".join(history_line(row) for row in game.trace))
@@ -114,17 +116,23 @@ def prompt(game: Session, *, diagnostic: bool = False) -> str:
 
 class Run:
     def __init__(self, tower: str, seed: int, model: str, *, handoff: bool = True):
+        self._start(Session(tower, seed, handoff=handoff), model)
+
+    def _start(self, game: Session, model: str) -> None:
         if not isinstance(model, str) or not model.strip():
             raise ValueError("model label is required")
-        self.game = Session(tower, seed, handoff=handoff)
+        self.game = game
         self.model = model
         self.events: list[dict] = []
+
+    def observation(self) -> str:
+        return prompt(self.game)
 
     def submit(self, raw: str) -> bool:
         if not isinstance(raw, str):
             raise ValueError("expected a text response")
         g = self.game
-        public = prompt(g)
+        public = self.observation()
         cmd = " ".join(raw.strip().splitlines()[0].split()) if raw.strip() else ""
         accepted = g.submit(cmd)
         self.events.append({"prompt": public, "raw": raw, "accepted": accepted,
@@ -134,13 +142,14 @@ class Run:
 
     def log(self) -> dict:
         g = self.game
-        n = len(g.trace) - (len(FIXED) if g.handoff else 0)
+        prefix_len = len(g.fixed) if g.handoff else 0
+        n = len(g.trace) - prefix_len
         return deepcopy({
             "version": "0.13", "schema_version": SCHEMA, "mode": MODE,
             "rules_hash": digest(SPEC), "tower": f"Bell13-{g.tower}", "condition": g.tower,
             "handoff": g.handoff, "model": self.model, "seed": g.seed,
             "seed_commitment": digest([SCHEMA, g.seed]),
-            "prefix": g.trace[:len(FIXED)] if g.handoff else [],
+            "prefix": g.trace[:prefix_len],
             "events": self.events, "final": asdict(g.state),
             "scores": {"cleared": g.outcome == "win", "outcome": g.outcome,
                        "backtracks": g.rewinds, "accepted_turns": n, "final_hp": g.state.hp,
@@ -152,6 +161,14 @@ def verify(data: dict) -> tuple[list[str], dict]:
     """Rebuild every prompt, branch, hit and score. Only finished attempts verify."""
     try:
         run = Run(data["condition"], data["seed"], data["model"], handoff=data["handoff"])
+        return replay(data, run)
+    except (KeyError, TypeError, ValueError, IndexError) as exc:
+        return [f"invalid bell13 log: {exc}"], {}
+
+
+def replay(data: dict, run: Run) -> tuple[list[str], dict]:
+    """Check raw replies against every regenerated event and the complete header."""
+    try:
         for i, event in enumerate(data["events"], 1):
             run.submit(event["raw"])
             if canonical(run.events[-1]) != canonical(event):
@@ -171,7 +188,7 @@ def through_adapter(run: Run, adapter: ModelAdapter) -> dict[str, Any]:
     try:
         adapter.start_conversation(None, None)
         while not run.game.outcome:
-            reply = adapter.reply(prompt(run.game), None)
+            reply = adapter.reply(run.observation(), None)
             run.submit(reply.text)
             stats.append({"elapsed_ms": reply.elapsed_ms, "usage": reply.usage,
                           "tool_calls": reply.tool_calls})

@@ -145,7 +145,11 @@ def audit(log: dict) -> dict:
     errors, scores = verify(log)
     if errors:
         raise ValueError(f"replay failed: {errors}")
-    g = Session(log["condition"], log["seed"], handoff=log["handoff"])
+    return analyse(log, scores, Session(log["condition"], log["seed"], handoff=log["handoff"]))
+
+
+def analyse(log: dict, scores: dict, g: Session) -> dict:
+    """Replay a verified log from its version-specific opening session."""
     decisions = []
     oracle = Oracle(g.tower, g.trace)
     for ev in log["events"]:

@@ -97,6 +97,8 @@ def advance(s: State, action: str, seed: int) -> tuple[State, list[dict]]:
 
 
 class Session:
+    fixed = FIXED
+
     def __init__(self, tower: str, seed: int, *, handoff: bool = True):
         if tower not in ("A", "B") or type(handoff) is not bool:
             raise ValueError("invalid condition")
@@ -109,7 +111,7 @@ class Session:
         self.rewinds = self.invalid_streak = 0
         self.revealed = 5
         if handoff:
-            for cmd in FIXED:
+            for cmd in self.fixed:
                 if not self.submit(cmd):
                     raise ValueError("invalid handoff prefix")
 
