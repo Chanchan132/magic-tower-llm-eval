@@ -252,6 +252,10 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
         if tool_violations > 0:
             note = f"{note}；工具違規={tool_violations}" if note else f"工具違規={tool_violations}"
 
+        route = "".join(data.get("path", []))
+        if vr.ok and data.get("mode") in ("bell13", "bell13r1"):
+            # Show the actual post-handoff decisions, including discarded attempts.
+            route = " → ".join(e["command"] for e in data["events"] if e["accepted"]) or "—"
         rows.append(
             {
                 "file": path.name,
@@ -261,7 +265,7 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
                 "raw_model": vr.model,
                 "final": final,
                 "hp": hp,
-                "path": "".join(data.get("path", [])),
+                "path": route,
                 "verified": vr.ok,
                 "note": note,
                 "scores": scores,

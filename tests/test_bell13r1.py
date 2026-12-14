@@ -158,8 +158,11 @@ class TimingTests(unittest.TestCase):
                 self.assertIn("接手前",adapter.reply.call_args_list[0].args[0])
                 self.assertEqual(cli(*args)[0], 1)
                 self.assertEqual(factory.call_count, 3)
-            for op in ("verify","report"):
-                self.assertEqual(cli(op, tmp)[0], 0)
+            self.assertEqual(cli("verify", tmp)[0], 0)
+            status, summary = cli("report", tmp)
+            self.assertEqual(status, 0)
+            self.assertIn("R5 ALLOC 0 2 0 → C → C → C → C", summary)
+            self.assertIn("A → C", summary)
             self.assertEqual(cli("bell13","audit",tmp)[0],1)
             code,text = cli("bell13r1","audit",tmp)
             self.assertEqual(code,0)
