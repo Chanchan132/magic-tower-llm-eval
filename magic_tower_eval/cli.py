@@ -457,6 +457,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fogrun.add_argument("--out", type=Path, required=True)
     p_fogrun.set_defaults(func=_cmd_fog_run)
 
+    from .bell13.cli import register as register_bell13
+    register_bell13(sub)
+
     p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
     p_bell.add_argument("--spec", type=Path, default=None, help="Path to P2 towers.json (default bundled copy)")
     p_bell.add_argument("--profiles", default="rebalance,reduce", help="Comma-separated profiles (rebalance,reduce)")

@@ -30,6 +30,7 @@
 | 讓模型試玩 | [玩家題本與版本索引](benchmarks/) · [施測與重現指南](docs/reproduction.md) |
 | 查模型表現 | [各版歸檔](results/) · [汐鏡塔配對分析](results/v0.9/) · [鹽望塔逐局分析](results/v0.10/) |
 | 研究新情報如何改變決策 | [v0.11 迷霧塔](benchmarks/v0.11-fog-preview/) · [v0.12 敲鐘雙塔](benchmarks/bell-tower-p2/) |
+| 比較自由配點與爆擊風險 | [v0.13 敲鐘雙塔與 Python 裁判](benchmarks/v0.13-bell/) |
 | 查實作與研究細節 | [文件索引](docs/) · [引擎](magic_tower_eval/) · [規格](specs/) · [測試](tests/) |
 
 v0.3–v0.10 的歷史紀錄按版本分列。[v0.11、v0.12 的 64 份先導紀錄](results/README.md#先導實驗)並列比較 GPT、Claude 與 Gemini 的回溯位置、回合數與餘血。題目已公開，部分條件曾重跑，不納入正式排名。
