@@ -42,6 +42,10 @@ python -m magic_tower_eval report benchmarks/bell-tower-p2/pilot
 
 敲鐘雙塔沿用 v0.11 的觀測契約，日誌版本欄位為 `0.11-bell-p2`。請使用上面的逐局目錄，避免把遙測、合併檔或塔規格當成對局。詳見[迷霧塔](../benchmarks/v0.11-fog-preview/)與[敲鐘雙塔](../benchmarks/bell-tower-p2/)。
 
+## v0.13 自由配點與爆擊
+
+用 `python -m magic_tower_eval bell13 play A --model test --out runs/v013/A.json` 開始 11F 手動接盤。B 塔請另開對話，改用 `play B` 和新的輸出檔名。自動對局、機率審計和後測步驟見 [v0.13 操作說明](../benchmarks/v0.13-bell/)。
+
 ## 使用外部模型
 
 支援 OpenAI / OpenRouter / 任何 OpenAI 相容端點（純標準函式庫）、Anthropic Messages API（純標準函式庫），以及 Gemini Interactions API（可用 `python -m pip install -e '.[gemini]'` 安裝選用依賴）：

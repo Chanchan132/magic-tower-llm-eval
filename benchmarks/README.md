@@ -19,10 +19,11 @@
 
 ## 分區揭露 · 公開先導
 
-這兩版由引擎逐輪產生玩家觀測。不要直接把完整的規格檔當成題目。
+這些版本由引擎逐輪產生玩家觀測。不要直接把完整的規格檔當成題目。
 
 | 版本 | 題型 | 執行與驗收 |
 | --- | --- | --- |
+| v0.13 敲鐘雙塔 | 11F 接盤，自由敲鐘、配點與爆擊 | [A](v0.13-bell/player/A.txt) · [B](v0.13-bell/player/B.txt) · [施測說明](v0.13-bell/) |
 | v0.12 敲鐘雙塔 | 1F 盲玩與 11F 固定接盤 | [Bell Tower P2](bell-tower-p2/) · [技術筆記](../docs/v0.12-tech-note.md) |
 | v0.11 迷霧塔 | 1F、6F、11F 分區揭露 | [操作說明](v0.11-fog-preview/) · [題庫](../tests/fixtures/fog_handcrafted/) · [觀測契約](../docs/v0.11-observation-contract.md) |
 
