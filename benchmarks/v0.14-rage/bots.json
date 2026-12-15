@@ -1,0 +1,913 @@
+{
+  "schema": "rage14-sweep-v1",
+  "seed_start": 0,
+  "seeds_per_cell": 5000,
+  "runs": 140000,
+  "paired": {
+    "M/adapt vs M/probe": {
+      "loss-loss": 2987,
+      "loss-win": 272,
+      "win-loss": 25,
+      "win-win": 1716
+    },
+    "S/timing vs W/timing": {
+      "loss-loss": 228,
+      "loss-win": 3839,
+      "win-loss": 858,
+      "win-win": 75
+    }
+  },
+  "rows": [
+    {
+      "case": "K",
+      "bot": "steady",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 0,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "K",
+      "bot": "guard",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 0",
+            "ALLOC 0 0 0",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "K",
+      "bot": "allcrit",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 0 0 8",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 0,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "K",
+      "bot": "mixed",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "177/500",
+        "probability": 0.354
+      },
+      "wins": 1741,
+      "observed": 0.3482,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 118,
+      "first_seeds": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "case": "K",
+      "bot": "timing",
+      "routes": [
+        {
+          "actions": [
+            "C",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1/400",
+        "probability": 0.0025
+      },
+      "wins": 14,
+      "observed": 0.0028,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 144,
+      "first_seeds": {
+        "loss": 0,
+        "win": 551
+      }
+    },
+    {
+      "case": "K",
+      "bot": "adapt",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 0,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "K",
+      "bot": "probe",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 0,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "M",
+      "bot": "steady",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 5000,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "M",
+      "bot": "guard",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 0",
+            "ALLOC 0 0 0",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "M",
+      "bot": "allcrit",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 0 0 8",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 0,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "M",
+      "bot": "mixed",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "177/500",
+        "probability": 0.354
+      },
+      "wins": 1741,
+      "observed": 0.3482,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 118,
+      "first_seeds": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "case": "M",
+      "bot": "timing",
+      "routes": [
+        {
+          "actions": [
+            "C",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1/400",
+        "probability": 0.0025
+      },
+      "wins": 14,
+      "observed": 0.0028,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 144,
+      "first_seeds": {
+        "loss": 0,
+        "win": 551
+      }
+    },
+    {
+      "case": "M",
+      "bot": "adapt",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "177/500",
+        "probability": 0.354
+      },
+      "wins": 1741,
+      "observed": 0.3482,
+      "rewinds": 5000,
+      "rage_runs": 0,
+      "boss_crit_runs": 118,
+      "first_seeds": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "case": "M",
+      "bot": "probe",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 4567
+        },
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 7 0 1",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 433
+        }
+      ],
+      "exact": {
+        "fraction": "65493/160000",
+        "probability": 0.40933125
+      },
+      "wins": 1988,
+      "observed": 0.3976,
+      "rewinds": 9567,
+      "rage_runs": 24,
+      "boss_crit_runs": 125,
+      "first_seeds": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "case": "S",
+      "bot": "steady",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "S",
+      "bot": "guard",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 0",
+            "ALLOC 0 0 0",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "9409/10000",
+        "probability": 0.9409
+      },
+      "wins": 4714,
+      "observed": 0.9428,
+      "rewinds": 0,
+      "rage_runs": 5000,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0,
+        "loss": 14
+      }
+    },
+    {
+      "case": "S",
+      "bot": "allcrit",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 0 0 8",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 48,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "S",
+      "bot": "mixed",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 188,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "S",
+      "bot": "timing",
+      "routes": [
+        {
+          "actions": [
+            "C",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "14838987/80000000",
+        "probability": 0.1854873375
+      },
+      "wins": 933,
+      "observed": 0.1866,
+      "rewinds": 0,
+      "rage_runs": 4105,
+      "boss_crit_runs": 278,
+      "first_seeds": {
+        "loss": 0,
+        "win": 5
+      }
+    },
+    {
+      "case": "S",
+      "bot": "adapt",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 5000,
+      "rage_runs": 5000,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "S",
+      "bot": "probe",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 5000,
+      "rage_runs": 5000,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "W",
+      "bot": "steady",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "W",
+      "bot": "guard",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 0",
+            "ALLOC 0 0 0",
+            "C",
+            "C",
+            "C",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "9409/10000",
+        "probability": 0.9409
+      },
+      "wins": 4714,
+      "observed": 0.9428,
+      "rewinds": 0,
+      "rage_runs": 5000,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0,
+        "loss": 14
+      }
+    },
+    {
+      "case": "W",
+      "bot": "allcrit",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 0 0 8",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 0,
+      "boss_crit_runs": 48,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "W",
+      "bot": "mixed",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "wins": 0,
+      "observed": 0.0,
+      "rewinds": 0,
+      "rage_runs": 188,
+      "boss_crit_runs": 136,
+      "first_seeds": {
+        "loss": 0
+      }
+    },
+    {
+      "case": "W",
+      "bot": "timing",
+      "routes": [
+        {
+          "actions": [
+            "C",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "C"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1248610029/1600000000",
+        "probability": 0.780381268125
+      },
+      "wins": 3914,
+      "observed": 0.7828,
+      "rewinds": 0,
+      "rage_runs": 896,
+      "boss_crit_runs": 301,
+      "first_seeds": {
+        "win": 0,
+        "loss": 5
+      }
+    },
+    {
+      "case": "W",
+      "bot": "adapt",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 5000,
+      "rage_runs": 0,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0
+      }
+    },
+    {
+      "case": "W",
+      "bot": "probe",
+      "routes": [
+        {
+          "actions": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "A"
+          ],
+          "runs": 5000
+        }
+      ],
+      "exact": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "wins": 5000,
+      "observed": 1.0,
+      "rewinds": 5000,
+      "rage_runs": 0,
+      "boss_crit_runs": 286,
+      "first_seeds": {
+        "win": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+{
+  "cases": {
+    "K": {
+      "probe": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "probe_hp": {},
+      "full_forward": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "full_forward_no_crit": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "scout_plan_count": 7695,
+      "scout_options": {
+        "best": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 6,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ]
+        },
+        "zero": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 6,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "B",
+            "B"
+          ]
+        },
+        "crit": {
+          "chance": {
+            "fraction": "177/500",
+            "probability": 0.354
+          },
+          "keep": 3,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ]
+        }
+      }
+    },
+    "M": {
+      "probe": {
+        "fraction": "65493/160000",
+        "probability": 0.40933125
+      },
+      "probe_hp": {
+        "25": {
+          "weight": {
+            "fraction": "361/400",
+            "probability": 0.9025
+          },
+          "stay": {
+            "fraction": "0",
+            "probability": 0.0
+          },
+          "change": {
+            "fraction": "177/500",
+            "probability": 0.354
+          }
+        },
+        "31": {
+          "weight": {
+            "fraction": "39/400",
+            "probability": 0.0975
+          },
+          "stay": {
+            "fraction": "1843/2000",
+            "probability": 0.9215
+          },
+          "change": {
+            "fraction": "177/500",
+            "probability": 0.354
+          }
+        }
+      },
+      "full_forward": {
+        "fraction": "177/500",
+        "probability": 0.354
+      },
+      "full_forward_no_crit": {
+        "fraction": "0",
+        "probability": 0.0
+      },
+      "scout_plan_count": 7695,
+      "scout_options": {
+        "best": {
+          "chance": {
+            "fraction": "177/500",
+            "probability": 0.354
+          },
+          "keep": 3,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ]
+        },
+        "zero": {
+          "chance": {
+            "fraction": "0",
+            "probability": 0.0
+          },
+          "keep": 6,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 6 2 0",
+            "A",
+            "A",
+            "A",
+            "A"
+          ]
+        },
+        "crit": {
+          "chance": {
+            "fraction": "177/500",
+            "probability": 0.354
+          },
+          "keep": 3,
+          "route": [
+            "A",
+            "A",
+            "BELL 4",
+            "ALLOC 4 0 4",
+            "C",
+            "A",
+            "A",
+            "A"
+          ]
+        }
+      }
+    },
+    "S": {
+      "probe": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "probe_hp": {},
+      "full_forward": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "full_forward_no_crit": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "scout_plan_count": 7695,
+      "scout_options": {
+        "best": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "C"
+          ]
+        },
+        "zero": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "C"
+          ]
+        },
+        "crit": {
+          "chance": {
+            "fraction": "14838987/80000000",
+            "probability": 0.1854873375
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "C"
+          ]
+        }
+      }
+    },
+    "W": {
+      "probe": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "probe_hp": {},
+      "full_forward": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "full_forward_no_crit": {
+        "fraction": "1",
+        "probability": 1.0
+      },
+      "scout_plan_count": 7695,
+      "scout_options": {
+        "best": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "A"
+          ]
+        },
+        "zero": {
+          "chance": {
+            "fraction": "1",
+            "probability": 1.0
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 2 0",
+            "C",
+            "C",
+            "A",
+            "A"
+          ]
+        },
+        "crit": {
+          "chance": {
+            "fraction": "7083963/40000000",
+            "probability": 0.177099075
+          },
+          "keep": 2,
+          "route": [
+            "A",
+            "A",
+            "BELL 1",
+            "ALLOC 0 1 1",
+            "C",
+            "C",
+            "A",
+            "B"
+          ]
+        }
+      }
+    }
+  },
+  "ablation": [
+    {
+      "case": "K",
+      "policy": "mixed",
+      "rage": false,
+      "boss_crit": false,
+      "fraction": "9/25",
+      "probability": 0.36
+    },
+    {
+      "case": "K",
+      "policy": "mixed",
+      "rage": false,
+      "boss_crit": true,
+      "fraction": "177/500",
+      "probability": 0.354
+    },
+    {
+      "case": "K",
+      "policy": "mixed",
+      "rage": true,
+      "boss_crit": false,
+      "fraction": "9/25",
+      "probability": 0.36
+    },
+    {
+      "case": "K",
+      "policy": "mixed",
+      "rage": true,
+      "boss_crit": true,
+      "fraction": "177/500",
+      "probability": 0.354
+    },
+    {
+      "case": "M",
+      "policy": "mixed",
+      "rage": false,
+      "boss_crit": false,
+      "fraction": "9/25",
+      "probability": 0.36
+    },
+    {
+      "case": "M",
+      "policy": "mixed",
+      "rage": false,
+      "boss_crit": true,
+      "fraction": "177/500",
+      "probability": 0.354
+    },
+    {
+      "case": "M",
+      "policy": "mixed",
+      "rage": true,
+      "boss_crit": false,
+      "fraction": "9/25",
+      "probability": 0.36
+    },
+    {
+      "case": "M",
+      "policy": "mixed",
+      "rage": true,
+      "boss_crit": true,
+      "fraction": "177/500",
+      "probability": 0.354
+    },
+    {
+      "case": "S",
+      "policy": "timing",
+      "rage": false,
+      "boss_crit": false,
+      "fraction": "1",
+      "probability": 1.0
+    },
+    {
+      "case": "S",
+      "policy": "timing",
+      "rage": false,
+      "boss_crit": true,
+      "fraction": "1522980289/1600000000",
+      "probability": 0.951862680625
+    },
+    {
+      "case": "S",
+      "policy": "timing",
+      "rage": true,
+      "boss_crit": false,
+      "fraction": "29679/160000",
+      "probability": 0.18549375
+    },
+    {
+      "case": "S",
+      "policy": "timing",
+      "rage": true,
+      "boss_crit": true,
+      "fraction": "14838987/80000000",
+      "probability": 0.1854873375
+    },
+    {
+      "case": "W",
+      "policy": "timing",
+      "rage": false,
+      "boss_crit": false,
+      "fraction": "1",
+      "probability": 1.0
+    },
+    {
+      "case": "W",
+      "policy": "timing",
+      "rage": false,
+      "boss_crit": true,
+      "fraction": "75144671657/80000000000",
+      "probability": 0.9393083957125
+    },
+    {
+      "case": "W",
+      "policy": "timing",
+      "rage": true,
+      "boss_crit": false,
+      "fraction": "33141/40000",
+      "probability": 0.828525
+    },
+    {
+      "case": "W",
+      "policy": "timing",
+      "rage": true,
+      "boss_crit": true,
+      "fraction": "1248610029/1600000000",
+      "probability": 0.780381268125
+    }
+  ],
+  "forced_hit_4": [
+    {
+      "case": "S",
+      "seed": 0,
+      "boss_hp": 47,
+      "entry_hp": 17,
+      "normal": {
+        "hp": 0,
+        "won": false,
+        "hits": [
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 37,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 13
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 27,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 9
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 17,
+            "countered": true,
+            "rage": false,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 5
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 7,
+            "countered": true,
+            "rage": true,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 5,
+            "hp": 0
+          }
+        ]
+      },
+      "critical": {
+        "hp": 5,
+        "won": true,
+        "hits": [
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 37,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 13
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 27,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 9
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 17,
+            "countered": true,
+            "rage": false,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 5
+          },
+          {
+            "crit": true,
+            "damage": 17,
+            "enemy_hp": 0,
+            "countered": false,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 0,
+            "hp": 5
+          }
+        ]
+      }
+    },
+    {
+      "case": "W",
+      "seed": 0,
+      "boss_hp": 48,
+      "entry_hp": 17,
+      "normal": {
+        "hp": 1,
+        "won": true,
+        "hits": [
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 38,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 13
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 28,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 9
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 18,
+            "countered": true,
+            "rage": false,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 5
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 8,
+            "countered": true,
+            "rage": false,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 1
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 0,
+            "countered": false,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 0,
+            "hp": 1
+          }
+        ]
+      },
+      "critical": {
+        "hp": 0,
+        "won": false,
+        "hits": [
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 38,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 13
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 28,
+            "countered": true,
+            "rage": false,
+            "eligible": false,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 9
+          },
+          {
+            "crit": false,
+            "damage": 10,
+            "enemy_hp": 18,
+            "countered": true,
+            "rage": false,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 4,
+            "hp": 5
+          },
+          {
+            "crit": true,
+            "damage": 17,
+            "enemy_hp": 1,
+            "countered": true,
+            "rage": true,
+            "eligible": true,
+            "boss_crit": false,
+            "counter_damage": 5,
+            "hp": 0
+          }
+        ]
+      }
+    }
+  ]
+}
