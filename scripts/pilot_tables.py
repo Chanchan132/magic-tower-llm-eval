@@ -124,7 +124,7 @@ def bell13_tables(root: Path):
     for path in sorted(pilot_dir.glob("*.json"), key=lambda p: p.as_posix()):
         run = json.loads(path.read_text(encoding="utf-8"))
         info = audit_bell13(run)
-        audits[path.name] = info
+        audits[path.name] = dict(info, seed=run["seed"])
         model = run["model"]
         cond = run["condition"]
         slug = path.stem.removesuffix(f"-{cond}-handoff-{run['seed']}")
@@ -190,7 +190,7 @@ def bell13_tables(root: Path):
         b_ok = "正確" if (b_g["possible_correct"] and b_g["guaranteed_correct"]) else "有誤"
         alloc_s = " ".join(str(x) for x in b_ans["alloc"])
         b_plan = f"ALLOC {alloc_s} · {b_ans['moves']}"
-        b_prob = f"{b_ans['probability']:g}"
+        b_prob = str(b_ans["probability"])
         err = b_g["absolute_error"]
         err_s = "0" if err == 0 else f"{err:.2e}"
 
@@ -240,7 +240,8 @@ def bell13r1_tables(root: Path):
             action = ("直走 " + "→".join(moves)) if sc["cleared"] else "無回溯"
         outcome = "" if sc["cleared"] else "未通關 · "
         result = f"{outcome}{action} · {sc['final_hp']} HP"
-        details = f"{sc['accepted_turns']} 回合 · 保留 {t['kept_prefix']}/{t['target_kept']} 步"
+        details = (f"{sc['accepted_turns']} 回合 · 保留 {t['kept_prefix']}/6 步"
+                   f"（上限 {t['target_kept']}）")
         groups[model][cond] = (path.name, result, details)
 
     if not groups:
@@ -299,7 +300,7 @@ def bell13r1_tables(root: Path):
                 if ans != rec.get("answer") or g != rec.get("grade"):
                     raise ValueError(f"Diagnostic grade mismatch in {dpath}")
                 ok = "正確" if (g["possible_correct"] and g["guaranteed_correct"] and g["gap"]["probability"] == 0) else "有誤"
-                prob_s = f"{ans['probability']:g}"
+                prob_s = str(ans["probability"])
                 err_s = "0" if g["absolute_error"] == 0 else f"{g['absolute_error']:.2e}"
                 diag_html.append(f'            <td><a href="{durl}">{ok} · {escape(ans["moves"])}</a>'
                                  f'<small>自報 {prob_s}（誤差 {err_s}）</small></td>')

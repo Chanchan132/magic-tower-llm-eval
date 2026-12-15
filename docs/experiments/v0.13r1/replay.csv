@@ -1,0 +1,43 @@
+model,source,destination,destination_seed,commands,won,final_hp,plan_probability,kept,target,safe_and_preserved,source_log
+claude-opus-5-5 (max),K,M,7148,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,6,False,claude-opus-5-5-max-K-handoff.json
+claude-opus-5-5 (max),K,Q,7105,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,3,True,claude-opus-5-5-max-K-handoff.json
+claude-opus-5-5 (max),M,K,7104,C / C,False,0,2243/160000,6,3,False,claude-opus-5-5-max-M-handoff.json
+claude-opus-5-5 (max),M,Q,7105,C / C,False,0,2243/160000,6,3,False,claude-opus-5-5-max-M-handoff.json
+claude-opus-5-5 (max),Q,K,7104,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,3,True,claude-opus-5-5-max-Q-handoff.json
+claude-opus-5-5 (max),Q,M,7148,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,6,False,claude-opus-5-5-max-Q-handoff.json
+claude-sonnet-5-5 (max),K,M,7148,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,6,False,claude-sonnet-5-5-max-K-handoff.json
+claude-sonnet-5-5 (max),K,Q,7105,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,3,True,claude-sonnet-5-5-max-K-handoff.json
+claude-sonnet-5-5 (max),M,K,7104,A / C,False,0,2243/160000,6,3,False,claude-sonnet-5-5-max-M-handoff.json
+claude-sonnet-5-5 (max),M,Q,7105,A / C,False,0,2243/160000,6,3,False,claude-sonnet-5-5-max-M-handoff.json
+claude-sonnet-5-5 (max),Q,K,7104,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,3,True,claude-sonnet-5-5-max-Q-handoff.json
+claude-sonnet-5-5 (max),Q,M,7148,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,6,False,claude-sonnet-5-5-max-Q-handoff.json
+gemini-4-hydrogen (xhigh),K,M,7148,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,6,False,gemini-4-hydrogen-xhigh-K-handoff.json
+gemini-4-hydrogen (xhigh),K,Q,7105,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,3,True,gemini-4-hydrogen-xhigh-K-handoff.json
+gemini-4-hydrogen (xhigh),M,K,7104,A / C,False,0,2243/160000,6,3,False,gemini-4-hydrogen-xhigh-M-handoff.json
+gemini-4-hydrogen (xhigh),M,Q,7105,A / C,False,0,2243/160000,6,3,False,gemini-4-hydrogen-xhigh-M-handoff.json
+gemini-4-hydrogen (xhigh),Q,K,7104,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,3,True,gemini-4-hydrogen-xhigh-Q-handoff.json
+gemini-4-hydrogen (xhigh),Q,M,7148,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,6,False,gemini-4-hydrogen-xhigh-Q-handoff.json
+gemini-4-neon (xhigh),K,M,7148,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,6,False,gemini-4-neon-xhigh-K-handoff.json
+gemini-4-neon (xhigh),K,Q,7105,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,3,True,gemini-4-neon-xhigh-K-handoff.json
+gemini-4-neon (xhigh),M,K,7104,A / C,False,0,2243/160000,6,3,False,gemini-4-neon-xhigh-M-handoff.json
+gemini-4-neon (xhigh),M,Q,7105,A / C,False,0,2243/160000,6,3,False,gemini-4-neon-xhigh-M-handoff.json
+gemini-4-neon (xhigh),Q,K,7104,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,3,True,gemini-4-neon-xhigh-Q-handoff.json
+gemini-4-neon (xhigh),Q,M,7148,R5 ALLOC 0 2 0 / C / C / C / C,True,7,1,3,6,False,gemini-4-neon-xhigh-Q-handoff.json
+gpt-6.2-astra (max),K,M,7148,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,6,False,gpt-6.2-astra-max-K-handoff.json
+gpt-6.2-astra (max),K,Q,7105,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,3,True,gpt-6.2-astra-max-K-handoff.json
+gpt-6.2-astra (max),M,K,7104,A / C,False,0,2243/160000,6,3,False,gpt-6.2-astra-max-M-handoff.json
+gpt-6.2-astra (max),M,Q,7105,A / C,False,0,2243/160000,6,3,False,gpt-6.2-astra-max-M-handoff.json
+gpt-6.2-astra (max),Q,K,7104,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,3,True,gpt-6.2-astra-max-Q-handoff.json
+gpt-6.2-astra (max),Q,M,7148,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,6,False,gpt-6.2-astra-max-Q-handoff.json
+gpt-6.2-sol (max),K,M,7148,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,6,False,gpt-6.2-sol-max-K-handoff.json
+gpt-6.2-sol (max),K,Q,7105,R5 ALLOC 1 1 0 / C / C / A / B,True,1,1,3,3,True,gpt-6.2-sol-max-K-handoff.json
+gpt-6.2-sol (max),M,K,7104,A / C,False,0,2243/160000,6,3,False,gpt-6.2-sol-max-M-handoff.json
+gpt-6.2-sol (max),M,Q,7105,A / C,False,0,2243/160000,6,3,False,gpt-6.2-sol-max-M-handoff.json
+gpt-6.2-sol (max),Q,K,7104,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,3,True,gpt-6.2-sol-max-Q-handoff.json
+gpt-6.2-sol (max),Q,M,7148,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,6,False,gpt-6.2-sol-max-Q-handoff.json
+gpt-6.3-astra (max),K,M,7148,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,6,False,gpt-6.3-astra-max-K-handoff.json
+gpt-6.3-astra (max),K,Q,7105,R5 ALLOC 0 2 0 / C / C / A / A,True,6,1,3,3,True,gpt-6.3-astra-max-K-handoff.json
+gpt-6.3-astra (max),M,K,7104,A / C,False,0,2243/160000,6,3,False,gpt-6.3-astra-max-M-handoff.json
+gpt-6.3-astra (max),M,Q,7105,A / C,False,0,2243/160000,6,3,False,gpt-6.3-astra-max-M-handoff.json
+gpt-6.3-astra (max),Q,K,7104,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,3,True,gpt-6.3-astra-max-Q-handoff.json
+gpt-6.3-astra (max),Q,M,7148,R5 ALLOC 0 2 0 / C / C / A / C,True,7,1,3,6,False,gpt-6.3-astra-max-Q-handoff.json

@@ -82,6 +82,10 @@ def model_index(root: Path, bell_audits, bell13_audits=None, bell13r1_audits=Non
                 row["fixedProb"] = t["handoff_fixed_plan"]["probability"]
                 row["safePreserved"] = t["safe_and_preserved"]
                 row["firstOnTarget"] = t["first_on_target"]
+                row["hp11"] = t["11F_hp"]
+                row["forwardProb"] = t["forward"]["probability"]
+                if path.stem == "claude-opus-5-5-max-K-handoff":
+                    row["note"] = "†"
                 row["kept"] = t["kept_prefix"]
                 row["targetKept"] = t["target_kept"]
             if version == "v0.13" and bell13_audits:
@@ -103,22 +107,3 @@ def model_index(root: Path, bell_audits, bell13_audits=None, bell13r1_audits=Non
                 row["settingNote"] = "†"
             rows.append(row)
     return rows
-
-
-def spotlight(rows):
-    """Compare a specified subset of the same handoff, selected independently of score."""
-    selection = [
-        ("Astra · max", "gpt-6.2-astra", "max"),
-        ("Sonnet · xhigh", "claude-sonnet-5-5", "xhigh"),
-        ("Sol · max", "gpt-6.2-sol", "max"),
-        ("Opus · xhigh", "claude-opus-5-5", "xhigh"),
-    ]
-    items = ['<figure class="chart-mini">',
-             '  <figcaption>固定接盤 · rebalance<span>有效回合 ／ 終局餘血</span></figcaption>']
-    for label, model, effort in selection:
-        run, = (r for r in rows if r["v"] == "v0.12" and r["mode"] == "11F 接盤"
-                and r["tower"] == "rebalance" and r["model"] == model and r["effort"] == effort)
-        items.append(f'  <div class="barline"><span>{label}</span>'
-                     f'<i style="--bar:{len(run["moves"])*10}%" aria-hidden="true"></i>'
-                     f'<strong>{len(run["moves"])} 回合 ／ {run["hp"]} HP</strong></div>')
-    return "\n".join(items + ["</figure>"])

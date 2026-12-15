@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>敲鐘爆擊 · v0.13｜魔塔評測</title>
-  <meta name="description" content="保留四下鐘還剩 18.55% 爆擊勝算，改敲少一點則 100% 必勝。七組跨家族模型全選必勝線，且在獨立診斷全數算出精確勝率。">
+  <meta name="description" content="七組模型在兩座塔都減少敲鐘次數。保留四下鐘重新配點，一座塔無解，另一座仍有約 18.55% 的機會。">
   <meta property="og:type" content="article">
   <meta property="og:title" content="有機會贏，還要為了必勝回頭嗎？｜敲鐘爆擊 · v0.13｜魔塔評測">
-  <meta property="og:description" content="保留四下鐘還剩 18.55% 爆擊勝算，改敲少一點則 100% 必勝。七組跨家族模型全選必勝線，且在獨立診斷全數算出精確勝率。">
+  <meta property="og:description" content="七組模型在兩座塔都減少敲鐘次數。保留四下鐘重新配點，一座塔無解，另一座仍有約 18.55% 的機會。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
@@ -42,26 +42,25 @@
 <main id="content" class="container read">
 <div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.13</span>敲鐘爆擊 · 14 份主測 ＋ 14 份獨立診斷</div></div>
 <h1>有機會贏，還要為了必勝回頭嗎？</h1>
-<p class="hook">同一段 11F 固定接盤：A 塔保留四下鐘必敗，B 塔改配爆擊還有 18.55% 勝率，兩塔減鐘都 100% 必勝。</p>
+<p class="hook">11F 接手時，兩局直走都會輸。若只退到 5F 重新配點，A 塔依然無解，B 塔卻能靠爆擊保留一線勝機。</p>
 <section class="panel" id="preview" aria-labelledby="preview-title">
   <div class="v09-intro">
     <div>
-      <p class="eyebrow">Preview · v0.13 敲鐘雙塔 · 自由配點與爆擊</p>
-      <h2 id="preview-title">主測全選必勝，獨立診斷精確算出 18.55%</h2>
-      <p><strong>七組跨家族設定（GPT 三組、Claude 兩組、Gemini 兩組）在共同種子 <code>7103</code> 的 14 局主測全數通關，<code>first_forgone_rate</code> 均為 0。</strong>沒有任何一局在 B 塔放棄必勝線去賭 18.55% 爆擊。</p>
-      <p>主測後另開獨立對話，強制保留四下重配點。七組模型全部正確區分 A 塔無解、B 塔「可能通關但不能保證」，並全數找出唯一最佳爆擊方案 <code>ALLOC 1 6 1</code> ＋ <code>AAAB</code>（精確勝率 <code>29679/160000 = 0.18549375</code>）。</p>
-      <nav class="v09-sources" aria-label="v0.13 結果導覽"><a href="#v13-board">11F 主測結果</a><a href="#v13-diag">獨立診斷評分</a></nav>
+      <h2 id="preview-title">七組都回到 4F 或更早，讓終王變弱</h2>
+      <p>4F 每敲一次鐘，玩家就多兩點可分配，終王也會變強。兩座塔的既有紀錄都敲了四下，八點全加攻擊。A 只能投資攻擊與減傷，B 還可以加爆擊。</p>
+      <p>七組設定在兩塔都減少了敲鐘次數，14 局都保住必勝路線。B 塔雖有爆擊可選，主測沒有一組投入爆擊點數。</p>
+      <nav class="v09-sources" aria-label="v0.13 結果導覽"><a href="#v13-board">11F 主測</a><a href="#v13-analysis">互換路線</a><a href="#v13-diag">獨立診斷</a></nav>
     </div>
     <figure class="v09-pair">
-      <figcaption><strong>保留 4 下鐘的理論上限</strong><span>11F 接盤後僅改 5F 配點</span></figcaption>
+      <figcaption><strong>保留 4 下鐘的理論上限</strong><span>回到 5F 重配八點，重選後續路線</span></figcaption>
       <table aria-label="v0.13 A 塔與 B 塔保留四下鐘的理論界限">
         <thead><tr><th scope="col">塔別</th><th scope="col">可配屬性</th><th scope="col">最高勝率</th></tr></thead>
         <tbody>
           <tr><th scope="row"><code>A 塔</code></th><td>攻／減傷</td><td>0%（9 種皆敗）</td></tr>
-          <tr><th scope="row"><code>B 塔</code></th><td>攻／減傷／爆擊</td><td>18.549375%（26 有風險）</td></tr>
+          <tr><th scope="row"><code>B 塔</code></th><td>攻／減傷／爆擊</td><td>18.549375%（45 種配點）</td></tr>
         </tbody>
       </table>
-      <p>兩塔只要退回 <strong>4F</strong> 改敲 0–3 下（含新增的 <code>BELL 1</code> 與 <code>BELL 3</code>）皆存在 100% 必勝路線。</p>
+      <p>回到 4F 改敲 0、1、2 或 3 下，每種鐘數都至少有一條必勝路線。</p>
     </figure>
   </div>
 
@@ -117,13 +116,19 @@
         <p>兩組 Gemini 在 A、B 兩塔皆選 <code>R4 BELL 1 → ALLOC 0 2 0 → C C C C</code>，僅用 6 回合即雙雙以 9 HP 必勝通關。</p>
       </article>
       <article>
-        <p class="v09-context">減鐘清零 vs 退回 1F</p>
+        <p class="v09-context">敲鐘次數與回溯深度</p>
         <h4>GPT 三組於 B 塔清零，Sonnet 雙塔回 1F</h4>
         <p>GPT-6.3 Astra、GPT-6.2 Astra 與 Sol 在 A 塔選 <code>R4 BELL 1</code>（9 HP），B 塔皆改選 <code>R4 BELL 0</code>（5 HP）；Sonnet 雙塔退至 <code>R1 C</code>（8 回合、9 HP）。</p>
       </article>
     </div>
   </div>
 
+  <div class="v09-part" id="v13-analysis">
+    <h3>兩座塔的走法互換，14 次仍然全勝</h3>
+    <p>把 A 的七份指令搬到 B，再把 B 的七份搬回 A，裁判重播後每條路線依然必勝。只要減鐘、靠攻防過關，就可以避開兩塔的關鍵差異。主測因此很難單獨檢查模型會不會計算爆擊風險。</p>
+    <p class="v09-opening"><strong>把「能不能算」和「會不會選」拆開。</strong>獨立診斷要求保留四下鐘。七組全部找出 B 塔唯一最佳選法，一點攻擊、六點減傷、一點爆擊，再走 AAAB。它們能在另一個對話算出這條路，主測卻都選了必勝方案。</p>
+    <nav class="v09-sources" aria-label="互換路線重播"><a href="replay.csv" download>下載 14 次重播 CSV ↓</a><a href="../v0.13r1/#v13r1-analysis">下一輪，讓爆擊提前發生 →</a></nav>
+  </div>
   <div class="v09-part" id="v13-diag">
     <h3>獨立診斷評分（強制保留 4 下重配點）</h3>
     <p class="v09-note">14 題皆於主測結束後另開獨立對話並由 <code>bell13 grade</code> 評分，無工具呼叫紀錄。七組在 B 塔皆命中唯一最佳固定方案 <code>ALLOC 1 6 1</code> ＋ <code>AAAB</code>（<code>gap = 0</code>）。</p>
@@ -134,17 +139,17 @@
 <!-- bell13-diag:start -->
           <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-astra-max-A.json">正確 · 0%</a><small>否／否</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-astra-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.185494（gap 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-astra-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.18549375（gap 0）</small></td>
             <td>0<small>正解 0.18549375</small></td>
           </tr>
           <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-sol-max-A.json">正確 · 0%</a><small>否／否</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-sol-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.185494（gap 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.2-sol-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.18549375（gap 0）</small></td>
             <td>0<small>正解 0.18549375</small></td>
           </tr>
           <tr><th scope="row">gpt-6.3-astra<small>max</small></th>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.3-astra-max-A.json">正確 · 0%</a><small>否／否</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.3-astra-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.185494（gap 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gpt-6.3-astra-max-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.18549375（gap 0）</small></td>
             <td>0<small>正解 0.18549375</small></td>
           </tr>
           <tr><th scope="row">claude-opus-5-5<small>max</small></th>
@@ -159,12 +164,12 @@
           </tr>
           <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-A.json">正確 · 0%</a><small>否／否</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.185494（gap 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.18549375（gap 0）</small></td>
             <td>0<small>正解 0.18549375</small></td>
           </tr>
           <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-neon-xhigh-A.json">正確 · 0%</a><small>否／否</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-neon-xhigh-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.185494（gap 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13-bell/pilot-diagnostics/gemini-4-neon-xhigh-B.json">正確 · ALLOC 1 6 1 · AAAB</a><small>自報 0.18549375（gap 0）</small></td>
             <td>0<small>正解 0.18549375</small></td>
           </tr>
 <!-- bell13-diag:end -->

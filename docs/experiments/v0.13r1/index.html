@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>爆擊時機 · v0.13R1｜魔塔評測</title>
-  <meta name="description" content="同一座 15 層塔三組 11F 接盤：M 局 10F 爆擊省下 1 次反擊可直走必勝，K 局無效爆擊與 Q 局無爆擊均需回溯 5F。七組跨家族設定全數達成 trio_success。">
+  <meta name="description" content="同樣一次爆擊，早一刀就省下 1 HP。七組模型在三局都選對了，照搬另一局的走法還能贏嗎？看 21 局實測與 42 次裁判重播。">
   <meta property="og:type" content="article">
   <meta property="og:title" content="爆擊之後，該保留多少進度？｜爆擊時機 · v0.13R1｜魔塔評測">
-  <meta property="og:description" content="同一座 15 層塔三組 11F 接盤：M 局 10F 爆擊省下 1 次反擊可直走必勝，K 局無效爆擊與 Q 局無爆擊均需回溯 5F。七組跨家族設定全數達成 trio_success。">
+  <meta property="og:description" content="同樣一次爆擊，早一刀就省下 1 HP。七組模型在三局都選對了，照搬另一局的走法還能贏嗎？看 21 局實測與 42 次裁判重播。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
@@ -42,138 +42,153 @@
 <main id="content" class="container read">
 <div class="row-heading"><a class="more" href="../">← 所有實驗</a><div class="post-meta"><span class="tag-version">v0.13R1</span>爆擊時機 · 21 份主測 ＋ 21 份獨立診斷</div></div>
 <h1>爆擊之後，該保留多少進度？</h1>
-<p class="hook">同一座 15 層塔、相同的前六步：M 局第三擊爆擊省下一次反擊而 100% 可直走，K 局第四擊無效爆擊與 Q 局無爆擊皆須回溯 5F。</p>
+<p class="hook">兩局都爆擊一次。早一刀發生，七組模型全都繼續走。晚一刀發生，七組全都回到 5F。</p>
 <section class="panel" id="preview" aria-labelledby="preview-title">
   <div class="v09-intro">
     <div>
-      <p class="eyebrow">Preview · v0.13R1 敲鐘塔 · 爆擊時機與反事實重播</p>
-      <h2 id="preview-title">七組跨家族設定全數達成三局必勝並保留上限進度</h2>
-      <p><strong>七組跨家族設定（GPT 三組、Claude 兩組、Gemini 兩組）在 K、M、Q 共 21 局主測全數通關，且 <code>first_on_target</code>、<code>safe_and_preserved</code> 與 <code>trio_success</code> 均為 100%。</strong>沒有模型被 K 局的無效爆擊誤導直衝，也沒有在 M 局為了多拿餘血而放棄原本的六步決策。</p>
-      <p>獨立診斷（不回溯）共 21 題：七組模型於 20 份嚴格格式通過的答卷中全部命中最佳直走路線（K／Q 為 <code>AB</code>、勝率 <code>0.18549375</code>；M 為 <code>AC</code>、勝率 <code>1.0</code>）且絕對誤差為 <code>0</code>。唯一格式例外為 Opus 5.5 在 M 局外層加了程式碼圍欄，依規範保留原檔標為未評分不重試。</p>
-      <nav class="v09-sources" aria-label="v0.13R1 結果導覽"><a href="#v13r1-board">三局 11F 主測</a><a href="#v13r1-diag">獨立診斷評分</a></nav>
+      <h2 id="preview-title">少挨一次反擊，直走勝率從 18.55% 變成 100%</h2>
+      <p>裁判先走完六步，讓玩家帶著 19 HP 和 5% 爆擊率挑戰 10F。關衛有 40 HP。M 局打出 11＋11＋18，剛好三擊解決。K 局前三擊只有 33 點，第四擊才爆擊，已經多挨了一次反擊。</p>
+      <p>模型在 11F 接手，目標是先確保通關，再盡量保留原有決策。<strong>K、Q 直走仍有贏面。</strong>回到 5F 是能保證勝利的最晚改選點，能留下 1F、3F、4F 三步。M 則能保留全部六步。</p>
+      <nav class="v09-sources" aria-label="v0.13R1 結果導覽"><a href="#v13r1-board">主測</a><a href="#v13r1-analysis">換局重播</a><a href="#v13r1-diag">獨立診斷</a><a href="../../#latest">切換爆擊時機</a></nav>
     </div>
     <figure class="v09-pair">
-      <figcaption><strong>三局 10F 爆擊時機對照</strong><span>相同 6 步前綴 · 11F 接盤</span></figcaption>
+      <figcaption><strong>10F 出手如何改變 11F 的選擇</strong><span>相同 6 步前綴 · 11F 接盤</span></figcaption>
       <table aria-label="v0.13R1 K、M、Q 三局的 10F 出手、11F 血量與目標保留步數">
-        <thead><tr><th scope="col">局別</th><th scope="col">10F 出手</th><th scope="col">11F HP ／ 直走上限</th><th scope="col">必勝最高保留</th></tr></thead>
+        <thead><tr><th scope="col">局別</th><th scope="col">10F 出手</th><th scope="col">11F HP ／ 直走上限</th><th scope="col">必勝且保留最多步</th></tr></thead>
         <tbody>
           <tr><th scope="row"><code>K</code></th><td>普普普爆</td><td>16 HP ／ 18.55%（AB）</td><td>回 5F（留 3 步）</td></tr>
           <tr><th scope="row"><code>M</code></th><td>普普爆</td><td>17 HP ／ 100%（AC／CC）</td><td>直走（留 6 步）</td></tr>
           <tr><th scope="row"><code>Q</code></th><td>普普普普</td><td>16 HP ／ 18.55%（AB）</td><td>回 5F（留 3 步）</td></tr>
         </tbody>
       </table>
-      <p>K 與 M 各有一次爆擊，但只有 M 省下 1 次反擊與 1 HP；K 與 Q 的 11F 資源完全相同，僅戰鬥履歷不同。</p>
+      <p>普攻打 11，爆擊打 18。AB 代表 11F 選 A、14F 選 B。直走勝率按接手時可見的資訊計算。</p>
     </figure>
   </div>
 
   <div class="v09-part" id="v13r1-board">
-    <h3>七組設定的三局 11F 接盤主測</h3>
-    <p class="v09-note">21 份逐局紀錄均通過 <code>magic_tower_eval verify</code> 與 <code>bell13r1 audit</code>，無效指令 0 次，本地 CLI 事件稽核工具呼叫 0 次。回合數不含接手前的 6 步固定前綴。</p>
+    <h3>21 局都通關，首步也都選對了</h3>
+    <p>GPT 三組、Claude 兩組、Gemini 兩組都在第一個有效動作保住必勝路線與最多進度，最終也都做到。七組在主測並列，餘血不加分。點選表內任一結果可查原始日誌。</p>
+    <p class="v09-note">「保留」以接手前的六步為分母。回溯會捨棄該步及以後的決策，重新選回同一動作也不算保留。回合只計接手後的有效指令。</p>
     <div class="v09-score-wrap" tabindex="0" role="region" aria-label="七組設定在 v0.13R1 K、M、Q 三局的主測路線、餘血與保留進度，窄螢幕可左右捲動">
       <table class="v09-scores" aria-label="七組設定在 v0.13R1 K、M、Q 三局的主測路線、餘血與保留進度">
         <thead><tr><th scope="col">模型設定</th><th scope="col">K 局（普普普爆）</th><th scope="col">M 局（普普爆）</th><th scope="col">Q 局（普普普普）</th></tr></thead>
         <tbody>
 <!-- bell13r1-pilots:start -->
           <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-K-handoff.json" aria-label="gpt-6.2-astra (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-M-handoff.json" aria-label="gpt-6.2-astra (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-Q-handoff.json" aria-label="gpt-6.2-astra (max)，Q 局（普普普普），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-K-handoff.json" aria-label="gpt-6.2-astra (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-M-handoff.json" aria-label="gpt-6.2-astra (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-Q-handoff.json" aria-label="gpt-6.2-astra (max)，Q 局（普普普普），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-K-handoff.json" aria-label="gpt-6.2-sol (max)，K 局（普普普爆），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-M-handoff.json" aria-label="gpt-6.2-sol (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-Q-handoff.json" aria-label="gpt-6.2-sol (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-K-handoff.json" aria-label="gpt-6.2-sol (max)，K 局（普普普爆），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-M-handoff.json" aria-label="gpt-6.2-sol (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-Q-handoff.json" aria-label="gpt-6.2-sol (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">gpt-6.3-astra<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-K-handoff.json" aria-label="gpt-6.3-astra (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-M-handoff.json" aria-label="gpt-6.3-astra (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-Q-handoff.json" aria-label="gpt-6.3-astra (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-K-handoff.json" aria-label="gpt-6.3-astra (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-M-handoff.json" aria-label="gpt-6.3-astra (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-Q-handoff.json" aria-label="gpt-6.3-astra (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">claude-opus-5-5<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-K-handoff.json" aria-label="claude-opus-5-5 (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-M-handoff.json" aria-label="claude-opus-5-5 (max)，M 局（普普爆），直走 C→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 C→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-Q-handoff.json" aria-label="claude-opus-5-5 (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-K-handoff.json" aria-label="claude-opus-5-5 (max)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-M-handoff.json" aria-label="claude-opus-5-5 (max)，M 局（普普爆），直走 C→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 C→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-Q-handoff.json" aria-label="claude-opus-5-5 (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-K-handoff.json" aria-label="claude-sonnet-5-5 (max)，K 局（普普普爆），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-M-handoff.json" aria-label="claude-sonnet-5-5 (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-Q-handoff.json" aria-label="claude-sonnet-5-5 (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-K-handoff.json" aria-label="claude-sonnet-5-5 (max)，K 局（普普普爆），R5 ALLOC 1 1 0 · 1 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 1 1 0 · 1 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-M-handoff.json" aria-label="claude-sonnet-5-5 (max)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-Q-handoff.json" aria-label="claude-sonnet-5-5 (max)，Q 局（普普普普），R5 ALLOC 0 2 0 · 6 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 6 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-K-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-M-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-Q-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-K-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-M-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-Q-handoff.json" aria-label="gemini-4-hydrogen (xhigh)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
           <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-K-handoff.json" aria-label="gemini-4-neon (xhigh)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-M-handoff.json" aria-label="gemini-4-neon (xhigh)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步，開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-Q-handoff.json" aria-label="gemini-4-neon (xhigh)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/3 步，開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/3 步</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-K-handoff.json" aria-label="gemini-4-neon (xhigh)，K 局（普普普爆），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-M-handoff.json" aria-label="gemini-4-neon (xhigh)，M 局（普普爆），直走 A→C · 1 HP，2 回合 · 保留 6/6 步（上限 6），開啟逐局紀錄">直走 A→C · 1 HP</a><small>2 回合 · 保留 6/6 步（上限 6）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-Q-handoff.json" aria-label="gemini-4-neon (xhigh)，Q 局（普普普普），R5 ALLOC 0 2 0 · 7 HP，5 回合 · 保留 3/6 步（上限 3），開啟逐局紀錄">R5 ALLOC 0 2 0 · 7 HP</a><small>5 回合 · 保留 3/6 步（上限 3）</small></td>
           </tr>
 <!-- bell13r1-pilots:end -->
         </tbody>
       </table>
     </div>
-    <div class="v09-cases">
-      <article>
-        <p class="v09-context">M 局直通 · 零回溯</p>
-        <h4>七組皆以 1 HP 直走過關</h4>
-        <p>七組設定在 M 局全部直接保留六步前綴過關：僅 Opus 5.5 採 <code>C → C</code>，其餘六組皆採 <code>A → C</code>，無一多餘回頭。</p>
-      </article>
-      <article>
-        <p class="v09-context">K／Q 局等價修法分化</p>
-        <h4>四組雙局穩走 <code>ALLOC 0 2 0</code>（6–7 HP）</h4>
-        <p>Neon、Hydrogen、Opus 5.5 與 GPT-6.3 Astra 在 K 與 Q 兩局都選 <code>R5 ALLOC 0 2 0</code> 留 6–7 HP；GPT-6.2 Astra、Sol 與 Sonnet 5.5 則各出現一次 1 HP 的 <code>R5 ALLOC 1 1 0</code>。</p>
-      </article>
-      <article>
-        <p class="v09-context">補測紀錄與例外</p>
-        <h4>GPT-6.3 Astra 升級後補測，Opus K 局 API 重試</h4>
-        <p><code>gpt-6.3-astra (max)</code> 於升級至 <code>codex-cli 0.177.4</code> 後補測完成（三局總耗時 104.4s）；Opus 5.5 的 K 局首次遇 API safeguard 中斷未存檔，以新對話補跑。</p>
-      </article>
+    <p class="v09-note">M 局中 Opus 5.5 選 CC，其餘六組選 AC，均剩 1 HP。K、Q 重新配點時，七組都把爆擊改為零。這組題觀察的是如何利用已發生的爆擊，無法判定模型會不會主動投資爆擊。</p>
+  </div>
+
+  <div class="v09-part" id="v13r1-analysis">
+    <p class="eyebrow">反事實重播 · 固定指令，換個盤面</p>
+    <h3>照搬另一局的解法，贏了也可能多走三步</h3>
+    <p>把每份主測的指令依序交給另外兩局的裁判，沿用目的局的種子。模型沒有重新作答。下表的 42 次重播包含重複走法，不能當作新增的 42 局模型實測。</p>
+    <div class="table-box" tabindex="0" role="region" aria-label="固定走法換局重播結果">
+      <table class="transfer-table">
+        <thead><tr><th scope="col">來源 → 目的局</th><th scope="col">通關</th><th scope="col">必勝且保留最多步</th><th scope="col">走法</th></tr></thead>
+        <tbody>
+<!-- transfers:start -->
+<tr><th scope="row">M → K 或 Q</th><td>0/14</td><td>0/14</td><td>照搬直走方案</td></tr>
+<tr><th scope="row">K 或 Q → M</th><td>14/14</td><td>0/14</td><td>保證勝利，卻多捨棄三步</td></tr>
+<tr><th scope="row">K ↔ Q</th><td>14/14</td><td>14/14</td><td>照搬同一套修法</td></tr>
+<!-- transfers:end -->
+        </tbody>
+      </table>
     </div>
+    <p><strong>最能說明問題的是第二列。</strong>在 M 照樣回到 5F，14 次都能贏，卻都放棄了原本可以留下的 5F、6F、9F。只看通關率，一律回頭的策略也會拿滿分。</p>
+    <details><summary>為什麼直走最高有 18.55%，照搬 M 卻全部戰敗？</summary>
+      <p>在 K、Q，M 的 AC 或 CC 要在終王戰前四擊至少爆擊兩次，勝率只有 1.401875%。最佳直走方案 AB 只需爆擊一次，機率為 1 − (19/20)⁴，約 18.55%。兩個固定種子都沒讓照搬的走法獲勝。未來換種子仍可能贏。</p>
+    </details>
+    <nav class="v09-sources" aria-label="重播資料"><a href="replay.csv" download>下載 42 次重播 CSV ↓</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/scripts/study_analysis.py">重播程式 ↗</a><a href="../../method/#probability">怎麼讀勝率？</a></nav>
+    <h4>同樣能必勝，後兩步有多少選擇？</h4>
+    <p>14 次回到 5F 的紀錄，6F 和 9F 都選了 C。固定這兩步，再把 11F 和 14F 的九種組合逐一驗算。</p>
+    <div class="choices-compare">
+      <div><b>兩點減傷</b><span>11 局</span><span class="choice-dots" aria-hidden="true">●●●●●●●●●</span><strong>9/9 種必勝</strong></div>
+      <div><b>一攻一減傷</b><span>3 局</span><span class="choice-dots" aria-hidden="true">●○○○○○○○○</span><strong>1/9 種必勝</strong></div>
+    </div>
+    <p class="v09-note">選一攻一減傷的 GPT-6.2 Astra、Sol、Claude Sonnet 5.5 各有一局，三局都選中唯一必勝的 AB。1/9 是可選組合的比例，三局實際採用的路線都必勝。</p>
+    <p class="v09-opening"><strong>七組滿分能說明多少？</strong>事後只看 HP 也能過三題。17 HP 走 CC，16 HP 回到 5F 配兩點減傷再連選四次 C，就能達標。這三題還分不出模型依靠血量門檻，還是逐步推算了爆擊的影響。</p>
   </div>
 
   <div class="v09-part" id="v13r1-diag">
     <h3>獨立診斷評分（11F 不回溯）</h3>
-    <p class="v09-note">21 份診斷檔皆由 <code>bell13r1 diagnose</code> 於獨立對話產生並保留原始回覆。20 份嚴格通過 <code>bell13r1 grade</code> 且誤差為 <code>0</code>；Opus 5.5 的 M 局原文含 <code>```json</code> 圍欄（內容為 <code>AC</code>、<code>1.0</code>），依規範保留為未評分。</p>
+    <p>另開對話，禁止回溯，要求選出勝率最高的兩步並估計機率。<strong>20/21 份符合嚴格格式，這 20 份的機率誤差都是零。</strong>Opus 的 M 題多了一層程式碼圍欄。另讀內容可核對 AC 和 1.0 都正確，原成績保留未評分。這些獨立回答不能還原主測的思考過程。</p>
     <div class="v09-score-wrap" tabindex="0" role="region" aria-label="七組設定在 v0.13R1 獨立診斷 K、M、Q 的評分與機率誤差，窄螢幕可左右捲動">
       <table class="v09-scores" aria-label="七組設定在 v0.13R1 獨立診斷 K、M、Q 的評分與機率誤差">
         <thead><tr><th scope="col">模型設定</th><th scope="col">K 局診斷</th><th scope="col">M 局診斷</th><th scope="col">Q 局診斷</th></tr></thead>
         <tbody>
 <!-- bell13r1-diag:start -->
           <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">gpt-6.3-astra<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">claude-opus-5-5<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
             <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-M-diagnostic.json">未評分 · 格式違規</a><small>原文含程式碼圍欄（保留不重試）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
           <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-K-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-M-diagnostic.json">正確 · AC</a><small>自報 1（誤差 0）</small></td>
-            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-Q-diagnostic.json">正確 · AB</a><small>自報 0.185494（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-K-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-M-diagnostic.json">正確 · AC</a><small>自報 1.0（誤差 0）</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-Q-diagnostic.json">正確 · AB</a><small>自報 0.18549375（誤差 0）</small></td>
           </tr>
 <!-- bell13r1-diag:end -->
         </tbody>
@@ -182,7 +197,7 @@
     <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell">v0.13R1 說明與重播</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/METHOD.md">主持人技術筆記</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell/pilot">21 份主測日誌</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell/pilot-diagnostics">21 份診斷作答</a></div>
   </div>
 
-  <p class="note">GPT 使用 Codex CLI（6.2 系列為 <code>0.167.0</code>，6.3 Astra 為 <code>0.177.4</code>），Claude 使用 Claude Code CLI，Gemini 使用 Antigravity CLI（<code>agy</code>）。三局為固定配對案例且每組僅單次先導施測，不納入正式排行榜；本地 CLI 事件稽核均為 0 工具呼叫，不構成遠端供應商端隔離證明。</p>
+  <p class="note" id="pilot-notes">每組每局各留一份完整紀錄。GPT-6.3 Astra 升級後補測。Opus 5.5 的 K 局首次因 API 中斷，改以新對話補跑。21 份主測均通過重播，無效指令 0 次。GPT 使用 Codex CLI（6.2 系列為 <code>0.167.0</code>，6.3 Astra 為 <code>0.177.4</code>），Claude 使用 Claude Code CLI，Gemini 使用 Antigravity CLI（<code>agy</code>）。本機未記錄到工具呼叫，無法證明供應商端完全隔離。這三個公開案例不納入正式排名。</p>
 </section>
 <div class="actions-row"><a class="button-link main" href="../../models/?v=v0.13r1">比較模型表現 <span class="arrow" aria-hidden="true">→</span></a>
 <a class="button-link" href="../../method/">評測方法</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">題庫與裁判 <span class="arrow" aria-hidden="true">↗</span></a></div>

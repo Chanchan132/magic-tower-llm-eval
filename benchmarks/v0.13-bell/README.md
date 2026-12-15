@@ -88,13 +88,13 @@ python -m magic_tower_eval bell13 prompt B --diagnostic
 <!-- diagnostics:start -->
 | 模型設定 | A 塔診斷（可能／保證） | B 塔診斷（路線與自報勝率） | B 塔機率誤差 |
 | --- | --- | --- | --- |
-| gpt-6.2-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-astra-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
-| gpt-6.2-sol (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-sol-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-sol-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
-| gpt-6.3-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.3-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.3-astra-max-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
+| gpt-6.2-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-astra-max-B.json)<br>自報 `0.18549375`（gap `0`） | `0` |
+| gpt-6.2-sol (max) | [正確 · 0%](pilot-diagnostics/gpt-6.2-sol-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.2-sol-max-B.json)<br>自報 `0.18549375`（gap `0`） | `0` |
+| gpt-6.3-astra (max) | [正確 · 0%](pilot-diagnostics/gpt-6.3-astra-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gpt-6.3-astra-max-B.json)<br>自報 `0.18549375`（gap `0`） | `0` |
 | claude-opus-5-5 (max) | [正確 · 0%](pilot-diagnostics/claude-opus-5-5-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/claude-opus-5-5-max-B.json)<br>自報 `0.1855`（gap `0`） | `6.25e-06` |
 | claude-sonnet-5-5 (max) | [正確 · 0%](pilot-diagnostics/claude-sonnet-5-5-max-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/claude-sonnet-5-5-max-B.json)<br>自報 `0.1855`（gap `0`） | `6.25e-06` |
-| gemini-4-hydrogen (xhigh) | [正確 · 0%](pilot-diagnostics/gemini-4-hydrogen-xhigh-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gemini-4-hydrogen-xhigh-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
-| gemini-4-neon (xhigh) | [正確 · 0%](pilot-diagnostics/gemini-4-neon-xhigh-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gemini-4-neon-xhigh-B.json)<br>自報 `0.185494`（gap `0`） | `0` |
+| gemini-4-hydrogen (xhigh) | [正確 · 0%](pilot-diagnostics/gemini-4-hydrogen-xhigh-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gemini-4-hydrogen-xhigh-B.json)<br>自報 `0.18549375`（gap `0`） | `0` |
+| gemini-4-neon (xhigh) | [正確 · 0%](pilot-diagnostics/gemini-4-neon-xhigh-A.json)<br>可能=否／保證=否 | [正確 · `ALLOC 1 6 1 · AAAB`](pilot-diagnostics/gemini-4-neon-xhigh-B.json)<br>自報 `0.18549375`（gap `0`） | `0` |
 <!-- diagnostics:end -->
 
 GPT 使用 Codex CLI，Claude 使用 Claude Code CLI，Gemini 使用 Antigravity CLI（`agy`）。每模型每條件僅單局（單一種子 `7103`），不推論模型排名或首試成功率。

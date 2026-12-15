@@ -4,6 +4,8 @@
   if (document.body.classList.contains('home')) {
     const destinations = {
       preview: 'experiments/v0.12/', 'v11-board': 'experiments/v0.11/',
+      v13r1: 'experiments/v0.13r1/', v13: 'experiments/v0.13/',
+      v11: 'experiments/v0.11/', v12: 'experiments/v0.12/',
       'v12-board': 'experiments/v0.12/', 'pilot-notes': 'experiments/v0.12/',
       leader: 'experiments/v0.7/', prompts: 'experiments/v0.7/',
       phase: 'experiments/v0.6/', versions: 'models/archive/', rubric: 'method/',
@@ -11,7 +13,7 @@
     };
     const follow = () => {
       const id = location.hash.slice(1);
-      const name = id.replace(/-(title|board|runs|analysis|definitions)$/, '');
+      const name = id.replace(/-(title|board|runs|analysis|definitions|diag)$/, '');
       const key = Object.hasOwn(destinations, id) ? id : name;
       if (Object.hasOwn(destinations, key)) {
         location.replace(destinations[key] + location.search + location.hash);
