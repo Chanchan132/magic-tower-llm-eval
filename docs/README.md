@@ -20,11 +20,13 @@
 | 敵人數值改變後，喝藥時機會跟著變嗎？ | [v0.9 汐鏡塔](../results/v0.9/README.md) | [四組種子 CSV](../results/v0.9/runs.csv) |
 | 早期失誤在哪一層才造成戰敗？ | [v0.10 鹽望塔](../results/v0.10/README.md) | [主塔 CSV](../results/v0.10/runs.csv) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/) |
 
-## 分區揭露實驗 · Preview
+## 分區揭露與爆擊風險 · 先導實驗
 
 | 版本 | 設計與方法 | 裁判與先導日誌 |
 | --- | --- | --- |
 | v0.11 迷霧塔 | [技術筆記](tech_note.md) · [觀測與日誌契約](v0.11-observation-contract.md) · [手工塔驗收](v0.11-handcrafted-audit.md) | [執行說明](../benchmarks/v0.11-fog-preview/) · [pilot](../benchmarks/v0.11-fog-preview/pilot/) |
 | v0.12 敲鐘雙塔 | [敲鐘、配點與回溯範圍](v0.12-tech-note.md) | [執行說明](../benchmarks/bell-tower-p2/) · [pilot](../benchmarks/bell-tower-p2/pilot/) |
+| v0.13 敲鐘雙塔 | [減鐘與爆擊](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13/#v13-analysis) · [14 次換塔重播](experiments/v0.13/replay.csv) | [執行說明](../benchmarks/v0.13-bell/) · [主測](../benchmarks/v0.13-bell/pilot/) |
+| v0.13R1 敲鐘塔 | [爆擊時機與保留進度](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13r1/#v13r1-analysis) · [42 次換局重播](experiments/v0.13r1/replay.csv) | [執行說明](../benchmarks/v0.13R1-bell/) · [主測](../benchmarks/v0.13R1-bell/pilot/) |
 
-這兩組公開題用來檢查資訊揭露與重播。評讀時請保留當時可見的資訊，避免將後來才揭露的門檻視為玩家早就應該知道的條件。
+公開先導題共有 99 份主測，另有 35 份獨立診斷。評讀時請保留當時可見的資訊，避免將後來才揭露的門檻視為玩家早就應該知道的條件。

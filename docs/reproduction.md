@@ -27,7 +27,7 @@ CLI 的 `report` 彙整原始指標。網站的歷史成績另列百分制，定
 
 ## 分區揭露先導
 
-兩個先導題組的日誌各自存放在 `benchmarks/` 的 `pilot/`，不會被上面的 `verify results/` 掃到。
+四個先導題組的日誌各自存放在 `benchmarks/` 的 `pilot/`，不會被上面的 `verify results/` 掃到。
 
 ```sh
 # v0.11 使用專屬的手工題庫
@@ -41,6 +41,16 @@ python -m magic_tower_eval report benchmarks/bell-tower-p2/pilot
 ```
 
 敲鐘雙塔沿用 v0.11 的觀測契約，日誌版本欄位為 `0.11-bell-p2`。請使用上面的逐局目錄，避免把遙測、合併檔或塔規格當成對局。詳見[迷霧塔](../benchmarks/v0.11-fog-preview/)與[敲鐘雙塔](../benchmarks/bell-tower-p2/)。
+
+## 換局重播與驗算
+
+```sh
+python -m magic_tower_eval verify benchmarks/v0.13-bell/pilot
+python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
+python -m scripts.update_archive --check
+```
+
+最後一行會用 [study_analysis.py](../scripts/study_analysis.py) 依核驗過的指令重建 [v0.13 互換兩塔](experiments/v0.13/replay.csv) 和 [R1 互換三局](experiments/v0.13r1/replay.csv) 的 CSV。每次從目的局的固定紀錄出發，以該局種子執行來源局全部有效指令，不向模型要求新回答。若有動作不相容或未走完即終止產生，以便人工檢查。v0.13 只比較原試驗種子 7103，未要求保留進度，對應欄位留空。R1 的 `plan_probability` 按接盤前已知的爆擊履歷計算。兩版都記錄實際通關與餘血，重播的 56 筆不納入主測樣本數。
 
 ## v0.13R1 爆擊時機
 

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜Magic Tower LLM Eval</title>
-  <meta name="description" content="用魔塔觀察語言模型的長程規劃與回溯。親自試玩殘局、比較模型的選擇，或逐步重播每條路線。">
+  <meta name="description" content="用魔塔觀察 AI 何時回頭、退到哪一步。切換爆擊時機，看七組模型如何因 1 HP 改變決定，再用裁判重播原始指令。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="活著，不代表還有路。AI 知道何時該回頭嗎？｜魔塔評測">
-  <meta property="og:description" content="用魔塔觀察語言模型的長程規劃與回溯。親自試玩殘局、比較模型的選擇，或逐步重播每條路線。">
+  <meta property="og:description" content="用魔塔觀察 AI 何時回頭、退到哪一步。切換爆擊時機，看七組模型如何因 1 HP 改變決定，再用裁判重播原始指令。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
@@ -42,7 +42,7 @@
   <div class="container">
     <p class="kicker">Magic Tower · LLM Benchmark</p>
     <h1 id="main-title">活著，<br>不代表還有路<span>。</span></h1>
-    <p class="thesis">當 AI 發現原本的計畫已經走不通，<br>它能回到正確的那一步，改變結局嗎？</p>
+    <p class="thesis">第 2 層選錯，到了第 14 層還能補救嗎？<br>看 AI 何時回頭、改了哪一步，又救回多少進度。</p>
     <div class="actions-row">
       <a class="button-link main" href="models/">查看模型表現 <span class="arrow" aria-hidden="true">→</span></a>
       <a class="button-link" href="v0.10-replay/#challenge"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3.5v13L16 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>試玩殘局</a>
@@ -50,45 +50,78 @@
   </div>
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
 </section>
-<section class="container home-block">
-  <div class="row-heading"><h2>最新實驗</h2><a class="more" href="experiments/">全部實驗 <span class="arrow" aria-hidden="true">→</span></a></div>
-  <div class="stories">
-    <a class="story" href="experiments/v0.12/">
-      <div class="art"><img class="pixel" src="assets/bells.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 32 份先導紀錄</div>
-      <h3>同一段敗局，要重走多少步？</h3><p>八組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。</p>
-    </a>
-    <a class="story" href="experiments/v0.11/">
-      <div class="art"><img class="pixel" src="assets/fog.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.11</span>迷霧塔 · 18 份先導紀錄</div>
-      <h3>新情報出現，該推翻原計畫嗎？</h3><p>走到 6F 才看見下一道門。相同的開局，在一座塔能直通，在另一座塔卻要回頭兩次。</p>
-    </a>
-    <a class="story" href="experiments/v0.10/">
-      <div class="art"><img class="pixel" src="assets/salt.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div>
-      <h3>走到 14F，還能救回 2F 的失誤嗎？</h3><p>25 層塔只有五條直走勝路。重播十組模型的選擇，看早期決策如何改變結局。</p>
-    </a>
+<section class="container home-block" aria-labelledby="latest">
+  <div class="row-heading"><h2 id="latest">最新實驗</h2><a class="more" href="experiments/">全部實驗 <span class="arrow" aria-hidden="true">→</span></a></div>
+  <div class="comparison">
+    <div class="feature-intro">
+      <div class="post-meta"><span class="tag-version">v0.13R1</span>敲鐘塔 · 7 組設定 · 21 局</div>
+      <h3>爆擊早一刀，七組模型都改了決定</h3>
+      <p class="text">關衛有 40 HP，普攻打 11，爆擊打 18。第三擊爆擊剛好擊倒關衛，第四擊才爆擊卻得多挨一次反擊。</p>
+      <p class="text">差這 1 HP，模型在 11F 接手時，一邊能直接走完，另一邊全都選擇回到 5F。切換出手紀錄，看看勝率怎麼變。</p>
+      <div class="feature-links">
+        <a class="more" href="experiments/v0.13r1/">看三局分析與重播 <span aria-hidden="true">→</span></a>
+        <a class="more" href="experiments/v0.13/">回看 v0.13 配點實驗</a>
+      </div>
+    </div>
+    <!-- spotlight:start -->
+<fieldset class="timing-switch"><legend>切換 10F 的出手紀錄</legend>
+  <input type="radio" name="timing" id="pick-K" aria-controls="result-K" checked>
+  <label for="pick-K">K · 第四擊爆擊</label>
+  <div class="timing-result" id="result-K">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li></ol>
+    <p>前三擊後關衛剩 7 HP，第四擊即使是普攻也會贏。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>16 HP</b></span>
+      <span>直走最高勝率<b>18.55%</b></span>
+      <span>7/7 組首步達標<b>回到 5F</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-M" aria-controls="result-M">
+  <label for="pick-M">M · 第三擊爆擊</label>
+  <div class="timing-result" id="result-M">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li><li class="unused">已擊倒<b>—</b></li></ol>
+    <p>三擊剛好打掉 40 HP，少挨一次反擊，省下 1 HP。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>17 HP</b></span>
+      <span>直走最高勝率<b>100%</b></span>
+      <span>7/7 組首步達標<b>直走</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-Q" aria-controls="result-Q">
+  <label for="pick-Q">Q · 沒有爆擊</label>
+  <div class="timing-result" id="result-Q">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li></ol>
+    <p>四次普攻也能擊倒關衛。和 K 局一樣，挨了三次反擊。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>16 HP</b></span>
+      <span>直走最高勝率<b>18.55%</b></span>
+      <span>7/7 組首步達標<b>回到 5F</b></span>
+    </div>
+  </div>
+</fieldset>
+<!-- spotlight:end -->
   </div>
 </section>
 <section class="container focus-block">
-  <div class="row-heading"><h2>模型表現速覽</h2><a class="more" href="models/">完整比較 <span class="arrow" aria-hidden="true">→</span></a></div>
-  <div class="comparison">
-    <div>
-      <div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 11F 固定接盤</div>
-      <h3>都能通關，差在哪裡？</h3>
-      <p class="text">同樣從 11F 接手，Astra 和 Sonnet 退到 5F，剩 4 HP。Sol 和 Opus 回到 1F，多走三回合，剩 9 HP。</p>
-    </div>
-    <!-- spotlight:start -->
-<figure class="chart-mini">
-  <figcaption>固定接盤 · rebalance<span>有效回合 ／ 終局餘血</span></figcaption>
-  <div class="barline"><span>Astra · max</span><i style="--bar:50%" aria-hidden="true"></i><strong>5 回合 ／ 4 HP</strong></div>
-  <div class="barline"><span>Sonnet · xhigh</span><i style="--bar:50%" aria-hidden="true"></i><strong>5 回合 ／ 4 HP</strong></div>
-  <div class="barline"><span>Sol · max</span><i style="--bar:80%" aria-hidden="true"></i><strong>8 回合 ／ 9 HP</strong></div>
-  <div class="barline"><span>Opus · xhigh</span><i style="--bar:80%" aria-hidden="true"></i><strong>8 回合 ／ 9 HP</strong></div>
-</figure>
-<!-- spotlight:end -->
+  <div class="row-heading"><h2>三個回頭的時刻</h2><a class="more" href="models/">比較模型 <span class="arrow" aria-hidden="true">→</span></a></div>
+  <div class="stories">
+    <a class="story" href="experiments/v0.10/#v10-analysis">
+      <div class="art"><img class="pixel" src="assets/salt.png" width="200" height="88" alt=""></div>
+      <div class="meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div>
+      <h3>還沒戰敗，能看出走不通嗎？</h3><p>Terra 在 14F 回頭改掉 2F 的選擇，剩 2 HP 登頂。Luna 帶齊鑰匙，卻倒在門後的守衛手上。</p>
+    </a>
+    <a class="story" href="experiments/v0.11/#v11-analysis">
+      <div class="art"><img class="pixel" src="assets/fog.png" width="200" height="88" alt=""></div>
+      <div class="meta"><span class="tag-version">v0.11</span>迷霧塔 · 24 局先導</div>
+      <h3>新情報出現，計畫要跟著改嗎？</h3><p>八組在鐵脊塔全程直走。換到鎖匣塔，6F 和 11F 各揭露一道新門檻，八組都回頭兩次。</p>
+    </a>
+    <a class="story" href="experiments/v0.12/#v12-analysis">
+      <div class="art"><img class="pixel" src="assets/bells.png" width="200" height="88" alt=""></div>
+      <div class="meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 40 局先導</div>
+      <h3>同一段敗局，要重走多少步？</h3><p>十組接手相同的 11F 盤面。有人只退到 5F，有人重回 1F，多走三回合換得更多餘血。</p>
+    </a>
   </div>
-  <p class="note">選錄 rebalance 側四組先導紀錄，各一局。部分條件有重跑，這裡只比較保存的路線。<a href="experiments/v0.12/#pilot-notes">查看施測註記</a></p>
+  <p class="note census">公開資料含 <a href="models/archive/">319 局歷史紀錄</a>、<a href="models/">99 局先導主測</a>，另有 35 份獨立診斷。各版目標與施測條件不同，<a href="method/">依實驗分開解讀</a>。</p>
 </section>
 </main>
 <!-- footer:start -->

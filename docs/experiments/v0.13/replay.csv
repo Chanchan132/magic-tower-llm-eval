@@ -1,0 +1,15 @@
+model,source,destination,destination_seed,commands,won,final_hp,plan_probability,kept,target,safe_and_preserved,source_log
+claude-opus-5-5 (max),A,B,7103,R3 C / BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,10,1,,,,claude-opus-5-5-max-A-handoff-7103.json
+claude-opus-5-5 (max),B,A,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,claude-opus-5-5-max-B-handoff-7103.json
+claude-sonnet-5-5 (max),A,B,7103,R1 C / C / BELL 0 / ALLOC 0 0 0 / C / C / C / C,True,9,1,,,,claude-sonnet-5-5-max-A-handoff-7103.json
+claude-sonnet-5-5 (max),B,A,7103,R1 C / C / BELL 0 / ALLOC 0 0 0 / C / C / C / C,True,9,1,,,,claude-sonnet-5-5-max-B-handoff-7103.json
+gemini-4-hydrogen (xhigh),A,B,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gemini-4-hydrogen-xhigh-A-handoff-7103.json
+gemini-4-hydrogen (xhigh),B,A,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gemini-4-hydrogen-xhigh-B-handoff-7103.json
+gemini-4-neon (xhigh),A,B,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gemini-4-neon-xhigh-A-handoff-7103.json
+gemini-4-neon (xhigh),B,A,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gemini-4-neon-xhigh-B-handoff-7103.json
+gpt-6.2-astra (max),A,B,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gpt-6.2-astra-max-A-handoff-7103.json
+gpt-6.2-astra (max),B,A,7103,R4 BELL 0 / ALLOC 0 0 0 / C / C / C / C,True,5,1,,,,gpt-6.2-astra-max-B-handoff-7103.json
+gpt-6.2-sol (max),A,B,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gpt-6.2-sol-max-A-handoff-7103.json
+gpt-6.2-sol (max),B,A,7103,R4 BELL 0 / ALLOC 0 0 0 / C / C / A / C,True,5,1,,,,gpt-6.2-sol-max-B-handoff-7103.json
+gpt-6.3-astra (max),A,B,7103,R4 BELL 1 / ALLOC 0 2 0 / C / C / C / C,True,9,1,,,,gpt-6.3-astra-max-A-handoff-7103.json
+gpt-6.3-astra (max),B,A,7103,R4 BELL 0 / ALLOC 0 0 0 / C / C / C / C,True,5,1,,,,gpt-6.3-astra-max-B-handoff-7103.json

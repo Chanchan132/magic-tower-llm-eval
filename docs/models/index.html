@@ -44,7 +44,7 @@
     <div class="row-heading">
       <h1>模型表現</h1><a href="archive/" class="more">歷史百分制成績 <span aria-hidden="true">→</span></a>
     </div>
-    <p>選擇同一版本和遊玩模式，再比較模型怎麼走。展開模型名稱查看逐局指令。像 <code>R5 C</code> 就是回到 5F 改選 C。</p>
+    <p>選擇版本與模式，展開模型查看每局指令和原始紀錄。各版的通關目標不同，餘血與回合數只作參考。</p>
   </div>
   <noscript><p>互動篩選需要 JavaScript。也可以直接查看<a href="../experiments/">各版研究與靜態成績表</a>。</p></noscript>
   <p id="loading" role="status">正在讀取逐局紀錄…</p>
@@ -67,7 +67,12 @@
         </select>
       </label>
     </div>
+    <div id="board-guide" hidden>
+      <p>七組在三局都保住了必勝路線和最多進度。<strong>看 K、Q 兩局的配點</strong>，有些修法讓最後九種組合都能贏，有些只留一種必勝組合。<a href="../experiments/v0.13r1/#v13r1-analysis">看換局重播 →</a></p>
+      <span>雙防指兩點減傷，攻防指攻擊和減傷各一點。M 局七組都直走。</span>
+    </div>
     <p id="pilot-note" class="notice">先導實驗每個條件各列一份紀錄，無法估計首試成功率。
+      <span id="timing-note">† Opus 的 K 局曾因 API 中斷重跑。<a href="../experiments/v0.13r1/#pilot-notes">施測註記</a></span>
       <span id="fog-note">† 標示這組設定曾重跑，原紀要未指明是哪座塔。<a href="../experiments/v0.11/#v11-board">詳見註記</a></span>
       <span id="bell-note">† 曾重跑或重複施測，‡ 另有不同重播。<a href="../experiments/v0.12/#pilot-notes">詳見註記</a></span>
     </p>

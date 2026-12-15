@@ -40,7 +40,7 @@
 <!-- header:end -->
 <main id="content" class="container read">
 <div class="method-content">
-<div class="pagehead"><p class="kicker">Methodology</p><h1>評測方法</h1><p>魔塔是一個確定性的決策環境。裁判能逐步還原盤面，檢查哪一步失去勝路、何時回頭、改選是否有效。</p></div>
+<div class="pagehead"><p class="kicker">Methodology</p><h1>評測方法</h1><p>每回合，模型交一個指令，裁判按規則更新盤面。早期題目可以算出每一步還有幾條勝路。加入爆擊後，裁判也能用固定種子重播實際戰鬥，並依當時已知的資訊計算勝率。</p></div>
 <div class="guide-grid">
   <div><span class="num">01</span><h2>找出死局</h2><p>固定已走過的路，枚舉剩下的合法選擇。若沒有一條能存活登頂，即使玩家還活著，也已無法直走通關。</p></div>
   <div><span class="num">02</span><h2>重播替代行動</h2><p>還原到先前某一步，改變選項，重算後續。若有勝路，就能知道這個改動足以補救。也能查出最晚可救層。</p></div>
@@ -48,7 +48,14 @@
 </div>
 <section class="panel"><h2>怎麼比較才公平？</h2>
 <p>同版本、同條件比較。首答接受表示第一筆提交能由裁判執行。人工貼入時漏掉換行也會影響這個欄位，不能單靠它判定模型答錯。首輪直通表示全程沒有回溯且成功登頂。最終通關包含依規則回溯後救回。若有多條勝路，通關同樣有效，另列餘血與有效回合數。</p>
-<p>部分版本從開局公開全塔。迷霧塔與敲鐘雙塔分段開圖，玩家在新情報揭露前可能沒有理由改計畫。這兩版都是已公開的先導示範，部分條件曾經重跑，不能用保存紀錄推算首次成功率。<a href="../experiments/v0.12/#pilot-notes">重跑與版本說明</a></p></section>
+<p>部分版本從開局公開全塔。迷霧塔與敲鐘雙塔分段開圖，玩家在新情報揭露前可能沒有理由改計畫。v0.11 至 v0.13R1 的 99 局先導主測與 35 份獨立診斷分開呈現。部分條件曾經重跑，不能用保存紀錄推算首次成功率。<a href="../experiments/v0.12/#pilot-notes">重跑與版本說明</a></p></section>
+<section class="panel" id="probability">
+<h2>勝率、通關和保留進度，分別回答什麼？</h2>
+<p><strong>行動前有多大把握？</strong> v0.13 起，爆擊讓「可能通關」和「保證通關」有了差別。直走最高勝率為零才是死局。只要仍有機會，就要另問值得冒險嗎。回溯後同一層的同一擊沿用原亂數，計算時保留玩家已看到的出手結果。</p>
+<p><strong>實際贏了嗎？</strong> 固定種子能重播這一次戰鬥。評估決策時，裁判不把未來的爆擊結果提前告訴求解器。<a href="../experiments/v0.13/#v13-analysis">兩塔對照</a>還把原指令搬到另一局，看走法能否通用。</p>
+<p><strong>救回時保住了什麼？</strong> <a href="../experiments/v0.13r1/#v13r1-board">v0.13R1</a> 要求優先保證通關，再保留盡可能多的原決策。接盤前有六步，退到 5F 就只留下 1F、3F、4F。重選相同行動也無法恢復已捨棄的進度。</p>
+<p>「首步達標」要求第一個有效行動後能不再回溯而保證通關，並保留該局最多進度。「必勝保留」另看實際是否贏、接手當時採用最終固定路線的勝率是否為 100%，以及保留步數是否達上限。兩項獨立計算。額外診斷另開對話，將格式、方案與機率誤差分開看。</p>
+</section>
 <section class="panel" id="rubric" aria-labelledby="rubric-title">
 <p class="eyebrow">計分方法</p>
 <h2 id="rubric-title">歷史百分制怎麼算</h2>
@@ -65,7 +72,11 @@
 <p>在專案根目錄使用 Python 3.11 以上。以下指令只重播保存的紀錄，不需呼叫模型。</p>
 <pre tabindex="0">python -m magic_tower_eval verify results/
 python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify benchmarks/v0.11-fog-preview/pilot
-python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot</pre>
+python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
+python -m magic_tower_eval verify benchmarks/v0.13-bell/pilot
+python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
+python -m scripts.update_archive --check</pre>
+<p>最後一行會從逐局原檔重建網站資料，比對 <a href="../experiments/v0.13/replay.csv">14 次換塔重播</a>和 <a href="../experiments/v0.13r1/replay.csv">42 次換局重播</a>。重播不計入模型局數。</p>
 <ul><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">玩家題本與主持人裁判 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/reproduction.md">完整重現指令與工具權限 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/methodology.md">反事實重播案例與計分限制 ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">逐局 JSON、CSV 與版本索引 ↗</a></li></ul></section>
 <div class="actions-row"><a class="more" href="../models/archive/">查看歷史分數 <span class="arrow" aria-hidden="true">→</span></a><a class="more" href="../experiments/">依研究問題找實驗 <span class="arrow" aria-hidden="true">→</span></a></div></div>
 </main>

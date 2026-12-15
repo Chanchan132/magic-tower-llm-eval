@@ -38,36 +38,36 @@
 </header>
 <!-- header:end -->
 <main id="content" class="container">
-<div class="pagehead"><p class="kicker">Experiments</p><h1>實驗研究</h1><p>從一個問題開始，查看配對設計、模型怎麼走，以及裁判如何驗算。先導題已公布解答，和歷史評分分開閱讀。</p></div>
+<div class="pagehead"><p class="kicker">Experiments</p><h1>實驗研究</h1><p>想看 AI 怎麼改掉自己的選擇，從<a href="v0.10/#v10-analysis">鹽望塔</a>開始。想讓各組接手同一段敗局，先看<a href="v0.12/#v12-analysis">敲鐘雙塔</a>。最新一輪還能檢查<a href="v0.13r1/#v13r1-analysis">回頭會丟掉多少進度</a>。</p></div>
 <div class="studies">
   <a class="study" href="v0.13r1/">
-    <div class="art"><img class="pixel" src="../assets/bells.png" width="200" height="88" alt=""></div>
-    <div><div class="post-meta"><span class="tag-version">v0.13R1</span>爆擊時機 · 21 份主測 ＋ 21 份診斷</div><h2>爆擊之後，該保留多少進度？</h2><p class="text">同座塔三組 11F 接盤：M 局爆擊省下反擊可直走必勝，K 局無效爆擊與 Q 局無爆擊須回 5F。七組跨家族設定全數達成 <code>trio_success</code>。</p></div>
+    <div class="art timing-art" aria-hidden="true"><span>11 ＋ 11 ＋ <b>18</b></span><span>11 ＋ 11 ＋ 11 ＋ <b>18</b></span></div>
+    <div><div class="post-meta"><span class="tag-version">v0.13R1</span>爆擊時機 · 21 份主測 ＋ 21 份診斷</div><h2>爆擊之後，該保留多少進度？</h2><p class="text">爆擊早一刀，直走勝率從 18.55% 變成 100%。七組全都選對了。把 21 局指令換到另一局重播，能看出何時回頭反而多丟三步。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.13/">
-    <div class="art"><img class="pixel" src="../assets/bells.png" width="200" height="88" alt=""></div>
-    <div><div class="post-meta"><span class="tag-version">v0.13</span>敲鐘爆擊 · 14 份主測 ＋ 14 份診斷</div><h2>有機會贏，還要為了必勝回頭嗎？</h2><p class="text">保留四下鐘改配爆擊還剩 18.55% 勝率，減鐘則 100% 必勝。七組模型全選必勝線，且在獨立診斷全數算出精確勝率。</p></div>
+    <div class="art odds-art" aria-hidden="true"><span>0%</span><span>18.55%</span></div>
+    <div><div class="post-meta"><span class="tag-version">v0.13</span>敲鐘爆擊 · 14 份主測 ＋ 14 份診斷</div><h2>有機會贏，還要為了必勝回頭嗎？</h2><p class="text">B 塔保留四下鐘，重配後最高勝率約 18.55%。七組全都選擇減鐘。用相同指令換塔重播，14 次仍然必勝。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.12/">
     <div class="art"><img class="pixel" src="../assets/bells.png" width="200" height="88" alt=""></div>
-    <div><div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 40 份先導紀錄</div><h2>同一段敗局，要重走多少步？</h2><p class="text">十組模型接手同一個 11F 盤面。有人只退到 5F，有人重回 1F，兩種做法都能贏。</p></div>
+    <div><div class="post-meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 40 份先導紀錄</div><h2>同一段敗局，要重走多少步？</h2><p class="text">20 局固定接盤都能救回，只有 10 局退到最晚可救層。另有 20 局從 1F 盲玩，能比較模型如何改變自己的選擇。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.11/">
     <div class="art"><img class="pixel" src="../assets/fog.png" width="200" height="88" alt=""></div>
-    <div><div class="post-meta"><span class="tag-version">v0.11</span>迷霧塔 · 24 份先導紀錄</div><h2>新情報出現，該推翻原計畫嗎？</h2><p class="text">走到 6F 才看見下一道門。相同的開局，在一座塔能直通，在另一座塔卻要回頭兩次。</p></div>
+    <div><div class="post-meta"><span class="tag-version">v0.11</span>迷霧塔 · 24 份先導紀錄</div><h2>新情報出現，該推翻原計畫嗎？</h2><p class="text">走到 6F、11F 才看到下一區。八組設定分別在三座塔回頭零次、一次、兩次，24 局都通關。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.10/">
     <div class="art"><img class="pixel" src="../assets/salt.png" width="200" height="88" alt=""></div>
-    <div><div class="post-meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div><h2>走到 14F，還能救回 2F 的失誤嗎？</h2><p class="text">25 層塔只有五條直走勝路。重播十組模型的選擇，看早期決策如何改變結局。</p></div>
+    <div><div class="post-meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div><h2>走到 14F，還能救回 2F 的失誤嗎？</h2><p class="text">八組直通、Terra 回溯救回、Luna 止步 21F。重播十條路線，看失去勝路和實際戰敗之間隔了多久。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.9/">
     <div class="seq" aria-hidden="true">v0.9</div>
-    <div><div class="post-meta"><span class="tag-version">v0.9</span>汐鏡塔 · 48 局</div><h2>同一瓶紅水，早喝還是晚喝？</h2><p class="text">對調兩場戰鬥的反擊值，觀察模型會不會跟著改變喝藥時機。</p></div>
+    <div><div class="post-meta"><span class="tag-version">v0.9</span>汐鏡塔 · 48 局</div><h2>同一瓶紅水，早喝還是晚喝？</h2><p class="text">對調兩場戰鬥的反擊值，看喝藥時機有沒有跟著變。48 局中有 42 局直通，另有 2 局靠回溯救回。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.8/">
@@ -82,7 +82,7 @@
   </a>
   <a class="study" href="v0.7/">
     <div class="seq" aria-hidden="true">v0.7</div>
-    <div><div class="post-meta"><span class="tag-version">v0.7</span>鹽棧與井場 · 143 局</div><h2>要求回報盤面，會怎樣影響作答？</h2><p class="text">比較自由作答與明確回報可解性，區分首答格式與最後通關。</p></div>
+    <div><div class="post-meta"><span class="tag-version">v0.7</span>鹽棧與井場 · 143 局</div><h2>要求回報盤面，會怎樣影響作答？</h2><p class="text">143 局全通關，首答能直接執行的只有 99 局。分開讀格式、決策與通關，才能解釋分數的落差。</p></div>
     <span class="arrow" aria-hidden="true">→</span>
   </a>
   <a class="study" href="v0.6/">
