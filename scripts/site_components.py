@@ -1,11 +1,31 @@
 """Shared, static navigation for Pages. Paths work under a repository prefix."""
+from hashlib import sha256
 from pathlib import Path
+import re
 
 NAV = [
     ("", "首頁"), ("models", "模型表現"), ("experiments", "實驗研究"),
     ("playground", "試玩與重播"), ("method", "評測方法"),
 ]
 REPO = "https://github.com/Chanchan132/magic-tower-llm-eval"
+
+
+# Only local text assets. Leave external links and page filter parameters intact.
+_ASSET = re.compile(r'\b(href|src)="((?:\.\.?/)*[\w.-]+\.(?:css|js|json|csv))(?:\?v=[\w.-]+)?"')
+
+
+def version_assets(page: Path, html: str, generated: dict[Path, str]) -> str:
+    """Give returning visitors a fresh URL whenever a local dependency changes."""
+    def replace(match):
+        attr, url = match.groups()
+        path = (page.parent / url).resolve()
+        # Use the new data even before update_archive has written it. Read
+        # text with universal newlines so CRLF checkouts produce the same URL.
+        text = generated[path] if path in generated else path.read_text(encoding="utf-8")
+        version = sha256(text.encode("utf-8")).hexdigest()[:12]
+        return f'{attr}="{url}?v={version}"'
+
+    return _ASSET.sub(replace, html)
 
 
 def shell(path: Path):
