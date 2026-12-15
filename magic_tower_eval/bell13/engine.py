@@ -98,6 +98,7 @@ def advance(s: State, action: str, seed: int) -> tuple[State, list[dict]]:
 
 class Session:
     fixed = FIXED
+    advance = staticmethod(advance)
 
     def __init__(self, tower: str, seed: int, *, handoff: bool = True):
         if tower not in ("A", "B") or type(handoff) is not bool:
@@ -150,7 +151,7 @@ class Session:
         self.invalid_streak = 0
         self.rewinds += int(i < len(self.branch))
         self.branch[i:] = [(before, action)]
-        self.state, fights = advance(before, action, self.seed)
+        self.state, fights = self.advance(before, action, self.seed)
         if self.state.hp:
             self.revealed = max(self.revealed, 15 if self.state.floor >= 11
                                 else 10 if self.state.floor >= 6 else 5)

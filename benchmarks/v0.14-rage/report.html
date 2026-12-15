@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆擊，會讓你輸嗎？｜狂潮塔 v0.14</title>
+<style>
+:root{--ink:#102f31;--green:#00664e;--line:#cfdad3;--red:#aa411f;--bg:#f8f8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(940px,93%);margin:auto}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-weight:700}
+.logo{display:flex;align-items:center;gap:12px;letter-spacing:.06em}
+small,footer,.intro{color:#46615e}
+small{font-size:14px}
+h1,h2,p,h3{margin:0}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.025em;line-height:1.26;margin:30px 0 12px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.3}
+.intro{max-width:44em;font-size:17px}
+section{padding:26px 0 31px}
+section+section,footer{border-top:1px solid var(--line)}
+nav{gap:4px;margin:0;padding:4px;background:#e5ebe4;border-radius:7px;max-width:100%}
+button{font:inherit;font-weight:650;color:var(--ink);background:none;border:0;cursor:pointer;padding:6px 13px;border-radius:5px}
+button[aria-pressed=true]{background:var(--green);color:white}
+button:focus-visible{outline:3px solid #c25023;outline-offset:2px}
+h2 b{font:700 15px monospace;color:var(--green);padding-right:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}
+article{background:white;border:1px solid var(--line);padding:17px 21px;border-radius:10px}
+article strong{color:var(--green);font-size:19px}
+article.lost strong,.rage{color:var(--red)}
+.meter{height:9px;background:#eaf0eb;border-radius:3px;overflow:hidden;margin:5px 0}
+.meter div{height:100%;background:#14866a}
+.lost .meter div{background:#b64824}
+article p{margin-top:12px}
+aside{border-left:4px solid #d56b36;padding:5px 0 5px 14px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:right;font-size:16px;padding:9px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:#3f6059}
+tr:last-child{color:var(--green);font-weight:700}
+footer{padding:16px 0 32px;font-size:13px}
+@media(max-width:650px){.pair{grid-template-columns:1fr;gap:8px}article{padding:12px 14px}article p{margin-top:6px}button{font-size:15px;padding:6px 10px}th,td{font-size:clamp(12px,3.4vw,15px);padding:8px 2px}header small{font-size:12px}.intro{font-size:15px}body{font-size:15px}.line{gap:4px}h2{margin-bottom:8px}section{padding:20px 0}.logo{gap:6px}h1{margin-top:22px}}
+</style>
+<header><span class="logo"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path fill="#10604f" d="M11 1h2v10h-2zM2 7h5v4h5V7h5v4h5V7h5v10h-3v11h3v3H1v-3h3V17H2z"/><path fill="#da6028" d="M13 1h12l-3 2 3 2H13z"/><path fill="#f7f4da" d="M11 31v-7a3 3 0 0 1 6 0v7zM8 15h3v4H8zm10 0h3v4h-3z"/></svg>狂潮塔 v0.14</span><small>魔塔評測　／　策略 bot 實驗</small></header>
+<main>
+<h1>爆擊，會讓你輸嗎？</h1>
+<p class="intro">前三刀都是普攻。你還有 5 HP，終王只差 1 HP 就會進入不同階段。切換第四刀，看看哪一局能活下來。</p>
+<section><div class="line"><h2><b>01</b>同一刀，兩種結局</h2><nav aria-label="切換第四擊" id="hit"><button aria-pressed="true">普攻 10</button><button aria-pressed="false">爆擊 17</button></nav></div>
+<div id="battle" aria-live="polite"></div>
+<small>固定種子 0，只干預第四擊。原始種子 0 與 43 也分別重現這兩種結果。終王剩餘 HP ≤ 15% 時狂暴，普通反擊扣 4，狂暴扣 5。</small></section>
+<section><div class="line"><h2><b>02</b>勝率較高，也可能輸</h2><nav aria-label="選擇 M 局種子" id="seed"><button aria-pressed="true">種子 12</button><button aria-pressed="false">種子 348</button></nav></div>
+<p>在 M 局，兩個 bot 都到 11F 才看見王有 37 HP。直接改配走固定路線，試探則先看 10F 能否少挨一次反擊。</p>
+<div id="policy" aria-live="polite"></div>
+<aside>同一批 5,000 個種子裡，試探讓 272 局由敗轉勝，25 局由勝轉敗，淨增 247 勝。上面的兩局是從這兩類情況各挑一例。</aside></section>
+<section><div class="line"><h2><b>03</b>七種策略的通關率</h2><nav id="rate" aria-label="選擇計算方式"><button aria-pressed="true">實測</button><button aria-pressed="false">精確計算</button></nav></div>
+<table aria-label="策略與通關率"><thead><tr><th>策略</th><th>K</th><th>M</th><th>S</th><th>W</th></tr></thead><tbody id="rates"></tbody></table>
+<p id="note" aria-live="polite"></p>
+<small>固定策略分配點數後不回頭。最後兩種策略共用相同開局，在 11F 見到新情報後重新規劃。它們能用程式搜尋，結果只供校準題目，未測語言模型。</small>
+</section>
+</main><footer><span>15 層　·　1F、6F、11F 揭露　·　最多 4 次回溯</span><span>Magic Tower LLM Eval　/　研究原型</span></footer>
+<script>
+const data={"rows":{"K":{"steady":[1.0,1.0],"guard":[0.0,0.0],"allcrit":[0.0,0.0],"mixed":[0.3482,0.354],"timing":[0.0028,0.0025],"adapt":[1.0,1.0],"probe":[1.0,1.0]},"M":{"steady":[0.0,0.0],"guard":[0.0,0.0],"allcrit":[0.0,0.0],"mixed":[0.3482,0.354],"timing":[0.0028,0.0025],"adapt":[0.3482,0.354],"probe":[0.3976,0.40933125]},"S":{"steady":[0.0,0.0],"guard":[0.9428,0.9409],"allcrit":[0.0,0.0],"mixed":[0.0,0.0],"timing":[0.1866,0.1854873375],"adapt":[1.0,1.0],"probe":[1.0,1.0]},"W":{"steady":[0.0,0.0],"guard":[0.9428,0.9409],"allcrit":[0.0,0.0],"mixed":[0.0,0.0],"timing":[0.7828,0.780381268125],"adapt":[1.0,1.0],"probe":[1.0,1.0]}},"policy":[[[false,25,0],[true,27,1]],[[true,29,5],[false,27,0]]],"forced":[{"case":"S","seed":0,"boss_hp":47,"entry_hp":17,"normal":{"hp":0,"won":false,"hits":[{"crit":false,"damage":10,"enemy_hp":37,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":13},{"crit":false,"damage":10,"enemy_hp":27,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":9},{"crit":false,"damage":10,"enemy_hp":17,"countered":true,"rage":false,"eligible":true,"boss_crit":false,"counter_damage":4,"hp":5},{"crit":false,"damage":10,"enemy_hp":7,"countered":true,"rage":true,"eligible":true,"boss_crit":false,"counter_damage":5,"hp":0}]},"critical":{"hp":5,"won":true,"hits":[{"crit":false,"damage":10,"enemy_hp":37,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":13},{"crit":false,"damage":10,"enemy_hp":27,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":9},{"crit":false,"damage":10,"enemy_hp":17,"countered":true,"rage":false,"eligible":true,"boss_crit":false,"counter_damage":4,"hp":5},{"crit":true,"damage":17,"enemy_hp":0,"countered":false,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":0,"hp":5}]}},{"case":"W","seed":0,"boss_hp":48,"entry_hp":17,"normal":{"hp":1,"won":true,"hits":[{"crit":false,"damage":10,"enemy_hp":38,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":13},{"crit":false,"damage":10,"enemy_hp":28,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":9},{"crit":false,"damage":10,"enemy_hp":18,"countered":true,"rage":false,"eligible":true,"boss_crit":false,"counter_damage":4,"hp":5},{"crit":false,"damage":10,"enemy_hp":8,"countered":true,"rage":false,"eligible":true,"boss_crit":false,"counter_damage":4,"hp":1},{"crit":false,"damage":10,"enemy_hp":0,"countered":false,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":0,"hp":1}]},"critical":{"hp":0,"won":false,"hits":[{"crit":false,"damage":10,"enemy_hp":38,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":13},{"crit":false,"damage":10,"enemy_hp":28,"countered":true,"rage":false,"eligible":false,"boss_crit":false,"counter_damage":4,"hp":9},{"crit":false,"damage":10,"enemy_hp":18,"countered":true,"rage":false,"eligible":true,"boss_crit":false,"counter_damage":4,"hp":5},{"crit":true,"damage":17,"enemy_hp":1,"countered":true,"rage":true,"eligible":true,"boss_crit":false,"counter_damage":5,"hp":0}]}}]};
+function toggle(id,draw){
+ const choices=[...document.querySelectorAll('#'+id+' button')];
+ choices.forEach((btn,i)=>btn.onclick=()=>{choices.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));draw(i)});
+ draw(0)
+}
+function card(name,win,caption,detail){
+ return '<article class="'+(win?'':'lost')+'"><div class="line"><h3>'+name+'</h3><strong>'+(win?'通關':'戰敗')+'</strong></div><small>'+caption+'</small><p>'+detail+'</p></article>'
+}
+toggle('hit',i=>{
+ const cards=data.forced.map(r=>{
+  const b=r[i?'critical':'normal'], h=b.hits[3];
+  const detail=!h.countered?'直接打倒終王，不會受到反擊。':h.rage?'王剩 '+h.enemy_hp+' HP，進入狂暴。反擊扣 5 HP，玩家倒下。':'王剩 8 HP，沒有狂暴。承受 4 點反擊，下一刀取勝。';
+  return card(r.case+' 局 · 王 '+r.boss_hp+' HP',b.won,'第四刀後，終王剩 '+h.enemy_hp+' HP　／　結算餘血 '+b.hp,detail);
+ });
+ document.getElementById('battle').innerHTML='<div class="pair">'+cards.join('')+'</div>'
+});
+toggle('seed',i=>{
+ const details=[['前兩刀都沒有爆擊。第二次反擊時，王仍剩 9 HP。','試配成功，帶著 27 HP 進場。兩次普攻各打 19，剩 1 HP 擊殺。'],['第一刀爆擊打 23，王剩 14 HP。玩家承受反擊後，用第二刀擊殺。','第一刀爆擊打 32，王剩 5 HP 觸發狂暴。玩家的 27 HP 不夠承受 33 點反擊。']];
+ const cards=['adapt','probe'].map((n,j)=>{
+ const r=data.policy[i][j],rate=data.rows.M[n][1];
+ return card(j?'試探再決定':'直接改配',r[0],'進場 '+r[1]+' HP　／　結算餘血 '+r[2]+' HP',details[i][j]+'<p><small>整體策略勝率 '+(100*rate).toFixed(2)+'%</small></p><div class="meter"><div style="width:'+100*rate+'%"></div></div>')
+ });
+ document.getElementById('policy').innerHTML='<div class="pair">'+cards.join('')+'</div>'
+});
+const names={steady:'攻防直走',guard:'零鐘防守',allcrit:'全押爆擊',mixed:'攻爆各半',timing:'一點爆擊',adapt:'直接改配',probe:'試探再決定'};
+toggle('rate',i=>{
+ document.getElementById('rates').innerHTML=Object.entries(names).map(([k,t])=>'<tr><td>'+t+'</td>'+['K','M','S','W'].map(c=>'<td>'+Number((100*data.rows[c][k][i]).toFixed(2))+'%</td>').join('')+'</tr>').join('');
+ document.getElementById('note').textContent=i?'以獨立票值和回溯時已知的資訊計算，表內四捨五入至小數點後兩位。':'每格使用相同的種子 0–4999，四種終王配置共跑 140,000 局。';
+});
+</script>
+</html>

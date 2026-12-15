@@ -99,6 +99,9 @@ class Oracle:
         """Precommitted legal plan, not allowed to react to intermediate HP."""
         live = {start: ONE}
         for f in range(start.floor, 16):
+            if f == 15:
+                # The final fight has no decisions. Delegate its version-specific law.
+                return sum((mass * self.value(s) for s, mass in live.items()), ZERO)
             nxt = {}
             for s, mass in live.items():
                 if f in DECISIONS:

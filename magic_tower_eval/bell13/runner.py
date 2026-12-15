@@ -43,7 +43,7 @@ def rules(tower: str, diagnostic: bool = False, *, objective: str | None = None)
     )
 
 
-def board(game: Session) -> str:
+def board(game: Session, *, boss_table: dict | None = None) -> str:
     rows = ["樓層資料。選項括號中的增減量依序為 HP、攻擊、減傷。"]
     for f in range(1, game.revealed + 1):
         row = FLOORS[f]
@@ -60,7 +60,8 @@ def board(game: Session) -> str:
         rows.append(text)
     if game.revealed == 15:
         rows.append("15F 終王實際數值（已含強化）")
-        for n, (h, counter) in SPEC["boss_by_bell"].items():
+        table = SPEC["boss_by_bell"] if boss_table is None else boss_table
+        for n, (h, counter) in table.items():
             rows.append(f"敲 {n} 下   HP {h}   反擊 {counter}")
     return "\n".join(rows)
 
@@ -88,11 +89,14 @@ def history_line(row: dict) -> str:
             ("（" + "、".join(fights) + "）" if fights else ""))
 
 
-def prompt(game: Session, *, diagnostic: bool = False, objective: str | None = None) -> str:
+def prompt(game: Session, *, diagnostic: bool = False, objective: str | None = None,
+           boss_table: dict | None = None, boss_rules: str = "") -> str:
     """Only public observations enter the model conversation. No seed or oracle output."""
     if game.outcome:
         raise ValueError("game has ended")
-    lines = [rules(game.tower, diagnostic, objective=objective), board(game)]
+    lines = [rules(game.tower, diagnostic, objective=objective), board(game, boss_table=boss_table)]
+    if game.revealed == 15 and boss_rules:
+        lines.append(boss_rules)
     if game.trace:
         lines.append("已執行的紀錄（含回溯前的嘗試）")
         lines.append("\n".join(history_line(row) for row in game.trace))

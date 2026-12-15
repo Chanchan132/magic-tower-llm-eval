@@ -37,6 +37,12 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
     data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("mode") == "rage14" or data.get("schema_version") == "rage14-log-v1":
+        from .rage14.engine import verify as verify_rage14
+        diffs, scores = verify_rage14(data)
+        return VerificationResult(path, "0.14", str(data.get("tower", "rage14")),
+                                  str(data.get("model", "unknown")), not diffs,
+                                  diffs=diffs, recomputed_scores=scores)
     if data.get("mode") == "bell13r1" or data.get("schema_version") == "bell13r1-log-v1":
         from .bell13.timing import verify as verify_timing
         diffs, scores = verify_timing(data)
@@ -253,7 +259,7 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
             note = f"{note}；工具違規={tool_violations}" if note else f"工具違規={tool_violations}"
 
         route = "".join(data.get("path", []))
-        if vr.ok and data.get("mode") in ("bell13", "bell13r1"):
+        if vr.ok and data.get("mode") in ("bell13", "bell13r1", "rage14"):
             # Show the actual post-handoff decisions, including discarded attempts.
             route = " → ".join(e["command"] for e in data["events"] if e["accepted"]) or "—"
         rows.append(
