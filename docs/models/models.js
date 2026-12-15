@@ -192,7 +192,7 @@ function start(all) {
   byId('loading').hidden=true;
   byId('comparison').hidden=false;
 }
-fetch('runs.json').then(response => {
+fetch(byId('run-index')?.href || 'runs.json').then(response => {
   if (!response.ok) throw Error('Missing model index');
   return response.json();
 }).then(start).catch(() => {

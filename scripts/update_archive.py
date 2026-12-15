@@ -17,7 +17,7 @@ from scripts.pilot_tables import (
 )
 from scripts.model_index import model_index
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
-from scripts.site_components import shell
+from scripts.site_components import shell, version_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -118,12 +118,12 @@ def changes():
     index = ROOT / "docs/models/runs.json"
     payload = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"))
                                 for r in runs) + "\n]\n"
-    if not index.exists() or index.read_text(encoding="utf-8") != payload:
-        yield index, payload
+    generated = {index: payload}
     r1_replays = transfers(r1_audits, "KMQ")
     for version, rows in (("v0.13", transfers(bell13_audits, "AB")), ("v0.13r1", r1_replays)):
         path = ROOT / "docs" / "experiments" / version / "replay.csv"
-        data = as_csv(rows)
+        generated[path] = as_csv(rows)
+    for path, data in generated.items():
         if not path.exists() or path.read_text(encoding="utf-8") != data:
             yield path, data
     targets = {
@@ -155,6 +155,8 @@ def changes():
         original = text = path.read_text(encoding="utf-8")
         for name, body in blocks.items():
             text = replace_block(text, name, body)
+        if path.suffix == ".html":
+            text = version_assets(path, text, generated)
         if text != original:
             yield path, text
 
