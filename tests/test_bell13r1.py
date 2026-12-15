@@ -96,6 +96,18 @@ class TimingTests(unittest.TestCase):
             self.assertEqual(Fraction(r["timing"]["handoff_fixed_plan"]["fraction"]), P)
             self.assertFalse(r["timing"]["first_on_target"])
 
+    def test_math_note_last_choice_changes_the_guarantee(self):
+        # Same M seed and 11F choice. Only the last action changes.
+        for moves, chance, hp in (("CA", Fraction(2243, 160000), 0), ("CC", Fraction(1), 1)):
+            report = r1.audit(play("M", moves))
+            first, last = report["decisions"]
+            self.assertEqual(first["gap"]["fraction"], "0")
+            self.assertTrue(report["timing"]["first_on_target"])
+            self.assertEqual(Fraction(last["chosen"]["fraction"]), chance)
+            self.assertEqual(Fraction(last["gap"]["fraction"]), 1 - chance)
+            self.assertEqual(report["timing"]["safe_and_preserved"], hp > 0)
+            self.assertEqual(report["scores"]["final_hp"], hp)
+
     def test_two_repairs_and_overcorrection(self):
         for c in "KQ":
             for cmds in [SAFE, SECOND]:
