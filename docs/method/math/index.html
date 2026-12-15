@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>勝率怎麼算？九條路線的數學推導｜魔塔評測</title>
+  <meta name="description" content="在敲鐘塔切換 11F 與 14F 的選擇，逐擊算出爆擊機率、回溯價值與保留進度。">
+  <meta property="og:title" content="多帶 3 HP，為什麼反而輸了？｜魔塔評測">
+  <meta property="og:description" content="只改最後一步，試算如何從 1.40% 變成保證通關。">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#fdfdf9">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="math.css?v=d02e46f082ac">
+  <script defer src="../../site.js?v=71d97b06a0af"></script>
+  <script defer src="math.js?v=74a591ed8148"></script>
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/">模型表現</a>
+        <a href="../../experiments/">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/" aria-current="page">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container math">
+  <div class="intro">
+    <p class="kicker"><a href="../">評測方法</a> / 數學推導</p>
+    <h1>多帶 3 HP，<span>為什麼反而輸了？</span></h1>
+    <p>敲鐘塔 M 局，11F 選 C 後，14F 選擇補血，勝算只有 1.40%。換成花血買減傷，卻能穩贏。<br class="wide">點選表格右下角的 <strong>CC</strong>（兩次都選減傷），看少掉的 3 HP 換來了什麼。</p>
+    <nav aria-label="推導章節"><a href="#odds">勝率推導</a><a href="#rewind">回溯價值</a><a href="#metrics">如何評分</a><a href="#verification">離線驗算</a></nav>
+  </div>
+  <section id="lab" aria-labelledby="lab-title" hidden>
+    <div class="selector">
+      <h2 id="lab-title">試算九條直走路線</h2>
+      <div class="cases" role="group" aria-label="切換 11F 接盤">
+        <button type="button" data-case="K" aria-pressed="false">K <span>16 HP</span></button>
+        <button type="button" data-case="M" aria-pressed="true">M <span>17 HP</span></button>
+        <button type="button" data-case="Q" aria-pressed="false">Q <span>16 HP</span></button>
+      </div>
+      <p id="handoff"></p>
+      <table aria-label="列為 11F 選擇，欄為 14F 選擇。格中為直走通關機率">
+        <thead><tr><th scope="col">11F ↓<br>14F →</th><th scope="col">A 補血</th><th scope="col">B 加攻</th><th scope="col">C 減傷</th></tr></thead>
+        <tbody id="routes"></tbody>
+      </table>
+      <p class="legend"><i></i> 該局最佳直走方案 <span>百分比四捨五入至小數第二位</span></p>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <div class="selection"><strong id="choice"></strong><span>15F 終王</span></div>
+      <div class="number"><strong id="chance"></strong><span>通關機率</span></div>
+      <div id="build"></div>
+      <div class="hp-title">若全是普攻，每次反擊後還剩多少 HP？</div>
+      <div id="bars"></div>
+      <p id="threshold"></p>
+      <p id="calculation"></p>
+    </div>
+    <div class="comparison-line">
+      <div>最佳直走 <strong id="best"></strong></div>
+      <div>開放本步回溯 <strong id="gain"></strong></div>
+      <button type="button" id="reset">還原 M 局 CA ↺</button>
+    </div>
+  </section>
+  <noscript><p>開啟 JavaScript 即可切換盤面。以下推導與重播指令可直接閱讀。</p></noscript>
+  <article>
+    <p class="reference">本頁使用 <a href="../../experiments/v0.13r1/">v0.13R1 敲鐘塔</a>。11F 與 14F 的 A 各補 2、1 HP，B 花 2 HP 加 1 攻擊，C 花 2 HP 加 1 減傷。接盤時攻擊 11、減傷 7，13F 的反擊力只有 4，九條路線都不會在途中損血。</p>
+    <section id="odds">
+      <p class="kicker">01 / 勝率推導</p>
+      <h2>先算能揮幾刀，再算需要幾次爆擊</h2>
+      <p>終王有 52 HP，反擊力 12。你先攻，打倒終王的那一刀不會遭到反擊。HP 歸零就戰敗，所以有 16 HP、每次扣 4 時，只能扛住三次反擊，但仍能揮出第四刀。</p>
+      <div class="formula"><span>每次損血　<i>D</i> = max(0, 12 − 減傷)</span><span>出手上限　<i>n</i> = 1 + ⌊(進場 HP − 1) / <i>D</i>⌋</span></div>
+      <p>此題的 <i>D</i> 都大於零。每次普攻打 <i>a</i>，爆擊打 ⌊1.7<i>a</i>⌋，多出的傷害記作 <i>g</i>。用終王剩下的血量除以 <i>g</i>，向上取整，得到至少需要的爆擊次數。</p>
+      <div class="formula"><span><i>k</i> = max(0, ⌈(52 − <i>na</i>) / <i>g</i>⌉)</span><span><i>X</i> ∼ Binomial(<i>n</i>, 0.05)</span><span><i>P</i>(通關) = <i>P</i>(<i>X</i> ≥ <i>k</i>)</span></div>
+      <p>終王每一擊的隱藏亂數都還沒看過。按規則，每擊獨立，有 5% 機率爆擊。把所有「爆擊次數至少達標」的機率加總，就得到表中的數字。</p>
+      <div class="formula">
+        <math display="block" aria-label="從 k 到 n 加總，n 選 j 乘 0.05 的 j 次方，再乘 0.95 的 n 減 j 次方">
+          <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>k</mi></mrow><mi>n</mi></munderover>
+          <mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo>)</mo></mrow>
+          <msup><mn>0.05</mn><mi>j</mi></msup><mo>×</mo><msup><mn>0.95</mn><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msup>
+        </math>
+      </div>
+      <h3>M 局，固定 11F 選 C，只換 14F</h3>
+      <p>一次 Qwen3-4B 思考模式的探索性測試走了 CA。下表用同一種子重播，再只替換最後一步。這個算例不計入七組模型的公開先導成績。</p>
+      <div class="pair">
+        <div><b>CA · 補 1 HP</b><strong>16 − 4 × 4 = 0</strong>第四次反擊歸零。若只爆一次，四擊合計 51 傷害，離擊殺還差 1。</div>
+        <div><b>CC · 花 2 HP 換減傷</b><strong>13 − 3 × 4 = 1</strong>撐住第四次反擊。第五刀就算普攻，總傷害也有 55，足以通關。</div>
+      </div>
+      <p>CA 至少要爆兩次。扣除完全沒爆和只爆一次的機率，再和 CC 比較。</p>
+      <div class="formula"><span><i>P</i>(CA) = 1 − 0.95<sup>4</sup> − 4 × 0.05 × 0.95<sup>3</sup></span><span>= 2243 / 160000 = 1.401875%</span><span><i>P</i>(CC) − <i>P</i>(CA) = <b>98.598125 個百分點</b></span></div>
+      <h3>K、Q 局，只少 1 HP 就改變了最佳選擇</h3>
+      <p>兩局走 CC 都只有 12 HP 入場，扛不住第四次反擊。改選 AB 可出手四次，普攻打 12，爆擊打 20。四刀只要爆一次就能贏。比較九條路線後，AB 的勝率最高。</p>
+      <div class="formula"><span><i>P</i>(AB) = 1 − (19 / 20)<sup>4</sup> = 18.549375%</span></div>
+      <p>這是出手前的條件機率。選定公開的測試種子後，AB 在 K、Q 實際都輸了。<a href="#lab">回到試算表切換盤面 ↑</a></p>
+    </section>
+    <section id="rewind">
+      <p class="kicker">02 / 序列決策</p>
+      <h2>回頭一次，能多救回多少勝算？</h2>
+      <p>用 <i>h</i> 表示玩家當時已看過的盤面、行動和回饋。<i>V</i><sub>0</sub> 是從這裡直走的最高勝率。等於 0 才是直走死局，介於 0 和 1 之間是風險局，等於 1 表示存在必勝方案。</p>
+      <p>先做一個合法動作 <i>a</i>，然後不再回溯。把每種可能的新局面 <i>h′</i> 的直走勝率，按發生機率加權，得到動作價值 <i>Q</i><sub>0</sub>。</p>
+      <div class="formula">
+        <span><i>Q</i><sub>0</sub>(<i>h,a</i>) = ∑<sub>h′</sub> <i>P</i>(<i>h′</i> | <i>h,a</i>) <i>V</i><sub>0</sub>(<i>h′</i>)</span>
+        <span><i>V</i><sub>0</sub> = 只比較向前動作時，最大的 <i>Q</i><sub>0</sub></span>
+        <span><i>W</i> = 加入現在回溯改選時，最大的 <i>Q</i><sub>0</sub></span>
+        <span>即時回溯增益 Δ = <i>W</i> − <i>V</i><sub>0</sub></span>
+        <span>單步差距 <i>r</i> = <i>W</i> − <i>Q</i><sub>0</sub>(<i>h,a</i>)</span>
+      </div>
+      <p>K、Q 在 11F 的 <i>V</i><sub>0</sub> 都是 18.549375%。回 5F 改投兩點減傷，再連選四次 C，就能保證通關。兩局的 <i>W</i> 因此都是 100%，即時回溯增益是 <strong>81.450625 個百分點</strong>。M 直走已能必勝，增益為零。</p>
+      <p>M 的 11F 先選 C，仍能接 C，這一步的差距為零。14F 才選 A，差距就是上面的 98.598125 個百分點。整條路線和單一步驟的責任可以分開看。</p>
+      <details><summary>多次回溯、固定亂數與資訊限制</summary>
+        <p>把遊戲記成有限時域序列決策問題 <i>ℳ = (S, A, T, O, R, H, B)</i>。完整狀態 S 含資源、路徑和隱藏種子。玩家從觀察 O 挑選合法動作 A，引擎用 T 更新狀態。R 記錄是否通關，H 限制回合，B 限制回溯次數。</p>
+        <p>若允許往後再回溯至多 <i>b</i> 次，最優勝率記為 <i>V</i><sub>b</sub>。當 <i>b</i> 至少為 1 且有足夠預算，<i>V</i><sub>0</sub> ≤ <i>W</i> ≤ <i>V</i><sub>b</sub> ≤ 1。現行裁判比較現在可立即採取的動作，沒有普遍求解多次試探策略。</p>
+        <p>回溯不重抽。同層同一擊的票值固定在 0 到 19 之間。原投 1 點且沒爆，已知票值至少為 1。改投 2 點，只有票值 1 會爆，機率是 1/19。這時不能照搬每擊獨立 5% 的公式。</p>
+        <p>本例從全圖已公開的 11F 開始。前面仍有迷霧時，要把事後驗算的斷路時間和足以判斷的資訊出現時間分開。</p>
+      </details>
+    </section>
+    <section id="metrics">
+      <p class="kicker">03 / 評分與研究限制</p>
+      <h2>能贏，還要看保住了多少進度</h2>
+      <p>在能保證勝利的方案裡，找出可連續保留的最大原決策數 <i>L</i>*。回到 5F 後，只剩 1F、3F、4F 三步。這在 K、Q 已達上限，M 卻能留下全部六步。</p>
+      <div class="formula"><span>額外捨棄 = max(0, <i>L</i>* − 最終保留步數)</span></div>
+      <p><strong>首步達標</strong>要求第一個有效動作的 <i>Q</i><sub>0</sub> 等於 1 並保留最多進度。<strong>最終達標</strong>核對實際通關、從接盤資訊估計最終固定路線必勝及保留步數達標。兩項分開計，晚一點回頭也可能救回。</p>
+      <details><summary>研究提案 · 分開測辨識、回溯與修正</summary>
+        <p>只挑當下可保證救回的盤面。將需要回溯才能必勝的局記為正例，首個有效動作選擇回溯記為預測陽性。另報無有效指令的局數。下列分母為零時記為 N/A。TP 與 FN 分別是需要回溯時回頭與未回頭的局數，TN 與 FP 則是可直走必勝時繼續走與回頭的局數。</p>
+        <div class="formula"><span>必要回溯採取率 = TP / (TP + FN)</span><span>不必要回溯迴避率 = TN / (TN + FP)</span><span>修正成功率 = 正例中回溯後可保證直走的局數 / 正例中首步回溯的局數</span></div>
+        <p>指令只能證明採取了行動。若要測辨識，另開對話要求判斷有無勝路與能否必勝。若要測反應延遲，從足夠資訊揭露起算，立即回頭是 0 步，沒回頭另列。</p>
+        <p>另測固定方案的自報勝率。取自報值與該方案真實勝率之差的絕對值，可衡量估值誤差。最佳方案與所選方案的機率差則衡量選路品質。</p>
+      </details>
+      <details><summary>研究提案 · 模型規模與試題鑑別度</summary>
+        <p>先分列執行、規劃、辨識、修正、進度保留與機率估計。控制模型家族、量化、推理預算與題目分布後，可測試參數量 <i>N</i> 與單項成功率的關係。</p>
+        <div class="formula"><span>σ(<i>z</i>) = 1 / (1 + e<sup>−z</sup>)</span><span>規模曲線　<i>P</i> = σ(<i>k</i>(log <i>N</i> − <i>b</i>))</span><span>試題反應模型　<i>P</i><sub>mi</sub> = σ(<i>a</i><sub>i</sub>(θ<sub>m</sub> − <i>b</i><sub>i</sub>))</span></div>
+        <p>後式用模型能力 θ、試題難度 <i>b</i> 與鑑別度 <i>a</i> 解釋達標機率。現有三局共享塔型，七組公開先導主測全部達標，資料不足以估出能力門檻。這些公式尚未用於排名。</p>
+      </details>
+    </section>
+    <section id="verification">
+      <p class="kicker">04 / 重現</p>
+      <h2>用 Python 核對 27 條路線</h2>
+      <p>在專案根目錄以 Python 3.11 以上執行。第一行輸出各條路線的精確分數，第二行重播公開先導紀錄。兩者都不會呼叫模型。</p>
+      <pre><code>python -m magic_tower_eval bell13r1 check
+python -m magic_tower_eval bell13r1 audit benchmarks/v0.13R1-bell/pilot</code></pre>
+      <div class="actions-row"><a class="button-link main" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">完整數學筆記與重播範例 ↗</a><a class="more" href="../../experiments/v0.13r1/">回到三局實驗 →</a></div>
+    </section>
+  </article>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

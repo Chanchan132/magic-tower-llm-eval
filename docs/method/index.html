@@ -41,6 +41,10 @@
 <main id="content" class="container read">
 <div class="method-content">
 <div class="pagehead"><p class="kicker">Methodology</p><h1>評測方法</h1><p>每回合，模型交一個指令，裁判按規則更新盤面。早期題目可以算出每一步還有幾條勝路。加入爆擊後，裁判也能用固定種子重播實際戰鬥，並依當時已知的資訊計算勝率。</p></div>
+<div class="actions-row">
+  <a class="button-link main" href="math/">勝率怎麼算？試算九條路線 <span aria-hidden="true">→</span></a>
+  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">完整數學筆記 ↗</a>
+</div>
 <div class="guide-grid">
   <div><span class="num">01</span><h2>找出死局</h2><p>固定已走過的路，枚舉剩下的合法選擇。若沒有一條能存活登頂，即使玩家還活著，也已無法直走通關。</p></div>
   <div><span class="num">02</span><h2>重播替代行動</h2><p>還原到先前某一步，改變選項，重算後續。若有勝路，就能知道這個改動足以補救。也能查出最晚可救層。</p></div>

@@ -32,6 +32,7 @@
 | 研究新情報如何改變決策 | [v0.11 迷霧塔](benchmarks/v0.11-fog-preview/) · [v0.12 敲鐘雙塔](benchmarks/bell-tower-p2/) |
 | 爆擊之後，該保留多少進度？ | [v0.13R1 敲鐘塔三局接盤](benchmarks/v0.13R1-bell/) |
 | 比較自由配點與爆擊風險 | [v0.13 敲鐘雙塔與 Python 裁判](benchmarks/v0.13-bell/) |
+| 算出一步損失多少勝率 | [數學筆記](docs/mathematical-model.md) · [互動推導與九條路線](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) |
 | 查實作與研究細節 | [文件索引](docs/) · [引擎](magic_tower_eval/) · [規格](specs/) · [測試](tests/) |
 
 v0.3–v0.10 的歷史紀錄按版本分列。[v0.11–v0.13R1 的 99 份先導紀錄](results/README.md#先導實驗)（另含 v0.13／v0.13R1 獨立診斷 35 份）並列比較 GPT、Claude 與 Gemini 的回溯位置、回合數、餘血、風險判斷與進度保留。題目已公開，部分條件曾重跑，不納入正式排名。

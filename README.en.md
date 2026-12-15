@@ -10,6 +10,8 @@ Magic Tower is a deterministic text game for studying planning and recovery. A p
 
 [**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/method/)
 
+Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) (Traditional Chinese). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
+
 The games and most field notes are in Traditional Chinese. The CLI, raw JSON and linked CSV files are available for independent analysis.
 
 <a name="a-concrete-example-v010-saltwatch-tower"></a>

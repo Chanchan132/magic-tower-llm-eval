@@ -8,6 +8,7 @@
 
 - [施測與重現指南](reproduction.md) 包含離線重播、Bot 測試、外部模型與各版本的驗證指令。
 - [評測方法](methodology.md) 以實例說明死局、緊繃局與反事實重播。
+- [數學模型與反事實重播](mathematical-model.md) 從每次反擊推導勝率、回溯價值和單步差距。[互動試算](https://chanchan132.github.io/magic-tower-llm-eval/method/math/)
 - [百分制說明](https://chanchan132.github.io/magic-tower-llm-eval/method/#rubric) 分列格式、方向、做法與通關。歷史成績保留原有評分方式，模型比較頁與 CLI 報表分別列出可核對的指標。
 
 ## 依研究問題查閱
