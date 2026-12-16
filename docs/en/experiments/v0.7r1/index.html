@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salt Depot and Well Yard v0.7R1 · Magic Tower</title>
+  <meta name="description" content="Three choices per decision. Compare the rewind floor and the replacement action separately.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="More options, harder repairs? · v0.7R1">
+  <meta property="og:description" content="Three choices per decision. Compare the rewind floor and the replacement action separately.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.7r1/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.7r1/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.7r1/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.7r1/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.7r1/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.7R1</span>Salt Depot and Well Yard · 16 runs</div></div>
+<h1>Can the agent still find the fix with more choices?</h1>
+<p class="hook">Three choices per decision. Compare the rewind floor and the replacement action separately.</p>
+<section class="panel"><h2>Three choices, two questions</h2>
+<p>An agent can return to the right floor and still choose a fatal replacement. Salt Depot and Well Yard each feature a paired setup tested under free and status prompts.</p>
+<p>Sol max and xhigh each won eight runs. Under status prompts, two of four xhigh first replies failed to parse but recovered later. All four max first replies were accepted.</p>
+<p>Only two settings of one model took this test. Participating models and repetition counts changed from the two-choice version too, so we cannot isolate branching alone.</p>
+<p><a href="../v0.7/#prompts">Compare both versions</a> · <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.7r1-three-choice">Tasks and rules ↗</a></p></section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.7r1">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

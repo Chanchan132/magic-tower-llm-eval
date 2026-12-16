@@ -1,0 +1,76 @@
+/* Shared language control, including the two dark game headers. */
+.language { display:inline-flex; flex:none; align-items:center; padding:3px; border:1px solid #bfcfc4; border-radius:8px; font:650 .83rem/1.2 system-ui,sans-serif; letter-spacing:0; white-space:nowrap }
+.language a,.language span { display:inline-grid; place-items:center; min-height:30px; min-width:38px; padding:4px 8px; border-radius:5px; text-decoration:none }
+.language span { color:white; background:#17604e }
+.language a:hover { background:#e3eee4; color:#164c3c }
+.mast .language { margin-left:auto }
+.mast #sections { margin-left:auto }
+.mast .git { margin-left:0 }
+.top .language, .navline .language { color:white; border-color:#98b8a8 }
+.top .language span,.navline .language span { color:#133c32; background:#d7efb0 }
+.top,.navline { flex-wrap:wrap }
+html:lang(en) .mountain h1 { font-size:clamp(2.2rem,4.12vw,4.1rem); margin:18px 0; line-height:1.12 }
+html:lang(en) .mountain .thesis { line-height:1.55; max-width:28em }
+html:lang(en) .mountain .thesis br { display:block; margin-bottom:.35em }
+html:lang(en) .mountain .container { padding-block:clamp(38px,4vw,75px) }
+html:lang(en) .mountain .actions-row { max-width:54%; gap:12px }
+html:lang(en) .mountain .button-link { padding:12px 17px }
+html:lang(en) .row-heading { gap:12px; flex-wrap:wrap }
+html:lang(en) .mast .identity { letter-spacing:-.03em }
+html:lang(en) #sections { gap:clamp(16px,1.95vw,32px) }
+html:lang(en) h1,html:lang(en) h2,html:lang(en) h3 { overflow-wrap:anywhere; letter-spacing:-.025em }
+html:lang(en) .post-meta { line-height:1.5 }
+html:lang(en) .rage .lead { line-height:1.6 }
+html:lang(en) .rage h1 { line-height:1.09 }
+html:lang(en) .duel label { font-size:.86rem }
+html:lang(en) .duel-view p { line-height:1.55 }
+html:lang(en) .timing-switch label { padding:9px 4px }
+html:lang(en) .rage figure div { grid-template-columns:4.6em 1fr 4.4em }
+html:lang(en) .end-row { flex-wrap:wrap }
+html:lang(en) .math .formula { overflow-wrap:anywhere }
+html:lang(en) .model-name { overflow-wrap:anywhere }
+html:lang(en) .text,html:lang(en) main p { text-wrap:pretty }
+html:lang(en) .cover h1 { overflow-wrap:normal }
+html:lang(en) .grid-title { line-height:1.35 }
+@media(max-width:1050px) and (min-width:821px) {
+  .mast-row { gap:11px }
+  .mast .git { border:0; padding:3px }
+  .mast .git span { display:none }
+  .mast a.identity { font-size:1.05rem; gap:6px }
+  .mast #sections a { font-size:.86rem }
+  .mast #sections { gap:14px }
+  html:lang(en) .mountain .button-link { font-size:.9rem }
+}
+@media(max-width:900px) {
+  html:lang(en) .rage tbody td:last-child:before { content:"Won " }
+  html:lang(en) .rage tbody td small { font-size:.73rem }
+  html:lang(en) .mountain .button-link { font-size:.83rem; padding:11px 13px }
+}
+@media(max-width:820px) {
+  .mast #sections { margin-left:0; gap:10px 20px }
+  .mast-row { gap:10px }
+  .top,.navline { gap:8px }
+  .navline > span { display:none }
+}
+@media(max-width:700px) {
+  html:lang(en) .mountain .container { padding:34px 0 0 }
+  html:lang(en) .mountain h1 { font-size:clamp(1.9rem,8.4vw,3.55rem) }
+  html:lang(en) .mountain .actions-row { max-width:100%; gap:8px }
+  html:lang(en) .mountain .thesis { width:auto }
+  html:lang(en) .mountain .button-link { padding:11px; gap:6px }
+  html:lang(en) .duel label { font-size:.76rem; line-height:1.25 }
+  html:lang(en) .timing-switch label { font-size:.78rem }
+  html:lang(en) .rage .jump { display:flex; gap:6px 15px }
+  html:lang(en) .rage tbody td { font-size:.78rem; padding-inline:1px }
+  html:lang(en) .result h2 { font-size:1.4rem }
+  .top .brand { display:none }
+}
+@media(max-width:480px) {
+  .mast-row { gap:7px }
+  .language a,.language span { padding:4px 6px; min-width:33px }
+  .mast a.identity { font-size:1.02rem; gap:5px }
+  .mast .identity img { width:22px; height:27px }
+  .mast .git { display:none }
+  html:lang(en) .mountain .button-link { font-size:.8rem }
+  html:lang(en) .duel-line strong { font-size:.91rem }
+}

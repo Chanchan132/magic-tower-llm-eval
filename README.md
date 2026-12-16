@@ -8,7 +8,7 @@
 
 這是一套測試語言模型長程規劃與修正行為的文字遊戲。玩家每回合選一個行動，裁判按固定規則結算。即使玩家還活著，之前的選擇也可能已經讓所有直走路線都無法通關。
 
-[**評測首頁**](https://chanchan132.github.io/magic-tower-llm-eval/) · [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
+[**評測首頁**](https://chanchan132.github.io/magic-tower-llm-eval/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
 
 **[v0.14 狂潮塔](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · 終王多 1 HP，K 的 28 條必勝路線搬到 M 全部失效。六組模型完成 22 局，21 勝，另有兩局缺測。[逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [驗算與限制](benchmarks/v0.14-rage/study/)
 

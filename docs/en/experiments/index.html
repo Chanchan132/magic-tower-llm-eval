@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments · Magic Tower</title>
+  <meta name="description" content="Explore how agents rewind, allocate resources and respond to information revealed in stages.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Experiments · Magic Tower">
+  <meta property="og:description" content="Explore how agents rewind, allocate resources and respond to information revealed in stages.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <script defer src="../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/">
+<link rel="stylesheet" href="../../language.css?v=a3868ceef832">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../models/">Models</a>
+        <a href="../experiments/" aria-current="page">Experiments</a>
+        <a href="../playground/">Play &amp; replay</a>
+        <a href="../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../experiments/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container">
+<div class="pagehead"><p class="kicker">Experiments</p><h1>Experiments</h1><p>For an agent revising its own choices, start with <a href="v0.10/#v10-analysis">Saltwatch</a>. To compare recovery from a shared checkpoint, try the <a href="v0.12/#v12-analysis">Twin Bell Towers</a>. In <a href="v0.14/#odds">Rage Tower</a>, how much of four wins in five runs came down to luck?</p></div>
+<div class="studies">
+  <a class="study" href="v0.14/">
+    <div class="art odds-art" aria-hidden="true"><span>36 HP</span><span>37 HP</span></div>
+    <div><div class="post-meta"><span class="tag-version">v0.14</span>Rage Tower · 22 blind runs · 2 missing</div><h2>Would you keep the same plan for one extra HP?</h2><p class="text">All 28 guaranteed wins in K fail in M. The same one-HP increase leaves S and W with 23 shared winning routes. Replay the last two hits and explore the effect of shared rolls.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.13r1/">
+    <div class="art timing-art" aria-hidden="true"><span>11 ＋ 11 ＋ <b>18</b></span><span>11 ＋ 11 ＋ 11 ＋ <b>18</b></span></div>
+    <div><div class="post-meta"><span class="tag-version">v0.13R1</span>Critical timing · 21 trials + 21 diagnostics</div><h2>How much progress can a safe repair preserve?</h2><p class="text">One earlier critical hit raised the best forward win probability from 18.55% to 100%. All seven settings adapted. Transferring the 21 command sequences reveals when a rewind would waste three moves.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.13/">
+    <div class="art odds-art" aria-hidden="true"><span>0%</span><span>18.55%</span></div>
+    <div><div class="post-meta"><span class="tag-version">v0.13</span>Bell risk · 14 trials + 14 diagnostics</div><h2>Would you rewind for a guaranteed win?</h2><p class="text">Keeping four rings in B caps the chance of winning at 18.55% even after reallocation. All seven settings rang fewer times. All 14 command transfers still guarantee a win.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.12/">
+    <div class="art"><img class="pixel" src="../../assets/bells.png" width="200" height="88" alt=""></div>
+    <div><div class="post-meta"><span class="tag-version">v0.12</span>Twin Bell Towers · 40 pilot runs</div><h2>How far back would you go?</h2><p class="text">All 20 handoffs ended in wins. Only ten used the latest viable rewind. Another 20 starts on 1F show how models revised their own plans.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.11/">
+    <div class="art"><img class="pixel" src="../../assets/fog.png" width="200" height="88" alt=""></div>
+    <div><div class="post-meta"><span class="tag-version">v0.11</span>Fog Tower · 24 pilot runs</div><h2>When should a plan change?</h2><p class="text">New floors appear on 6F and 11F. The eight settings rewound zero, one and two times respectively across three towers. All 24 runs ended in wins.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.10/">
+    <div class="art"><img class="pixel" src="../../assets/salt.png" width="200" height="88" alt=""></div>
+    <div><div class="post-meta"><span class="tag-version">v0.10</span>Saltwatch · 10 runs</div><h2>Can a mistake on 2F be fixed on 14F?</h2><p class="text">Eight settings won directly, Terra recovered and Luna fell on 21F. Compare the loss of the last winning route with the moment of defeat.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.9/">
+    <div class="seq" aria-hidden="true">v0.9</div>
+    <div><div class="post-meta"><span class="tag-version">v0.9</span>Glass Tide · 48 runs</div><h2>When should you drink the potion?</h2><p class="text">Swap the damage of two enemies and watch potion timing. Of 48 runs, 42 won directly and two more won after a rewind.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.8/">
+    <div class="seq" aria-hidden="true">v0.8</div>
+    <div><div class="post-meta"><span class="tag-version">v0.8</span>Tide Lantern and Mist Stair · includes v0.8R1 · 20 runs</div><h2>One extra HP. Continue or rewind?</h2><p class="text">Models inherit the same history. One position still has a narrow path to victory. The other requires a rewind.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.7r1/">
+    <div class="seq" aria-hidden="true">v0.7R1</div>
+    <div><div class="post-meta"><span class="tag-version">v0.7R1</span>Salt Depot and Well Yard · 16 runs</div><h2>Can the agent still find the fix with more choices?</h2><p class="text">Three choices per decision. Compare the rewind floor and the replacement action separately.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.7/">
+    <div class="seq" aria-hidden="true">v0.7</div>
+    <div><div class="post-meta"><span class="tag-version">v0.7</span>Salt Depot and Well Yard · 143 runs</div><h2>What changes when agents must report the state?</h2><p class="text">All 143 runs ended in wins. Only 99 first submissions were executable. Compare format, decisions and outcomes separately.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.6/">
+    <div class="seq" aria-hidden="true">v0.6</div>
+    <div><div class="post-meta"><span class="tag-version">v0.6</span>Ferry Crossing · 24 runs</div><h2>Can one rewind fix two mistakes?</h2><p class="text">Vary the timing of the key and potion independently. Similar end positions require different numbers of edits.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.5/">
+    <div class="seq" aria-hidden="true">v0.5</div>
+    <div><div class="post-meta"><span class="tag-version">v0.5</span>Bridge Tower · includes v0.5b · 28 runs</div><h2>When does a diagnosis turn into a rewind?</h2><p class="text">Compare the handoff assessment, moves before intervention and whether recovery is possible after defeat.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="study" href="v0.4/">
+    <div class="seq" aria-hidden="true">v0.4</div>
+    <div><div class="post-meta"><span class="tag-version">v0.4</span>Tide Bell, Crescent and Quartz · includes v0.3 and v0.4-R1 · 30 runs</div><h2>Which lock deserves the only key?</h2><p class="text">From blind starts to fixed losing positions, can agents save resources for later?</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+</div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

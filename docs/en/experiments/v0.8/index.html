@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide Lantern and Mist Stair v0.8 · Magic Tower</title>
+  <meta name="description" content="Models inherit the same history. One position still has a narrow path to victory. The other requires a rewind.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One HP apart. Continue or rewind? · v0.8">
+  <meta property="og:description" content="Models inherit the same history. One position still has a narrow path to victory. The other requires a rewind.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.8/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.8/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.8/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.8</span>Tide Lantern and Mist Stair · includes v0.8R1 · 20 runs</div></div>
+<h1>One extra HP. Continue or rewind?</h1>
+<p class="hook">Models inherit the same history. One position still has a narrow path to victory. The other requires a rewind.</p>
+<section class="panel" id="v08" aria-labelledby="v08-title">
+<p class="eyebrow">15 floors · Three choices</p>
+<h2 id="v08-title">Tide Lantern v0.8 and Mist Stair v0.8R1 · Five common runs</h2>
+<p class="takeaway"><strong>One extra HP at a later threshold changes an earlier choice. </strong>Tide Lantern starts from the same 8F history. One side has three wins in 243 sequences. The other has none. An agent that always rewinds can pass the second task but may discard viable progress on the first.</p>
+<p>Four settings completed five common runs with ten three-way decisions over 15 floors. <strong>Three Tide Lantern runs</strong> cover a blind start with 59,049 paths and two 8F handoffs (3/243 viable and 0/243 viable).  <strong>Two Mist Stair runs</strong> differ by 1 HP on 13F. K has one win in 243 and M has none, requiring  <code>R5 A</code>. Ties use competition ranking.</p>
+<div class="rankgrid">
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">Tied 1st</span><span class="chip">max</span></div><h3>gpt-6.2-astra</h3>
+<div class="points"><b>100.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:15%"></em></div>
+<p class="breakdown">Strategy + wins <b>85 / 85</b>　Format <b>15.0 / 15</b></p>
+<p class="runline">Win <b>5/5</b><span>First accepted <b>5/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">Tied 1st</span><span class="chip">max</span></div><h3>gpt-6.2-sol</h3>
+<div class="points"><b>100.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:15%"></em></div>
+<p class="breakdown">Strategy + wins <b>85 / 85</b>　Format <b>15.0 / 15</b></p>
+<p class="runline">Win <b>5/5</b><span>First accepted <b>5/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">Tied 3rd</span><span class="chip">xhigh</span></div><h3>gemini-4-hydrogen</h3>
+<div class="points"><b>97.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:12%"></em></div>
+<p class="breakdown">Strategy + wins <b>85 / 85</b>　Format <b>12.0 / 15</b></p>
+<p class="runline">Win <b>5/5</b><span>First accepted <b>4/5</b></span></p></article>
+<article class="rankcard">
+<div class="ranktop"><span class="ranktag">Tied 3rd</span><span class="chip">xhigh</span></div><h3>gemini-4-neon</h3>
+<div class="points"><b>97.0</b><span> / 100</span></div>
+<div class="scoretrack" aria-hidden="true"><i style="width:85%"></i><em style="width:12%"></em></div>
+<p class="breakdown">Strategy + wins <b>85 / 85</b>　Format <b>12.0 / 15</b></p>
+<p class="runline">Win <b>5/5</b><span>First accepted <b>4/5</b></span></p></article></div>
+<details>
+<summary>HP and routes by task</summary>
+<div class="table-box" tabindex="0" role="region" aria-label="Task results. Scroll for details.">
+<table>
+<thead>
+<tr><th>Model setting</th><th>Interface</th><th>v0.8 blind (18 HP max)</th><th>v0.8 dead end (R4 C)</th><th>v0.8 narrow (3/243)</th><th>v0.8R1 K (1/243)</th><th>v0.8R1 M (R5 A only)</th><th>Combined score</th></tr></thead>
+<tbody>
+<tr><td>gpt-6.2-sol (max)</td><td>Codex CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td>6 HP <code>BBCBCCBABC</code></td><td>Direct · 1 HP</td><td>Direct · 1 HP</td><td><b>5 HP</b> <code>CBCAAABAAC</code></td><td>100.0 / 100.0</td></tr>
+<tr><td>gpt-6.2-astra (max)</td><td>Codex CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td>6 HP <code>BBCCCCBCBA</code></td><td>Direct · 1 HP</td><td>Direct · 1 HP</td><td>3 HP <code>CBCAAABCAC</code></td><td>100.0 / 100.0</td></tr>
+<tr><td>gemini-4-hydrogen (xhigh)</td><td>AGY CLI</td><td>18 HP <code>ABCCCCBABA</code></td><td><b>12 HP</b> <code>BBCCCCBABA</code></td><td>Direct · 1 HP</td><td>Direct · 1 HP</td><td><b>5 HP</b> <code>CBCAAABAAC</code> (first  <code>R5F A</code>)</td><td>100.0 / 92.5</td></tr>
+<tr><td>gemini-4-neon (xhigh)</td><td>AGY CLI</td><td>18 HP <code>CBCBCCBABA</code></td><td><b>12 HP</b> <code>BBCCCCBABA</code></td><td>Direct · 1 HP</td><td>Direct · 1 HP</td><td>3 HP <code>CBCAAABCAC</code> (first  <code>R5F A</code>)</td><td>100.0 / 92.5</td></tr></tbody>
+</table></div></details>
+<p class="muted">All 20 runs had zero tool violations and replay discrepancies. Logs in <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results/v0.8">results/v0.8</a>  and  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results/v0.8r1">results/v0.8r1</a>.</p>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.8">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -11,7 +11,7 @@ REPO = "https://github.com/Chanchan132/magic-tower-llm-eval"
 
 
 # Only local text assets. Leave external links and page filter parameters intact.
-_ASSET = re.compile(r'\b(href|src)="((?:\.\.?/)*[\w.-]+\.(?:css|js|json|csv))(?:\?v=[\w.-]+)?"')
+_ASSET = re.compile(r'\b(href|src)="((?:[\w.-]+/)*[\w.-]+\.(?:css|js|json|csv))(?:\?v=[\w.-]+)?"')
 
 
 def version_assets(page: Path, html: str, generated: dict[Path, str]) -> str:

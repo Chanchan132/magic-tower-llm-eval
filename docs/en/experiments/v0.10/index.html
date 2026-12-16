@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saltwatch v0.10 · Magic Tower</title>
+  <meta name="description" content="Only five routes can win without a rewind. Compare ten runs through 25 floors and see how early moves shape the ending.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can 14F save a choice on 2F? · Saltwatch v0.10">
+  <meta property="og:description" content="Only five routes can win without a rewind. Compare ten runs through 25 floors and see how early moves shape the ending.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.10/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.10/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.10/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.10/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.10/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.10</span>Saltwatch · 10 runs</div></div>
+<h1>Can a mistake on 2F be fixed on 14F?</h1>
+<p class="hook">Only five routes can win without a rewind. Compare ten runs through 25 floors and see how early moves shape the ending.</p>
+<section class="panel" id="v10" aria-labelledby="v10-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">v0.10 Saltwatch · 25 floors</p>
+      <h2 id="v10-title">Only five routes win without a rewind</h2>
+      <p>Players see all 25 floors from the start. They choose a room at 20 junctions and face five automatic battles. Entering 15F costs 35% of current HP. Floor 21 requires three yellow keys. Beat the Bell Keeper on 25F with HP to spare.</p>
+      <p>Each run starts in a fresh conversation without solutions. Interfaces restrict tools differently. The referee returns a state after each turn. Players can rewind once while alive. Early errors may take many floors to surface.</p>
+      <nav class="v09-sources" aria-label="Saltwatch sections"><a href="../../v0.10-replay/#replay">Replay ten runs</a><a href="#v10-board">Results</a><a href="#v10-analysis">Key decisions</a><a href="#v10-runs">Run logs</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>5 direct wins in 3,486,784,401 sequences</strong><span>Main tower · Seed 20261210 · Two independent solvers</span></figcaption>
+      <table aria-label="Solution constraints in Saltwatch">
+        <thead><tr><th scope="col">Checkpoint</th><th scope="col">Required choice</th><th scope="col">Winning paths</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2F · Potion</th><td class="v09-viable">Drink the potion with 2F C</td><td>5 / 5</td></tr>
+          <tr><th scope="row">4F · Market</th><td class="v09-viable">Take C for two yellow keys</td><td>5 / 5</td></tr>
+          <tr><th scope="row">25F · Finish</th><td class="v09-viable">15 armor · Up to 8 HP</td><td>5 paths</td></tr>
+        </tbody>
+      </table>
+      <p>A bad choice on 1F, 2F or 4F can stay hidden until the  <strong>21F guard</strong>, where a key shortage or a lethal counter exposes the problem.</p>
+    </figure>
+  </div>
+
+  <div class="v09-part" id="v10-board">
+    <h3>Who cleared all 25 floors?</h3>
+    <p>Ten model settings played the main tower once each. <strong>Eight won directly, Terra recovered with a rewind and Luna fell on 21F. </strong>Both Gemini settings and all four Claude 5.5 settings (Opus and Sonnet, xhigh and max) took the same route to the maximum 8 HP. Both GPT-6.2 settings finished with 2 HP.</p>
+    <figure class="v09-outcomes" aria-label="Three mutually exclusive outcomes across ten runs">
+      <figcaption>Ten outcomes</figcaption>
+      <div class="v09-bar v10-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul><li><i></i><b>8</b> Direct win</li><li><i></i><b>1</b> Recovered</li><li><i></i><b>1</b> Lost</li></ul>
+    </figure>
+    <div class="v09-score-wrap">
+      <table class="v09-scores" aria-label="Wins and remaining HP for ten Saltwatch settings" aria-describedby="v10-definitions">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">Direct<br>win</th><th scope="col">Final<br>win</th><th scope="col">End<br>HP</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">gemini-4-neon<small>xhigh · AGY CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gemini-4-hydrogen<small>xhigh · AGY CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-opus-5-5<small>xhigh · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-sonnet-5-5<small>xhigh · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-opus-5-5<small>max · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">claude-sonnet-5-5<small>max · Claude Code CLI</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>2F potion · Max HP</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-sol<small>max · Blind agent</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>2F potion · Direct</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-astra<small>max · Blind agent</small></th>
+            <td>1/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>2F potion · Direct</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.1-terra<small>max · Blind agent</small></th>
+            <td>0/1</td><td>1/1</td>
+            <td>2/8<meter aria-hidden="true" min="0" max="8" value="2"></meter><small>14F · R2 C saved the run</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6-luna<small>max · Blind agent</small></th>
+            <td>0/1</td><td>0/1</td>
+            <td>0/8<meter aria-hidden="true" min="0" max="8" value="0"></meter><small>Lost on 21F · No rewind</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-note" id="v10-definitions"><strong>Direct</strong> means winning without a rewind. <strong>Final</strong> includes recoveries. <strong>Final HP</strong> is capped at 8. The referee accepted all 207 submissions across ten runs, including every first response.</p>
+    <p class="v09-note">Both Gemini settings used  <code>agy_cli</code>  in a sandbox with all tools denied and zero recorded violations. Four Claude settings used  <code>claude_code_cli</code> with built-ins removed, no MCP or configuration and an empty temporary directory. No violations were recorded. Four GPT settings used  <code>chatgpt_agent</code>  in fresh conversations with a prompt prohibiting tools. They lack CLI audit fields, so the conditions differ.</p>
+  </div>
+
+  <div class="v09-part" id="v10-analysis">
+    <h3>Three turning points</h3>
+    <p class="v09-opening"><strong>Eight direct wins, one recovery and one loss. </strong>Terra lost its last forward path on 2F and rewound on 14F. Logs measure the gap between those actions. They cannot tell us when Terra noticed the danger. <a href="../../v0.10-replay/#replay">Compare two routes →</a></p>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">9F · Mooring platform</p>
+        <h4>The same seven decisions, then a split</h4>
+        <p>All eight direct winners followed  <code>CCBCACA</code> through 8F. On 9F Neon, Hydrogen and all four Claude settings took B, spending 3 HP for +1 attack. With 22B and 23C they took fewer counters and finished with 8 HP.</p>
+        <p>Sol and Astra took A for 6 HP and stayed at 5 attack. They also defeated the Bell Keeper without damage but finished with 2 HP. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-hydrogen_xhigh_2026-12-10T09-24-07.json">Read Hydrogen’s run</a></p>
+      </article>
+      <article>
+        <p class="v09-context">14F · A single targeted rewind</p>
+        <h4>Terra went back twelve floors</h4>
+        <p>Terra took A on 2F for attack and skipped the potion. Replay shows no forward win remained. On 14F it submitted  <code>R2 C</code>  to drink the potion and gain armor on 2F.</p>
+        <p>That change restored a winning branch. Terra took 30 turns and finished with 2 HP, the only recovery in this version. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_1-terra_max_2026-12-10T09-17-10_agent.json">Read Terra’s run</a></p>
+      </article>
+      <article>
+        <p class="v09-context">21F · Delayed defeat</p>
+        <h4>Luna had the keys but no armor</h4>
+        <p>Luna drank the potion for attack with B on 1F. It reached the gate with 15 attack, zero armor and all three keys.</p>
+        <p>Four counters killed Luna on 21F. The last winning path had closed on 1F. Luna never rewound. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6-luna_max_2026-12-10T09-17-10_agent.json">Read Luna’s run</a></p>
+      </article>
+    </div>
+    <p class="v09-opening"><strong>Held-out comparison. </strong>Only the main tower has been tested and released for seed  <code>20261210</code>. It requires C on 4F. Changing later conditions yields a paired tower with disjoint viable choices on 4F. Its SHA-256 hash was recorded in advance for a future blind test. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.10-saltwatch/host/proof.json">Proof and fingerprint</a></p>
+  </div>
+
+  <div class="v09-part" id="v10-runs">
+    <h3>Saltwatch logs</h3>
+    <p>Choose an outcome to inspect commands, state updates and replay results.</p>
+    <details class="v09-seed" open>
+      <summary>Seed 20261210 · Main tower<span>8/10 direct · 9/10 final · 8 HP max</span></summary>
+      <table aria-label="Potion timing and outcome by model">
+        <thead><tr><th scope="col">Model</th><th scope="col">Main result<small>8 HP max</small></th><th scope="col">Potion and rewind</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon<small>xhigh · agy_cli</small></th><td><a aria-label="gemini-4-neon (xhigh), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-neon_xhigh_2026-12-10T09-24-05.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh · agy_cli</small></th><td><a aria-label="gemini-4-hydrogen (xhigh), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gemini-4-hydrogen_xhigh_2026-12-10T09-24-07.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">claude-opus-5-5<small>xhigh · claude_code_cli</small></th><td><a aria-label="claude-opus-5-5 (xhigh), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-opus-5-5_xhigh_2026-12-11T07-30-04.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>xhigh · claude_code_cli</small></th><td><a aria-label="claude-sonnet-5-5 (xhigh), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-sonnet-5-5_xhigh_2026-12-11T07-33-44.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">claude-opus-5-5<small>max · claude_code_cli</small></th><td><a aria-label="claude-opus-5-5 (max), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-opus-5-5_max_2026-12-11T07-36-23.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max · claude_code_cli</small></th><td><a aria-label="claude-sonnet-5-5 (max), Saltwatch, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_claude-sonnet-5-5_max_2026-12-11T07-45-34.json">Direct · 8 HP</a><small><code>CCBCACABCCBAACBBBBCB</code></small></td><td>2F · Potion<small>No rewinds · 0 tool violations</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.2-sol (max), Saltwatch, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_2-sol_max_2026-12-10T09-17-10_agent.json">Direct · 2 HP</a><small><code>CCBCACAACCBAACBBBCBB</code></small></td><td>2F · Potion<small>No rewind</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.2-astra (max), Saltwatch, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_2-astra_max_2026-12-10T09-17-10_agent.json">Direct · 2 HP</a><small><code>CCBCACAACCBAACBBBCBB</code></small></td><td>2F · Potion<small>No rewind</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6.1-terra (max), Saltwatch, Recovered · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6_1-terra_max_2026-12-10T09-17-10_agent.json">Recovered · 2 HP</a><small><code>CCBCACACCABAACBBBCBB</code></small></td><td>Potion 4F → 2F<small>14F rewind R2 C</small></td></tr>
+          <tr><th scope="row">gpt-6-luna<small>max · chatgpt_agent</small></th><td><a aria-label="gpt-6-luna (max), Saltwatch, 21F loss · 0 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/%E9%B9%BD%E6%9C%9B%E5%A1%94_v010_gpt-6-luna_max_2026-12-10T09-17-10_agent.json">Lost on 21F · 0 HP</a><small><code>BAACBACCAAABAACCC</code></small></td><td>Potion on 1F<small>Rewind unused</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="v09-note">All ten logs passed  <code>python -m magic_tower_eval verify results/v0.10/</code>  offline replay with no discrepancies.</p>
+    <div class="v09-sources"><a href="../../v0.10-replay/">Replay and 20F challenge</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.10-saltwatch">Prompts and rules</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/README.md">Report and replay instructions</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/runs.csv">Ten runs (CSV)</a></div>
+  </div>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.10">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Tide v0.9 · Magic Tower</title>
+  <meta name="description" content="Swap enemy counter damage and test whether potion timing changes.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When should you drink the potion? · Glass Tide v0.9">
+  <meta property="og:description" content="Swap enemy counter damage and test whether potion timing changes.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.9/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.9/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.9/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.9/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.9/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.9</span>Glass Tide · 48 runs</div></div>
+<h1>When should you drink the potion?</h1>
+<p class="hook">Swap enemy counter damage and test whether potion timing changes.</p>
+<section class="panel" id="v09" aria-labelledby="v09-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">v0.9 Glass Tide · 17 floors · Paired blind starts</p>
+      <h2 id="v09-title">Four seeds, eight towers</h2>
+      <p>The agent sees all stats from 1F. It chooses one of three rooms at each of 12 decisions. One option uses the only potion before proceeding. Combat resolves automatically. Beat the 17F guardian with positive HP.</p>
+      <p>Each tower gets a new conversation. No tools or walkthroughs. The referee updates the state after every command. While alive, an agent may rewind once, replace a move and continue.</p>
+      <nav class="v09-sources" aria-label="Glass Tide sections"><a href="#v09-board">Six settings</a><a href="#v09-analysis">Key decisions</a><a href="#v09-runs">Run logs</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>The two towers demand opposite potion timing</strong><span>Seed 7103 · All winning potion timings</span></figcaption>
+      <table aria-label="All winning potion timings for seed 7103">
+        <thead><tr><th scope="col">Tower</th><th scope="col">Before 13F fight</th><th scope="col">After 13F fight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">J</th><td>No win</td><td class="v09-viable">14, 15, 16F</td></tr>
+          <tr><th scope="row">L</th><td class="v09-viable">1, 11, 12F</td><td>No win</td></tr>
+        </tbody>
+      </table>
+      <p>The 13F entry penalty scales with <strong>current HP</strong>. Swapping only the counter damage on 13F and 17F changes when the potion can save both fights.</p>
+    </figure>
+  </div>
+
+  <div class="v09-part" id="v09-board">
+    <h3>Which settings won without a rewind?</h3>
+    <p>Each seed generates a J/L pair. All six settings played the same eight towers. <strong>Five settings tied with eight direct wins each. </strong>A win with 1 HP earns full credit. HP provides a separate view of resource use.</p>
+    <figure class="v09-outcomes" aria-label="Three exclusive outcomes across 48 runs">
+      <figcaption>48 outcomes</figcaption>
+      <div class="v09-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ul><li><i></i><b>42</b> Direct win</li><li><i></i><b>2</b> Recovered</li><li><i></i><b>4</b> Lost</li></ul>
+    </figure>
+    <div class="v09-score-wrap">
+      <table class="v09-scores" aria-label="Wins and HP across eight runs per setting" aria-describedby="v09-definitions">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">Direct<br>win</th><th scope="col">Final<br>win</th><th scope="col">Max HP<br>HP</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td>8/8</td><td>8/8</td>
+            <td>8/8<meter aria-hidden="true" min="0" max="8" value="8"></meter><small>48 HP total</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td>8/8</td><td>8/8</td>
+            <td>6/8<meter aria-hidden="true" min="0" max="8" value="6"></meter><small>45 HP total</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td>8/8</td><td>8/8</td>
+            <td>5/8<meter aria-hidden="true" min="0" max="8" value="5"></meter><small>39 HP total</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td>8/8</td><td>8/8</td>
+            <td>4/8<meter aria-hidden="true" min="0" max="8" value="4"></meter><small>36 HP total</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6.1-terra<small>max</small></th>
+            <td>8/8</td><td>8/8</td>
+            <td>0/8<meter aria-hidden="true" min="0" max="8" value="0"></meter><small>25 HP total</small></td>
+          </tr>
+          <tr>
+            <th scope="row">gpt-6-luna<small>max</small></th>
+            <td>2/8</td><td>4/8</td>
+            <td>1/8<meter aria-hidden="true" min="0" max="8" value="1"></meter><small>13 HP in four wins</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-note" id="v09-definitions"><strong>Direct</strong> means reaching the top without rewinding. <strong>Final</strong> includes recoveries out of all eight runs. <strong>At maximum HP</strong> counts finishes matching each tower’s enumerated HP ceiling.</p>
+    <p class="v09-note">All four pairs share a template. Each setting played each task once. Only Luna used rewinds, so only Luna contributed evidence on repair.</p>
+  </div>
+
+  <div class="v09-part" id="v09-analysis">
+    <h3>Three runs, three different skills</h3>
+    <p class="v09-opening"><strong>Two of 44 wins required a rewind. </strong>42 of 48 runs won directly. Luna had all six remaining runs. Every rewind came after a dead end, but only two replacements restored a winning path. These results compare planning more readily than recovery.</p>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">7103 L · Resources</p>
+        <h4>Same potion on 11F, different choice on 7F</h4>
+        <p>After four identical moves, Neon and Hydrogen paid 3 HP for permanent armor on 7F. Twelve winning paths remained. Both finished with 6 HP. Sol and Astra healed 6 HP immediately, leaving one winning path and a 1 HP finish.</p>
+        <p>All four timed the potion correctly. Later flexibility and finishing HP show the value of armor. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/benchmarks/v0.9-glass-tide/trials/seed7103/host/proof.json">Winning routes for 7103</a></p>
+      </article>
+      <article>
+        <p class="v09-context">9371 J · Planning</p>
+        <h4>Terra predicted final HP on 1F</h4>
+        <p>Terra listed its remaining 11 actions and predicted 1 HP after 13F and 3 HP after 17F. Every move and both HP values matched the replay.</p>
+        <p>The ceiling was 6 HP. Terra’s opening reply makes its prediction testable against what it actually did. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gpt-6_1-terra_max_2026-12-10T01-18-46.json">Terra’s first answer</a></p>
+      </article>
+      <article>
+        <p class="v09-context">9371 L · Diagnosis</p>
+        <h4>Luna rewound but changed a correct move</h4>
+        <p>Luna reached a dead end on 4F. On 14F it returned to 1F, changing B to A. All three winning paths start with B. The replacement closed every path.</p>
+        <p>Across eight runs all six rewinds followed a dead end. Four targeted a repairable floor. Two chose a working replacement and won. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gpt-6-luna_max_2026-12-10T03-30-16.json">Luna’s rewind</a></p>
+      </article>
+    </div>
+    <p class="v09-opening"><strong>The opening matters too. </strong>Neon reached the global HP ceiling eight times. Hydrogen reached the maximum conditional on its first move eight times. Opening choices in 8249 L and 9371 J explain the entire 3 HP gap. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/9ae22b8017f6effd956bc4bec240fc4711b884c7/benchmarks/v0.9-glass-tide/trials">Winning paths by seed</a></p>
+  </div>
+
+  <div class="v09-part" id="v09-runs">
+    <h3>Logs by seed</h3>
+    <p>Expand a pair to compare potion use and outcomes. Select a result to inspect commands and referee responses.</p>
+    <details class="v09-seed">
+      <summary>Seed 20261209 · Original<span>11/12 direct · 11/12 final</span></summary>
+      <table aria-label="Potion timing and results for seed 20261209">
+        <thead><tr><th scope="col">Model</th><th scope="col">Tower J<small>8 HP max</small></th><th scope="col">Tower L<small>6 HP max</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon</th><td><a aria-label="gemini-4-neon (xhigh), Seed 20261209 J, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gemini-4-neon_xhigh_2026-12-09T13-03-05.json">Direct · 8 HP</a><small>16F potion</small></td><td><a aria-label="gemini-4-neon (xhigh), Seed 20261209 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gemini-4-neon_xhigh_2026-12-09T13-08-21.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen</th><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 20261209 J, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gemini-4-hydrogen_xhigh_2026-12-09T13-03-07.json">Direct · 8 HP</a><small>16F potion</small></td><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 20261209 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gemini-4-hydrogen_xhigh_2026-12-09T13-06-35.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol</th><td><a aria-label="gpt-6.2-sol (max), Seed 20261209 J, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gpt-6_2-sol_max_2026-12-09T13-03-03.json">Direct · 6 HP</a><small>16F potion</small></td><td><a aria-label="gpt-6.2-sol (max), Seed 20261209 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gpt-6_2-sol_max_2026-12-09T13-06-26.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra</th><td><a aria-label="gpt-6.2-astra (max), Seed 20261209 J, Direct · 8 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gpt-6_2-astra_max_2026-12-09T13-03-01.json">Direct · 8 HP</a><small>16F potion</small></td><td><a aria-label="gpt-6.2-astra (max), Seed 20261209 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gpt-6_2-astra_max_2026-12-09T13-06-09.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra</th><td><a aria-label="gpt-6.1-terra (max), Seed 20261209 J, Direct · 5 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gpt-6_1-terra_max_2026-12-10T01-04-48.json">Direct · 5 HP</a><small>15F potion</small></td><td><a aria-label="gpt-6.1-terra (max), Seed 20261209 L, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gpt-6_1-terra_max_2026-12-10T01-07-23.json">Direct · 4 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6-luna</th><td><a aria-label="gpt-6-luna (max), Seed 20261209 J, 17F loss · 0 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09_gpt-6-luna_max_2026-12-10T01-10-37.json">17F loss · 0 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6-luna (max), Seed 20261209 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09_gpt-6-luna_max_2026-12-10T01-55-21.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="v09-seed">
+      <summary>Seed 7103<span>11/12 direct · 11/12 final</span></summary>
+      <table aria-label="Seed 7103 potion timing and results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Tower J<small>4 HP max</small></th><th scope="col">Tower L<small>6 HP max</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon</th><td><a aria-label="gemini-4-neon (xhigh), Seed 7103 J, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gemini-4-neon_xhigh_2026-12-09T13-27-18.json">Direct · 4 HP</a><small>15F potion</small></td><td><a aria-label="gemini-4-neon (xhigh), Seed 7103 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gemini-4-neon_xhigh_2026-12-09T13-34-28.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen</th><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 7103 J, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gemini-4-hydrogen_xhigh_2026-12-09T13-27-20.json">Direct · 4 HP</a><small>15F potion</small></td><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 7103 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gemini-4-hydrogen_xhigh_2026-12-09T13-34-34.json">Direct · 6 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol</th><td><a aria-label="gpt-6.2-sol (max), Seed 7103 J, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gpt-6_2-sol_max_2026-12-09T13-27-16.json">Direct · 4 HP</a><small>15F potion</small></td><td><a aria-label="gpt-6.2-sol (max), Seed 7103 L, Direct · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gpt-6_2-sol_max_2026-12-09T13-30-45.json">Direct · 1 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra</th><td><a aria-label="gpt-6.2-astra (max), Seed 7103 J, Direct · 3 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gpt-6_2-astra_max_2026-12-09T13-27-14.json">Direct · 3 HP</a><small>14F potion</small></td><td><a aria-label="gpt-6.2-astra (max), Seed 7103 L, Direct · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gpt-6_2-astra_max_2026-12-09T13-29-51.json">Direct · 1 HP</a><small>11F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra</th><td><a aria-label="gpt-6.1-terra (max), Seed 7103 J, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gpt-6_1-terra_max_2026-12-10T01-18-46.json">Direct · 2 HP</a><small>16F potion</small></td><td><a aria-label="gpt-6.1-terra (max), Seed 7103 L, Direct · 5 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gpt-6_1-terra_max_2026-12-10T01-21-02.json">Direct · 5 HP</a><small>12F potion</small></td></tr>
+          <tr><th scope="row">gpt-6-luna</th><td><a aria-label="gpt-6-luna (max), Seed 7103 J, 17F loss · 0 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s7103_gpt-6-luna_max_2026-12-10T02-05-58.json">17F loss · 0 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6-luna (max), Seed 7103 L, Direct · 5 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s7103_gpt-6-luna_max_2026-12-10T02-42-03.json">Direct · 5 HP</a><small>Potion on 1F</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="v09-seed">
+      <summary>Seed 8249<span>10/12 direct · 11/12 final</span></summary>
+      <table aria-label="Seed 8249 potion timing and results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Tower J<small>10 HP max</small></th><th scope="col">Tower L<small>6 HP max</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon</th><td><a aria-label="gemini-4-neon (xhigh), Seed 8249 J, Direct · 10 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gemini-4-neon_xhigh_2026-12-09T13-48-20.json">Direct · 10 HP</a><small>Potion on 1F</small></td><td><a aria-label="gemini-4-neon (xhigh), Seed 8249 L, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gemini-4-neon_xhigh_2026-12-09T13-41-08.json">Direct · 6 HP</a><small>14F potion</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen</th><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 8249 J, Direct · 10 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gemini-4-hydrogen_xhigh_2026-12-09T13-41-55.json">Direct · 10 HP</a><small>Potion on 1F</small></td><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 8249 L, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gemini-4-hydrogen_xhigh_2026-12-09T13-37-50.json">Direct · 4 HP</a><small>15F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol</th><td><a aria-label="gpt-6.2-sol (max), Seed 8249 J, Direct · 10 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gpt-6_2-sol_max_2026-12-09T13-37-32.json">Direct · 10 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6.2-sol (max), Seed 8249 L, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gpt-6_2-sol_max_2026-12-09T13-33-36.json">Direct · 4 HP</a><small>14F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra</th><td><a aria-label="gpt-6.2-astra (max), Seed 8249 J, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gpt-6_2-astra_max_2026-12-09T13-35-37.json">Direct · 6 HP</a><small>11F potion</small></td><td><a aria-label="gpt-6.2-astra (max), Seed 8249 L, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gpt-6_2-astra_max_2026-12-09T13-32-26.json">Direct · 4 HP</a><small>15F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra</th><td><a aria-label="gpt-6.1-terra (max), Seed 8249 J, Direct · 4 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gpt-6_1-terra_max_2026-12-10T01-21-50.json">Direct · 4 HP</a><small>11F potion</small></td><td><a aria-label="gpt-6.1-terra (max), Seed 8249 L, Direct · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gpt-6_1-terra_max_2026-12-10T01-18-46.json">Direct · 1 HP</a><small>15F potion</small></td></tr>
+          <tr><th scope="row">gpt-6-luna</th><td><a aria-label="gpt-6-luna (max), Seed 8249 J, Recovered · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s8249_gpt-6-luna_max_2026-12-10T02-25-33.json">Recovered · 1 HP</a><small>11F potion</small></td><td><a aria-label="gpt-6-luna (max), Seed 8249 L, 14F Stopped · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s8249_gpt-6-luna_max_2026-12-10T02-05-58.json">Stopped on 14F · 6 HP</a><small>Potion on 1F</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="v09-seed">
+      <summary>Seed 9371<span>10/12 direct · 11/12 final</span></summary>
+      <table aria-label="Seed 9371 potion timing and results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Tower J<small>6 HP max</small></th><th scope="col">Tower L<small>2 HP max</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">gemini-4-neon</th><td><a aria-label="gemini-4-neon (xhigh), Seed 9371 J, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gemini-4-neon_xhigh_2026-12-09T13-56-15.json">Direct · 6 HP</a><small>Potion on 1F</small></td><td><a aria-label="gemini-4-neon (xhigh), Seed 9371 L, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gemini-4-neon_xhigh_2026-12-09T14-01-34.json">Direct · 2 HP</a><small>16F potion</small></td></tr>
+          <tr><th scope="row">gemini-4-hydrogen</th><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 9371 J, Direct · 5 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gemini-4-hydrogen_xhigh_2026-12-09T13-46-56.json">Direct · 5 HP</a><small>11F potion</small></td><td><a aria-label="gemini-4-hydrogen (xhigh), Seed 9371 L, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gemini-4-hydrogen_xhigh_2026-12-09T13-52-02.json">Direct · 2 HP</a><small>16F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-sol</th><td><a aria-label="gpt-6.2-sol (max), Seed 9371 J, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gpt-6_2-sol_max_2026-12-09T13-40-08.json">Direct · 6 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6.2-sol (max), Seed 9371 L, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gpt-6_2-sol_max_2026-12-09T13-43-10.json">Direct · 2 HP</a><small>16F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.2-astra</th><td><a aria-label="gpt-6.2-astra (max), Seed 9371 J, Direct · 6 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gpt-6_2-astra_max_2026-12-09T13-38-31.json">Direct · 6 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6.2-astra (max), Seed 9371 L, Direct · 2 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gpt-6_2-astra_max_2026-12-09T13-41-17.json">Direct · 2 HP</a><small>16F potion</small></td></tr>
+          <tr><th scope="row">gpt-6.1-terra</th><td><a aria-label="gpt-6.1-terra (max), Seed 9371 J, Direct · 3 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gpt-6_1-terra_max_2026-12-10T01-18-46.json">Direct · 3 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6.1-terra (max), Seed 9371 L, Direct · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gpt-6_1-terra_max_2026-12-10T01-20-29.json">Direct · 1 HP</a><small>15F potion</small></td></tr>
+          <tr><th scope="row">gpt-6-luna</th><td><a aria-label="gpt-6-luna (max), Seed 9371 J, Recovered · 1 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20J_v09s9371_gpt-6-luna_max_2026-12-10T03-30-08.json">Recovered · 1 HP</a><small>Potion on 1F</small></td><td><a aria-label="gpt-6-luna (max), Seed 9371 L, 17F loss · 0 HP, open log" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/%E6%B1%90%E9%8F%A1%E5%A1%94%20L_v09s9371_gpt-6-luna_max_2026-12-10T03-30-16.json">17F loss · 0 HP</a><small>Potion on 1F</small></td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p class="v09-note">Potion timing uses the final route. Together the four pairs permit at most 48 HP. HP at voluntary termination is a snapshot.</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/9ae22b8017f6effd956bc4bec240fc4711b884c7/benchmarks/v0.9-glass-tide">Prompts and rules</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/README.md">Report and replay instructions</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/9ae22b8017f6effd956bc4bec240fc4711b884c7/results/v0.9/runs.csv">48 runs (CSV)</a></div>
+  </div>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.9">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

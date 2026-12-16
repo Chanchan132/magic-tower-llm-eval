@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<title>Saltwatch v0.10 · Interactive replay</title>
+<meta name="description" content="Take over Luna’s run on 20F and compare ten paths through Saltwatch, including the point when a rewind became necessary.">
+<link rel="stylesheet" href="../../v0.10-replay/replay.css?v=6386b2b71a36">
+<script id="salt-script" src="../../v0.10-replay/replay.js?v=6a90d0b66bb9" defer></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/">
+<link rel="stylesheet" href="../../language.css?v=a3868ceef832">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <nav class="navline" aria-label="Site navigation"><a href="../playground/">← Play &amp; replay</a><span>Replay · Seed 20261210</span><!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../v0.10-replay/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --></nav>
+  <div class="intro"><p class="overline">v0.10 Saltwatch · 25 floors</p><h1>Time to turn back?</h1>
+  <p>Ten model settings, one tower. Take over Luna’s position on 20F, then replay the decisions that closed the last path to victory.</p>
+  <div class="actions"><a class="button accent" href="#challenge">Try the 20F challenge</a><a class="button outline" id="skip-to-replay" href="#replay">Skip to replay</a></div></div>
+</div></header>
+<main class="wrap">
+<section class="panel" id="challenge" aria-labelledby="challenge-title">
+  <p class="eyebrow">Challenge · 20F Beacon</p><h2 id="challenge-title">All three keys are here. Would you rewind?</h2>
+  <p>You have no potion and one rewind. The next gate requires three yellow keys. Beyond it waits a guard with 86 HP and a counterattack of 13.</p>
+  <div class="facts" aria-label="Current position"><span><strong>37</strong> HP</span><span><strong>15</strong> Attack</span><span><strong>0</strong> Armor</span><span><strong>3</strong> Keys</span></div>
+  <div class="actions" id="choices"><button data-choice="A">A · Spend 3 HP for +1 attack</button><button data-choice="B">B · Spend 2 HP for +1 armor</button><button data-choice="C">C · Recover 7 HP</button><button data-choice="R">↶ Rewind first</button></div>
+  <p id="answer" class="callout" aria-live="polite" hidden></p>
+  <div id="extra" hidden>
+    <section class="follow-up" aria-labelledby="follow-title">
+      <h3 id="follow-title">See what the models did</h3>
+      <p>Both had lost all forward paths to victory. Luna pressed on. Terra rewound early. Jump to either decision or compare the runs from the start.</p>
+      <div class="follow-grid">
+        <button type="button" data-replay="luna"><strong>Watch GPT-6 Luna</strong><small>See the three choices on 20F. Select Next to reveal the outcome.</small></button>
+        <button type="button" data-replay="terra"><strong>Watch GPT-6.1 Terra</strong><small>Jump to 14F and see R2 C take it back to floor 2.</small></button>
+        <button type="button" data-replay="all"><strong>Compare all ten settings</strong><small>Play from the start and switch between models.</small></button>
+      </div>
+    </section>
+    <details><summary>Why did Terra rewind on 14F?</summary><p>It had 76 HP, 14 attack, 2 armor and 3 keys. All three moves survived the next battle. None could reach the top. Of 22 rewind alternatives, only  <code>R2 C</code>  restored a winning path. Terra chose it and finished with 2 HP.</p></details>
+    <details><summary>Where did Luna lose the last forward win?</summary><p>On 1F. Taking B and drinking the potion closed the last forward path. A single rewind could still save the run on 20F. The referee verified this alternative offline. Luna never tried it.</p></details>
+  </div>
+</section>
+<section class="panel" id="replay" aria-labelledby="replay-title">
+  <p class="eyebrow">Replay · 10 runs / 207 submissions</p><h2 id="replay-title" tabindex="-1">Ten settings on one timeline</h2>
+  <details id="replay-panel" class="replay-disclosure">
+  <summary>Open replay <span class="summary-note">No need to answer first</span></summary>
+  <p>Runs align by decision floor. The other nine pause while Terra replays earlier moves. Each setting ran once, with differing interfaces. Do not treat this as a general ranking.</p>
+  <p id="load-status" role="status">Loading verified runs…</p>
+  <div id="replay-ui" hidden>
+    <div class="actions controls"><button id="play" class="primary">Play</button><button id="prev">Previous</button><button id="next">Next</button><button id="restart">Restart</button><label>Speed <select id="speed"><option value="1200">Slow</option><option value="700" selected>Normal</option><option value="350">2×</option></select></label></div>
+    <label class="scrub" for="timeline"><strong id="frame">Start</strong><input id="timeline" type="range" min="0" value="0"></label>
+    <div id="bookmarks" class="actions markers" aria-label="Jump to a key moment"></div>
+    <div id="lanes" class="lanes" aria-label="Choose a model"></div>
+    <div id="inspector" class="inspect" aria-label="Step log for the selected model"></div>
+    <details class="chart"><summary>Maximum possible finishing HP without rewinding</summary>
+      <p>Select a model to highlight overlapping lines. A line ends when no forward path can win, even if the player is alive.</p>
+      <svg id="chart" viewBox="0 0 740 230" role="img" aria-label="Best possible finishing HP by model and decision"></svg>
+      <div id="legend" class="actions markers"></div>
+    </details>
+  </div>
+  </details>
+</section>
+<section class="panel sources" aria-label="Sources">
+  <p class="eyebrow">Data and methods</p><p>One run per setting. The CLI restricted tools for Gemini and Claude. GPT received prompt instructions. The referee recomputes winning paths and the best possible finishing HP at each step, excluding unused rewinds. We make no claims about hidden reasoning.</p>
+  <div class="actions"><a href="../experiments/v0.10/">Read the Saltwatch study</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/results/v0.10/README.md">Original results and methods</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.10-saltwatch/host/proof.json">Solver certificate</a></div>
+</section>
+</main>
+</body></html>

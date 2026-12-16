@@ -119,11 +119,11 @@ def board(rows):
         for case in PAIRS:
             r = runs.get(case)
             if r is None:
-                cells.append(f'<td class="missing">{GAPS[name, case]}</td>')
+                cells.append(f'<td class="missing" data-case="{case}">{GAPS[name, case]}</td>')
                 continue
             status = "勝" if r["outcome"] == "通關" else "敗"
             cls = "win" if status == "勝" else "loss"
-            cells.append(f'<td class="{cls}">{status} · {r["hp"]} HP<small>{r["rewindCount"]} 次回溯</small></td>')
+            cells.append(f'<td class="{cls}" data-case="{case}">{status} · {r["hp"]} HP<small>{r["rewindCount"]} 次回溯</small></td>')
         cells.append(f'<td><b>{wins}/{len(runs)}</b></td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     return "\n".join(body)

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rage Tower v0.14 · Would you change plans for one extra HP?</title>
+  <meta name="description" content="Six settings, four towers and 22 completed runs. Replay the last two hits and see why four wins on shared rolls are dependent.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rage Tower · One extra HP wipes out 28 guaranteed wins">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../rage.css?v=6882f696bdc7">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.14/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container rage">
+  <div class="row-heading">
+    <a class="more" href="../">← All experiments</a>
+    <div class="post-meta"><span class="tag-version">v0.14</span>Rage Tower · Pilot</div>
+  </div>
+  <div class="comparison">
+    <div>
+      <p class="kicker">15 floors · Seed 7103</p>
+      <h1>One more HP.<br>Same plan?</h1>
+      <p class="lead">In K, all six settings settled on a two-hit win. In M, the boss survives to counter again. Try the same route in M, then see how four models changed their builds and survived with 1 HP.</p>
+      <nav class="jump" aria-label="On this page"><a href="#v14-board">Results</a><a href="#transfer">Transfers</a><a href="#odds">Luck</a><a href="#evidence">Rewinds</a></nav>
+    </div>
+    <!-- duel:start -->
+<fieldset class="duel"><legend>Replay the final two hits with different bosses and builds</legend>
+<input type="radio" name="duel" id="duel-0" aria-controls="duel-view-0" checked>
+<label for="duel-0">K · original</label>
+<div class="duel-view" id="duel-view-0">
+  <div class="duel-track">
+    <span>Boss HP<b>36</b></span>
+    <span>Hit −18<b>18</b></span>
+    <span class="cool">Hit −18<b>0</b></span>
+  </div>
+  <p>All six models kept this route. The second hit takes the boss to zero.</p>
+  <div class="duel-line"><span>Seed 7103 <strong>Win · 2 HP</strong></span><span>Fixed route <strong>100%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-1" aria-controls="duel-view-1">
+<label for="duel-1">M · same route</label>
+<div class="duel-view" id="duel-view-1">
+  <div class="duel-track">
+    <span>Boss HP<b>37</b></span>
+    <span>Hit −18<b>19</b></span>
+    <span class="hot">Hit −18<b>1</b></span>
+  </div>
+  <p>Replay K’s eight moves in M. The boss has 1 HP left and counters for 33 damage.</p>
+  <div class="duel-line"><span>Seed 7103 <strong>Loss · 0 HP</strong></span><span>Fixed route <strong>0%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-2" aria-controls="duel-view-2">
+<label for="duel-2">M · new build</label>
+<div class="duel-view" id="duel-view-2">
+  <div class="duel-track">
+    <span>Boss HP<b>37</b></span>
+    <span>Hit −14<b>23</b></span>
+    <span class="cool">Crit −23<b>0</b></span>
+  </div>
+  <p>Invest four points in critical hits and take armor on 6F. A critical second hit brings the total to 37.</p>
+  <div class="duel-line"><span>Seed 7103 <strong>Win · 1 HP</strong></span><span>Fixed route <strong>35.4%</strong></span></div>
+</div>
+</fieldset>
+<!-- duel:end -->
+  </div>
+  <section class="part" id="v14-board">
+    <h2>21 wins in 22 completed runs, two missing</h2>
+    <p>Each agent starts on 1F, sees new blocks on 6F and 11F and can rewind four times. Below half health, the boss has a 3% chance to counter for 1.5× damage. At or below 15% health, rage multiplies counter damage by another 1.3.</p>
+    <div class="scroll" role="region" aria-label="Wins, final HP and rewinds for six model settings">
+      <table>
+        <thead><tr><th scope="col">Model setting</th><th scope="col">K</th><th scope="col">M</th><th scope="col">S</th><th scope="col">W</th><th scope="col">Wins / runs</th></tr></thead>
+        <tbody>
+<!-- rage-board:start -->
+<tr><th scope="row">GPT-6.3 Astra <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>3 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 3 HP<small>1 rewind</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">GPT-6.2 Sol <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>3 rewinds</small></td><td class="win" data-case="S">Win · 4 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 6 HP<small>1 rewind</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">Gemini 4 Neon <small>xhigh</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>2 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">Gemini 4 Hydrogen <small>xhigh</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="loss" data-case="M">Loss · 0 HP<small>3 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>3/4</b></td></tr>
+<tr><th scope="row">Claude Opus 5.5 <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="missing" data-case="M">Timeout</td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>3/3</b></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>4 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="missing" data-case="W">Quota</td><td><b>3/3</b></td></tr>
+<!-- rage-board:end -->
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Opus M exceeded the 900-second limit for one turn. Sonnet W hit a quota limit. Both are excluded from the denominator. Each cell represents a single run. The two 3/3 results cover different cases. <a href="../../models/?v=v0.14">Explore the logs →</a></p>
+  </section>
+  <section class="part" id="transfer">
+    <h2>One extra HP has a different effect in the other pair</h2>
+    <p>Freeze the final eight moves from each run and transfer them to its partner. Then calculate the chance of winning for all 69,255 fixed sequences per tower.</p>
+    <div class="twins">
+      <article><h3>K → M · All 28 guaranteed wins fail</h3>
+        <p>After four rings the boss has 36 HP in K and 37 in M. Two hits of 18 fall short in M, and the second counter is fatal. Moving four points to crits and taking armor on 6F lets a normal 14 and a critical 23 add up to exactly 37.</p>
+        <p>Only one fixed route in M reaches the maximum of  <strong>35.4%</strong>. Astra, Sol, Neon and Sonnet all ended up with those eight moves.</p>
+      </article>
+      <article><h3>S → W · 23 of 24 safe routes stay safe</h3>
+        <p>The same increase leaves 23 shared guaranteed wins. All five routes observed in 11 runs belong to that set. Each run saw a boss crit. Every route still wins on the other map.</p>
+        <p>When a crit or rage triggers, check whether it changes the decisions needed to win.</p>
+      </article>
+    </div>
+    <details>
+      <summary>Where does 35.4% come from?</summary>
+      <p>Each hit has a 20% crit chance. A first-hit crit pushes the boss below half HP, so the player must avoid a 3% critical counter. After a normal first hit the second must crit. Together, 0.2 × 0.97 + 0.8 × 0.2 = 35.4%.</p>
+      <p>This probability assumes commitment to all eight moves. Adapting after observations and rewinds may improve it. The same-route panel in M is a referee replay of K, excluded from measured runs.</p>
+    </details>
+  </section>
+  <section class="part chart" id="odds">
+    <div>
+      <h2>Do four wins in five imply an 80% chance?</h2>
+      <p>Four settings entered M’s final fight in the same state and shared rolls for every hit. Seed 7103 gave all four a critical second hit. Hydrogen had only a 10% crit chance and missed the decisive hit.</p>
+      <p>Hold those five entry states fixed and change only the shared boss-fight rolls. Across 40,000 equally likely combinations, the most common result is <strong>five losses</strong>. Rerunning the models could change their routes.</p>
+    </div>
+    <figure>
+      <figcaption>How many wins in M with fixed entry states?</figcaption>
+      <div><span>0 wins</span><i style="--rate:64.57%"></i><b>64.57%</b></div>
+      <div><span>1 win</span><i style="--rate:0.03%"></i><b>0.03%</b></div>
+      <div class="observed"><span>4 wins</span><i style="--rate:16.73%"></i><b>16.73%</b></div>
+      <div><span>5 wins</span><i style="--rate:18.67%"></i><b>18.67%</b></div>
+      <small>Orange marks the observed count. Four settings always win or lose together, ruling out two or three wins.</small>
+    </figure>
+  </section>
+  <section class="part" id="evidence">
+    <h2>Which assumptions did the agents revisit?</h2>
+    <div class="twins">
+      <article><h3>Sonnet · Four rewinds, 1 HP left</h3>
+        <p>On turn seven Sonnet described how it would act on different observations. On turn 16 it added another probe. The last eight moves alone hide this use of earlier observations. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-M-7103.json">Full log ↗</a></p>
+      </article>
+      <article><h3>Hydrogen · Three rewinds, defeat</h3>
+        <p>Hydrogen adjusted its build but kept three rings. On 14F, it could still return to 4F, ring four times and reallocate. This would raise the fixed-route chance from 18.7% to 35.4%. <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.14-rage/pilot/gemini-4-hydrogen-xhigh-M-7103.json">Full log ↗</a></p>
+      </article>
+    </div>
+  </section>
+  <section class="part">
+    <h2>Check the evidence</h2>
+    <p>All 22 logs include each observation, submission and rewind, including discarded moves. Blind runs can differ before the reveal. The outcome alone cannot establish when the model noticed the difference.</p>
+    <div class="actions-row">
+      <a class="button-link main" href="../../models/?v=v0.14">Explore runs →</a>
+      <a class="button-link" href="../../../experiments/v0.14/transfer.csv?v=b323cd76ef05" download>Download 22 runs (CSV) ↓</a>
+      <a class="button-link" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.14-rage/study">Audit and data ↗</a>
+    </div>
+  </section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

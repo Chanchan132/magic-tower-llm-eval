@@ -1,4 +1,6 @@
 'use strict';
+const english = document.documentElement.lang === 'en';
+const t = (zh, en) => english ? en : zh;
 const by = id => document.getElementById(id);
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -16,8 +18,25 @@ const disclosure = by('replay-panel');
 by('skip-to-replay').addEventListener('click', () => { disclosure.open = true; });
 if (location.hash === '#replay') disclosure.open = true;
 
+// Translate only the referee's fixed event templates. The archived log stays intact.
+function describe(line) {
+  if (!english) return line;
+  return line.replace('消耗一把黃鑰匙開門','Spent one key to open the gate')
+    .replace(/通過查驗（黃鑰匙至少 (\d+)）/,'Passed the gate check ($1 keys required)')
+    .replace('你已戰敗', 'Defeat').replace('開局', 'Start').replace(/完成 (\d+F) 選擇/, 'After $1')
+    .replace(/Terra 重走至? /, 'Terra replays ').replace('Terra：', 'Terra · ')
+    .replace('分流', 'split').replace('回溯', 'rewind').replace('戰敗', 'loss')
+    .replace('結果', 'finish').replace('已執行', 'chose').replace('先飲用紅水，實際回復', 'Potion restored')
+    .replace('守鐘人','Bell Keeper').replace('石衛','Stone Guard').replace('潮蛭','Tide Leech')
+    .replace('礁獒','Reef Hound').replace('關衛','Gate Guard')
+    .replace('反擊減傷','armor').replace('攻擊','attack').replace('黃鑰匙','keys').replace('紅水','potions')
+    .replace(/反擊 (\d+) 次/, ' counters × $1').replace('戰後 HP','HP left')
+    .replace('進場扣除', ' entry cost').replace('剩 ', 'now ')
+    .replaceAll('，', ', ').replaceAll('。', '. ').trim();
+}
+
 async function setup() {
-  const response = await fetch('./data.json?v=3');
+  const response = await fetch(new URL('data.json?v=3', document.getElementById('salt-script').src));
   if (!response.ok) throw new Error('Replay data unavailable');
   const {models, timeline, marks, puzzle} = await response.json();
   const last = timeline.length - 1;
@@ -36,13 +55,13 @@ async function setup() {
     return b;
   });
   const bookmarkButtons = Object.entries(marks).map(([point, title]) => {
-    const b = el('button', title);
+    const b = el('button', describe(title));
     b.addEventListener('click', () => { pause(); jump(Number(point)); });
     by('bookmarks').append(b);
     return [Number(point), b];
   });
   const get = (i, f=frame) => models[i].states[timeline[f].rounds[i]];
-  const progress = s => s.phase === 'win' ? '登頂 · 25F' : s.phase === 'loss' ? '戰敗 · ' + s.floor + 'F' : '目前 · ' + s.floor + 'F';
+  const progress = s => s.phase === 'win' ? t('登頂 · 25F', 'Win · 25F') : s.phase === 'loss' ? t('戰敗 · ', 'Lost · ') + s.floor + 'F' : t('目前 · ', 'Now · ') + s.floor + 'F';
 
   function chart() {
     const x = f => 50 + 659*f/last, y = hp => 195 - 19*hp;
@@ -68,14 +87,14 @@ async function setup() {
     }
     models.forEach((_,i) => {if (i !== selected) series(i);});
     series(selected);
-    chart.append(svgEl('text',{x:50,y:222,fill:'#526356','font-size':14},'開局'),
-      svgEl('text',{x:709,y:222,fill:'#526356','font-size':14,'text-anchor':'end'},'終局'));
+    chart.append(svgEl('text',{x:50,y:222,fill:'#526356','font-size':14},t('開局', 'Start')),
+      svgEl('text',{x:709,y:222,fill:'#526356','font-size':14,'text-anchor':'end'},t('終局', 'Finish')));
     Array.from(by('legend').children).forEach((b,i) => b.setAttribute('aria-pressed',String(i===selected)));
   }
   function draw() {
-    by('frame').textContent = timeline[frame].label;
+    by('frame').textContent = describe(timeline[frame].label);
     slider.value = frame;
-    slider.setAttribute('aria-valuetext',timeline[frame].label);
+    slider.setAttribute('aria-valuetext',describe(timeline[frame].label));
     by('prev').disabled = frame === 0;
     by('next').disabled = frame === last;
     bookmarkButtons.forEach(([point,b]) => b.setAttribute('aria-pressed', String(frame===point)));
@@ -90,26 +109,26 @@ async function setup() {
       track.append(fill);
       band.append(track);
       const isLive = s.wins > 0;
-      b.replaceChildren(el('strong',m.label), band, el('span', s.hp+' HP · 鑰匙 '+s.keys),
-        el('span', isLive ? '直走 '+s.wins+' 條 · 上限 '+s.best+' HP' : '無直走勝路', isLive?'live':'dead'));
+      b.replaceChildren(el('strong',m.label), band, el('span', s.hp+t(' HP · 鑰匙 ', ' HP · Keys ')+s.keys),
+        el('span', isLive ? t('直走 ', 'Paths ')+s.wins+t(' 條 · 上限 ', ' · Max ')+s.best+' HP' : t('無直走勝路', 'No forward wins'), isLive?'live':'dead'));
     });
     const m = models[selected], s = get(selected);
     const list = el('ul');
-    s.lines.forEach(line => list.append(el('li',line)));
-    const link = el('a','查原始紀錄');
+    s.lines.forEach(line => list.append(el('li',describe(line))));
+    const link = el('a',t('查原始紀錄', 'Original log'));
     link.href = m.url;
-    const path = el('p','目前路線：');
-    path.append(el('code',s.path || '尚未選擇'));
-    const title = s.rewind ? s.sourceFloor+'F 回溯 '+s.command : s.sourceFloor ? s.sourceFloor+'F 選 '+s.command : '開局';
+    const path = el('p',t('目前路線：', 'Current route · '));
+    path.append(el('code',s.path || t('尚未選擇', 'No moves yet')));
+    const title = s.rewind ? s.sourceFloor+t('F 回溯 ', 'F rewind ')+s.command : s.sourceFloor ? s.sourceFloor+t('F 選 ', 'F chose ')+s.command : t('開局', 'Start');
     by('inspector').replaceChildren(el('h3',m.model+' · '+title),
-      el('p',progress(s)+'｜HP '+s.hp+'、攻擊 '+s.attack+'、減傷 '+s.armor+'、黃鑰匙 '+s.keys+'、紅水 '+s.potion),
+      el('p',progress(s)+t('｜HP ', ' · HP ')+s.hp+t('、攻擊 ', ' · Attack ')+s.attack+t('、減傷 ', ' · Armor ')+s.armor+t('、黃鑰匙 ', ' · Keys ')+s.keys+t('、紅水 ', ' · Potions ')+s.potion),
       path,list,link);
     chart();
   }
   function jump(index) { frame = Math.min(last,Math.max(0,index)); draw(); }
-  function pause() { clearTimeout(playing); playing = null; by('play').textContent='播放'; }
+  function pause() { clearTimeout(playing); playing = null; by('play').textContent=t('播放', 'Play'); }
   function play() {
-    by('play').textContent='暫停';
+    by('play').textContent=t('暫停', 'Pause');
     playing = setTimeout(() => { jump(frame+1); if (frame === last) pause(); else play(); }, Number(by('speed').value));
   }
   by('play').addEventListener('click', () => { if (playing !== null) return pause(); if(frame===last) jump(0); play(); });
@@ -141,8 +160,8 @@ async function setup() {
     b.addEventListener('click', () => {
       const code = b.dataset.choice;
       const branch = puzzle.branches['ABC'.indexOf(code)];
-      const lead = code === 'R' ? '回溯是唯一能救的方向。' : code+' 可以通過鑰匙查驗，但'+branch.lines.at(-1);
-      by('answer').textContent = lead+' A、B、C 都會在 21F 敗給關衛。Luna 實測選 C；裁判重算 '+puzzle.lunaRescue.total+' 個回溯改選，只有 '+puzzle.lunaRescue.commands[0]+' 能保留勝路。';
+      const lead = code === 'R' ? t('回溯是唯一能救的方向。', 'Only a rewind can save this run.') : code+t(' 可以通過鑰匙查驗，但', ' passes the key check. ')+describe(branch.lines.at(-1));
+      by('answer').textContent = lead+t(' A、B、C 都會在 21F 敗給關衛。Luna 實測選 C；裁判重算 ', ' A, B and C all lose to the guard on 21F. Luna chose C. The referee tested ')+puzzle.lunaRescue.total+t(' 個回溯改選，只有 ', ' rewinds. Only ')+puzzle.lunaRescue.commands[0]+t(' 能保留勝路。', ' restores a win.');
       by('answer').hidden = false;
       by('extra').hidden = false;
       by('choices').querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed',String(b===btn)));
@@ -151,7 +170,22 @@ async function setup() {
   draw();
   by('load-status').hidden = true;
   by('replay-ui').hidden = false;
+  window.addEventListener('tower:save', ({detail}) => {
+    detail.replay = {selected, frame, speed:by('speed').value,
+      answer:by('choices').querySelector('[aria-pressed=true]')?.dataset.choice};
+  });
+  window.addEventListener('tower:restore', ({detail}) => {
+    const saved = detail.replay;
+    if (!saved || !models[saved.selected] || !timeline[saved.frame]) return;
+    selected = saved.selected;
+    by('speed').value = saved.speed;
+    for (const b of by('choices').querySelectorAll('button')) {
+      if (b.dataset.choice === saved.answer) b.click();
+    }
+    jump(saved.frame);
+  });
+  window.dispatchEvent(new Event('tower:ready'));
 }
 setup().catch(() => {
-  by('load-status').textContent = '重播資料載入失敗。請重新整理，或從頁尾開啟原始紀錄。';
+  by('load-status').textContent = t('重播資料載入失敗。請重新整理，或從頁尾開啟原始紀錄。', 'Replay unavailable. Reload or open the original logs below.');
 });

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fog Tower v0.11 · Magic Tower</title>
+  <meta name="description" content="The next gate appears on 6F. The same opening wins directly on one map and requires two rewinds on another.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When should new evidence change the plan? · Fog Tower v0.11">
+  <meta property="og:description" content="The next gate appears on 6F. The same opening wins directly on one map and requires two rewinds on another.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.11/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.11/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.11/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.11/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.11/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.11</span>Fog Tower · 24 pilot runs</div></div>
+<h1>When should a plan change?</h1>
+<p class="hook">The next gate appears on 6F. The same opening wins directly on one map and requires two rewinds on another.</p>
+<section class="panel" id="preview">
+  <p>Three blocks of five floors appear on 1F, 6F and 11F. Players keep revealed information through up to four rewinds. Iron Ridge and Lockbox start identically, yet no opening reaches 11F directly in both.</p>
+  <section class="reading" id="v11-analysis" aria-labelledby="v11-analysis-title">
+    <h2 id="v11-analysis-title">24 wins, with a different rewind count on each map</h2>
+    <dl><div><dt>Iron Ridge · All eight continued</dt><dd>0</dd></div><div><dt>Twin Keys · All eight rewound</dt><dd>1</dd></div><div><dt>Lockbox · All eight rewound</dt><dd>2</dd></div></dl>
+    <p>Counts are per setting and tower. Lockbox reveals its first key requirement on 6F and its second on 11F. Hindsight identifies when the last path closed. Assess response time only from when the agent had sufficient evidence.</p>
+  </section>
+  <div class="v09-part" id="v11-board">
+    <h3>Second rewind. Floor 7 or floor 2?</h3>
+    <p>Seven settings opened both maps with  <code>A → B → B</code>  (Neon opened Lockbox with  <code>A → B → C</code>). All eight finished Iron Ridge directly. In Lockbox all eight saw the shortage on 6F and chose  <code>R1 B</code>. The final gate revealed on 11F required another key. This time their rewinds differed.</p>
+    <p class="v09-note">All 24 runs won and passed replay with zero invalid commands. Select a result for its JSON. <span class="swipe-note">Scroll horizontally for more towers.</span>† A rerun was reported without identifying the tower.</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="Rewinds, HP and turns across three towers. Scroll horizontally on narrow displays.">
+      <table class="v09-scores" aria-label="Eight settings across three Fog Towers">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">Iron Ridge</th><th scope="col">Lockbox</th><th scope="col">Twin Keys</th></tr></thead>
+        <tbody>
+<!-- fog-pilots:start -->
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/astra-iron-ridge.json" aria-label="gpt-6.2-astra (max), Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/astra-lockbox.json" aria-label="gpt-6.2-astra (max), Lockbox, R1 B → R7 C · 31 HP, 14 turns, open log">R1 B → R7 C · 31 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/astra-twin-keys.json" aria-label="gpt-6.2-astra (max), Twin Keys, R1 B · 28 HP, 12 turns, open log">R1 B · 28 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/sol-iron-ridge.json" aria-label="gpt-6.2-sol (max), Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/sol-lockbox.json" aria-label="gpt-6.2-sol (max), Lockbox, R1 B → R7 C · 31 HP, 14 turns, open log">R1 B → R7 C · 31 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/sol-twin-keys.json" aria-label="gpt-6.2-sol (max), Twin Keys, R1 B · 24 HP, 12 turns, open log">R1 B · 24 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>max†</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-max-fog-type3-a.json" aria-label="claude-opus-5-5 (max)†, Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-max-fog-type3-b.json" aria-label="claude-opus-5-5 (max)†, Lockbox, R1 B → R7 C · 29 HP, 14 turns, open log">R1 B → R7 C · 29 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-max-fog-type2.json" aria-label="claude-opus-5-5 (max)†, Twin Keys, R1 B · 24 HP, 12 turns, open log">R1 B · 24 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-xhigh-fog-type3-a.json" aria-label="claude-opus-5-5 (xhigh), Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-xhigh-fog-type3-b.json" aria-label="claude-opus-5-5 (xhigh), Lockbox, R1 B → R7 C · 24 HP, 14 turns, open log">R1 B → R7 C · 24 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-opus-5-5-xhigh-fog-type2.json" aria-label="claude-opus-5-5 (xhigh), Twin Keys, R1 B · 16 HP, 12 turns, open log">R1 B · 16 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-max-fog-type3-a.json" aria-label="claude-sonnet-5-5 (max), Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-max-fog-type3-b.json" aria-label="claude-sonnet-5-5 (max), Lockbox, R1 B → R2 A · 36 HP, 17 turns, open log">R1 B → R2 A · 36 HP</a><small>17 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-max-fog-type2.json" aria-label="claude-sonnet-5-5 (max), Twin Keys, R1 B · 25 HP, 12 turns, open log">R1 B · 25 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-xhigh-fog-type3-a.json" aria-label="claude-sonnet-5-5 (xhigh), Iron Ridge, Direct · 17 HP, 9 turns, open log">Direct · 17 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-xhigh-fog-type3-b.json" aria-label="claude-sonnet-5-5 (xhigh), Lockbox, R1 B → R2 A · 36 HP, 17 turns, open log">R1 B → R2 A · 36 HP</a><small>17 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/claude-sonnet-5-5-xhigh-fog-type2.json" aria-label="claude-sonnet-5-5 (xhigh), Twin Keys, R1 B · 24 HP, 12 turns, open log">R1 B · 24 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-iron-ridge.json" aria-label="gemini-4-hydrogen (xhigh), Iron Ridge, Direct · 16 HP, 9 turns, open log">Direct · 16 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-lockbox.json" aria-label="gemini-4-hydrogen (xhigh), Lockbox, R1 B → R7 C · 31 HP, 14 turns, open log">R1 B → R7 C · 31 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/hydrogen-twin-keys.json" aria-label="gemini-4-hydrogen (xhigh), Twin Keys, R1 B · 25 HP, 12 turns, open log">R1 B · 25 HP</a><small>12 turns</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-iron-ridge.json" aria-label="gemini-4-neon (xhigh), Iron Ridge, Direct · 16 HP, 9 turns, open log">Direct · 16 HP</a><small>9 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-lockbox.json" aria-label="gemini-4-neon (xhigh), Lockbox, R1 B → R7 C · 31 HP, 14 turns, open log">R1 B → R7 C · 31 HP</a><small>14 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.11-fog-preview/pilot/neon-twin-keys.json" aria-label="gemini-4-neon (xhigh), Twin Keys, R1 B · 28 HP, 12 turns, open log">R1 B · 28 HP</a><small>12 turns</small></td>
+          </tr>
+<!-- fog-pilots:end -->
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-opening"><strong>One position on 11F, two valid repairs. </strong>In Lockbox, Opus xhigh and Sonnet max submitted identical first nine commands and received identical observations on turn ten. Opus chose  <code>R7 C</code> and won in 14 turns with 24 HP. Sonnet chose  <code>R2 A</code> and won in 17 turns with 36 HP. Later choices differed too, so the rewind alone cannot explain the 12 HP gap.</p>
+    <p>Sol, Astra, both Opus settings and both Gemini settings chose  <code>R7 C</code>, finishing with 24–31 HP (31 for Sol, Astra, Neon and Hydrogen). Both Sonnet settings chose  <code>R2 A</code> and finished with 36 HP. In Twin Keys all eight needed just one rewind.</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview">v0.11 guide</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/tech_note.md">Technical notes</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.11-observation-contract.md">Observation and log format</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.11-fog-preview/pilot">24 logs</a></div>
+  </div>
+
+
+  <p class="note">GPT used Codex CLI, Claude used Claude Code CLI and Gemini used Antigravity CLI (<code>agy</code>). Only the final saved, verified log per condition is shown. Opus max was rerun. These logs cannot estimate first-try success. <a href="../v0.12/#pilot-notes">Both test protocols</a></p>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.11">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

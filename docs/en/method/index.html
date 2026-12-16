@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methods · Magic Tower</title>
+  <meta name="description" content="Use counterfactual replay to check dead ends, rewinds and repairs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Methods · Magic Tower">
+  <meta property="og:description" content="Use counterfactual replay to check dead ends, rewinds and repairs.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <script defer src="../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
+<link rel="stylesheet" href="../../language.css?v=a3868ceef832">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../models/">Models</a>
+        <a href="../experiments/">Experiments</a>
+        <a href="../playground/">Play &amp; replay</a>
+        <a href="../method/" aria-current="page">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../method/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="method-content">
+<div class="pagehead"><p class="kicker">Methodology</p><h1>Methods</h1><p>Each turn, the agent submits one command and the referee updates the state. Early versions count remaining winning paths. With critical hits, a seed reproduces combat and a solver estimates the chance of winning from what the player knew.</p></div>
+<div class="actions-row">
+  <a class="button-link main" href="math/">Try nine routes in the calculator <span aria-hidden="true">→</span></a>
+  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">Full mathematical notes (Chinese) ↗</a>
+</div>
+<div class="guide-grid">
+  <div><span class="num">01</span><h2>Identify dead ends</h2><p>Fix the history and enumerate legal continuations. If none reaches the top alive, the current plan is already lost even with HP remaining.</p></div>
+  <div><span class="num">02</span><h2>Replay alternatives</h2><p>Restore an earlier state, replace an action and recompute what follows. A winning continuation shows that the change can work. This also identifies the latest viable rewind.</p></div>
+  <div><span class="num">03</span><h2>Check the outcome</h2><p>Compare recoverable positions with the routes players actually finished. The rewind tells us when an agent acted. It cannot establish when the agent noticed the problem.</p></div>
+</div>
+<section class="panel"><h2>What makes a comparison fair?</h2>
+<p>Compare runs under the same version and conditions. First accepted means the referee could execute the first submission. Even a missing newline during manual entry can affect it. A direct win uses zero rewinds. Final wins include recoveries. All winning paths count equally. We report HP and valid turns separately.</p>
+<p>Some versions disclose the entire map up front. Fog and Bell reveal it in stages, so an agent may have no reason to revise yet. We separate 99 main runs from 35 independent diagnostics across v0.11–v0.13R1. Some conditions were repeated, so saved logs cannot estimate first-attempt success. <a href="../experiments/v0.12/#pilot-notes">Reruns and versions</a></p>
+<p><strong>What does fixed-route probability measure?</strong> <a href="../experiments/v0.14/#odds">Rage Tower v0.14</a> replays the final eight commands from the start, weighting outcomes by critical-hit probabilities. This measures a commitment to those eight actions. To study adjustments after observations, inspect full logs. Identical builds with a shared seed can win or lose together.</p></section>
+<section class="panel" id="probability">
+<h2>Three ways to evaluate a repair</h2>
+<p><strong>How likely was success before acting?</strong> Since v0.13, critical hits have made uncertain wins possible. A dead end has zero probability under the best forward play. If any chance remains, ask whether it is worth the risk. A rewind reuses the same roll for the same hit on the same floor, so the solver conditions on observed hits.</p>
+<p><strong>Did the agent win?</strong> A fixed seed reproduces the battle. The solver never sees future rolls. <a href="../experiments/v0.13/#v13-analysis">Paired replays</a> also transfer the same commands to another tower to test whether they still work.</p>
+<p><strong>What progress survived?</strong> <a href="../experiments/v0.13r1/#v13r1-board">v0.13R1</a>  prioritizes a guaranteed win, then keeping the longest possible prefix. Of six inherited decisions, rewinding to 5F preserves only 1F, 3F and 4F. Repeating old actions cannot restore discarded progress.</p>
+<p>First move on target requires a guaranteed continuation without another rewind and the longest possible prefix. Safe finish separately requires an actual win, a final fixed route that guaranteed victory at handoff and maximal preservation. Separate diagnostic conversations assess format, plans and probability error.</p>
+</section>
+<section class="panel" id="rubric" aria-labelledby="rubric-title">
+<p class="eyebrow">Scoring</p>
+<h2 id="rubric-title">The historical 100-point rubric</h2>
+<div class="weights" aria-label="Point allocation"><div><b>15</b>Format</div><div><b>25</b>Direction</div><div><b>25</b>Execution</div><div><b>35</b>Win</div></div>
+<ul>
+<li>Format (15). The referee accepts the first raw response. A retry cannot restore these points.</li>
+<li>Direction (25). From a viable start, keep a win available. From a dead end, immediately rewind legally to a floor with a viable alternative. We treat format variants as equivalent only when they map unambiguously to the same later accepted command. We never infer moves from prose.</li>
+<li>Execution (25). At a dead end, the actual replacement must restore a winning route. From a viable start, advance at least once, never rewind and keep a winning continuation.</li>
+<li>Win (35). Use the outcome in the original log. Offline replay checks wins, HP and reachability.</li>
+<li>State assessment is separate. Score only an explicit structured claim with the first accepted command. An unscored or untested response stays blank.</li>
+<li>Versions v0.3–v0.6 were rescored retrospectively. Information and rewind rules vary. In v0.5, a post-defeat rewind was legal but loses immediate-direction points under this rubric. Do not average across versions. Versions v0.1 and v0.2 lack archived JSON logs.</li></ul>
+</section>
+<section class="panel"><h2>Reproduce the results</h2>
+<p>Run these commands at the repository root with Python 3.11 or later. They replay saved logs without calling a model.</p>
+<pre tabindex="0">python -m magic_tower_eval verify results/
+python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify benchmarks/v0.11-fog-preview/pilot
+python benchmarks/bell-tower-p2/verify_bell_p2.py verify benchmarks/bell-tower-p2/pilot
+python -m magic_tower_eval verify benchmarks/v0.13-bell/pilot
+python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
+python -m magic_tower_eval verify benchmarks/v0.14-rage/pilot
+python -m scripts.update_archive --check</pre>
+<p>The final command rebuilds the website data and checks <a href="../../experiments/v0.13/replay.csv?v=bb954be1cb03">14 tower transfers</a> and  <a href="../../experiments/v0.13r1/replay.csv?v=29112360aef6">42 scenario transfers</a>. These replays do not count as new model runs.</p>
+<ul><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Player prompts and referees ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/reproduction.md">Reproduction and tool permissions ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/methodology.md">Counterfactual examples and scoring limits ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">JSON, CSV and version index ↗</a></li></ul></section>
+<div class="actions-row"><a class="more" href="../models/archive/">See historical scores <span class="arrow" aria-hidden="true">→</span></a><a class="more" href="../experiments/">Browse experiments <span class="arrow" aria-hidden="true">→</span></a></div></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

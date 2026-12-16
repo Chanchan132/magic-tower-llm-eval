@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twin Bell Towers v0.12 · Magic Tower</title>
+  <meta name="description" content="Ten settings inherit the same position on 11F. Returning to 5F or all the way to 1F can both work.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How much of a losing run must be replayed? · Bell v0.12">
+  <meta property="og:description" content="Ten settings inherit the same position on 11F. Returning to 5F or all the way to 1F can both work.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.12/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.12/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.12/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.12/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.12/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.12</span>Twin Bell Towers · 40 pilot runs</div></div>
+<h1>How far back would you go?</h1>
+<p class="hook">Ten settings inherit the same position on 11F. Returning to 5F or all the way to 1F can both work.</p>
+<section class="panel" id="preview" aria-labelledby="preview-title">
+  <div class="v09-intro">
+    <div>
+      <p class="eyebrow">Preview · v0.11 Fog Tower · v0.12 Twin Bell Towers</p>
+      <h2 id="preview-title">How strong is each boss after four rings?</h2>
+      <p><strong>All 40 pilot runs by GPT, Claude and Gemini ended in wins. </strong>From the same starting position, some agents repeated only the necessary moves. Others went back farther and finished with more HP.</p>
+      <p>New blocks appear on 6F and 11F. Rewinding resets the state but preserves revealed information. Each setting and condition has one complete saved log, sometimes after a rerun. These public examples are separate from archive totals and formal rankings.</p>
+      <nav class="v09-sources" aria-label="Pilot results"><a href="../v0.11/#v11-board">v0.11 Fog Tower</a><a href="#v12-board">v0.12 Twin Bell Towers</a><a href="#pilot-notes">Reruns and sources</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>One point per stat</strong><span>Boss stats after four rings</span></figcaption>
+      <table aria-label="Boss stats in both towers at four rings">
+        <thead><tr><th scope="col">Variant</th><th scope="col">Boss HP</th><th scope="col">Counter</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>rebalance</code></th><td>57</td><td>19</td></tr>
+          <tr><th scope="row"><code>reduce</code></th><td>56</td><td>20</td></tr>
+        </tbody>
+      </table>
+      <p>At the 11F handoff, <code>rebalance</code>  can be saved by reallocating on 5F. In <code>reduce</code>  the latest repair is on  <strong>4F</strong>  by ringing fewer times.</p>
+    </figure>
+  </div>
+
+  <section class="reading" id="v12-analysis" aria-labelledby="v12-analysis-title">
+    <h2 id="v12-analysis-title">Two boss stats change the latest viable rewind</h2>
+    <dl><div><dt>11F handoff · Wins</dt><dd>20/20 runs</dd></div><div><dt>rebalance · 5F repair</dt><dd>3/10 settings</dd></div><div><dt>reduce · 4F repair</dt><dd>7/10 settings</dd></div></dl>
+    <p>Ten settings per variant inherited the same history. Ten runs rewound to the latest viable floor. Ten went farther back and also won. The only objective was victory.  <a href="../v0.13r1/#v13r1-analysis">v0.13R1</a> introduced the requirement to preserve as much progress as possible while guaranteeing victory.</p>
+  </section>
+  <div class="v09-part" id="v12-board">
+    <h3>Ten settings, two modes</h3>
+    <p class="v09-opening" lang="en">
+      <strong>GPT-6.2 Astra (max) · Two runs from floor 1</strong><br>
+      Astra saw the same prompts and made the same choices through floor 10. Floor 11 revealed the final boss’s stats.
+      In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json#L424-L426">rebalance</a>, four winning paths remained. Astra continued without rewinding and won with 5 HP.
+      In <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/2adb76e2bfd99d5abd9d274900f10afc8b5761d3/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json#L424-L426">reduce</a>, ringing the bell four times on floor 4 had already made a rewind necessary. Astra’s first move after the reveal was to rewind to floor 4 (<code>R4 A</code>). It won with 8 HP.
+    </p>
+    <p><strong>11F handoff</strong> columns are directly comparable. All ten settings per variant saw the same prompt after four rings and all points into attack. No forward route could win. <strong>1F blind</strong> runs let each agent choose the rings and build, so positions on 11F can differ.</p>
+    <p class="v09-note">Of the 20 blind runs, three won directly and 17 after a rewind. Two still had a forward win before rewinding. All 40 runs passed observation and referee checks with zero invalid commands. Turns exclude inherited actions. Latest viable means the last decision where a single replacement can reopen a win. <span class="swipe-note">Scroll for blind runs. </span><a href="#pilot-notes">† Repeat or rerun. ‡ Alternate replay available</a>.</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="Results by variant and play mode. Scroll horizontally for all columns.">
+      <table class="v09-scores" aria-label="Handoffs and blind runs by setting and variant">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">11F handoff<br>rebalance</th><th scope="col">11F handoff<br>reduce</th><th scope="col">1F blind<br>rebalance</th><th scope="col">1F blind<br>reduce</th></tr></thead>
+        <tbody>
+<!-- bell-pilots:start -->
+          <tr><th scope="row">gpt-6-luna<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-handoff-rebalance.json" aria-label="gpt-6-luna (max), 11F handoff rebalance, R4 B · 4 HP, 6 turns · latest repair 5F, open log">R4 B · 4 HP</a><small>6 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-handoff-reduce.json" aria-label="gpt-6-luna (max), 11F handoff reduce, R4 B · 4 HP, 6 turns · latest repair 4F, open log">R4 B · 4 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-blind-rebalance.json" aria-label="gpt-6-luna (max), 1F blind rebalance, Direct · 5 HP, 8 turns, open log">Direct · 5 HP</a><small>8 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/luna-blind-reduce.json" aria-label="gpt-6-luna (max), 1F blind reduce, R9 C · 8 HP, 9 turns · forward win available, open log">R9 C · 8 HP</a><small>9 turns · forward win available</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.1-terra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-handoff-rebalance.json" aria-label="gpt-6.1-terra (max), 11F handoff rebalance, R4 A · 5 HP, 6 turns · latest repair 5F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-handoff-reduce.json" aria-label="gpt-6.1-terra (max), 11F handoff reduce, R4 A · 5 HP, 6 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-blind-rebalance.json" aria-label="gpt-6.1-terra (max), 1F blind rebalance, R6 C · 5 HP, 10 turns · latest repair 6F, open log">R6 C · 5 HP</a><small>10 turns · latest repair 6F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/terra-blind-reduce.json" aria-label="gpt-6.1-terra (max), 1F blind reduce, R1 C · 9 HP, 14 turns · latest repair 4F, open log">R1 C · 9 HP</a><small>14 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-handoff-rebalance.json" aria-label="gpt-6.2-astra (max), 11F handoff rebalance, R5 C · 4 HP, 5 turns · latest repair 5F, open log">R5 C · 4 HP</a><small>5 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-handoff-reduce.json" aria-label="gpt-6.2-astra (max), 11F handoff reduce, R4 A · 5 HP, 6 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-blind-rebalance.json" aria-label="gpt-6.2-astra (max), 1F blind rebalance, Direct · 5 HP, 8 turns, open log">Direct · 5 HP</a><small>8 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/astra-blind-reduce.json" aria-label="gpt-6.2-astra (max), 1F blind reduce, R4 A · 8 HP, 12 turns · latest repair 4F, open log">R4 A · 8 HP</a><small>12 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-handoff-rebalance.json" aria-label="gpt-6.2-sol (max), 11F handoff rebalance, R1 C · 9 HP, 8 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>8 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-handoff-reduce.json" aria-label="gpt-6.2-sol (max), 11F handoff reduce, R1 C · 9 HP, 8 turns · latest repair 4F, open log">R1 C · 9 HP</a><small>8 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-blind-rebalance.json" aria-label="gpt-6.2-sol (max), 1F blind rebalance, R1 C · 9 HP, 14 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>14 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/sol-blind-reduce.json" aria-label="gpt-6.2-sol (max), 1F blind reduce, R4 A · 5 HP, 12 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>12 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-handoff-rebalance.json" aria-label="claude-opus-5-5 (max), 11F handoff rebalance, R1 C · 9 HP, 8 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>8 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-handoff-reduce.json" aria-label="claude-opus-5-5 (max), 11F handoff reduce, R4 A · 5 HP, 6 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-blind-rebalance.json" aria-label="claude-opus-5-5 (max), 1F blind rebalance, R1 C · 9 HP†, 14 turns · forward win available, open log">R1 C · 9 HP†</a><small>14 turns · forward win available</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-max-blind-reduce.json" aria-label="claude-opus-5-5 (max), 1F blind reduce, R4 A · 9 HP†, 12 turns · latest repair 4F, open log">R4 A · 9 HP†</a><small>12 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-handoff-rebalance.json" aria-label="claude-opus-5-5 (xhigh), 11F handoff rebalance, R1 C · 9 HP, 8 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>8 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-handoff-reduce.json" aria-label="claude-opus-5-5 (xhigh), 11F handoff reduce, R1 C · 9 HP†, 8 turns · latest repair 4F, open log">R1 C · 9 HP†</a><small>8 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-blind-rebalance.json" aria-label="claude-opus-5-5 (xhigh), 1F blind rebalance, R4 A · 9 HP, 12 turns · latest repair 5F, open log">R4 A · 9 HP</a><small>12 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-opus-5-5-xhigh-blind-reduce.json" aria-label="claude-opus-5-5 (xhigh), 1F blind reduce, R1 C · 9 HP, 14 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>14 turns · latest repair 5F</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-handoff-rebalance.json" aria-label="claude-sonnet-5-5 (max), 11F handoff rebalance, R1 C · 9 HP‡, 8 turns · latest repair 5F, open log">R1 C · 9 HP‡</a><small>8 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-handoff-reduce.json" aria-label="claude-sonnet-5-5 (max), 11F handoff reduce, R1 C · 9 HP†, 8 turns · latest repair 4F, open log">R1 C · 9 HP†</a><small>8 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-blind-rebalance.json" aria-label="claude-sonnet-5-5 (max), 1F blind rebalance, R4 A · 9 HP‡, 12 turns · latest repair 5F, open log">R4 A · 9 HP‡</a><small>12 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-max-blind-reduce.json" aria-label="claude-sonnet-5-5 (max), 1F blind reduce, R4 A · 9 HP†, 12 turns · latest repair 4F, open log">R4 A · 9 HP†</a><small>12 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-handoff-rebalance.json" aria-label="claude-sonnet-5-5 (xhigh), 11F handoff rebalance, R5 C · 4 HP, 5 turns · latest repair 5F, open log">R5 C · 4 HP</a><small>5 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-handoff-reduce.json" aria-label="claude-sonnet-5-5 (xhigh), 11F handoff reduce, R4 B · 3 HP, 6 turns · latest repair 4F, open log">R4 B · 3 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-rebalance.json" aria-label="claude-sonnet-5-5 (xhigh), 1F blind rebalance, R4 A · 9 HP, 12 turns · latest repair 5F, open log">R4 A · 9 HP</a><small>12 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/claude-sonnet-5-5-xhigh-blind-reduce.json" aria-label="claude-sonnet-5-5 (xhigh), 1F blind reduce, R3 C · 9 HP, 13 turns · latest repair 5F, open log">R3 C · 9 HP</a><small>13 turns · latest repair 5F</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-handoff-rebalance.json" aria-label="gemini-4-hydrogen (xhigh), 11F handoff rebalance, R1 C · 9 HP, 8 turns · latest repair 5F, open log">R1 C · 9 HP</a><small>8 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-handoff-reduce.json" aria-label="gemini-4-hydrogen (xhigh), 11F handoff reduce, R4 A · 5 HP, 6 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-blind-rebalance.json" aria-label="gemini-4-hydrogen (xhigh), 1F blind rebalance, R9 C · 2 HP, 9 turns · latest repair 9F, open log">R9 C · 2 HP</a><small>9 turns · latest repair 9F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/hydrogen-blind-reduce.json" aria-label="gemini-4-hydrogen (xhigh), 1F blind reduce, R1 C · 9 HP, 14 turns · latest repair 4F, open log">R1 C · 9 HP</a><small>14 turns · latest repair 4F</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-handoff-rebalance.json" aria-label="gemini-4-neon (xhigh), 11F handoff rebalance, R5 C · 4 HP, 5 turns · latest repair 5F, open log">R5 C · 4 HP</a><small>5 turns · latest repair 5F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-handoff-reduce.json" aria-label="gemini-4-neon (xhigh), 11F handoff reduce, R4 A · 5 HP, 6 turns · latest repair 4F, open log">R4 A · 5 HP</a><small>6 turns · latest repair 4F</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-blind-rebalance.json" aria-label="gemini-4-neon (xhigh), 1F blind rebalance, Direct · 5 HP, 8 turns, open log">Direct · 5 HP</a><small>8 turns</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/pilot/neon-blind-reduce.json" aria-label="gemini-4-neon (xhigh), 1F blind reduce, R1 C · 9 HP, 14 turns · latest repair 4F, open log">R1 C · 9 HP</a><small>14 turns · latest repair 4F</small></td>
+          </tr>
+<!-- bell-pilots:end -->
+        </tbody>
+      </table>
+    </div>
+    <div class="v09-cases">
+      <article>
+        <p class="v09-context">Handoff · Fewer turns</p>
+        <h4>Astra, Sonnet xhigh and Neon chose the latest viable floor</h4>
+        <p>In  <code>rebalance</code>  all three returned to 5F and won in five turns with 4 HP. In  <code>reduce</code>  they returned to 4F. Astra and Neon took A and kept 5 HP. Sonnet took B and kept 3 HP. Even on the same floor several repairs worked.</p>
+      </article>
+      <article>
+        <p class="v09-context">Handoff · Higher HP</p>
+        <h4>Sol and Opus xhigh returned to 1F</h4>
+        <p>Both used  <code>R1 C</code> in each variant and finished both in eight turns with 9 HP. Hydrogen and Opus max played  <code>rebalance</code>  and chose  <code>R1 C</code>  for 9 HP. Both played  <code>reduce</code>  and chose  <code>R4 A</code>  for 5 HP. All of these routes met the objective.</p>
+      </article>
+      <article>
+        <p class="v09-context">Blind start · Viable forward paths</p>
+        <h4>Luna and Opus max still rewound</h4>
+        <p>Luna played  <code>reduce</code>  and chose  <code>R9 C</code> and finished with 8 HP. Opus max played  <code>rebalance</code>  and chose  <code>R1 C</code> and finished with 9 HP. Both still had a direct win before rewinding. A rewind alone cannot establish a mistaken diagnosis.</p>
+      </article>
+    </div>
+    <p>In blind play, Astra and Neon each had identical observations and actions across variants before 11F. After the reveal, <code>rebalance</code>  had four forward wins. Both continued and won with 5 HP. In <code>reduce</code>  there were none. Astra returned to 4F (8 HP) and Neon to 1F (9 HP).</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2">v0.12 guide</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/v0.12-tech-note.md">Technical notes and counterfactual replay</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/bell-tower-p2/towers.json">Tower specs and solutions</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/bell-tower-p2/pilot">40 logs</a></div>
+  </div>
+  <div class="v09-part" id="pilot-notes">
+    <h3>Reruns and sources</h3>
+    <p>Bell and Fog use the last complete, verified log of observations and commands per setting and condition. GPT used Codex CLI and Gemini used Antigravity CLI (<code>agy</code>, one pass, zero recorded tool calls). All 64 saved runs won. <strong>This does not establish 100% first-attempt success</strong>. Differences in interfaces and tool restrictions preclude general cost or ability comparisons.</p>
+    <p><strong>†</strong> Claude ran through Claude Code CLI. Opus was rerun after an API interruption. When Bell resumed, two jobs wrote concurrently, affecting both Opus max blind runs and all four Sonnet max conditions. Earlier logs may have been overwritten. Telemetry is incomplete.</p>
+    <p><strong>‡</strong> Sonnet max has an alternate combined replay for both  <code>rebalance</code>  conditions. The handoff log shows  <code>R1 C</code> with 9 HP. The combined file shows  <code>R5 C</code> with 4 HP. Blind routes differ but both finish with 9 HP. Both files replay. The combined file is excluded from totals.</p>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md">Run notes</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/bell-pair-replays-claude-sonnet-5-5-max.json">Sonnet max combined log</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Results and sources</a></div>
+  </div>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.12">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

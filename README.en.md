@@ -8,13 +8,13 @@
 
 Magic Tower is a text game with reproducible, seeded outcomes for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
 
-[**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/method/)
+[**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/en/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/en/method/)
 
-**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 21 wins in 22 completed runs, with two missing. [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 22 verified full logs](docs/experiments/v0.14/transfer.csv)
+**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 21 wins in 22 completed runs, with two missing. [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 22 verified full logs](docs/experiments/v0.14/transfer.csv)
 
-Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) (Traditional Chinese). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
+Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
 
-The games and most field notes are in Traditional Chinese. The CLI, raw JSON and linked CSV files are available for independent analysis.
+The site, playable demo and replay support English and Traditional Chinese. The original prompts, replies and most field notes remain in their source language. The CLI, raw JSON and linked CSV files are available for independent analysis.
 
 <a name="a-concrete-example-v010-saltwatch-tower"></a>
 
@@ -24,11 +24,11 @@ In one [Saltwatch run](results/v0.10/), Terra took an attack upgrade on floor 2.
 
 The referee can identify **when the last winning route disappeared, when the agent acted and whether its repair worked**. A trace alone cannot tell us when the agent noticed the problem.
 
-The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
+The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.8/) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
 
 | Goal | Start here |
 | --- | --- |
-| Play or inspect a run | [Tide Lantern](https://chanchan132.github.io/magic-tower-llm-eval/play/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
+| Play or inspect a run | [Tide Lantern](https://chanchan132.github.io/magic-tower-llm-eval/en/play/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/#replay) |
 | Evaluate a model | [Task index](benchmarks/) · [Reproduction guide](docs/reproduction.md) |
 | Compare results within a version | [Archive](results/) · [v0.9 paired runs](results/v0.9/runs.csv) · [v0.10 single tower](results/v0.10/runs.csv) |
 | Test when a critical hit changes the need to rewind | [v0.13R1 Bell Tower](benchmarks/v0.13R1-bell/) · three matched handoffs |

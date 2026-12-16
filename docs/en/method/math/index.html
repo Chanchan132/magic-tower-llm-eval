@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculating win probabilities · Magic Tower</title>
+  <meta name="description" content="Change the choices on 11F and 14F to calculate critical hits, rewind value and retained progress.">
+  <meta property="og:title" content="How can 3 extra HP hurt? · Magic Tower">
+  <meta property="og:description" content="Change only the last move to turn 1.40% into a guaranteed win.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#fdfdf9">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../method/math/math.css?v=d02e46f082ac">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+  <script defer src="../../../method/math/math.js?v=7cd867e095cd"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/method/math/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/method/math/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/" aria-current="page">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../method/math/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container math">
+  <div class="intro">
+    <p class="kicker"><a href="../">Methods</a> / Mathematics</p>
+    <h1>Three more HP.<span>Why lose now?</span></h1>
+    <p>In Bell scenario M, taking C on 11F and healing on 14F gives just a 1.40% chance. Spending HP on armor guarantees victory.<br class="wide">Try  <strong>CC</strong> in the bottom right. Take armor twice and see what those 3 HP buy.</p>
+    <nav aria-label="Mathematics sections"><a href="#odds">Win probability</a><a href="#rewind">Rewind value</a><a href="#metrics">Scoring</a><a href="#verification">Verify offline</a></nav>
+  </div>
+  <section id="lab" aria-labelledby="lab-title" hidden>
+    <div class="selector">
+      <h2 id="lab-title">Try all nine forward routes</h2>
+      <div class="cases" role="group" aria-label="Switch 11F handoff">
+        <button type="button" data-case="K" aria-pressed="false">K <span>16 HP</span></button>
+        <button type="button" data-case="M" aria-pressed="true">M <span>17 HP</span></button>
+        <button type="button" data-case="Q" aria-pressed="false">Q <span>16 HP</span></button>
+      </div>
+      <p id="handoff"></p>
+      <table aria-label="Rows are 11F moves, columns are 14F moves. Cells show win probabilities.">
+        <thead><tr><th scope="col">11F ↓<br>14F →</th><th scope="col">A Heal</th><th scope="col">B Attack</th><th scope="col">C Armor</th></tr></thead>
+        <tbody id="routes"></tbody>
+      </table>
+      <p class="legend"><i></i> Best forward plan <span>Rounded to two decimals</span></p>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <div class="selection"><strong id="choice"></strong><span>15F boss</span></div>
+      <div class="number"><strong id="chance"></strong><span>Win probability</span></div>
+      <div id="build"></div>
+      <div class="hp-title">HP after each counter if every hit is normal</div>
+      <div id="bars"></div>
+      <p id="threshold"></p>
+      <p id="calculation"></p>
+    </div>
+    <div class="comparison-line">
+      <div>Best forward <strong id="best"></strong></div>
+      <div>Rewind now <strong id="gain"></strong></div>
+      <button type="button" id="reset">Reset to M · CA ↺</button>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to change scenarios. The derivation and replay commands below work without it.</p></noscript>
+  <article>
+    <p class="reference">This example uses  <a href="../../experiments/v0.13r1/">Bell Tower v0.13R1</a>. A heals 2 HP on 11F or 1 HP on 14F. B spends 2 HP for +1 attack. C spends 2 HP for +1 armor. You start with 11 attack and 7 armor. The 13F counter of 4 cannot hurt you on any route.</p>
+    <section id="odds">
+      <p class="kicker">01 / Probability</p>
+      <h2>Count available hits, then required crits</h2>
+      <p>The boss has 52 HP and counters for 12. You strike first. The killing hit draws no counter. With 16 HP and 4 damage per counter, you survive three counters and still get a fourth hit.</p>
+      <div class="formula"><span>Damage per hit　<i>D</i> = max(0, 12 − armor)</span><span>Max strikes　<i>n</i> = 1 + ⌊(entry HP − 1) / <i>D</i>⌋</span></div>
+      <p>Here  <i>D</i>  is positive. A normal hit deals  <i>a</i> and a critical hit deals ⌊1.7<i>a</i>⌋. Call the extra damage  <i>g</i>. Divide the shortfall after normal hits by  <i>g</i> and round up for the minimum crit count.</p>
+      <div class="formula"><span><i>k</i> = max(0, ⌈(52 − <i>na</i>) / <i>g</i>⌉)</span><span><i>X</i> ∼ Binomial(<i>n</i>, 0.05)</span><span><i>P</i>(win) = <i>P</i>(<i>X</i> ≥ <i>k</i>)</span></div>
+      <p>No boss rolls have been observed. Each independent hit has a 5% chance to crit. Summing the probabilities at or above the required count gives the values in the table.</p>
+      <div class="formula">
+        <math display="block" aria-label="Sum from k to n of n choose j times 0.05 to the j times 0.95 to the n minus j">
+          <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>k</mi></mrow><mi>n</mi></munderover>
+          <mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo>)</mo></mrow>
+          <msup><mn>0.05</mn><mi>j</mi></msup><mo>×</mo><msup><mn>0.95</mn><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msup>
+        </math>
+      </div>
+      <h3>Scenario M · Hold C on 11F, vary 14F</h3>
+      <p>An exploratory Qwen3-4B thinking run chose CA. Replay on the same seed and replace only the last move. This example is separate from the seven pilot settings.</p>
+      <div class="pair">
+        <div><b>CA · Heal 1 HP</b><strong>16 − 4 × 4 = 0</strong>The fourth counter is fatal. With one crit, four strikes deal 51 damage, one short.</div>
+        <div><b>CC · Spend 2 HP on armor</b><strong>13 − 3 × 4 = 1</strong>Survive counter four. Even five normal hits deal 55 damage and win.</div>
+      </div>
+      <p>CA needs at least two crits. Subtract the chances of zero and one from one, then compare with CC.</p>
+      <div class="formula"><span><i>P</i>(CA) = 1 − 0.95<sup>4</sup> − 4 × 0.05 × 0.95<sup>3</sup></span><span>= 2243 / 160000 = 1.401875%</span><span><i>P</i>(CC) − <i>P</i>(CA) = <b>98.598125 percentage points</b></span></div>
+      <h3>One less HP changes the optimum in K and Q</h3>
+      <p>CC starts both fights with 12 HP and cannot survive counter four. AB gives four hits, each dealing 12 normally or 20 on a crit. One crit is enough. AB leads the nine routes.</p>
+      <div class="formula"><span><i>P</i>(AB) = 1 − (19 / 20)<sup>4</sup> = 18.549375%</span></div>
+      <p>These probabilities condition on evidence before the fight. AB lost on both published seeds. <a href="#lab">Back to calculator ↑</a></p>
+    </section>
+    <section id="rewind">
+      <p class="kicker">02 / Sequential decisions</p>
+      <h2>How much does one rewind help?</h2>
+      <p>Let  <i>h</i>  denote the history of observations, actions and feedback. <i>V</i><sub>0</sub>  is the best chance of winning without a rewind. Zero means a dead end. One means a guaranteed win. Intermediate values imply risk.</p>
+      <p>Take a legal action  <i>a</i> and allow no further rewinds. Weight the best forward chance at each resulting history  <i>h′</i>  by its probability to obtain the action value  <i>Q</i><sub>0</sub>.</p>
+      <div class="formula">
+        <span><i>Q</i><sub>0</sub>(<i>h,a</i>) = ∑<sub>h′</sub> <i>P</i>(<i>h′</i> | <i>h,a</i>) <i>V</i><sub>0</sub>(<i>h′</i>)</span>
+        <span><i>V</i><sub>0</sub>  = maximum over forward actions of  <i>Q</i><sub>0</sub></span>
+        <span><i>W</i>  = maximum including immediate rewinds of  <i>Q</i><sub>0</sub></span>
+        <span>Immediate gain Δ = <i>W</i> − <i>V</i><sub>0</sub></span>
+        <span>One-step gap <i>r</i> = <i>W</i> − <i>Q</i><sub>0</sub>(<i>h,a</i>)</span>
+      </div>
+      <p>On 11F in K and Q,  <i>V</i><sub>0</sub>  is 18.549375%. Returning to 5F for two armor and taking C four times guarantees a win. In both cases  <i>W</i>  is 100%, so the immediate gain equals  <strong>81.450625 percentage points</strong>. M can already guarantee a forward win. The gain is zero.</p>
+      <p>In M, C on 11F still permits C next and has zero gap. Choosing A on 14F incurs the full 98.598125-point gap. This isolates the decision responsible for the route’s loss in probability.</p>
+      <details><summary>Repeated rewinds, fixed rolls and information limits</summary>
+        <p>Represent the game as a finite-horizon decision problem  <i>ℳ = (S, A, T, O, R, H, B)</i>. State S includes resources, path and hidden seed. The player uses observations O to choose legal actions A. Transition T updates the state. R records victory, H limits turns and B limits rewinds.</p>
+        <p>With up to  <i>b</i>  future rewinds, write the optimal probability as  <i>V</i><sub>b</sub>. When  <i>b</i>  is at least one and within budget, <i>V</i><sub>0</sub> ≤ <i>W</i> ≤ <i>V</i><sub>b</sub> ≤ 1. The current referee compares actions available now. Optimal repeated probing remains an open problem.</p>
+        <p>Rewinding reuses the roll. A hit on a given floor has a fixed integer from 0 through 19. If one crit point failed, the roll is at least 1. With two points now only a roll of 1 succeeds, giving 1/19. The independent 5% formula no longer applies.</p>
+        <p>At this 11F handoff the whole map is visible. Earlier in fog, separate the last winning path closing in hindsight from the first moment there was enough evidence to tell.</p>
+      </details>
+    </section>
+    <section id="metrics">
+      <p class="kicker">03 / Scoring and limits</p>
+      <h2>How much progress can a win preserve?</h2>
+      <p>Among guaranteed wins, find the longest uninterrupted prefix of inherited moves,  <i>L</i>*. Returning to 5F preserves 1F, 3F and 4F. This is optimal in K and Q. M can keep all six.</p>
+      <div class="formula"><span>Excess loss = max(0, <i>L</i>* − final prefix length)</span></div>
+      <p><strong>First move on target</strong> requires the first accepted move to have  <i>Q</i><sub>0</sub>  equal to 1 and retain the longest prefix. <strong>Final target</strong> checks actual victory, certainty of the final fixed route at handoff and optimal preservation. Score these separately, since a later rewind can still recover.</p>
+      <details><summary>Proposal · Diagnosis, intervention and repair</summary>
+        <p>Use only positions with an available guaranteed win. A positive case requires a rewind for certainty. The first valid move predicts positive if it rewinds. Report missing valid moves separately. Use N/A for zero denominators. TP and FN count required rewinds taken and missed. TN and FP count continuing and rewinding when a direct win is guaranteed.</p>
+        <div class="formula"><span>Required rewinds taken = TP / (TP + FN)</span><span>Unnecessary rewinds avoided = TN / (TN + FP)</span><span>Repair rate = positive cases made safe by the first rewind / positive cases rewound immediately</span></div>
+        <p>Commands document actions. Test recognition separately in fresh conversations by asking whether a win is possible and whether it is guaranteed. Count delay from sufficient disclosure. An immediate rewind has zero delay. Report missing rewinds separately.</p>
+        <p>Ask for the probability of a fixed plan. Absolute error against its true value measures estimation. The gap between optimal and selected probabilities measures route choice.</p>
+      </details>
+      <details><summary>Proposal · Scale and discrimination</summary>
+        <p>Report execution, planning, recognition, repair, preservation and estimation separately. Control for family, quantization, reasoning budget and task distribution before relating parameter count  <i>N</i>  to each success rate.</p>
+        <div class="formula"><span>σ(<i>z</i>) = 1 / (1 + e<sup>−z</sup>)</span><span>Scaling curve　<i>P</i> = σ(<i>k</i>(log <i>N</i> − <i>b</i>))</span><span>Item response model　<i>P</i><sub>mi</sub> = σ(<i>a</i><sub>i</sub>(θ<sub>m</sub> − <i>b</i><sub>i</sub>))</span></div>
+        <p>The second equation uses ability θ, difficulty  <i>b</i>  and discrimination  <i>a</i>  to model success. The three scenarios share a layout and all seven settings met the main targets. These data cannot identify an ability threshold. Neither formula is used for ranking.</p>
+      </details>
+    </section>
+    <section id="verification">
+      <p class="kicker">04 / Reproduction</p>
+      <h2>Verify 27 routes in Python</h2>
+      <p>Run at the repository root with Python 3.11 or later. The first command prints exact fractions. The second replays the public pilot logs. Neither calls a model.</p>
+      <pre><code>python -m magic_tower_eval bell13r1 check
+python -m magic_tower_eval bell13r1 audit benchmarks/v0.13R1-bell/pilot</code></pre>
+      <div class="actions-row"><a class="button-link main" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">Full math notes and replay examples (Chinese) ↗</a><a class="more" href="../../experiments/v0.13r1/">Back to the experiment →</a></div>
+    </section>
+  </article>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

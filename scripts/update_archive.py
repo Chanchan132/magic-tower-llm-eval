@@ -18,7 +18,8 @@ from scripts.pilot_tables import (
 from scripts.model_index import model_index
 from scripts import rage_study
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
-from scripts.site_components import shell, version_assets
+from scripts.site_components import shell
+from scripts.site_i18n import bilingual
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -157,17 +158,23 @@ def changes():
         },
     }
     for page in sorted((ROOT / "docs").rglob("index.html")):
+        if page.relative_to(ROOT / "docs").parts[0] == "en":
+            continue
         if "<!-- header:start -->" in page.read_text(encoding="utf-8"):
             target = page.relative_to(ROOT).as_posix()
             targets.setdefault(target, {}).update(shell(page.relative_to(ROOT / "docs")))
+    targets["docs/play/index.html"] = {}
+    targets["docs/v0.10-replay/index.html"] = {}
     for target, blocks in targets.items():
         path = ROOT / target
         original = text = path.read_text(encoding="utf-8")
         for name, body in blocks.items():
             text = replace_block(text, name, body)
         if path.suffix == ".html":
-            text = version_assets(path, text, generated)
-        if text != original:
+            for dest, output in bilingual(path, text, generated):
+                if not dest.exists() or dest.read_text(encoding="utf-8") != output:
+                    yield dest, output
+        elif text != original:
             yield path, text
 
 
@@ -178,5 +185,6 @@ if __name__ == "__main__":
     for path, text in changes():
         if args.check:
             parser.error(f"{path.relative_to(ROOT)} is stale. Run python -m scripts.update_archive")
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
         print(f"Updated {path.relative_to(ROOT)}")

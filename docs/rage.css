@@ -58,8 +58,17 @@
 @media(max-width:900px) {
   .rage .comparison,.rage .chart { grid-template-columns:1fr; gap:24px }
   .rage .lead { max-width:46em }
-  .rage .scroll th:first-child { position:sticky; left:0; background:var(--base); box-shadow:1px 0 var(--thin) }
-  .rage .scroll thead th:first-child { background:#e7efe4 }
+  .rage table,.rage tbody { display:block }
+  .rage thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .rage tbody tr { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:14px }
+  .rage tbody td,.rage tbody th { padding:8px 3px; text-align:center; font-size:.9rem }
+  .rage tbody th,.rage tbody td:last-child { background:#e7efe4; border-bottom:0 }
+  .rage tbody th { grid-area:1/1/2/4; padding-left:10px }
+  .rage tbody th small { display:inline; margin-left:5px }
+  .rage tbody td:last-child { grid-area:1/4; text-align:right; padding-right:9px }
+  .rage tbody td:last-child:before { content:"通關 "; font-size:.75rem }
+  .rage td[data-case]:before { content:attr(data-case); display:block; color:var(--sub); font:650 .8rem/1.5 var(--mono) }
+  .rage tbody td small { font-size:.75rem }
 }
 @media(max-width:700px) {
   .rage { padding-top:22px }
@@ -68,13 +77,12 @@
   .rage .part { padding:24px 0 }
   .rage .lead { font-size:1rem }
   .rage .twins article { padding-left:14px }
-  .rage table { font-size:.85rem }
-  .rage th,.rage td { padding:9px 11px }
-  .rage th small { display:block; margin:4px 0 0 }
+  .rage tbody td,.rage tbody th { font-size:.85rem }
   .rage figure { padding:17px 13px }
   .rage figure div { font-size:.84rem }
 }
 @media(max-width:540px) {
+  .rage .jump { display:grid; grid-template-columns:auto auto; justify-content:start; gap:8px 30px }
   .duel { padding:13px 12px }
   .duel label { font-size:.84rem; padding:12px 0 }
   .duel-line { font-size:.75rem; gap:5px }
@@ -82,4 +90,9 @@
   .duel-line span+span { text-align:right }
   .duel-track b { font-size:2rem }
   .duel-view p { font-size:.86rem }
+}
+@media(max-width:370px) {
+  .rage tbody td,.rage tbody th { font-size:.79rem }
+  .rage tbody th { padding-left:6px }
+  .rage tbody td:last-child { padding-right:5px }
 }

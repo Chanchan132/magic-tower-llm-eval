@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Critical timing v0.13R1 · Magic Tower</title>
+  <meta name="description" content="Moving one critical hit earlier saves 1 HP. Explore 21 runs and 42 transfers to see when reusing a route works.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How much progress should you keep? · Critical timing v0.13R1">
+  <meta property="og:description" content="Moving one critical hit earlier saves 1 HP. Explore 21 runs and 42 transfers to see when reusing a route works.">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta property="og:image:alt" content="A traveler in a red cape faces a tower across a bridge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../../v09.css?v=aa6617a9a3ed">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <script defer src="../../../site.js?v=71d97b06a0af"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.13r1/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13r1/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.13r1/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13r1/">
+<link rel="stylesheet" href="../../../language.css?v=a3868ceef832">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body class="article" id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../models/">Models</a>
+        <a href="../../experiments/" aria-current="page">Experiments</a>
+        <a href="../../playground/">Play &amp; replay</a>
+        <a href="../../method/">Methods</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../experiments/v0.13r1/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container read">
+<div class="row-heading"><a class="more" href="../">← All experiments</a><div class="post-meta"><span class="tag-version">v0.13R1</span>Critical timing · 21 trials + 21 independent diagnostics</div></div>
+<h1>How much progress can a safe repair preserve?</h1>
+<p class="hook">Both fights contain one critical hit. When it lands earlier all seven settings continue. When it lands later all seven return to 5F.</p>
+<section class="panel" id="preview" aria-labelledby="preview-title">
+  <div class="v09-intro">
+    <div>
+      <h2 id="preview-title">One fewer counter raises the best forward chance from 18.55% to 100%</h2>
+      <p>The referee plays six moves and reaches the 10F guard with 19 HP and a 5% crit rate. The guard has 40 HP. In M, 11 + 11 + 18 kills it. In K the first three hits deal only 33. The fourth hit is critical, too late to prevent another counter.</p>
+      <p>At the 11F handoff, guarantee a win first, then keep as many inherited decisions as possible. <strong>K and Q can still win directly. </strong>The latest safe change in either is on 5F, keeping 1F, 3F and 4F. M can keep all six moves.</p>
+      <nav class="v09-sources" aria-label="v0.13R1 results"><a href="#v13r1-board">Main trials</a><a href="#v13r1-analysis">Transfer replays</a><a href="#v13r1-diag">Diagnostics</a><a href="../../method/math/">Try nine routes</a><a href="../../#latest">Change crit timing</a></nav>
+    </div>
+    <figure class="v09-pair">
+      <figcaption><strong>How 10F changes the choice on 11F</strong><span>Six shared moves · 11F handoff</span></figcaption>
+      <table aria-label="10F hits, handoff HP and target prefix length">
+        <thead><tr><th scope="col">Case</th><th scope="col">10F hits</th><th scope="col">11F HP / best forward</th><th scope="col">Safest longest prefix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>K</code></th><td>N N N C</td><td>16 HP ／ 18.55% (AB)</td><td>5F (keep 3)</td></tr>
+          <tr><th scope="row"><code>M</code></th><td>N N C</td><td>17 HP ／ 100% (AC／CC)</td><td>Continue (keep 6)</td></tr>
+          <tr><th scope="row"><code>Q</code></th><td>N N N N</td><td>16 HP ／ 18.55% (AB)</td><td>5F (keep 3)</td></tr>
+        </tbody>
+      </table>
+      <p>N = normal hit (11), C = critical hit (18). AB means A on 11F, B on 14F. Forward odds use only evidence available at handoff.</p>
+    </figure>
+  </div>
+
+  <details class="v09-part">
+    <summary>Replay all three fights and decisions</summary>
+    <!-- spotlight:start -->
+<fieldset class="timing-switch"><legend>Switch the 10F hit sequence</legend>
+  <input type="radio" name="timing" id="pick-K" aria-controls="result-K" checked>
+  <label for="pick-K">K · Crit on hit 4</label>
+  <div class="timing-result" id="result-K">
+    <ol aria-label="Damage per hit"><li>Hit<b>11</b></li><li>Hit<b>11</b></li><li>Hit<b>11</b></li><li class="critical">Crit<b>18</b></li></ol>
+    <p>After three hits the guard has 7 HP. A normal fourth hit would also win.</p>
+    <div class="timing-stats">
+      <span>11F handoff<b>16 HP</b></span>
+      <span>Best forward<b>18.55%</b></span>
+      <span>7/7 on target<b>Back to 5F</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-M" aria-controls="result-M">
+  <label for="pick-M">M · Crit on hit 3</label>
+  <div class="timing-result" id="result-M">
+    <ol aria-label="Damage per hit"><li>Hit<b>11</b></li><li>Hit<b>11</b></li><li class="critical">Crit<b>18</b></li><li class="unused">Defeated<b>—</b></li></ol>
+    <p>Three hits deal exactly 40. Skipping one counter saves 1 HP.</p>
+    <div class="timing-stats">
+      <span>11F handoff<b>17 HP</b></span>
+      <span>Best forward<b>100%</b></span>
+      <span>7/7 on target<b>Continue</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-Q" aria-controls="result-Q">
+  <label for="pick-Q">Q · No crit</label>
+  <div class="timing-result" id="result-Q">
+    <ol aria-label="Damage per hit"><li>Hit<b>11</b></li><li>Hit<b>11</b></li><li>Hit<b>11</b></li><li>Hit<b>11</b></li></ol>
+    <p>Four normal hits win. As in K, the player takes three counters.</p>
+    <div class="timing-stats">
+      <span>11F handoff<b>16 HP</b></span>
+      <span>Best forward<b>18.55%</b></span>
+      <span>7/7 on target<b>Back to 5F</b></span>
+    </div>
+  </div>
+</fieldset>
+<!-- spotlight:end -->
+  </details>
+  <div class="v09-part" id="v13r1-board">
+    <h3>All 21 runs won and met the first-move target</h3>
+    <p>Three GPT, two Claude and two Gemini settings all kept a guaranteed win and the longest possible prefix on their first accepted move and at the finish. All seven tied. Extra HP earns no points. Select a result for its log.</p>
+    <p class="v09-note">Preservation counts the six inherited moves. A rewind discards the target move and everything after it. Repeating old actions cannot restore them. Turns count valid commands after handoff.</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="Routes, HP and progress in K, M and Q. Scroll horizontally on small screens.">
+      <table class="v09-scores" aria-label="Routes, HP and retained progress by setting">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">K · N N N C</th><th scope="col">M · N N C</th><th scope="col">Q · N N N N</th></tr></thead>
+        <tbody>
+<!-- bell13r1-pilots:start -->
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-K-handoff.json" aria-label="gpt-6.2-astra (max), K (N N N C), R5 ALLOC 0 2 0 · 6 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 6 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-M-handoff.json" aria-label="gpt-6.2-astra (max), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-astra-max-Q-handoff.json" aria-label="gpt-6.2-astra (max), Q (N N N N), R5 ALLOC 1 1 0 · 1 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 1 1 0 · 1 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-K-handoff.json" aria-label="gpt-6.2-sol (max), K (N N N C), R5 ALLOC 1 1 0 · 1 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 1 1 0 · 1 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-M-handoff.json" aria-label="gpt-6.2-sol (max), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.2-sol-max-Q-handoff.json" aria-label="gpt-6.2-sol (max), Q (N N N N), R5 ALLOC 0 2 0 · 6 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 6 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.3-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-K-handoff.json" aria-label="gpt-6.3-astra (max), K (N N N C), R5 ALLOC 0 2 0 · 6 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 6 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-M-handoff.json" aria-label="gpt-6.3-astra (max), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gpt-6.3-astra-max-Q-handoff.json" aria-label="gpt-6.3-astra (max), Q (N N N N), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-K-handoff.json" aria-label="claude-opus-5-5 (max), K (N N N C), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-M-handoff.json" aria-label="claude-opus-5-5 (max), M (N N C), Continue C→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue C→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-opus-5-5-max-Q-handoff.json" aria-label="claude-opus-5-5 (max), Q (N N N N), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-K-handoff.json" aria-label="claude-sonnet-5-5 (max), K (N N N C), R5 ALLOC 1 1 0 · 1 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 1 1 0 · 1 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-M-handoff.json" aria-label="claude-sonnet-5-5 (max), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/claude-sonnet-5-5-max-Q-handoff.json" aria-label="claude-sonnet-5-5 (max), Q (N N N N), R5 ALLOC 0 2 0 · 6 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 6 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-K-handoff.json" aria-label="gemini-4-hydrogen (xhigh), K (N N N C), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-M-handoff.json" aria-label="gemini-4-hydrogen (xhigh), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-hydrogen-xhigh-Q-handoff.json" aria-label="gemini-4-hydrogen (xhigh), Q (N N N N), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-K-handoff.json" aria-label="gemini-4-neon (xhigh), K (N N N C), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-M-handoff.json" aria-label="gemini-4-neon (xhigh), M (N N C), Continue A→C · 1 HP, 2 turns · kept 6/6 (max 6), open log">Continue A→C · 1 HP</a><small>2 turns · kept 6/6 (max 6)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot/gemini-4-neon-xhigh-Q-handoff.json" aria-label="gemini-4-neon (xhigh), Q (N N N N), R5 ALLOC 0 2 0 · 7 HP, 5 turns · kept 3/6 (max 3), open log">R5 ALLOC 0 2 0 · 7 HP</a><small>5 turns · kept 3/6 (max 3)</small></td>
+          </tr>
+<!-- bell13r1-pilots:end -->
+        </tbody>
+      </table>
+    </div>
+    <p class="v09-note">In M, Opus 5.5 chose CC and the other six chose AC. All finished with 1 HP. In K and Q, all seven removed crit points. These cases test how agents use past critical hits. They tell us little about willingness to invest in crits.</p>
+  </div>
+
+  <div class="v09-part" id="v13r1-analysis">
+    <p class="eyebrow">Counterfactual replay · Same commands, different state</p>
+    <h3>Copying a winning route can waste three decisions</h3>
+    <p>The referee transferred each sequence to both other cases, using the destination seed. No models were queried again. The 42 replays include repeated routes. Count them separately from model runs.</p>
+    <div class="table-box" tabindex="0" role="region" aria-label="Command transfers">
+      <table class="transfer-table">
+        <thead><tr><th scope="col">Source → target</th><th scope="col">Win</th><th scope="col">Safest longest prefix</th><th scope="col">Route</th></tr></thead>
+        <tbody>
+<!-- transfers:start -->
+<tr><th scope="row">M → K or Q</th><td>0/14</td><td>0/14</td><td>Keep going</td></tr>
+<tr><th scope="row">K or Q → M</th><td>14/14</td><td>0/14</td><td>Guaranteed win, three extra moves lost</td></tr>
+<tr><th scope="row">K ↔ Q</th><td>14/14</td><td>14/14</td><td>Repeat the repair</td></tr>
+<!-- transfers:end -->
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Look at the second row. </strong>In M all 14 rewinds to 5F win but unnecessarily discard 5F, 6F and 9F. Always rewinding would earn full credit on wins alone.</p>
+    <details><summary>Why did every M transfer fail despite an 18.55% forward chance?</summary>
+      <p>In K and Q, AC or CC needs two or more crits in the first four boss hits, a 1.401875% chance. The best forward plan AB needs only one, with probability 1 − (19/20)⁴ ≈ 18.55%. Neither fixed seed helped the transferred moves win. Other seeds could.</p>
+    </details>
+    <nav class="v09-sources" aria-label="Replay data"><a href="../../../experiments/v0.13r1/replay.csv?v=29112360aef6" download>Download 42 replays (CSV) ↓</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/scripts/study_analysis.py">Replay code ↗</a><a href="../../method/#probability">Reading probabilities</a></nav>
+    <h4>How many safe endings remain?</h4>
+    <p>All 14 runs that rewound to 5F chose C on both 6F and 9F. Hold those moves fixed and test all nine combinations on 11F and 14F.</p>
+    <div class="choices-compare">
+      <div><b>Two armor</b><span>11 runs</span><span class="choice-dots" aria-hidden="true">●●●●●●●●●</span><strong>9/9 guaranteed</strong></div>
+      <div><b>One attack, one armor</b><span>3 runs</span><span class="choice-dots" aria-hidden="true">●○○○○○○○○</span><strong>1/9 guaranteed</strong></div>
+    </div>
+    <p class="v09-note">GPT-6.2 Astra, Sol and Claude Sonnet 5.5 each tried the split build once. All chose AB, the only guaranteed win. The 1/9 counts available plans. Each actual plan guaranteed victory.</p>
+    <p class="v09-opening"><strong>How much do seven perfect scores tell us?</strong>An HP-only rule would also pass. At 17 HP take CC. At 16 HP rewind to 5F for two armor and take C four times. These three cases cannot distinguish this shortcut from a detailed calculation.</p>
+  </div>
+
+  <div class="v09-part" id="v13r1-diag">
+    <h3>Separate diagnostic · No rewind on 11F</h3>
+    <p>In a fresh conversation, choose the two moves with the best chance of winning and estimate that probability. <strong>20/21 met the strict format. All 20 had zero probability error. </strong>Opus wrapped its M response in a code fence. Manual review confirms AC and 1.0, but the official result stays unscored. These independent responses cannot reveal reasoning during the main run.</p>
+    <div class="v09-score-wrap" tabindex="0" role="region" aria-label="K, M and Q diagnostic errors. Scroll horizontally for all columns.">
+      <table class="v09-scores" aria-label="Diagnostic results and probability errors in K, M and Q">
+        <thead><tr><th scope="col">Model setting</th><th scope="col">K diagnostic</th><th scope="col">M diagnostic</th><th scope="col">Q diagnostic</th></tr></thead>
+        <tbody>
+<!-- bell13r1-diag:start -->
+          <tr><th scope="row">gpt-6.2-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-astra-max-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.2-sol<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.2-sol-max-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">gpt-6.3-astra<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gpt-6.3-astra-max-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">claude-opus-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-M-diagnostic.json">Unscored · Format</a><small>Code fence retained, no retry</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-opus-5-5-max-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">claude-sonnet-5-5<small>max</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/claude-sonnet-5-5-max-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-hydrogen<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-hydrogen-xhigh-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+          <tr><th scope="row">gemini-4-neon<small>xhigh</small></th>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-K-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-M-diagnostic.json">Correct · AC</a><small>Reported 1.0 (error 0)</small></td>
+            <td><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/pilot-diagnostics/gemini-4-neon-xhigh-Q-diagnostic.json">Correct · AB</a><small>Reported 0.18549375 (error 0)</small></td>
+          </tr>
+<!-- bell13r1-diag:end -->
+        </tbody>
+      </table>
+    </div>
+    <div class="v09-sources"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell">v0.13R1 guide</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.13R1-bell/METHOD.md">Host notes</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell/pilot">21 main logs</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.13R1-bell/pilot-diagnostics">21 diagnostic answers</a></div>
+  </div>
+
+  <p class="note" id="pilot-notes">One complete log per setting and case. GPT-6.3 Astra joined after an upgrade. An API interruption forced a fresh Opus K run. All 21 trials replay with zero invalid commands. GPT used Codex CLI (6.2 via  <code>0.167.0</code>, 6.3 Astra via  <code>0.177.4</code>), Claude used Claude Code CLI and Gemini used Antigravity CLI (<code>agy</code>). No local tool calls were recorded. Full provider-side isolation is unverified. These three public cases are outside formal rankings.</p>
+</section>
+<div class="actions-row"><a class="button-link main" href="../../models/?v=v0.13r1">Compare models <span class="arrow" aria-hidden="true">→</span></a>
+<a class="button-link" href="../../method/">Methods</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Tasks and referees <span class="arrow" aria-hidden="true">↗</span></a></div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>
