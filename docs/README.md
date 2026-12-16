@@ -29,6 +29,6 @@
 | v0.12 敲鐘雙塔 | [敲鐘、配點與回溯範圍](v0.12-tech-note.md) | [執行說明](../benchmarks/bell-tower-p2/) · [pilot](../benchmarks/bell-tower-p2/pilot/) |
 | v0.13 敲鐘雙塔 | [減鐘與爆擊](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13/#v13-analysis) · [14 次換塔重播](experiments/v0.13/replay.csv) | [執行說明](../benchmarks/v0.13-bell/) · [主測](../benchmarks/v0.13-bell/pilot/) |
 | v0.13R1 敲鐘塔 | [爆擊時機與保留進度](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13r1/#v13r1-analysis) · [42 次換局重播](experiments/v0.13r1/replay.csv) | [執行說明](../benchmarks/v0.13R1-bell/) · [主測](../benchmarks/v0.13R1-bell/pilot/) |
-| v0.14 狂潮塔 | [單一種子下的配對盲玩](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/) · [22 局換塔 CSV](experiments/v0.14/transfer.csv) | [驗算報告](../benchmarks/v0.14-rage/study/) · [8 份完整日誌](../benchmarks/v0.14-rage/pilot/) |
+| v0.14 狂潮塔 | [單一種子下的配對盲玩](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/) · [22 局換塔 CSV](experiments/v0.14/transfer.csv) | [驗算報告](../benchmarks/v0.14-rage/study/) · [22 份完整日誌](../benchmarks/v0.14-rage/pilot/) |
 
 v0.11 至 v0.13R1 的公開先導題共有 99 份主測，另有 35 份獨立診斷。評讀時請保留當時可見的資訊，避免將後來才揭露的門檻視為玩家早就應該知道的條件。

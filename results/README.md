@@ -32,7 +32,7 @@
 
 [六組模型逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [22 局路線與對照 CSV](../docs/experiments/v0.14/transfer.csv) · [驗算報告](../benchmarks/v0.14-rage/study/)
 
-種子 7103 完成 22 局，21 勝。Opus M 逾時，Sonnet W 達額度限制，均列缺測。[8 份完整日誌](../benchmarks/v0.14-rage/pilot/)可重播全部動作，另 14 局可按[審計資料](../benchmarks/v0.14-rage/study/audit.json)驗算保留路線。此批單列，不併入歷史統計或下方 99 份主測。
+種子 7103 完成 22 局，21 勝。Opus M 逾時，Sonnet W 達額度限制，均列缺測。[全部 22 份完整日誌](../benchmarks/v0.14-rage/pilot/)均可重播完整動作與回溯分支，並附[審計資料](../benchmarks/v0.14-rage/study/audit.json)。此批單列，不併入歷史統計或下方 99 份主測。
 
 <a name="先導實驗--另列"></a>
 

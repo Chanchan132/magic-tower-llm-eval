@@ -28,3 +28,7 @@ jobs:
         run: python -m magic_tower_eval verify benchmarks/v0.13-bell/pilot
       - name: Verify v0.13R1 Bell Timing pilot logs
         run: python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
+      - name: Verify v0.14 Rage Tower pilot logs
+        run: python -m magic_tower_eval verify benchmarks/v0.14-rage/pilot
+      - name: Verify v0.14 Rage Tower bot replays
+        run: python -m magic_tower_eval verify benchmarks/v0.14-rage/replays

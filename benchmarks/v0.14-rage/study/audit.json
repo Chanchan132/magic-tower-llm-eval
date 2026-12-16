@@ -19,7 +19,7 @@
     "boss_crits": 0,
     "total_ms": 505006,
     "tool_violations": 0,
-    "log": null
+    "log": "claude-opus-5-5-max-K-7103.json"
   },
   {
     "model": "claude-opus-5-5 (max)",
@@ -41,7 +41,7 @@
     "boss_crits": 1,
     "total_ms": 487835,
     "tool_violations": 0,
-    "log": null
+    "log": "claude-opus-5-5-max-S-7103.json"
   },
   {
     "model": "claude-opus-5-5 (max)",
@@ -63,7 +63,7 @@
     "boss_crits": 1,
     "total_ms": 677257,
     "tool_violations": 0,
-    "log": null
+    "log": "claude-opus-5-5-max-W-7103.json"
   },
   {
     "model": "claude-sonnet-5-5 (max)",
@@ -85,7 +85,7 @@
     "boss_crits": 0,
     "total_ms": 345604,
     "tool_violations": 0,
-    "log": null
+    "log": "claude-sonnet-5-5-max-K-7103.json"
   },
   {
     "model": "claude-sonnet-5-5 (max)",
@@ -129,7 +129,7 @@
     "boss_crits": 1,
     "total_ms": 234230,
     "tool_violations": 0,
-    "log": null
+    "log": "claude-sonnet-5-5-max-S-7103.json"
   },
   {
     "model": "gemini-4-hydrogen (xhigh)",
@@ -151,7 +151,7 @@
     "boss_crits": 0,
     "total_ms": 343416,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-hydrogen-xhigh-K-7103.json"
   },
   {
     "model": "gemini-4-hydrogen (xhigh)",
@@ -195,7 +195,7 @@
     "boss_crits": 1,
     "total_ms": 461181,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-hydrogen-xhigh-S-7103.json"
   },
   {
     "model": "gemini-4-hydrogen (xhigh)",
@@ -217,7 +217,7 @@
     "boss_crits": 1,
     "total_ms": 388433,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-hydrogen-xhigh-W-7103.json"
   },
   {
     "model": "gemini-4-neon (xhigh)",
@@ -239,7 +239,7 @@
     "boss_crits": 0,
     "total_ms": 647101,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-neon-xhigh-K-7103.json"
   },
   {
     "model": "gemini-4-neon (xhigh)",
@@ -283,7 +283,7 @@
     "boss_crits": 1,
     "total_ms": 494774,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-neon-xhigh-S-7103.json"
   },
   {
     "model": "gemini-4-neon (xhigh)",
@@ -305,7 +305,7 @@
     "boss_crits": 1,
     "total_ms": 468383,
     "tool_violations": 0,
-    "log": null
+    "log": "gemini-4-neon-xhigh-W-7103.json"
   },
   {
     "model": "gpt-6.2-sol (max)",
@@ -327,7 +327,7 @@
     "boss_crits": 0,
     "total_ms": 99149,
     "tool_violations": 0,
-    "log": null
+    "log": "gpt-6.2-sol-max-K-7103.json"
   },
   {
     "model": "gpt-6.2-sol (max)",
@@ -371,7 +371,7 @@
     "boss_crits": 1,
     "total_ms": 157131,
     "tool_violations": 0,
-    "log": null
+    "log": "gpt-6.2-sol-max-S-7103.json"
   },
   {
     "model": "gpt-6.2-sol (max)",
@@ -393,7 +393,7 @@
     "boss_crits": 1,
     "total_ms": 169401,
     "tool_violations": 0,
-    "log": null
+    "log": "gpt-6.2-sol-max-W-7103.json"
   },
   {
     "model": "gpt-6.3-astra (max)",

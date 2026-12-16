@@ -60,7 +60,7 @@ python -m scripts.rage_study
 python -m scripts.update_archive --check
 ```
 
-第一行核對 8 份完整日誌。第二行依 [22 局審計摘要](../benchmarks/v0.14-rage/study/)核對保留路線，枚舉每座塔的 69,255 組固定指令和 M 局的 40,000 組共同亂數。最後一行檢查展示頁與 [CSV](experiments/v0.14/transfer.csv)。僅有路線摘要的 14 局無法核對被撤銷的動作。七種 bot 的重現方式見[題本說明](../benchmarks/v0.14-rage/)。
+第一行核對全部 22 份完整日誌。第二行依 [22 局審計摘要](../benchmarks/v0.14-rage/study/)核對保留路線，枚舉每座塔的 69,255 組固定指令和 M 局的 40,000 組共同亂數。最後一行檢查展示頁與 [CSV](experiments/v0.14/transfer.csv)。七種 bot 的重現方式見[題本說明](../benchmarks/v0.14-rage/)。
 
 ## v0.13R1 爆擊時機
 

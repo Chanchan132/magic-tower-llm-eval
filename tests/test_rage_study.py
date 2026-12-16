@@ -19,12 +19,12 @@ class RageStudyTests(unittest.TestCase):
         self.assertEqual(sum(r["rewindCount"] for r in rows), 32)
         self.assertEqual(sum(r["invalid"] for r in rows), 1)
         logs = [study.ROOT / r["path"] for r in rows if r["moves"] is not None]
-        self.assertEqual(len(logs), 8)
+        self.assertEqual(len(logs), 22)
         self.assertCountEqual(logs, (study.ROOT / study.FOLDER / "pilot").glob("*.json"))
         for row in rows:
-            if row["moves"] is None:
-                self.assertIsNone(row["first"])
-                self.assertEqual(row["path"], "benchmarks/v0.14-rage/study/audit.json")
+            self.assertIsNotNone(row["moves"])
+            self.assertIsNotNone(row["first"])
+            self.assertTrue(row["path"].startswith("benchmarks/v0.14-rage/pilot/"))
         index = (study.ROOT / "docs/models/rage.json").read_text(encoding="utf-8")
         self.assertEqual(json.loads(index), rows)
 
