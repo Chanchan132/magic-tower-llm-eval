@@ -96,7 +96,7 @@ class PublicArchiveTests(unittest.TestCase):
             self.assertIn(f'href="./{route}/"', home)
             self.assertIn('aria-current="page"', self.page(route))
         for version in ("v0.4", "v0.5", "v0.6", "v0.7", "v0.7r1", "v0.8",
-                        "v0.9", "v0.10", "v0.11", "v0.12", "v0.13", "v0.13r1"):
+                        "v0.9", "v0.10", "v0.11", "v0.12", "v0.13", "v0.13r1", "v0.14"):
             self.assertIn(f'href="{version}/"', self.page("experiments"))
             self.assertIn("<h1", self.page(f"experiments/{version}"))
 

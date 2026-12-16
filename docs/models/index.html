@@ -13,9 +13,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="models.css?v=6c1b5973c582">
+  <link rel="stylesheet" href="models.css?v=ecf7657634de">
   <script defer src="../site.js?v=71d97b06a0af"></script>
-  <script defer src="models.js?v=d50e29106bf4"></script>
+  <script defer src="models.js?v=fc05f167fd80"></script>
 </head>
 <body>
 <!-- header:start -->
@@ -44,7 +44,7 @@
     <div class="row-heading">
       <h1>模型表現</h1><a href="archive/" class="more">歷史百分制成績 <span aria-hidden="true">→</span></a>
     </div>
-    <p>選擇版本與模式，展開模型查看每局指令和原始紀錄。各版的通關目標不同，餘血與回合數只作參考。</p>
+    <p>展開模型可查看逐局結果與資料來源。各版的通關目標不同，餘血與回合數只作參考。</p>
   </div>
   <noscript><p>互動篩選需要 JavaScript。也可以直接查看<a href="../experiments/">各版研究與靜態成績表</a>。</p></noscript>
   <p id="loading" role="status">正在讀取逐局紀錄…</p>
@@ -67,6 +67,10 @@
         </select>
       </label>
     </div>
+    <div id="rage-guide" hidden>
+      <p><strong>狂潮塔 · 種子 7103</strong>　六組完成 22 局，21 勝。M 局四組用同一條路線通關，共用同一組爆擊亂數。<a href="../experiments/v0.14/#odds">為什麼四勝不能當成四次獨立試驗？</a></p>
+      <span>Opus M 逾時，Sonnet W 受額度限制。展開後可查看 8 份完整紀錄及 14 份路線摘要。</span>
+    </div>
     <div id="board-guide" hidden>
       <p>七組在三局都保住了必勝路線和最多進度。<strong>看 K、Q 兩局的配點</strong>，有些修法讓最後九種組合都能贏，有些只留一種必勝組合。<a href="../experiments/v0.13r1/#v13r1-analysis">看換局重播 →</a></p>
       <span>雙防指兩點減傷，攻防指攻擊和減傷各一點。M 局七組都直走。</span>
@@ -81,7 +85,8 @@
     <div class="actions-row">
       <a href="../experiments/" class="button-link main" id="study">閱讀這組實驗 <span class="arrow" aria-hidden="true">→</span></a>
       <a href="../method/" class="button-link">評測方法</a>
-      <a class="more" id="run-index" href="runs.json?v=e92458686869" download="magic-tower-runs.json">下載全部逐局索引 ↓</a>
+      <a class="more" id="run-index" href="runs.json?v=e92458686869" download="magic-tower-runs.json">下載 v0.3–v0.13R1 索引 ↓</a>
+      <a class="more" id="rage-index" href="rage.json?v=0e6b3217d450" download="rage-7103.json">下載 v0.14 索引 ↓</a>
     </div>
   </div>
 </main>

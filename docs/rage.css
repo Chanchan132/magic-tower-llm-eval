@@ -1,0 +1,85 @@
+/* v0.14. The same two-hit replay works on the home page and in the study. */
+.duel { margin:0; min-width:0; border:0; border-radius:12px; padding:19px 22px 17px; background:#113c34; color:#f8f7ef; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 5px; font-variant-numeric:tabular-nums; position:relative }
+.duel legend,.duel input { position:absolute; overflow:hidden; width:1px; height:1px; clip-path:inset(50%) }
+.duel label { border-radius:5px; cursor:pointer; text-align:center; padding:10px 3px; font-weight:650; color:#e2f0e1; font-size:.93rem; background:#ffffff10 }
+.duel label:hover { background:#ffffff23 }
+.duel input:checked+label { background:#ffe2b2; color:#193a31 }
+.duel input:focus-visible+label { outline:2px solid white; outline-offset:2px }
+.duel-view { grid-area:2/1/3/-1; display:none }
+.duel input:checked+label+.duel-view { display:block }
+.duel-track { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; margin:22px 0 16px; gap:5px }
+.duel-track span { color:#cee1d6; font-size:.84rem; position:relative }
+.duel-track b { display:block; font:700 2.3rem/1.18 var(--mono); color:#fffdf3; margin-top:3px }
+.duel-track span+span:before { position:absolute; content:"→"; font-size:1.45rem; left:0; transform:translateX(-50%); bottom:4px; color:#82af97 }
+.duel-track .cool b { color:#a3f4c8 }
+.duel-track .hot b { color:#ffb385 }
+.duel-view p { color:#edf4eb; font-size:.92rem; text-wrap:pretty; line-height:1.7; min-height:3.4em }
+.duel-line { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 14px; margin-top:14px; padding-top:12px; border-top:1px solid #ffffff36; font-size:.82rem; color:#bfd8ca }
+.duel-line strong { font-size:1.03rem; color:white; margin-left:4px; white-space:nowrap }
+.rage { padding-top:34px }
+.rage .comparison { margin:35px 0 44px; grid-template-columns:1fr 1.06fr; gap:4% }
+.rage h1 { font-size:clamp(2rem,3.4vw,3.2rem); letter-spacing:-.04em; line-height:1.28; margin:14px 0 18px }
+.rage .lead { color:#38584f; font-size:1.07rem; max-width:30em; text-wrap:pretty }
+.rage .jump { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px 24px; font-size:.94rem; font-weight:680 }
+.rage .part { border-top:1px solid var(--thin); padding:32px 0 }
+.rage h2 { font-size:clamp(1.35rem,2vw,1.74rem); margin-bottom:10px }
+.rage h3 { font-size:1.12rem; margin:0 0 9px }
+.rage .part p { max-width:52em; color:#3e5a51; text-wrap:pretty }
+.rage .part p+p { margin-top:10px }
+.rage .twins { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:22px }
+.rage .twins article { padding-left:20px; border-left:4px solid #599778 }
+.rage .twins article+article { border-color:#df743e }
+.rage .kicker { margin-bottom:12px }
+.rage .scroll { margin:22px 0 14px; overflow-x:auto; font-variant-numeric:tabular-nums }
+.rage table { border-collapse:collapse; width:100%; font-size:.96rem; text-align:right; white-space:nowrap }
+.rage thead { background:#e7efe4 }
+.rage td,.rage th { padding:10px 16px; border-bottom:1px solid var(--thin) }
+.rage th:first-child { text-align:left }
+.rage td small { display:block; font-size:.78rem; color:var(--sub); font-weight:470 }
+.rage th small { color:var(--sub); display:inline-block; font:600 .75rem var(--mono); margin-left:6px }
+.rage .loss { background:#fff0e2; color:#973816; font-weight:720 }
+.rage .missing { color:#6d6252; background:#f5f4ed; font-size:.84rem }
+.rage .win { color:#145941; font-weight:650 }
+.rage .chart { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center }
+.rage figure { background:var(--soft); border-radius:10px; padding:22px 25px; margin:0; font-variant-numeric:tabular-nums }
+.rage figcaption { font-weight:700; margin-bottom:15px }
+.rage figure div { display:grid; grid-template-columns:4.1em 1fr 4.4em; gap:9px; align-items:center; margin-top:12px; font-size:.92rem }
+.rage figure b { text-align:right }
+.rage figure i { height:14px; background:#dbe7db; border-radius:2px }
+.rage figure i:after { content:""; display:block; height:100%; width:var(--rate); background:#307b61; border-radius:2px; min-width:1px }
+.rage figure .observed i:after { background:#cb592d }
+.rage figure .observed { color:#9a3814; font-weight:700 }
+.rage figure small { display:block; margin-top:14px; color:var(--sub) }
+.rage .note a,.rage article a { font-weight:680 }
+.rage details { margin-top:16px }
+.rage summary { font-weight:670; color:var(--teal) }
+.rage details p { font-size:.94rem; padding-top:10px }
+.rage .actions-row { margin-top:22px }
+@media(max-width:900px) {
+  .rage .comparison,.rage .chart { grid-template-columns:1fr; gap:24px }
+  .rage .lead { max-width:46em }
+  .rage .scroll th:first-child { position:sticky; left:0; background:var(--base); box-shadow:1px 0 var(--thin) }
+  .rage .scroll thead th:first-child { background:#e7efe4 }
+}
+@media(max-width:700px) {
+  .rage { padding-top:22px }
+  .rage .comparison { margin:22px 0 30px }
+  .rage .twins { grid-template-columns:1fr }
+  .rage .part { padding:24px 0 }
+  .rage .lead { font-size:1rem }
+  .rage .twins article { padding-left:14px }
+  .rage table { font-size:.85rem }
+  .rage th,.rage td { padding:9px 11px }
+  .rage th small { display:block; margin:4px 0 0 }
+  .rage figure { padding:17px 13px }
+  .rage figure div { font-size:.84rem }
+}
+@media(max-width:540px) {
+  .duel { padding:13px 12px }
+  .duel label { font-size:.84rem; padding:12px 0 }
+  .duel-line { font-size:.75rem; gap:5px }
+  .duel-line strong { display:block; margin-left:0; font-size:1rem }
+  .duel-line span+span { text-align:right }
+  .duel-track b { font-size:2rem }
+  .duel-view p { font-size:.86rem }
+}

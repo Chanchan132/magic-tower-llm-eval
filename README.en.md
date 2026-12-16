@@ -6,9 +6,11 @@
 
 **If a decision on floor 2 rules out every forward path to victory, can an agent still find the right fix on floor 14?**
 
-Magic Tower is a deterministic text game for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
+Magic Tower is a text game with reproducible, seeded outcomes for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
 
 [**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/method/)
+
+**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 21 wins in 22 completed runs, with two missing. [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 8 full logs and 14 route summaries](docs/experiments/v0.14/transfer.csv)
 
 Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) (Traditional Chinese). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
 

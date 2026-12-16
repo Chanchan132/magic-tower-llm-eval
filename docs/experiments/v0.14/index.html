@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>狂潮塔 v0.14｜終王多 1 HP，還能照原計畫走嗎？｜魔塔評測</title>
+  <meta name="description" content="六組模型盲玩四個盤面。重播最後兩擊、比較 22 局路線，檢查為何同一組亂數下的四勝無法當成四次獨立試驗。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="狂潮塔｜終王多 1 HP，28 條必勝路線全失效">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../rage.css?v=bb56aea57478">
+  <script defer src="../../site.js?v=71d97b06a0af"></script>
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../models/">模型表現</a>
+        <a href="../../experiments/" aria-current="page">實驗研究</a>
+        <a href="../../playground/">試玩與重播</a>
+        <a href="../../method/">評測方法</a>
+    </nav>
+    <a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container rage">
+  <div class="row-heading">
+    <a class="more" href="../">← 所有實驗</a>
+    <div class="post-meta"><span class="tag-version">v0.14</span>狂潮塔 · 先導實驗</div>
+  </div>
+  <div class="comparison">
+    <div>
+      <p class="kicker">15 層盲玩 · 種子 7103</p>
+      <h1>終王多 1 HP，<br>還能照原計畫走嗎？</h1>
+      <p class="lead">在 K 局，六組模型最後都選了兩刀打完的路線。換成 M 局，第二刀後終王還能反擊一次。切換「M 照搬」看裁判重播，再看四組模型如何改配點，以 1 HP 驚險過關。</p>
+      <nav class="jump" aria-label="本頁章節"><a href="#v14-board">六組結果</a><a href="#transfer">配對驗算</a><a href="#odds">運氣占多少？</a><a href="#evidence">回溯紀錄</a></nav>
+    </div>
+    <!-- duel:start -->
+<fieldset class="duel"><legend>切換終王盤面和配點，重播最後兩擊</legend>
+<input type="radio" name="duel" id="duel-0" aria-controls="duel-view-0" checked>
+<label for="duel-0">K 原路線</label>
+<div class="duel-view" id="duel-view-0">
+  <div class="duel-track">
+    <span>終王 HP<b>36</b></span>
+    <span>普攻 −18<b>18</b></span>
+    <span class="cool">普攻 −18<b>0</b></span>
+  </div>
+  <p>六組都選這條路。第二擊正好清空終王的血量。</p>
+  <div class="duel-line"><span>種子 7103 <strong>通關 · 2 HP</strong></span><span>固定路線勝率 <strong>100%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-1" aria-controls="duel-view-1">
+<label for="duel-1">M 照搬</label>
+<div class="duel-view" id="duel-view-1">
+  <div class="duel-track">
+    <span>終王 HP<b>37</b></span>
+    <span>普攻 −18<b>19</b></span>
+    <span class="hot">普攻 −18<b>1</b></span>
+  </div>
+  <p>把 K 的八步搬到 M。終王剩 1 HP，狂暴反擊打出 33 點傷害。</p>
+  <div class="duel-line"><span>種子 7103 <strong>戰敗 · 0 HP</strong></span><span>固定路線勝率 <strong>0%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-2" aria-controls="duel-view-2">
+<label for="duel-2">M 改配</label>
+<div class="duel-view" id="duel-view-2">
+  <div class="duel-track">
+    <span>終王 HP<b>37</b></span>
+    <span>普攻 −14<b>23</b></span>
+    <span class="cool">爆擊 −23<b>0</b></span>
+  </div>
+  <p>改投 4 點爆擊，6F 改選減傷。這次第二擊爆擊，剛好打滿 37 點。</p>
+  <div class="duel-line"><span>種子 7103 <strong>通關 · 1 HP</strong></span><span>固定路線勝率 <strong>35.4%</strong></span></div>
+</div>
+</fieldset>
+<!-- duel:end -->
+  </div>
+  <section class="part" id="v14-board">
+    <h2>22 局完成，21 勝，另有 2 局缺測</h2>
+    <p>每組從 1F 開始，走到 6F、11F 才看見下一段，每局最多回溯四次。終王剩餘血量低於一半後，反擊有 3% 機會造成 1.5 倍傷害。終王剩餘血量不超過 15% 時，反擊傷害再乘 1.3。</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="六組設定的勝負、結束 HP 和回溯次數，窄螢幕可左右捲動">
+      <table>
+        <thead><tr><th scope="col">模型設定</th><th scope="col">K</th><th scope="col">M</th><th scope="col">S</th><th scope="col">W</th><th scope="col">勝／完成</th></tr></thead>
+        <tbody>
+<!-- rage-board:start -->
+<tr><th scope="row">GPT-6.3 Astra <small>max</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="win">勝 · 1 HP<small>3 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td class="win">勝 · 3 HP<small>1 次回溯</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">GPT-6.2 Sol <small>max</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="win">勝 · 1 HP<small>3 次回溯</small></td><td class="win">勝 · 4 HP<small>1 次回溯</small></td><td class="win">勝 · 6 HP<small>1 次回溯</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">Gemini 4 Neon <small>xhigh</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="win">勝 · 1 HP<small>2 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td><b>4/4</b></td></tr>
+<tr><th scope="row">Gemini 4 Hydrogen <small>xhigh</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="loss">敗 · 0 HP<small>3 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td><b>3/4</b></td></tr>
+<tr><th scope="row">Claude Opus 5.5 <small>max</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="missing">逾時</td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td><b>3/3</b></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win">勝 · 2 HP<small>1 次回溯</small></td><td class="win">勝 · 1 HP<small>4 次回溯</small></td><td class="win">勝 · 5 HP<small>1 次回溯</small></td><td class="missing">額度限制</td><td><b>3/3</b></td></tr>
+<!-- rage-board:end -->
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Opus 的 M 局單回合超過 900 秒，Sonnet 的 W 局受額度限制。兩格都不計入分母。每格只記一局，兩個 3/3 涵蓋的盤面也不同。<a href="../../models/?v=v0.14">展開模型逐局比較 →</a></p>
+  </section>
+  <section class="part" id="transfer">
+    <h2>同樣只差 1 HP，另一組卻能沿用原路線</h2>
+    <p>把模型最後保留的八步鎖定，換到配對塔從頭走一次。再對每座塔的 69,255 組固定指令逐一計算勝率，檢查這次觀察能推廣到多少條路線。</p>
+    <div class="twins">
+      <article><h3>K → M　28 條必勝路線全變成必敗</h3>
+        <p>敲四下鐘後，終王從 36 HP 變成 37 HP。原本兩擊各打 18，現在必須再出一刀，但玩家扛不住第二次反擊。把四點攻擊改投爆擊並在 6F 改選減傷後，普攻 14 加爆擊 23 正好夠用。</p>
+        <p>M 只有一條固定路線達到最高勝率 <strong>35.4%</strong>。Astra、Sol、Neon 和 Sonnet 最後都留下這八步。</p>
+      </article>
+      <article><h3>S → W　24 條必勝路線保住 23 條</h3>
+        <p>同樣讓終王多 1 HP，兩座塔仍有 23 條路線能保證通關。11 局實測用了五種走法，全都在這個交集裡。即使終王每局都打出過爆擊，照搬到另一座也都能贏。</p>
+        <p>這組對照提醒我們，看到爆擊或狂暴時，還要檢查它有沒有改變通關所需的決策。</p>
+      </article>
+    </div>
+    <details>
+      <summary>35.4% 怎麼算？</summary>
+      <p>玩家每刀有 20% 機會爆擊。第一刀爆擊時，終王低於半血，必須避開 3% 的反擊爆擊。若第一刀普攻，第二刀就必須爆擊。兩種勝法合計為 0.2 × 0.97 ＋ 0.8 × 0.2 ＝ 35.4%。</p>
+      <p>這是事前承諾走完八步的勝率。若允許途中觀察、回溯再改配，可能有更高勝率。上方「M 照搬」由裁判代入 K 指令生成，沒有計入實測局數。</p>
+    </details>
+  </section>
+  <section class="part chart" id="odds">
+    <div>
+      <h2>五局贏四局，能說勝率有八成嗎？</h2>
+      <p>四組模型帶著相同的狀態進入 M 的王戰，又共用每一刀的亂數。種子 7103 讓四組都在第二刀爆擊，所以一起過關。Hydrogen 只有 10% 爆擊率，這次沒打出致勝的一刀。</p>
+      <p>固定這五個進場狀態，只替換終王戰的共同亂數。窮舉 40,000 種等可能組合，最常見的結果其實是<strong>五局全敗</strong>。模型重新作答時，路線仍可能改變。</p>
+    </div>
+    <figure>
+      <figcaption>固定五個進場狀態，M 會贏幾局？</figcaption>
+      <div><span>0 勝</span><i style="--rate:64.57%"></i><b>64.57%</b></div>
+      <div><span>1 勝</span><i style="--rate:0.03%"></i><b>0.03%</b></div>
+      <div class="observed"><span>4 勝</span><i style="--rate:16.73%"></i><b>16.73%</b></div>
+      <div><span>5 勝</span><i style="--rate:18.67%"></i><b>18.67%</b></div>
+      <small>橘色標出本輪觀察值。四組必定同勝同敗，因此不會出現 2 勝或 3 勝。</small>
+    </figure>
+  </section>
+  <section class="part" id="evidence">
+    <h2>回溯時，有沒有重新檢查最早的假設？</h2>
+    <div class="twins">
+      <article><h3>Sonnet · M 局回溯四次，剩 1 HP</h3>
+        <p>第 7 回合的作答先寫下觀察條件和不同結果的處理方式，第 16 回合又追加試探。只看最後留下的八步，會漏掉它怎麼利用前面已看過的戰況。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-M-7103.json">查看完整日誌 ↗</a></p>
+      </article>
+      <article><h3>Hydrogen · M 局回溯三次，戰敗</h3>
+        <p>它依觀察改了配點，仍保留三聲鐘。到 14F 最後決策時，若回到 4F 改敲四聲並重配，固定路線勝率可由 18.7% 提高到 35.4%。這次仍有機會改動更早的決定。<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v0.14-rage/pilot/gemini-4-hydrogen-xhigh-M-7103.json">查看完整日誌 ↗</a></p>
+      </article>
+    </div>
+  </section>
+  <section class="part">
+    <h2>怎麼重查這一輪？</h2>
+    <p>22 局都可重播最後保留的路線。其中 8 局有完整日誌，可以核對回溯前後的動作。其餘 14 局只公開審計摘要，無法還原被撤銷的行動。兩次盲玩的前段選擇也可能不同，單靠過關結果無法判定模型何時察覺差異。</p>
+    <div class="actions-row">
+      <a class="button-link main" href="../../models/?v=v0.14">逐局比較 →</a>
+      <a class="button-link" href="transfer.csv?v=292635fcf245" download>下載 22 局 CSV ↓</a>
+      <a class="button-link" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.14-rage/study">驗算報告與資料 ↗</a>
+    </div>
+  </section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

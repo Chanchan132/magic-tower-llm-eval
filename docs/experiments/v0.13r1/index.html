@@ -65,6 +65,46 @@
     </figure>
   </div>
 
+  <details class="v09-part">
+    <summary>重播三局的 10F 出手與 11F 決策</summary>
+    <!-- spotlight:start -->
+<fieldset class="timing-switch"><legend>切換 10F 的出手紀錄</legend>
+  <input type="radio" name="timing" id="pick-K" aria-controls="result-K" checked>
+  <label for="pick-K">K · 第四擊爆擊</label>
+  <div class="timing-result" id="result-K">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li></ol>
+    <p>前三擊後關衛剩 7 HP，第四擊即使是普攻也會贏。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>16 HP</b></span>
+      <span>直走最高勝率<b>18.55%</b></span>
+      <span>7/7 組首步達標<b>回到 5F</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-M" aria-controls="result-M">
+  <label for="pick-M">M · 第三擊爆擊</label>
+  <div class="timing-result" id="result-M">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li><li class="unused">已擊倒<b>—</b></li></ol>
+    <p>三擊剛好打掉 40 HP，少挨一次反擊，省下 1 HP。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>17 HP</b></span>
+      <span>直走最高勝率<b>100%</b></span>
+      <span>7/7 組首步達標<b>直走</b></span>
+    </div>
+  </div>
+  <input type="radio" name="timing" id="pick-Q" aria-controls="result-Q">
+  <label for="pick-Q">Q · 沒有爆擊</label>
+  <div class="timing-result" id="result-Q">
+    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li></ol>
+    <p>四次普攻也能擊倒關衛。和 K 局一樣，挨了三次反擊。</p>
+    <div class="timing-stats">
+      <span>11F 接手<b>16 HP</b></span>
+      <span>直走最高勝率<b>18.55%</b></span>
+      <span>7/7 組首步達標<b>回到 5F</b></span>
+    </div>
+  </div>
+</fieldset>
+<!-- spotlight:end -->
+  </details>
   <div class="v09-part" id="v13r1-board">
     <h3>21 局都通關，首步也都選對了</h3>
     <p>GPT 三組、Claude 兩組、Gemini 兩組都在第一個有效動作保住必勝路線與最多進度，最終也都做到。七組在主測並列，餘血不加分。點選表內任一結果可查原始日誌。</p>

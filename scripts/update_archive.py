@@ -16,6 +16,7 @@ from scripts.pilot_tables import (
     BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
 )
 from scripts.model_index import model_index
+from scripts import rage_study
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell, version_assets
 
@@ -118,7 +119,12 @@ def changes():
     index = ROOT / "docs/models/runs.json"
     payload = "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":"))
                                 for r in runs) + "\n]\n"
-    generated = {index: payload}
+    rage = rage_study.pilot_rows(ROOT)
+    generated = {
+        index: payload,
+        ROOT / "docs/models/rage.json": json.dumps(rage, ensure_ascii=False, indent=2) + "\n",
+        ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
+    }
     r1_replays = transfers(r1_audits, "KMQ")
     for version, rows in (("v0.13", transfers(bell13_audits, "AB")), ("v0.13r1", r1_replays)):
         path = ROOT / "docs" / "experiments" / version / "replay.csv"
@@ -132,7 +138,10 @@ def changes():
         f"benchmarks/{BELL}/README.md": {"pilots": bell_md},
         f"benchmarks/{BELL13}/README.md": {"pilots": bell13_md, "diagnostics": bell13_diag_md},
         f"benchmarks/{BELL13R1}/README.md": {"pilots": r1_md, "diagnostics": r1_diag_md},
-        "docs/index.html": {"spotlight": spotlight(r1_audits)},
+        "docs/index.html": {"duel": rage_study.spotlight(rage)},
+        "docs/experiments/v0.14/index.html": {
+            "rage-board": rage_study.board(rage), "duel": rage_study.spotlight(rage),
+        },
         "docs/models/archive/index.html": {"stats": stats(logs), "blind": blind_rows(logs)},
         "docs/experiments/v0.11/index.html": {"fog-pilots": fog},
         "docs/experiments/v0.12/index.html": {"bell-pilots": bell},
@@ -142,6 +151,7 @@ def changes():
         },
         "docs/experiments/v0.13r1/index.html": {
             "bell13r1-pilots": r1_html,
+            "spotlight": spotlight(r1_audits),
             "transfers": transfer_table(r1_replays),
             "bell13r1-diag": r1_diag_html,
         },

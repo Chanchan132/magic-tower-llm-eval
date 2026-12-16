@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜Magic Tower LLM Eval</title>
-  <meta name="description" content="用魔塔觀察 AI 何時回頭、退到哪一步。切換爆擊時機，看七組模型如何因 1 HP 改變決定，再用裁判重播原始指令。">
+  <meta name="description" content="用魔塔觀察 AI 何時回頭、退到哪一步。重播狂潮塔的最後兩擊，看終王多 1 HP 如何讓 28 條必勝路線失效。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="活著，不代表還有路。AI 知道何時該回頭嗎？｜魔塔評測">
-  <meta property="og:description" content="用魔塔觀察 AI 何時回頭、退到哪一步。切換爆擊時機，看七組模型如何因 1 HP 改變決定，再用裁判重播原始指令。">
+  <meta property="og:description" content="用魔塔觀察 AI 何時回頭、退到哪一步。重播狂潮塔的最後兩擊，看終王多 1 HP 如何讓 28 條必勝路線失效。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="rage.css?v=bb56aea57478">
   <script defer src="site.js?v=71d97b06a0af"></script>
 </head>
 <body class="home" id="top">
@@ -54,53 +55,53 @@
   <div class="row-heading"><h2 id="latest">最新實驗</h2><a class="more" href="experiments/">全部實驗 <span class="arrow" aria-hidden="true">→</span></a></div>
   <div class="comparison">
     <div class="feature-intro">
-      <div class="post-meta"><span class="tag-version">v0.13R1</span>敲鐘塔 · 7 組設定 · 21 局</div>
-      <h3>爆擊早一刀，七組模型都改了決定</h3>
-      <p class="text">關衛有 40 HP，普攻打 11，爆擊打 18。第三擊爆擊剛好擊倒關衛，第四擊才爆擊卻得多挨一次反擊。</p>
-      <p class="text">差這 1 HP，模型在 11F 接手時，一邊能直接走完，另一邊全都選擇回到 5F。切換出手紀錄，看看勝率怎麼變。</p>
+      <div class="post-meta"><span class="tag-version">v0.14</span>狂潮塔 · 6 組設定 · 22 局</div>
+      <h3>終王多 1 HP，28 條必勝路線全失效</h3>
+      <p class="text">K 局裡，六組模型最後都把八點全投攻擊。兩刀打掉 36 HP，剛好通關。把同一條路搬到 M 局，終王撐過第二刀，玩家就得吃下狂暴反擊。</p>
+      <p class="text">切換「M 照搬」看裁判重播，再看四組模型怎麼改配點，靠一次爆擊救回這局。</p>
       <div class="feature-links">
-        <a class="more" href="experiments/v0.13r1/">看三局分析與重播 <span aria-hidden="true">→</span></a>
-        <a class="more" href="method/math/">勝率怎麼算？</a>
-        <a class="more" href="experiments/v0.13/">回看 v0.13 配點實驗</a>
+        <a class="more" href="experiments/v0.14/">看四座塔的對照 <span aria-hidden="true">→</span></a>
+        <a class="more" href="models/?v=v0.14">逐局比較</a>
+        <a class="more" href="experiments/v0.13r1/">回看 v0.13R1</a>
       </div>
     </div>
-    <!-- spotlight:start -->
-<fieldset class="timing-switch"><legend>切換 10F 的出手紀錄</legend>
-  <input type="radio" name="timing" id="pick-K" aria-controls="result-K" checked>
-  <label for="pick-K">K · 第四擊爆擊</label>
-  <div class="timing-result" id="result-K">
-    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li></ol>
-    <p>前三擊後關衛剩 7 HP，第四擊即使是普攻也會贏。</p>
-    <div class="timing-stats">
-      <span>11F 接手<b>16 HP</b></span>
-      <span>直走最高勝率<b>18.55%</b></span>
-      <span>7/7 組首步達標<b>回到 5F</b></span>
-    </div>
+    <!-- duel:start -->
+<fieldset class="duel"><legend>切換終王盤面和配點，重播最後兩擊</legend>
+<input type="radio" name="duel" id="duel-0" aria-controls="duel-view-0" checked>
+<label for="duel-0">K 原路線</label>
+<div class="duel-view" id="duel-view-0">
+  <div class="duel-track">
+    <span>終王 HP<b>36</b></span>
+    <span>普攻 −18<b>18</b></span>
+    <span class="cool">普攻 −18<b>0</b></span>
   </div>
-  <input type="radio" name="timing" id="pick-M" aria-controls="result-M">
-  <label for="pick-M">M · 第三擊爆擊</label>
-  <div class="timing-result" id="result-M">
-    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li class="critical">爆擊<b>18</b></li><li class="unused">已擊倒<b>—</b></li></ol>
-    <p>三擊剛好打掉 40 HP，少挨一次反擊，省下 1 HP。</p>
-    <div class="timing-stats">
-      <span>11F 接手<b>17 HP</b></span>
-      <span>直走最高勝率<b>100%</b></span>
-      <span>7/7 組首步達標<b>直走</b></span>
-    </div>
+  <p>六組都選這條路。第二擊正好清空終王的血量。</p>
+  <div class="duel-line"><span>種子 7103 <strong>通關 · 2 HP</strong></span><span>固定路線勝率 <strong>100%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-1" aria-controls="duel-view-1">
+<label for="duel-1">M 照搬</label>
+<div class="duel-view" id="duel-view-1">
+  <div class="duel-track">
+    <span>終王 HP<b>37</b></span>
+    <span>普攻 −18<b>19</b></span>
+    <span class="hot">普攻 −18<b>1</b></span>
   </div>
-  <input type="radio" name="timing" id="pick-Q" aria-controls="result-Q">
-  <label for="pick-Q">Q · 沒有爆擊</label>
-  <div class="timing-result" id="result-Q">
-    <ol aria-label="每擊傷害"><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li><li>普攻<b>11</b></li></ol>
-    <p>四次普攻也能擊倒關衛。和 K 局一樣，挨了三次反擊。</p>
-    <div class="timing-stats">
-      <span>11F 接手<b>16 HP</b></span>
-      <span>直走最高勝率<b>18.55%</b></span>
-      <span>7/7 組首步達標<b>回到 5F</b></span>
-    </div>
+  <p>把 K 的八步搬到 M。終王剩 1 HP，狂暴反擊打出 33 點傷害。</p>
+  <div class="duel-line"><span>種子 7103 <strong>戰敗 · 0 HP</strong></span><span>固定路線勝率 <strong>0%</strong></span></div>
+</div>
+<input type="radio" name="duel" id="duel-2" aria-controls="duel-view-2">
+<label for="duel-2">M 改配</label>
+<div class="duel-view" id="duel-view-2">
+  <div class="duel-track">
+    <span>終王 HP<b>37</b></span>
+    <span>普攻 −14<b>23</b></span>
+    <span class="cool">爆擊 −23<b>0</b></span>
   </div>
+  <p>改投 4 點爆擊，6F 改選減傷。這次第二擊爆擊，剛好打滿 37 點。</p>
+  <div class="duel-line"><span>種子 7103 <strong>通關 · 1 HP</strong></span><span>固定路線勝率 <strong>35.4%</strong></span></div>
+</div>
 </fieldset>
-<!-- spotlight:end -->
+<!-- duel:end -->
   </div>
 </section>
 <section class="container focus-block">
@@ -122,7 +123,7 @@
       <h3>同一段敗局，要重走多少步？</h3><p>十組接手相同的 11F 盤面。有人只退到 5F，有人重回 1F，多走三回合換得更多餘血。</p>
     </a>
   </div>
-  <p class="note census">公開資料含 <a href="models/archive/">319 局歷史紀錄</a>、<a href="models/">99 局先導主測</a>，另有 35 份獨立診斷。各版目標與施測條件不同，<a href="method/">依實驗分開解讀</a>。</p>
+  <p class="note census">公開資料含 <a href="models/archive/">319 局歷史紀錄</a>、<a href="models/?v=v0.13r1">v0.11 至 v0.13R1 的 99 局主測</a>與 35 份獨立診斷。<a href="experiments/v0.14/">狂潮塔另列 22 局</a>，其中 8 局公開完整日誌。各版目標與施測條件不同，<a href="method/">依實驗分開解讀</a>。</p>
 </section>
 </main>
 <!-- footer:start -->

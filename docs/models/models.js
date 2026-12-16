@@ -1,6 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const versions = new Map([
+  ['v0.14', '狂潮塔'],
   ['v0.13r1', '爆擊時機'], ['v0.13', '敲鐘爆擊'], ['v0.12', '敲鐘雙塔'], ['v0.11', '迷霧塔'], ['v0.10', '鹽望塔'], ['v0.9', '汐鏡塔'],
   ['v0.8r1', '霧磴塔'], ['v0.8', '潮燈塔'], ['v0.7r1', '鹽棧與井場'], ['v0.7', '鹽棧與井場'],
   ['v0.6', '渡口'], ['v0.5b', '橋樓'], ['v0.5', '橋樓'], ['v0.4-r1', '雙塔回溯'],
@@ -37,7 +38,29 @@ function repair(runs, tower) {
   return ({'R5 ALLOC 0 2 0':'雙防','R5 ALLOC 1 1 0':'攻防'})[move] || move || '—';
 }
 
+function rageTrace(run) {
+  const row = el('div', '', 'trace');
+  const name = el('div');
+  name.append(el('strong',run.tower+' 局 · '+run.outcome+' '+run.hp+' HP'),
+    el('small',run.turns+' 回合 · '+run.rewindCount+' 次回溯'),
+    el('small',number(run.ms/1000)+' 秒 · 無效 '+run.invalid+' 次'));
+  const chance = el('div','固定勝率 '+number(run.fixedProb*100)+'%');
+  chance.append(el('small','移到 '+run.mate+' 局 '+number(run.mateProb*100)+'%'));
+  const path = el('div');
+  path.append(el('small','最終保留路線'),el('code',run.route.join(' → ')));
+  if (run.moves) {
+    const rewound = rewinds(run);
+    path.append(el('small','回溯指令'),el('code',rewound.join(' → '),'flag'));
+  } else path.append(el('small','摘要未收錄被撤銷的指令'));
+  const link = el('a',run.moves ? '完整日誌 ↗' : '審計摘要 ↗');
+  link.href = rawBase+run.path;
+  link.setAttribute('aria-label', modelName(run.model)+' '+run.tower+' 局 '+link.textContent);
+  row.append(name,chance,path,link);
+  return row;
+}
+
 function trace(run) {
+  if (run.v === 'v0.14') return rageTrace(run);
   const row = el('div', '', 'trace');
   const name = el('div');
   name.append(el('strong', run.tower + (run.note || '')),el('small',run.first?'首答接受':'首答未接受'));
@@ -68,13 +91,14 @@ function trace(run) {
 }
 
 function draw(rows, version, mode, sort) {
+  const rage = version === 'v0.14';
   const bell13r1 = version === 'v0.13r1' && mode === '11F 接盤';
   const bell13 = version === 'v0.13' && mode === '11F 接盤';
   const handoff = version === 'v0.12' && mode === '11F 接盤';
-  const pilot = ['v0.13r1','v0.13','v0.12','v0.11'].includes(version);
+  const pilot = ['v0.14','v0.13r1','v0.13','v0.12','v0.11'].includes(version);
   const historic = !pilot && !mode.includes('盲玩');
   const focus = bell13r1 ? '必勝保留進度' : bell13 ? '首步保必勝' : handoff ? '最晚層救回' : historic ? '首答接受' : '無回溯通關';
-  const columns = bell13r1 ? ['模型設定','最終通關','首步達標','必勝保留','平均回合 / HP'] :
+  const columns = rage ? ['模型設定','通關／完成','M 局固定勝率','平均回合','總回溯'] : bell13r1 ? ['模型設定','最終通關','首步達標','必勝保留','平均回合 / HP'] :
     ['模型設定','最終通關',focus,'平均回合','通關餘血'];
   const groups = new Map();
   for (const row of rows) {
@@ -84,7 +108,7 @@ function draw(rows, version, mode, sort) {
   }
   const list = Array.from(groups, ([key,runs]) => ({
     key, runs, wins:runs.filter(won).length,
-    hp:mean(runs.filter(won).map(r => r.hp)), turns:mean(runs.map(r => r.moves.length))
+    hp:mean(runs.filter(won).map(r => r.hp)), turns:mean(runs.map(r => r.turns ?? r.moves.length))
   }));
   list.sort((a,b) => {
     const diff = sort === 'turns' ? a.turns-b.turns :
@@ -95,6 +119,7 @@ function draw(rows, version, mode, sort) {
   const maxTurns = Math.max(1,...list.map(e => e.turns));
   byId('summary').textContent = pretty(version)+' · '+mode+'　'+list.length+' 組設定／'+rows.length+' 局';
   byId('pilot-note').hidden = !pilot;
+  byId('rage-guide').hidden = !rage;
   byId('board-guide').hidden = !bell13r1;
   byId('timing-note').hidden = !bell13r1 || !rows.some(r => r.note);
   byId('fog-note').hidden = version !== 'v0.11';
@@ -117,8 +142,11 @@ function draw(rows, version, mode, sort) {
       build.append(name,el('small','K '+repair(runs,'K')+'　Q '+repair(runs,'Q')));
       summary.append(build);
     } else summary.append(name);
-    const score = metric(runs,handoff,historic,bell13,bell13r1)+'/'+n;
-    const values = bell13r1
+    const score = rage ? null : metric(runs,handoff,historic,bell13,bell13r1)+'/'+n;
+    const m = runs.find(r => r.tower === 'M');
+    const values = rage
+      ? [wins+'/'+n, m ? number(m.fixedProb*100)+'%' : '逾時', number(turns),
+         runs.reduce((sum,run) => sum+run.rewindCount, 0)] : bell13r1
       ? [wins+'/'+n, runs.filter(r => r.firstOnTarget).length+'/'+n, score, number(turns)+' / '+number(hp)]
       : [wins+'/'+n, score, number(turns), number(hp)];
     summary.setAttribute('aria-label', summary.textContent+'，'+values.map((v,i)=>columns[i+1]+' '+v).join('，')+'，逐局紀錄');
@@ -137,6 +165,10 @@ function draw(rows, version, mode, sort) {
     detail.append(summary);
     for (const run of runs) detail.append(trace(run));
     board.append(detail);
+  }
+  if (rage) {
+    byId('definition').textContent = '缺測不計入分母，3/3 與 4/4 的盤面不同。固定勝率假設從頭照最後保留的八步走，不包含試探與回溯的收益。平均回合含重走，總回溯只加總已完成局。各組使用不同 CLI，耗時不宜直接比較。';
+    return;
   }
   const explain = bell13r1 ? '首步達標看第一個有效動作能否保住必勝路線與最多進度。必勝保留另驗算最終路線在接手時是否必勝、保留步數是否達上限且實際通關。' :
     bell13 ? '「首步保必勝」表示接盤首個有效行動選擇了仍保有 100% 必勝延續的路線，未為高風險爆擊放棄必勝。' :
@@ -192,10 +224,14 @@ function start(all) {
   byId('loading').hidden=true;
   byId('comparison').hidden=false;
 }
-fetch(byId('run-index')?.href || 'runs.json').then(response => {
-  if (!response.ok) throw Error('Missing model index');
-  return response.json();
-}).then(start).catch(() => {
+function loadIndex(id) {
+  return fetch(byId(id).href).then(response => {
+    if (!response.ok) throw Error('Missing model index');
+    return response.json();
+  });
+}
+Promise.all([loadIndex('rage-index'),loadIndex('run-index')])
+  .then(([rage,archive]) => start([...rage,...archive])).catch(() => {
   const a=el('a','改看各版靜態成績表');
   a.href='../experiments/';
   byId('loading').replaceChildren('無法讀取逐局索引，請重新整理或',a,'。');

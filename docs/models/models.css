@@ -70,8 +70,8 @@ details[open] .model-name::before { transform:rotate(45deg) }
   .filters label:nth-child(4) { grid-column:1 }
 }
 
-#board-guide { padding:14px 18px; border-left:3px solid #428365; background:var(--soft); margin-bottom:14px; font-size:.95rem }
-#board-guide span { display:block; color:var(--sub); font-size:.86rem; margin-top:4px }
+:is(#board-guide,#rage-guide) { padding:14px 18px; border-left:3px solid #428365; background:var(--soft); margin-bottom:14px; font-size:.95rem }
+:is(#board-guide,#rage-guide) span { display:block; color:var(--sub); font-size:.86rem; margin-top:4px }
 .build-name { min-width:0; text-align:left }
 .build-name small { display:block; padding-left:22px; font-size:.79rem; margin-top:3px; color:var(--sub) }
 @media(max-width:760px) {
@@ -79,5 +79,5 @@ details[open] .model-name::before { transform:rotate(45deg) }
   .build-name small { padding-left:19px }
   .build-name~.value:last-child b { font-size:.82rem; white-space:nowrap }
   .build-name~.value:last-child small { white-space:nowrap; font-size:.67rem }
-  #board-guide { padding:10px 12px; font-size:.88rem }
+  :is(#board-guide,#rage-guide) { padding:10px 12px; font-size:.88rem }
 }

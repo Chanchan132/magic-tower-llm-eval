@@ -28,6 +28,12 @@
 - [v0.10 鹽望塔逐局 CSV](v0.10/runs.csv) · [v0.9 汐鏡塔逐局 CSV](v0.9/runs.csv) · [v0.7 提示對照分數](../docs/v07-scores.csv)
 - [早期配對分析](../docs/results-analysis.md) 僅比較相同條件。v0.1、v0.2 僅存題本，沒有逐局歸檔。
 
+## v0.14 狂潮塔 · 中期資料
+
+[六組模型逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [22 局路線與對照 CSV](../docs/experiments/v0.14/transfer.csv) · [驗算報告](../benchmarks/v0.14-rage/study/)
+
+種子 7103 完成 22 局，21 勝。Opus M 逾時，Sonnet W 達額度限制，均列缺測。[8 份完整日誌](../benchmarks/v0.14-rage/pilot/)可重播全部動作，另 14 局可按[審計資料](../benchmarks/v0.14-rage/study/audit.json)驗算保留路線。此批單列，不併入歷史統計或下方 99 份主測。
+
 <a name="先導實驗--另列"></a>
 
 ## 先導實驗
