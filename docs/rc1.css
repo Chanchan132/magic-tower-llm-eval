@@ -1,0 +1,82 @@
+/* Faultline · use the same palette as the research archive. */
+.rc-split,.rc-cols,.rc-stage { display:grid; gap:5%; align-items:center }
+.rc-split { grid-template-columns: 1fr 1.28fr }
+.rc-split h3 { font-size:clamp(1.28rem,1.8vw,1.6rem); margin:12px 0 }
+.rc-split p,.rc-cols p,.rc-foot p:not(.kicker),.rc-stage p,.rc-results p,.rc-notice p { color:var(--sub); line-height:1.75; margin:10px 0 15px; text-wrap:pretty }
+.rc-comparison { margin:0; border-radius:12px; background:#eaf1e8; padding:22px 25px }
+.rc-comparison figcaption { color:#446255; font-size:.87rem; margin-bottom:13px }
+.rc-line { display:grid; grid-template-columns:5.8em repeat(7,1fr); align-items:center; gap:7px; font-size:.91rem; margin-top:7px }
+.rc-line b,.rc-line i { text-align:center; font:600 1rem/1.5 var(--mono) }
+.rc-line i { font-size:.88rem; color:var(--sub) }
+.rc-line b { background:var(--base); border-radius:5px; padding:6px 0; border:1px solid #ccd8cc }
+.rc-line b.edit,#rc-board button.edit { background:#ffe5ca; color:#843513; border:2px solid #bf5221 }
+.rc-line b.edit { padding:5px 0 }
+.rc-overview,.rc-foot { margin-top:54px; padding-top:40px; border-top:1px solid var(--thin) }
+.rc-overview h2,.rc-foot h2 { margin:12px 0 22px; font-size:clamp(1.45rem,2.2vw,1.9rem) }
+.rc-cols { grid-template-columns:repeat(3,1fr); align-items:start }
+.rc-cols em { font:700 1.15rem var(--mono); color:var(--rust) }
+.rc-cols h3 { margin-top:9px }
+.rc-foot p { max-width:46em }
+.rc-foot a,.rc-results a { font-weight:650 }
+.rc-stage { grid-template-columns:20% 1fr; align-items:start; padding:30px 0; border-top:1px solid var(--thin) }
+.rc-stage b { display:block; font:700 clamp(2.1rem,3.5vw,3rem) var(--mono); color:var(--teal) }
+.rc-stage span { font:600 .95rem var(--mono); color:var(--sub) }
+.rc-stage nav { display:flex; flex-wrap:wrap; gap:8px }
+.rc-stage a { padding:9px 14px; border-radius:6px; background:var(--soft); font:650 .95rem var(--mono); text-decoration:none }
+.rc-stage a:hover { color:white; background:var(--teal) }
+.rc-notice { background:var(--soft); display:flex; justify-content:space-between; gap:18px; align-items:center; flex-wrap:wrap; border-left:4px solid var(--teal); padding:24px; margin-bottom:40px }
+.rc-notice h2 { font-size:1.25rem }
+.rc-notice p { margin-bottom:0; max-width:47em }
+.rc-table table { width:100%; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums }
+.rc-table thead { background:var(--deep); color:white }
+.rc-table th,.rc-table td { padding:15px 8px; border-bottom:1px solid var(--thin) }
+.rc-table th:first-child { text-align:left; padding-left:14px }
+.rc-table tbody tr:last-child { background:var(--soft) }
+.rc-table tbody td:last-child { font-weight:750; color:var(--teal) }
+#faultline { max-width:990px }
+.rc-tools,#rc-cases,#rc-summary { display:flex; align-items:center; gap:9px; flex-wrap:wrap }
+.rc-tools { gap:24px; margin-bottom:20px; font-weight:650 }
+#rc-cases button,.rc-tools select,.rc-choice button { border:1px solid #bacebf; border-radius:6px; background:white; padding:6px 14px }
+.rc-tools select { margin-left:6px; padding-right:4px }
+#rc-cases button[aria-pressed=true],.rc-choice button[aria-pressed=true] { color:white; background:var(--teal); border-color:var(--teal) }
+#rc-summary { padding:15px 18px; border-radius:9px 9px 0 0; background:var(--deep); color:white; gap:8px 23px; font-variant-numeric:tabular-nums }
+#rc-summary span { color:#dae9dc }
+#rc-summary b { margin-left:auto; color:#ffce9b }
+#rc-board { background:var(--soft); padding:12px 18px; border-radius:0 0 9px 9px }
+.rc-choice { display:grid; grid-template-columns:3em repeat(3,minmax(0,1fr)); align-items:stretch; gap:9px; padding:4px 0 }
+.rc-choice b { align-self:center; font-family:var(--mono) }
+.rc-choice button { display:flex; align-items:center; gap:9px; justify-content:space-between; text-align:right; font-size:.92rem; min-height:44px }
+.rc-choice button:hover,#rc-cases button:hover { box-shadow:0 0 0 2px #70a78d }
+.rc-choice span { font:700 1rem var(--mono); white-space:nowrap }
+.rc-choice small { margin-left:.4em; font-size:.76rem; font-weight:500 }
+#rc-rules { padding:13px 0; margin:6px 0 10px }
+#rc-rules summary { color:var(--teal); font-weight:700 }
+#rc-info { margin-top:10px; color:var(--sub); font-size:.95rem }
+#rc-info p { margin:6px 0 }
+#rc-response:not(:empty) { border-left:4px solid var(--rust); padding:18px; margin:22px 0 0; background:#fff0df }
+#rc-response h3 { margin-bottom:6px }
+@media(max-width:850px) {
+ .rc-split,.rc-cols { grid-template-columns:1fr; gap:20px }
+ .rc-stage { grid-template-columns:1fr; gap:10px }
+ .rc-stage b { display:inline; margin-right:15px; font-size:1.5rem }
+ .rc-cols p { margin-bottom:0 }
+ .rc-overview,.rc-foot { margin-top:33px; padding-top:26px }
+ .rc-choice button { flex-direction:column; justify-content:center; gap:2px; text-align:center; font-size:.81rem; padding:7px 3px }
+ .rc-choice { grid-template-columns:2em repeat(3,minmax(0,1fr)); gap:5px }
+ #rc-board { padding:7px }
+ #rc-summary { font-size:.89rem; padding:12px; gap:4px 16px }
+ #rc-summary b { margin-left:0 }
+ #faultline .button-link { padding:10px; font-size:.9rem }
+}
+@media(max-width:600px) {
+ .rc-comparison { padding:13px 10px }
+ .rc-line { font-size:.8rem; grid-template-columns:4.4em repeat(7,1fr); gap:4px }
+ .rc-line b { font-size:.88rem }
+ .rc-table table { font-size:clamp(.75rem,3.2vw,.9rem); table-layout:fixed }
+ .rc-table th,.rc-table td,.rc-table th:first-child { padding:10px 3px; overflow-wrap:anywhere }
+ .rc-table th:first-child { width:24% }
+ .rc-table th:nth-child(2) { width:14% }
+ .rc-tools { gap:10px; font-size:.92rem }
+ #rc-cases { gap:5px }
+ #rc-cases button { padding:8px 11px }
+}

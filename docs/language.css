@@ -74,3 +74,8 @@ html:lang(en) .grid-title { line-height:1.35 }
   html:lang(en) .mountain .button-link { font-size:.8rem }
   html:lang(en) .duel-line strong { font-size:.91rem }
 }
+@media(min-width:821px) and (max-width:1140px) {
+  .mast .mast-row { width:96%; gap:10px }
+  .mast #sections,html:lang(en) .mast #sections { gap:14px }
+  .mast #sections a { font-size:.86rem; white-space:nowrap }
+}

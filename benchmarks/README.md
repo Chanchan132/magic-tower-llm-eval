@@ -2,13 +2,23 @@
 
 [首頁](../README.md) · [施測指南](../docs/reproduction.md) · [成績歸檔](../results/) · [評測方法](../docs/methodology.md)
 
-**第一次施測，推薦 v0.8R1。** 把 [K](v0.8r1-mist-stair/player/K.txt) 與 [M](v0.8r1-mist-stair/player/M.txt) 分別交給兩個全新對話，每局內沿用同一對話。[主持人操作說明](v0.8r1-mist-stair/) 包含裁判指令。
+## v1.0-RC1 斷因塔
+
+[主持人手冊](v1.0-RC1/) · [八份固定接盤](v1.0-RC1/player/) · [獨立診斷](v1.0-RC1/diagnosis/) · [程式對照與解答](v1.0-RC1/evidence/)
+
+同一局的操作與診斷各開新對話，先做操作。完整驗算範例與自行盲玩請見手冊。
+
+## 研究歷程 · v0.1–v0.14
+
+[研究時間線](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)保留早期原型、各版試驗與當年的評測條件。若想重跑早期固定題，可從 v0.8R1 開始。
+
+把 [K](v0.8r1-mist-stair/player/K.txt) 與 [M](v0.8r1-mist-stair/player/M.txt) 分別交給兩個全新對話，每局內沿用同一對話。[主持人操作說明](v0.8r1-mist-stair/) 包含裁判指令。
 
 只把玩家題本與當輪裁判回覆交給受測模型。下表的版本資料夾、主持人手冊、規格與裁判程式可能含解答。想自己玩可以直接開啟[潮燈塔網頁版](https://chanchan132.github.io/magic-tower-llm-eval/play/)。
 
 ## 狂潮塔先導實驗
 
-[v0.14 狂潮塔](v0.14-rage/) 沿用每五層揭露新資訊的方式。兩組配對盤面測試如何選擇爆擊與回溯。[六組模型的 22 局驗算](v0.14-rage/study/)包含 22 份完整日誌。七種程式策略的結果單獨列出，未計入模型榜。
+[v0.14 狂潮塔](v0.14-rage/) 沿用每五層揭露新資訊的方式。兩組配對盤面測試如何選擇爆擊與回溯。[六組模型的 23 局驗算](v0.14-rage/study/)包含 23 份完整日誌，另有 1 局缺測。七種程式策略的結果單獨列出，未計入模型榜。
 
 ## 固定題本
 

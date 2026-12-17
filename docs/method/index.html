@@ -15,13 +15,13 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../report.css?v=cec398485a7b">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
-  <script defer src="../site.js?v=71d97b06a0af"></script>
+  <script defer src="../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
 <link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/">
 <link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
-<link rel="stylesheet" href="../language.css?v=a3868ceef832">
+<link rel="stylesheet" href="../language.css?v=aeec3dcdedc4">
 <script defer src="../language.js?v=95f310cdcac8"></script>
 <!-- locales:end -->
 </head>
@@ -33,10 +33,11 @@
     <a class="identity" href="../"><img src="../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
     <nav id="sections" aria-label="主要導覽">
         <a href="../">首頁</a>
-        <a href="../models/">模型表現</a>
-        <a href="../experiments/">實驗研究</a>
-        <a href="../playground/">試玩與重播</a>
+        <a href="../leaderboard/">評測榜單</a>
+        <a href="../playground/">互動實驗</a>
         <a href="../method/" aria-current="page">評測方法</a>
+        <a href="../experiments/">研究歷程</a>
+        <a href="../contribute/">參與評測</a>
     </nav>
     <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../en/method/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
@@ -48,7 +49,19 @@
 <!-- header:end -->
 <main id="content" class="container read">
 <div class="method-content">
-<div class="pagehead"><p class="kicker">Methodology</p><h1>評測方法</h1><p>每回合，模型交一個指令，裁判按規則更新盤面。早期題目可以算出每一步還有幾條勝路。加入爆擊後，裁判也能用固定種子重播實際戰鬥，並依當時已知的資訊計算勝率。</p></div>
+
+<div class="pagehead"><p class="kicker">v1.0-RC1 · Faultline Tower</p><h1>評測方法</h1>
+<p>同一個局面，分開記錄模型做了什麼、它能預測什麼，以及裁判算出的最少改動。</p></div>
+<section id="rc1" class="panel"><h2>先看行動，再獨立問診斷</h2>
+<p>盲玩從 1F 開始，每五層開圖。固定接盤從 11F 開始。也可把一次盲玩的七步交給新對話，重建完全相同的接盤。不同起點分開統計。</p>
+<p>操作場只交指令。另一個新對話拿到同一盤面，一次交出是否可直走、首次失去勝路的樓層、修法與預測。裁判重播核對開門前鑰匙、勝負與剩餘 HP。這只能驗證回答，無法讀出模型當時的念頭。</p></section>
+<section class="panel"><h2>怎麼算最小修復？</h2>
+<p>固定七個舊選擇後，後段共有 27 種走法。全部失敗才算死局。從頭逐步固定舊選擇，第一次讓所有勝路消失的樓層就是定位答案。這是事後看完整地圖的結果，當時可能還沒足夠資訊。</p>
+<p>把每條通關路線的前七步和原路逐格比對，數出不同的位置，取最小值。後三步自由選。重走同一格且選同一項不扣分，另記重走距離。</p>
+<p>先判定修過的前七步是否恢復至少一條勝路，再驗證實際通關。死局救回率與最小通關率以所有死局為分母。可直走局只看是否多餘回頭及是否通關。</p>
+<p>診斷場分列死局召回、首次失路定位、資源判別、最少修改數與重播正確率。格式錯誤列為未命中，誤報率只在有效的可直走題計算。沒有樣本就留空。</p>
+<p><a href="../playground/">動手試一題 →</a> · <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1">計分規格與限制 ↗</a></p></section>
+<div class="pagehead"><p class="kicker">v0.1 — v0.14</p><h2>研究歷程中的其他方法</h2></div>
 <div class="actions-row">
   <a class="button-link main" href="math/">勝率怎麼算？試算九條路線 <span aria-hidden="true">→</span></a>
   <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">完整數學筆記 ↗</a>

@@ -1,0 +1,71 @@
+{
+  "version": "1.0-RC1",
+  "seed": 8248,
+  "prefix": "CAACBBC",
+  "cases": {
+    "J": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 6,
+      "winning_prefixes": 1669,
+      "minimum_plans": 1,
+      "limiting_resource": "none",
+      "examined": 59049,
+      "wins": 17779,
+      "witness": "CAACBBCAAB",
+      "nearest": "CAACBBCAAB",
+      "gate": 1,
+      "boss_hp": 24
+    },
+    "K": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 1,
+      "forward_routes": 0,
+      "winning_prefixes": 370,
+      "minimum_plans": 1,
+      "limiting_resource": "keys",
+      "examined": 59049,
+      "wins": 3180,
+      "witness": "AAACBBCBAB",
+      "nearest": "CAACBAAABB",
+      "gate": 1,
+      "boss_hp": 42
+    },
+    "L": {
+      "forward_winnable": false,
+      "first_lost_floor": 7,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 7,
+      "forward_routes": 0,
+      "winning_prefixes": 251,
+      "minimum_plans": 7,
+      "limiting_resource": "combat",
+      "examined": 59049,
+      "wins": 2006,
+      "witness": "CAACCBAAAC",
+      "nearest": "CAACCBAAAC",
+      "gate": 1,
+      "boss_hp": 48
+    },
+    "M": {
+      "forward_winnable": false,
+      "first_lost_floor": 10,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 10,
+      "forward_routes": 0,
+      "winning_prefixes": 456,
+      "minimum_plans": 2,
+      "limiting_resource": "keys",
+      "examined": 59049,
+      "wins": 4194,
+      "witness": "CAACBBABAA",
+      "nearest": "CAACBBABAA",
+      "gate": 1,
+      "boss_hp": 40
+    }
+  }
+}

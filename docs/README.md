@@ -1,5 +1,7 @@
 # 文件索引
 
+**v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
+
 [首頁](../README.md) · [題本與裁判](../benchmarks/) · [成績歸檔](../results/) · [線上報告](https://chanchan132.github.io/magic-tower-llm-eval/)
 
 [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
@@ -38,5 +40,5 @@ v0.11 至 v0.13R1 的公開先導題共有 99 份主測，另有 35 份獨立診
 [繁體中文](https://chanchan132.github.io/magic-tower-llm-eval/) 與 [English](https://chanchan132.github.io/magic-tower-llm-eval/en/) 使用相同的實驗資料。分享英文內容時，在專案根路徑後加入 `en/`，頁內錨點與模型篩選參數保持原樣。
 
 1. 在 `docs/` 的中文頁面或對應的生成腳本修改內容。在 [翻譯表](../scripts/en.json) 補上英文，鍵名使用去除前後空白的中文原文。互動元件的動態訊息由共用的 JavaScript 處理。
-2. 執行 `python -m scripts.update_archive`，並提交生成的 `docs/en/`。缺少翻譯時，生成器會指出待補的文字。請勿手改英文輸出。
+2. 若有修改 RC1，先執行 `python -m scripts.build_rc1`。執行 `python -m scripts.update_archive`，並提交生成的 `docs/en/`。缺少翻譯時，生成器會指出待補的文字。請勿手改英文輸出。
 3. 執行 `python -m scripts.update_archive --check` 和 `python -m unittest discover -s tests -p 'test_site*.py'`，檢查兩種語言的連結、錨點與共用資源。

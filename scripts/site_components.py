@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 
 NAV = [
-    ("", "首頁"), ("models", "模型表現"), ("experiments", "實驗研究"),
-    ("playground", "試玩與重播"), ("method", "評測方法"),
+    ("", "首頁"), ("leaderboard", "評測榜單"), ("playground", "互動實驗"),
+    ("method", "評測方法"), ("experiments", "研究歷程"), ("contribute", "參與評測"),
 ]
 REPO = "https://github.com/Chanchan132/magic-tower-llm-eval"
 
@@ -34,6 +34,8 @@ def shell(path: Path):
     active = parts[0] if parts else ""
     if active in ("play", "v0.10-replay"):
         active = "playground"
+    if active == "models":
+        active = "experiments"
     links = []
     for route, text in NAV:
         current = ' aria-current="page"' if active == route else ""

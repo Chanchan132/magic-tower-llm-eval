@@ -1,5 +1,7 @@
 # 施測與重現指南
 
+**v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
+
 [返回專案首頁](../README.md) · [閱讀評測方法](methodology.md) · [查看公開成績](https://chanchan132.github.io/magic-tower-llm-eval/)
 
 ## 離線驗算與測試

@@ -1,5 +1,7 @@
 # 這一局還救得回來嗎？
 
+**v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
+
 [數學筆記](mathematical-model.md) · [試算同一個決策在三局的勝率](https://chanchan132.github.io/magic-tower-llm-eval/method/math/)
 
 > 用反事實重播與「死局／緊繃局」配對，評測語言模型的決策

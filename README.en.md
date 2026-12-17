@@ -4,11 +4,23 @@
 
 <a name="what-the-benchmark-measures"></a>
 
-**If a decision on floor 2 rules out every forward path to victory, can an agent still find the right fix on floor 14?**
+**When an AI plan fails, can the model identify where the last winning route disappeared and fix it with the fewest changes?**
 
-Magic Tower is a text game with reproducible, seeded outcomes for studying planning and recovery. A player can keep taking legal actions long after the last winning route disappears. An offline referee replays the moves and checks which earlier choices would restore a winning route.
+[**Try Faultline Tower**](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Contribute](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/)
 
-[**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/en/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/en/method/)
+## v1.0-RC1 · Faultline Tower
+
+One decision can close the last path to victory long before a player sees a locked gate. In case 7103 J, the last path closes on floor 5. Rewinding to floor 5 takes two edits. Returning to floor 2 takes just one. Both plans win.
+
+The Python referee checks all 59,049 routes per case. Play and diagnosis run in separate sessions. We score a viable repair, a minimal repair and a completed run separately. Blind play and fixed checkpoints have separate denominators.
+
+**Release candidate.** Two matched quartets, five programmatic controls and 40 control runs. Three solver-assisted controls won 8/8 each, with minimal wins in 0/6, 4/6 and 6/6 dead ends respectively. No model results have been published for RC1.
+
+[Host guide](benchmarks/v1.0-RC1/README.en.md) · [Code](magic_tower_eval/rc1/) · [Evidence](benchmarks/v1.0-RC1/evidence/) · [Examples](benchmarks/v1.0-RC1/examples/)
+
+## Research history · v0.1–v0.14
+
+[Six stages](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) follow the progression from resource choices and counterfactual replay to automated tests, longer horizons, partial information and risk. [Earlier model runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/) stay with their original protocols.
 
 **[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 22 wins in 23 completed runs, with one missing (Opus M timed out twice). [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 23 verified full logs](docs/experiments/v0.14/transfer.csv)
 
@@ -18,7 +30,7 @@ The site, playable demo and replay support English and Traditional Chinese. The 
 
 <a name="a-concrete-example-v010-saltwatch-tower"></a>
 
-## Read a trace
+### Read a historical trace
 
 In one [Saltwatch run](results/v0.10/), Terra took an attack upgrade on floor 2. The player was still alive, but every forward route now lost. On floor 14, it issued `R2 C`, rewound to floor 2, drank the potion and finished with 2 HP.
 
@@ -43,8 +55,8 @@ The historical archive covers v0.3–v0.10. Rules, tools and samples vary across
 Use Python 3.11 or later from the repository root. Both commands work offline with the standard library and make no model calls.
 
 ```sh
-python -m magic_tower_eval verify results/v0.8r1
-python -m magic_tower_eval report results/v0.8r1
+python -m magic_tower_eval verify benchmarks/v1.0-RC1/examples
+python -m magic_tower_eval rc1 bots
 ```
 
 For a new run, use a fresh conversation per task. Send only player materials and the referee's observations. Keep solutions, private state, code and archived runs out of the model context.

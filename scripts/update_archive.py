@@ -139,7 +139,6 @@ def changes():
         f"benchmarks/{BELL}/README.md": {"pilots": bell_md},
         f"benchmarks/{BELL13}/README.md": {"pilots": bell13_md, "diagnostics": bell13_diag_md},
         f"benchmarks/{BELL13R1}/README.md": {"pilots": r1_md, "diagnostics": r1_diag_md},
-        "docs/index.html": {"duel": rage_study.spotlight(rage)},
         "docs/experiments/v0.14/index.html": {
             "rage-board": rage_study.board(rage), "duel": rage_study.spotlight(rage),
         },

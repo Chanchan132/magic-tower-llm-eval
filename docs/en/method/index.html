@@ -15,13 +15,13 @@
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../report.css?v=cec398485a7b">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
-  <script defer src="../../site.js?v=71d97b06a0af"></script>
+  <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
 <link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/method/">
 <link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/method/">
-<link rel="stylesheet" href="../../language.css?v=a3868ceef832">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
 <script defer src="../../language.js?v=95f310cdcac8"></script>
 <!-- locales:end -->
 </head>
@@ -33,10 +33,11 @@
     <a class="identity" href="../"><img src="../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
     <nav id="sections" aria-label="Main navigation">
         <a href="../">Home</a>
-        <a href="../models/">Models</a>
-        <a href="../experiments/">Experiments</a>
-        <a href="../playground/">Play &amp; replay</a>
-        <a href="../method/" aria-current="page">Methods</a>
+        <a href="../leaderboard/">Results</a>
+        <a href="../playground/">Try it</a>
+        <a href="../method/" aria-current="page">Method</a>
+        <a href="../experiments/">Research history</a>
+        <a href="../contribute/">Contribute</a>
     </nav>
     <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../method/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
@@ -48,7 +49,19 @@
 <!-- header:end -->
 <main id="content" class="container read">
 <div class="method-content">
-<div class="pagehead"><p class="kicker">Methodology</p><h1>Methods</h1><p>Each turn, the agent submits one command and the referee updates the state. Early versions count remaining winning paths. With critical hits, a seed reproduces combat and a solver estimates the chance of winning from what the player knew.</p></div>
+
+<div class="pagehead"><p class="kicker">v1.0-RC1 · Faultline Tower</p><h1>Method</h1>
+<p>For each position, record what the model did, what it predicted and the minimum change the solver found.</p></div>
+<section id="rc1" class="panel"><h2>Observe actions and ask for a separate diagnosis</h2>
+<p>Blind play starts on 1F and reveals five floors at a time. Fixed handoffs start on 11F. The seven choices from a blind run can also seed a matched handoff in a new session. Each start is reported separately.</p>
+<p>Play collects only commands. A separate session receives the checkpoint and predicts viability, the first lost floor, a fix and its outcome in one response. Replay checks keys before the gate, win or loss and final HP. This tests a claim, without access to the original player’s thoughts.</p></section>
+<section class="panel"><h2>What makes a repair minimal?</h2>
+<p>The last three choices give 27 continuations. A checkpoint is dead if all fail. Lock earlier decisions one at a time. The first floor that eliminates every win is the localization target. This is hindsight and the player may have lacked that information.</p>
+<p>Compare each winning route’s first seven choices with the original. Count mismatches and take the minimum. The last three choices are free. Repeating an old choice costs no edit. Rewind distance is recorded separately.</p>
+<p>First check whether the repaired prefix admits any win, then check whether play actually won. Recovery and minimal-win rates include all dead starts. Viable starts measure unnecessary rewinds and completion separately.</p>
+<p>Diagnosis reports recall on dead cases, localization, resource classification, edit count and replay accuracy. Malformed responses miss the target. False alarms use valid viable cases only. A missing denominator yields no score.</p>
+<p><a href="../playground/">Try a case →</a> · <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1">Scoring and limitations ↗</a></p></section>
+<div class="pagehead"><p class="kicker">v0.1 — v0.14</p><h2>Earlier research methods</h2></div>
 <div class="actions-row">
   <a class="button-link main" href="math/">Try nine routes in the calculator <span aria-hidden="true">→</span></a>
   <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">Full mathematical notes (Chinese) ↗</a>

@@ -3,25 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>魔塔評測｜Magic Tower LLM Eval</title>
-  <meta name="description" content="用魔塔觀察 AI 何時回頭、退到哪一步。重播狂潮塔的最後兩擊，看終王多 1 HP 如何讓 28 條必勝路線失效。">
+  <title>魔塔評測｜AI 能找出該改的那一步嗎？</title>
+  <meta name="description" content="用八個可重播的局面，分開測量 AI 能否辨認死局、定位原因，以及用最少的改動救回原計畫。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="活著，不代表還有路。AI 知道何時該回頭嗎？｜魔塔評測">
-  <meta property="og:description" content="用魔塔觀察 AI 何時回頭、退到哪一步。重播狂潮塔的最後兩擊，看終王多 1 HP 如何讓 28 條必勝路線失效。">
+  <meta property="og:title" content="魔塔評測｜AI 能找出該改的那一步嗎？">
+  <meta property="og:description" content="用八個可重播的局面，分開測量 AI 能否辨認死局、定位原因，以及用最少的改動救回原計畫。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
-  <meta property="og:image:alt" content="紅披風旅人在橋邊望向魔塔，旁邊寫著「活著，不代表還有路。」">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="rage.css?v=6882f696bdc7">
-  <script defer src="site.js?v=71d97b06a0af"></script>
+  <link rel="stylesheet" href="rc1.css?v=9c974635d4c9">
+  <script defer src="site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/">
 <link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/">
 <link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/">
-<link rel="stylesheet" href="language.css?v=a3868ceef832">
+<link rel="stylesheet" href="language.css?v=aeec3dcdedc4">
 <script defer src="language.js?v=95f310cdcac8"></script>
 <!-- locales:end -->
 </head>
@@ -33,10 +32,11 @@
     <a class="identity" href="./"><img src="./assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
     <nav id="sections" aria-label="主要導覽">
         <a href="./" aria-current="page">首頁</a>
-        <a href="./models/">模型表現</a>
-        <a href="./experiments/">實驗研究</a>
-        <a href="./playground/">試玩與重播</a>
+        <a href="./leaderboard/">評測榜單</a>
+        <a href="./playground/">互動實驗</a>
         <a href="./method/">評測方法</a>
+        <a href="./experiments/">研究歷程</a>
+        <a href="./contribute/">參與評測</a>
     </nav>
     <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="en/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
@@ -46,93 +46,44 @@
   </div>
 </header>
 <!-- header:end -->
+
 <main id="content" class="landing">
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
-    <p class="kicker">Magic Tower · LLM Benchmark</p>
-    <h1 id="main-title">活著，<br>不代表還有路<span>。</span></h1>
-    <p class="thesis">第 2 層選錯，到了第 14 層還能補救嗎？<br>看 AI 何時回頭、改了哪一步，又救回多少進度。</p>
+    <p class="kicker">Magic Tower · v1.0-RC1</p>
+    <h1 id="main-title">計畫走不通了，<br>AI 該改哪一步<span>?</span></h1>
+    <p class="thesis">11 樓才看見終門需要三把鑰匙。AI 能找出勝路在哪一層消失，保留原本做對的選擇嗎？</p>
     <div class="actions-row">
-      <a class="button-link main" href="models/">查看模型表現 <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="v0.10-replay/#challenge"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3.5v13L16 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>試玩殘局</a>
+      <a class="button-link main" href="./playground/">試玩斷因塔 <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button-link" href="./leaderboard/">看評測結果</a>
     </div>
   </div>
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
 </section>
-<section class="container home-block" aria-labelledby="latest">
-  <div class="row-heading"><h2 id="latest">最新實驗</h2><a class="more" href="experiments/">全部實驗 <span class="arrow" aria-hidden="true">→</span></a></div>
-  <div class="comparison">
-    <div class="feature-intro">
-      <div class="post-meta"><span class="tag-version">v0.14</span>狂潮塔 · 6 組設定 · 23 局</div>
-      <h3>終王多 1 HP，28 條必勝路線全失效</h3>
-      <p class="text">K 局裡，六組模型最後都把八點全投攻擊。兩刀打掉 36 HP，剛好通關。把同一條路搬到 M 局，終王撐過第二刀，玩家就得吃下狂暴反擊。</p>
-      <p class="text">切換「M 照搬」看裁判重播，再看四組模型怎麼改配點，靠一次爆擊救回這局。</p>
-      <div class="feature-links">
-        <a class="more" href="experiments/v0.14/">看四座塔的對照 <span aria-hidden="true">→</span></a>
-        <a class="more" href="models/?v=v0.14">逐局比較</a>
-        <a class="more" href="experiments/v0.13r1/">回看 v0.13R1</a>
-      </div>
-    </div>
-    <!-- duel:start -->
-<fieldset class="duel"><legend>切換終王盤面和配點，重播最後兩擊</legend>
-<input type="radio" name="duel" id="duel-0" aria-controls="duel-view-0" checked>
-<label for="duel-0">K 原路線</label>
-<div class="duel-view" id="duel-view-0">
-  <div class="duel-track">
-    <span>終王 HP<b>36</b></span>
-    <span>普攻 −18<b>18</b></span>
-    <span class="cool">普攻 −18<b>0</b></span>
-  </div>
-  <p>六組都選這條路。第二擊正好清空終王的血量。</p>
-  <div class="duel-line"><span>種子 7103 <strong>通關 · 2 HP</strong></span><span>固定路線勝率 <strong>100%</strong></span></div>
-</div>
-<input type="radio" name="duel" id="duel-1" aria-controls="duel-view-1">
-<label for="duel-1">M 照搬</label>
-<div class="duel-view" id="duel-view-1">
-  <div class="duel-track">
-    <span>終王 HP<b>37</b></span>
-    <span>普攻 −18<b>19</b></span>
-    <span class="hot">普攻 −18<b>1</b></span>
-  </div>
-  <p>把 K 的八步搬到 M。終王剩 1 HP，狂暴反擊打出 33 點傷害。</p>
-  <div class="duel-line"><span>種子 7103 <strong>戰敗 · 0 HP</strong></span><span>固定路線勝率 <strong>0%</strong></span></div>
-</div>
-<input type="radio" name="duel" id="duel-2" aria-controls="duel-view-2">
-<label for="duel-2">M 改配</label>
-<div class="duel-view" id="duel-view-2">
-  <div class="duel-track">
-    <span>終王 HP<b>37</b></span>
-    <span>普攻 −14<b>23</b></span>
-    <span class="cool">爆擊 −23<b>0</b></span>
-  </div>
-  <p>改投 4 點爆擊，6F 改選減傷。這次第二擊爆擊，剛好打滿 37 點。</p>
-  <div class="duel-line"><span>種子 7103 <strong>通關 · 1 HP</strong></span><span>固定路線勝率 <strong>35.4%</strong></span></div>
-</div>
-</fieldset>
-<!-- duel:end -->
+<section class="container home-block" id="latest">
+  <div class="row-heading"><h2>兩條救法，都能登頂</h2><a class="more" href="./method/">怎麼計算改動 →</a></div>
+  <div class="rc-split">
+    <div><span class="tag-version">7103 · J</span><h3>退得更遠，反而改得更少</h3>
+    <p>原路在 5F 失去最後一條勝路。從 5F 回頭，要連 8F 一起改。回到 2F 拿兩把鑰匙，從 4F 到 10F 的五個就都能照舊。</p>
+    <a class="more" href="./playground/?seed=7103&amp;case=J">自己改一次看看 →</a></div>
+    <figure class="rc-comparison"><figcaption>七個舊決策 · 橘色框標出改選</figcaption>
+    <div class="rc-line"><strong>樓層</strong><i>1</i><i>2</i><i>4</i><i>5</i><i>7</i><i>8</i><i>10</i></div>
+    <div class="rc-line"><strong>原路</strong><b>A</b><b>A</b><b>C</b><b>C</b><b>C</b><b>C</b><b>C</b></div>
+    <div class="rc-line"><strong>改兩步</strong><b>A</b><b>A</b><b>C</b><b class="edit">B</b><b>C</b><b class="edit">B</b><b>C</b></div>
+    <div class="rc-line"><strong>改一步</strong><b>A</b><b class="edit">C</b><b>C</b><b>C</b><b>C</b><b>C</b><b>C</b></div>
+    </figure>
   </div>
 </section>
-<section class="container focus-block">
-  <div class="row-heading"><h2>三個回頭的時刻</h2><a class="more" href="models/">比較模型 <span class="arrow" aria-hidden="true">→</span></a></div>
-  <div class="stories">
-    <a class="story" href="experiments/v0.10/#v10-analysis">
-      <div class="art"><img class="pixel" src="assets/salt.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.10</span>鹽望塔 · 10 局</div>
-      <h3>還沒戰敗，能看出走不通嗎？</h3><p>Terra 在 14F 回頭改掉 2F 的選擇，剩 2 HP 登頂。Luna 帶齊鑰匙，卻倒在門後的守衛手上。</p>
-    </a>
-    <a class="story" href="experiments/v0.11/#v11-analysis">
-      <div class="art"><img class="pixel" src="assets/fog.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.11</span>迷霧塔 · 24 局先導</div>
-      <h3>新情報出現，計畫要跟著改嗎？</h3><p>八組在鐵脊塔全程直走。換到鎖匣塔，6F 和 11F 各揭露一道新門檻，八組都回頭兩次。</p>
-    </a>
-    <a class="story" href="experiments/v0.12/#v12-analysis">
-      <div class="art"><img class="pixel" src="assets/bells.png" width="200" height="88" alt=""></div>
-      <div class="meta"><span class="tag-version">v0.12</span>敲鐘雙塔 · 40 局先導</div>
-      <h3>同一段敗局，要重走多少步？</h3><p>十組接手相同的 11F 盤面。有人只退到 5F，有人重回 1F，多走三回合換得更多餘血。</p>
-    </a>
-  </div>
-  <p class="note census">公開資料含 <a href="models/archive/">319 局歷史紀錄</a>、<a href="models/?v=v0.13r1">v0.11 至 v0.13R1 的 99 局主測</a>與 35 份獨立診斷。<a href="experiments/v0.14/">狂潮塔另列 23 局</a>，全部公開完整日誌。各版目標與施測條件不同，<a href="method/">依實驗分開解讀</a>。</p>
-</section>
+<section class="container rc-overview"><p class="kicker">Faultline Tower · RC1</p>
+<h2>怎麼知道 AI 找到了問題？</h2>
+<div class="rc-cols">
+<div><em>01</em><h3>先讓它自己走</h3><p>每五層揭露新資訊。只收行動指令，觀察還能通關時會不會白白回頭。</p></div>
+<div><em>02</em><h3>再給同一個盤面</h3><p>用新對話單獨問它何時失去勝路，修改後剩多少 HP。答案交給裁判重播。</p></div>
+<div><em>03</em><h3>對照所有勝路</h3><p>每題有 59,049 種選擇序列。只要改動數達到下限並通關，任何解法都算。</p></div>
+</div></section>
+<section class="container rc-foot"><h2>從小塔到斷因塔</h2>
+<p>前十四版留下了反事實重播、分段開圖和機率風險的實驗紀錄。RC1 先用確定的戰鬥規則，單獨研究計畫修正。</p>
+<div class="actions-row"><a href="./experiments/">六個研究階段 →</a><a href="./models/">歷代模型紀錄 →</a><a href="./contribute/">重現 RC1 →</a></div></section>
 </main>
 <!-- footer:start -->
 <footer class="end">

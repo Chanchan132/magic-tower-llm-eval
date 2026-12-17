@@ -3,6 +3,7 @@
   // Older papers and posts point to anchors on the former single-page report.
   if (document.body.classList.contains('home')) {
     const destinations = {
+      'duel-0': 'experiments/v0.14/', 'duel-1': 'experiments/v0.14/', 'duel-2': 'experiments/v0.14/',
       preview: 'experiments/v0.12/', 'v11-board': 'experiments/v0.11/',
       v13r1: 'experiments/v0.13r1/', v13: 'experiments/v0.13/',
       v11: 'experiments/v0.11/', v12: 'experiments/v0.12/',

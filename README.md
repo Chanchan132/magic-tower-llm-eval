@@ -4,11 +4,23 @@
 
 <a name="這個評測在測什麼"></a>
 
-**如果第 2 層的一個選擇已經斷送勝路，AI 走到第 14 層還能找出該改哪一步嗎？**
+**當 AI 的計畫走不通了，它能找出勝路在哪裡消失，並用最少的改動救回來嗎？**
 
-這是一套測試語言模型長程規劃與修正行為的文字遊戲。玩家每回合選一個行動，裁判按固定規則結算。即使玩家還活著，之前的選擇也可能已經讓所有直走路線都無法通關。
+[**試玩斷因塔**](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/) · [研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [參與評測](https://chanchan132.github.io/magic-tower-llm-eval/contribute/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/)
 
-[**評測首頁**](https://chanchan132.github.io/magic-tower-llm-eval/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
+## v1.0-RC1 · 斷因塔
+
+到了 11F 才看見終門要三把鑰匙。7103 J 局在 5F 失去最後一條勝路，退回 5F 得改兩步，回到 2F 卻只要改一步。兩條路都能登頂。
+
+每題 15 層、十次三選一、一次回溯。Python 裁判核對 59,049 種完整選擇。模型直接操作與獨立診斷分開進行，分別檢查是否辨認死局、定位首次失路、恢復勝路、做到最少改動並實際通關。自行盲玩和固定接盤分開報告。
+
+**候選版進度**　公開兩組共八題、五種程式策略與 40 局對照結果。三種讀取完整勝路的策略都通關 8/8，但六個死局中分別只有 0、4、6 局達到最少改動。RC1 尚未收錄模型成績。
+
+[施測手冊](benchmarks/v1.0-RC1/) · [裁判](magic_tower_eval/rc1/) · [驗算資料](benchmarks/v1.0-RC1/evidence/) · [重播範例](benchmarks/v1.0-RC1/examples/)
+
+## 研究歷程 · v0.1–v0.14
+
+[六個研究階段](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)從資源取捨與反事實重播，逐步走到自動化、長程規劃、資訊揭露和風險。保留每一版的題本與[模型實測](https://chanchan132.github.io/magic-tower-llm-eval/models/)，沿用當時的規則解讀。
 
 **[v0.14 狂潮塔](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · 終王多 1 HP，K 的 28 條必勝路線搬到 M 全部失效。六組模型完成 23 局，22 勝，另有 1 局缺測（Opus M 兩度單回合逾時）。[逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [驗算與限制](benchmarks/v0.14-rage/study/)
 
@@ -16,7 +28,7 @@
 
 <a name="目前結果"></a>
 
-## 一局怎麼讀？
+### 歷史紀錄怎麼讀？
 
 在 [v0.10 鹽望塔](results/v0.10/) 的一局紀錄中，Terra 在 2F 選擇加攻，當下還能繼續爬塔，但已經沒有直走勝路。到 14F，它提交 `R2 C`，回到 2F 改喝紅水，最後以 2 HP 登頂。
 
@@ -41,12 +53,11 @@ v0.3–v0.10 的歷史紀錄按版本分列。[v0.11–v0.13R1 的 99 份先導�
 
 ## 快速開始
 
-在專案根目錄使用 Python 3.11 以上。以下指令只重播已存紀錄，不需第三方套件或 API 金鑰。
+在專案根目錄使用 Python 3.11 以上。以下指令可驗算範例並重跑程式對照組，不需第三方套件或 API 金鑰。
 
 ```sh
-# 先驗算 15 層配對塔，再看逐局報表
-python -m magic_tower_eval verify results/v0.8r1
-python -m magic_tower_eval report results/v0.8r1
+python -m magic_tower_eval verify benchmarks/v1.0-RC1/examples
+python -m magic_tower_eval rc1 bots
 ```
 
 [驗算全部版本與先導題](docs/reproduction.md) · [重現問題或提出建議](https://github.com/Chanchan132/magic-tower-llm-eval/issues) · [引用](CITATION.cff) · [Apache 2.0](LICENSE)
