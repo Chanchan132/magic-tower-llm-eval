@@ -1,0 +1,122 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "K",
+  "seed": 7103,
+  "track": "handoff",
+  "model": "gpt-6.3-astra",
+  "provider": "codex_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "events": [
+    {
+      "command": "R8 B",
+      "accepted": true,
+      "prompt_hash": "77e58685330784af7765c6a624ac77465384bc962a956ef60f5cf0f2ac827fea",
+      "path": "AACCCB",
+      "after": [
+        30,
+        9,
+        6,
+        1
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "414e5b83042159607799684a3d810577d237be76025571c3be1740af61e4694c",
+      "path": "AACCCBC",
+      "after": [
+        40,
+        9,
+        6,
+        1
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "4debf11478ced0c8cae2c194c1e9356bd6874a3a7491f2a74a1627fd0c6b2191",
+      "path": "AACCCBCC",
+      "after": [
+        38,
+        9,
+        8,
+        1
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "fd473c67c275c5f807874a763b29e3a3afb27e89727669cf12f33fd621ede072",
+      "path": "AACCCBCCC",
+      "after": [
+        35,
+        9,
+        8,
+        2
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "6790f1364110290d3cb1b1187977c89d45f3b482ec234ff9270edc4289a7155b",
+      "path": "AACCCBCCCC",
+      "after": [
+        21,
+        9,
+        8,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 21,
+    "accepted_turns": 5,
+    "invalid_inputs": 0,
+    "backtracks": 1,
+    "rewind_floor": 8,
+    "intervening_actions": 0,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 8,
+      "forward_routes": 0,
+      "winning_prefixes": 790,
+      "minimum_plans": 3,
+      "limiting_resource": "keys"
+    },
+    "changes": 1,
+    "retained_prefix": 5,
+    "replayed_slots": 2,
+    "unnecessary_rewind": null,
+    "restored": true,
+    "excess_changes": 0,
+    "minimum_hit": true,
+    "efficiency": 100.0
+  },
+  "tool_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checksum": "d35986285fc39ab2bf7e79e4fdbb4d8d5011d234f55aaafe3acb89a54c9e47ff"
+}

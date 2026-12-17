@@ -14,7 +14,9 @@
 
 每題 15 層、十次三選一、一次回溯。Python 裁判核對 59,049 種完整選擇。模型直接操作與獨立診斷分開進行，分別檢查是否辨認死局、定位首次失路、恢復勝路、做到最少改動並實際通關。自行盲玩和固定接盤分開報告。
 
-**候選版進度**　公開兩組共八題、五種程式策略與 40 局對照結果。三種讀取完整勝路的策略都通關 8/8，但六個死局中分別只有 0、4、6 局達到最少改動。RC1 尚未收錄模型成績。
+**[六組模型首輪結果](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/)**　固定接盤 48 局全部通關，包括 36 個以最少改動救回的死局。48 份獨立診斷有 46 份全項通過，另兩份依施測摘要為 Markdown 圍欄造成的格式失分。[完整分析與資料](benchmarks/v1.0-RC1/study/)收錄可重播的 Astra 16 份紀錄及其餘 80 份的彙總。
+
+**[另測 1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)**　只看當層選項，公開八題全通，額外 160 局直接通關 134 局。Bot 從頭累積資源，與模型的 11F 接盤分開解讀。[原始碼](scripts/rc1_probe.py) · [168 局紀錄](benchmarks/v1.0-RC1/study/self-probe.csv)
 
 [施測手冊](benchmarks/v1.0-RC1/) · [裁判](magic_tower_eval/rc1/) · [驗算資料](benchmarks/v1.0-RC1/evidence/) · [重播範例](benchmarks/v1.0-RC1/examples/)
 

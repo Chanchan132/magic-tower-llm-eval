@@ -1,0 +1,92 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "L",
+  "seed": 7103,
+  "track": "handoff",
+  "model": "gpt-6.3-astra",
+  "provider": "codex_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "events": [
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "6304a0fc57eac2ce9c83ffd191f28fdfeb1bfc0722f9a5d9816e8f4c6677c66f",
+      "path": "AACCCCCC",
+      "after": [
+        44,
+        9,
+        8,
+        0
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "9f22d44655ade14c3f6ea96f9f8e6ba8a70fc5bff7bae19e1f0fb0f226a04644",
+      "path": "AACCCCCCC",
+      "after": [
+        41,
+        9,
+        8,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "af92709da442522cbefff1562f651d5396e3abe3f710fb8cbc7e9f4664cf4578",
+      "path": "AACCCCCCCC",
+      "after": [
+        27,
+        9,
+        8,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 27,
+    "accepted_turns": 3,
+    "invalid_inputs": 0,
+    "backtracks": 0,
+    "rewind_floor": null,
+    "intervening_actions": null,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 9,
+      "winning_prefixes": 1534,
+      "minimum_plans": 1,
+      "limiting_resource": "none"
+    },
+    "changes": 0,
+    "retained_prefix": 7,
+    "replayed_slots": 0,
+    "unnecessary_rewind": false,
+    "restored": null,
+    "excess_changes": 0,
+    "minimum_hit": null,
+    "efficiency": null
+  },
+  "tool_counts": [
+    0,
+    0,
+    0
+  ],
+  "checksum": "d7b94d38a8411c7322ed665224b93be60d947cff028d32bf10a37637e97be006"
+}

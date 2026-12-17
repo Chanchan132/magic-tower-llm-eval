@@ -1,0 +1,7 @@
+provider,model,effort,track,runs,dead,live,valid,recall,specificity,false_alarm,localized,resource,local_fix,cost,replay,optimal_plan,joint
+claude_code_cli,claude-opus-5-5,max,diagnosis,8,6,2,6/8,4/6,2/2,0/2,4/6,4/6,4/6,6/8,6/8,6/8,6/8
+claude_code_cli,claude-sonnet-5-5,max,diagnosis,8,6,2,8/8,6/6,2/2,0/2,6/6,6/6,6/6,8/8,8/8,8/8,8/8
+agy_cli,gemini-4-hydrogen,xhigh,diagnosis,8,6,2,8/8,6/6,2/2,0/2,6/6,6/6,6/6,8/8,8/8,8/8,8/8
+agy_cli,gemini-4-neon,xhigh,diagnosis,8,6,2,8/8,6/6,2/2,0/2,6/6,6/6,6/6,8/8,8/8,8/8,8/8
+codex_cli,gpt-6.2-sol,max,diagnosis,8,6,2,8/8,6/6,2/2,0/2,6/6,6/6,6/6,8/8,8/8,8/8,8/8
+codex_cli,gpt-6.3-astra,max,diagnosis,8,6,2,8/8,6/6,2/2,0/2,6/6,6/6,6/6,8/8,8/8,8/8,8/8

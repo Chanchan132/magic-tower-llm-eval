@@ -14,7 +14,9 @@ One decision can close the last path to victory long before a player sees a lock
 
 The Python referee checks all 59,049 routes per case. Play and diagnosis run in separate sessions. We score a viable repair, a minimal repair and a completed run separately. Blind play and fixed checkpoints have separate denominators.
 
-**Release candidate.** Two matched quartets, five programmatic controls and 40 control runs. Three solver-assisted controls won 8/8 each, with minimal wins in 0/6, 4/6 and 6/6 dead ends respectively. No model results have been published for RC1.
+**[Six settings on RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/)** · All 48 fixed handoffs ended in wins, including 36 minimal repairs. Of 48 independent diagnoses, 46 passed every check. The operator attributed both invalid answers to Markdown fences. [Analysis and evidence](benchmarks/v1.0-RC1/study/README.en.md) include 16 replayable Astra records and aggregate results for the other 80 records.
+
+**[Separate 1F policy test](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#probe)** · A bot that only reads the current choices won all eight public cases and 134/160 additional cases. It starts with a clean slate. The models took over at 11F. [Bot code](scripts/rc1_probe.py) · [168 runs](benchmarks/v1.0-RC1/study/self-probe.csv)
 
 [Host guide](benchmarks/v1.0-RC1/README.en.md) · [Code](magic_tower_eval/rc1/) · [Evidence](benchmarks/v1.0-RC1/evidence/) · [Examples](benchmarks/v1.0-RC1/examples/)
 

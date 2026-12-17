@@ -16,7 +16,7 @@ from scripts.pilot_tables import (
     BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
 )
 from scripts.model_index import model_index
-from scripts import rage_study
+from scripts import rage_study, rc1_study
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell
 from scripts.site_i18n import bilingual
@@ -126,6 +126,9 @@ def changes():
         ROOT / "docs/models/rage.json": json.dumps(rage, ensure_ascii=False, indent=2) + "\n",
         ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
     }
+    rc1 = rc1_study.load_report(ROOT / rc1_study.STUDY)
+    rc1_study.verify_astra(ROOT / rc1_study.STUDY, rc1)
+    generated.update(rc1_study.exports(ROOT, rc1))
     r1_replays = transfers(r1_audits, "KMQ")
     for version, rows in (("v0.13", transfers(bell13_audits, "AB")), ("v0.13r1", r1_replays)):
         path = ROOT / "docs" / "experiments" / version / "replay.csv"
@@ -134,6 +137,10 @@ def changes():
         if not path.exists() or path.read_text(encoding="utf-8") != data:
             yield path, data
     targets = {
+        "docs/leaderboard/index.html": {
+            "faultline-models": rc1_study.model_rows(rc1),
+            "faultline-cases": rc1_study.case_rows(),
+        },
         "results/README.md": {"archive": index_table(logs)},
         f"benchmarks/{FOG}/README.md": {"pilots": fog_md},
         f"benchmarks/{BELL}/README.md": {"pilots": bell_md},

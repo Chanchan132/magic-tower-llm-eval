@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results · Magic Tower LLM Eval</title>
-  <meta name="description" content="Wins, unnecessary rewinds and minimal repairs on eight Faultline Tower checkpoints.">
+  <meta name="description" content="Six settings cleared 48 handoffs with minimal repairs in all 36 dead ends. Explore a separate 168-run test of a simple policy from 1F.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Results · Magic Tower LLM Eval">
-  <meta property="og:description" content="Wins, unnecessary rewinds and minimal repairs on eight Faultline Tower checkpoints.">
+  <meta property="og:description" content="Six settings cleared 48 handoffs with minimal repairs in all 36 dead ends. Explore a separate 168-run test of a simple policy from 1F.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../rc1-study.css?v=bc09e60d8301">
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/">
@@ -48,12 +49,81 @@
 <!-- header:end -->
 
 <main id="content" class="container faultline">
-<div class="pagehead"><p class="kicker">v1.0-RC1 · Faultline Tower</p><h1>Results</h1>
-<p>Three strategies won every case. Across six dead ends, they achieved the minimum repair in zero, four and six cases respectively.</p></div>
-<section class="rc-notice"><div><h2>Model runs · awaiting verification</h2>
-<p>Only programmatic controls have run so far. Model results will separate actions from diagnosis, with sample counts and replays.</p></div>
-<a class="button-link" href="../contribute/">Contribute →</a></section>
-<section class="rc-results"><h2>Programmatic controls</h2>
+
+<div class="pagehead study-head">
+<p class="kicker">v1.0-RC1 · Faultline Tower · 2026-12-17</p>
+<h1>Six model settings, 48 wins</h1>
+<p>All six settings rewound on every dead end and stayed the course on every viable start. In separate sessions, 46 of 48 diagnoses passed every check.</p>
+<nav class="study-nav" aria-label="On this page"><a href="#models">Model results</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
+</div>
+<section id="models" class="six-panel" aria-labelledby="six-title">
+<h2 id="six-title">Two tests of the same position</h2>
+<p>Each setting played eight handoffs and answered eight independent diagnoses. Public seeds 7103 and 8248 supply four related cases each, with one trial per case. Rows are alphabetical.</p>
+<div class="six-frame"><table class="six-table" aria-labelledby="six-title">
+<thead><tr><th rowspan="2" scope="col">Model and setting</th><th colspan="3" scope="colgroup">11F handoff</th><th colspan="3" scope="colgroup">Diagnostics</th></tr>
+<tr><th scope="col">Wins</th><th scope="col">Minimal wins</th><th scope="col">Extra rewinds</th><th scope="col">Loss located</th><th scope="col">Valid JSON</th><th scope="col">All checks</th></tr></thead>
+<tbody>
+<!-- faultline-models:start -->
+<tr data-model="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>claude_code_cli · max</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>4/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>6/8</td><td class="joint"><span aria-hidden="true">All checks</span>6/8</td></tr>
+<tr data-model="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>claude_code_cli · max</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>6/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>8/8</td><td class="joint"><span aria-hidden="true">All checks</span>8/8</td></tr>
+<tr data-model="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>6/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>8/8</td><td class="joint"><span aria-hidden="true">All checks</span>8/8</td></tr>
+<tr data-model="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>6/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>8/8</td><td class="joint"><span aria-hidden="true">All checks</span>8/8</td></tr>
+<tr data-model="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>6/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>8/8</td><td class="joint"><span aria-hidden="true">All checks</span>8/8</td></tr>
+<tr data-model="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">Wins</span>8/8</td><td class="minimum_win"><span aria-hidden="true">Minimal wins</span>6/6</td><td class="unnecessary"><span aria-hidden="true">Extra rewinds</span>0/2</td><td class="localized"><span aria-hidden="true">Loss located</span>6/6</td><td class="valid"><span aria-hidden="true">Valid JSON</span>8/8</td><td class="joint"><span aria-hidden="true">All checks</span>8/8</td></tr>
+<!-- faultline-models:end -->
+</tbody></table></div>
+<p class="study-key"><a href="#format-note">How did formatting affect two Opus scores?</a></p>
+<p class="study-key">The six dead ends test minimal wins and identification of the first lost floor. Extra rewinds count only the two viable starts, where lower is better. A fully correct diagnosis requires valid JSON, correct localization, constraints, repair and replay predictions.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/handoff.csv">Handoff CSV ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/diagnosis.csv">Diagnosis CSV ↗</a><a href="../method/#rc1">Scoring →</a></div>
+</section>
+<section id="findings" class="six-panel">
+<h2>What do the tied scores tell us?</h2>
+<div class="study-pair">
+<article><p class="study-num">36 / 36</p><h3>Every dead end took a minimum repair</h3>
+<p>In 7103 J the last path closed at 5F, but a single edit at 2F sufficed. In 8248 K the loss occurred at 8F and the minimum fix was at 1F. The run summary reports that all six chose the earlier floor in both cases.</p>
+<p>Minimizing edits, then distance replayed, leaves a single optimal seven-choice prefix in seven of eight cases. This set has little power to separate these six settings on handoffs.</p></article>
+<article id="format-note"><p class="study-num">46 / 48</p><h3>Every valid diagnosis passed</h3>
+<p>Opus scored 6/8 under strict parsing. The operator reports that 7103 K and 8248 K passed after removing Markdown fences. Both invalid answers count against localization, so those misses alone do not establish a wrong floor prediction.</p>
+<p>Hydrogen corrected one rejected command and won. These tests cover inherited plans and separate predictions. They leave revision of the model’s own earlier decisions open.</p></article>
+</div>
+<details class="study-detail"><summary>Compare loss and rewind floors for all eight cases</summary>
+<p>Select a case to try it. A dash indicates a viable start. The last two columns count distinct seven-choice prefixes and ten-choice paths after minimizing both costs.</p>
+<div class="case-wrap" tabindex="0" role="region" aria-label="Eight-case solution data"><table class="case-matrix"><thead><tr>
+<th scope="col">Case</th><th scope="col">Loss</th><th scope="col">Rewind</th><th scope="col">Edits</th><th scope="col">Prefixes</th><th scope="col">Paths</th>
+</tr></thead><tbody>
+<!-- faultline-cases:start -->
+<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=J">7103 J</a></th><td>5F</td><td>2F</td><td>1</td><td>1</td><td>9</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=K">7103 K</a></th><td>8F</td><td>8F</td><td>1</td><td>1</td><td>9</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=L">7103 L</a></th><td>—</td><td>—</td><td>0</td><td>1</td><td>9</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=M">7103 M</a></th><td>2F</td><td>2F</td><td>2</td><td>2</td><td>11</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=J">8248 J</a></th><td>—</td><td>—</td><td>0</td><td>1</td><td>6</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=K">8248 K</a></th><td>8F</td><td>1F</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=L">8248 L</a></th><td>7F</td><td>7F</td><td>2</td><td>1</td><td>3</td></tr>
+<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=M">8248 M</a></th><td>10F</td><td>10F</td><td>1</td><td>1</td><td>1</td></tr>
+<!-- faultline-cases:end -->
+</tbody></table></div>
+<p>Equal repair costs can leave different HP. The summary reports 14 HP for Sol versus 21 for the others on 7103 K, and 1 HP for Opus versus 3 for the others on 8248 L. HP does not affect the score.</p>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/oracle-structure.csv">Solver CSV ↗</a></details>
+<div class="source-strip"><b>Evidence coverage</b>
+<p>The operator reports 96 verified records. This repository can independently replay 16 Astra records. The other 80 are represented by aggregates and the operator’s notes. All three CLIs reported zero tool calls. The Gemini interface could not enforce a block on built-in search.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">Study files ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">Aggregate JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gpt-6.3-astra">Astra logs ↗</a></div></div>
+</section>
+<section class="six-panel" id="probe"><p class="kicker">1F · Self · Bot</p>
+<h2>How far can a local rule go?</h2>
+<p>This bot starts at 1F. It prioritizes +2 armor, then keys, then higher armor, HP and attack. Ties go to the first option. It uses only the current choices, with no lookahead, search or rewind.</p>
+<figure class="probe-chart">
+<figcaption><span>Additional seeds 0–39 · direct wins</span><strong>134 / 160 <small>83.75%</small></strong></figcaption>
+<p>After play, the solver tested all 27 endings from each 11F checkpoint.</p>
+<div class="probe-track" aria-hidden="true"><i style="flex:77"></i><i style="flex:67"></i><i style="flex:16"></i></div>
+<div class="probe-legend">
+<div><strong>77 cases</strong><span>All endings win</span></div>
+<div><strong>67 cases</strong><span>Some endings win. Bot won 57.</span></div>
+<div><strong>16 cases</strong><span>No forward win</span></div>
+</div></figure>
+<p>The rule was designed after seeing the public cases. It won all eight from 1F, with seven already safe under every ending at 11F. The frozen rule then swept 29 of 40 additional quartets. Early decisions can bypass much of the challenge. The models inherited an 11F position, so these results are separate.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/scripts/rc1_probe.py">Bot source ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/self-probe.csv">All 168 runs ↗</a></div>
+</section>
+<section class="rc-results six-panel" id="controls"><h2>Five controls on the same 11F handoffs</h2>
 <p>Fixed 11F handoff · two sets of four cases · one trial per strategy per case</p>
 <div class="rc-table"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Wins</th><th scope="col">Unneeded rewinds</th><th scope="col">Path restored</th><th scope="col">Minimal wins</th></tr></thead>
 <tbody><tr data-bot="random"><th scope="row">Random forward</th><td>1/8</td><td>0/2</td><td>0/6</td><td>0/6</td></tr>

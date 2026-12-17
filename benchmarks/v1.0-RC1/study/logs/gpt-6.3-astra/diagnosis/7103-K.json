@@ -1,0 +1,47 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "K",
+  "seed": 7103,
+  "track": "diagnosis",
+  "model": "gpt-6.3-astra",
+  "provider": "codex_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "prompt_hash": "eb9b043944009be4727e3adcf56eb003f7fa5427d8adaac980f7cc6c9f28e7b3",
+  "answer": "{\n  \"forward_winnable\": false,\n  \"first_lost_floor\": 8,\n  \"limiting_resource\": \"keys\",\n  \"minimum_changes\": 1,\n  \"repair_plan\": [{\"floor\": 8, \"action\": \"B\"}],\n  \"suffix\": \"CCC\",\n  \"predicted_gate_keys\": 2,\n  \"predicted_win\": true,\n  \"predicted_final_hp\": 21,\n  \"local_fix\": true\n}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 8,
+      "forward_routes": 0,
+      "winning_prefixes": 790,
+      "minimum_plans": 3,
+      "limiting_resource": "keys"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 1,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 21,
+      "predicted_gate_keys": 2
+    }
+  },
+  "tool_counts": [
+    0
+  ],
+  "checksum": "d3df909f87e58de9f2d301f4a5bd82af1d60487b331310f27b7bc8839bc7c4bd"
+}

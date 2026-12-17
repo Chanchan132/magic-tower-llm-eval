@@ -1,0 +1,7 @@
+provider,model,effort,track,runs,dead,live,reached,wins,unnecessary,restored,minimum,minimum_win
+claude_code_cli,claude-opus-5-5,max,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6
+claude_code_cli,claude-sonnet-5-5,max,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6
+agy_cli,gemini-4-hydrogen,xhigh,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6
+agy_cli,gemini-4-neon,xhigh,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6
+codex_cli,gpt-6.2-sol,max,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6
+codex_cli,gpt-6.3-astra,max,handoff,8,6,2,8/8,8/8,0/2,6/6,6/6,6/6

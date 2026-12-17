@@ -2,7 +2,7 @@
 
 [Try a checkpoint](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Full protocol in Traditional Chinese](README.md)
 
-**Host material contains solutions.** The public cases are calibration examples. The player prompts use Traditional Chinese in both locales. A release candidate fixes a testable protocol while model comparisons await verified trials.
+**Host material contains solutions.** The public cases are calibration examples. The player prompts use Traditional Chinese in both locales. See [the six-setting study](study/README.en.md) for 48 handoffs, 48 independent diagnoses and a separate 1F policy probe.
 
 ## Reproduce offline
 

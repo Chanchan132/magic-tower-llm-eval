@@ -2,6 +2,12 @@
 
 [首頁](../README.md) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [題本與裁判](../benchmarks/) · [重播指令](../docs/reproduction.md)
 
+## v1.0-RC1 · 斷因塔
+
+[RC1 六組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+
+兩軌各 48 份，另有 168 局 1F 策略測試。六組結果與可重播日誌放在同一份研究資料夾，與下方歷史統計分開計算。
+
 ## 歷史紀錄 · v0.3–v0.10
 
 每局保存一份 JSON。**首答接受**指第一筆提交能由裁判執行，**最終通關**包含規則允許的回溯。各版本的動作、可用資訊、模型設定與重複次數不同。合計只用於盤點資料。
