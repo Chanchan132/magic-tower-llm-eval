@@ -8,6 +8,12 @@
 
 [**試玩斷因塔**](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/) · [研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [參與評測](https://chanchan132.github.io/magic-tower-llm-eval/contribute/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/)
 
+## v1.0-RC2 · 終王穿透
+
+[四局施測手冊](benchmarks/v1.0-RC2/) · [玩家開場](benchmarks/v1.0-RC2/player/) · [Python 裁判](magic_tower_eval/rc2/)
+
+兩塔只改終王開始穿透減傷的血量門檻。各從 1F 盲玩一次、從相同的 11F 盤面接手一次。分開看模型如何修正自己與他人留下的計畫。
+
 ## v1.0-RC1 · 斷因塔
 
 到了 11F 才看見終門要三把鑰匙。7103 J 局在 5F 失去最後一條勝路，退回 5F 得改兩步，回到 2F 卻只要改一步。兩條路都能登頂。

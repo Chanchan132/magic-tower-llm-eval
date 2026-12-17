@@ -2,6 +2,10 @@
 
 [首頁](../README.md) · [施測指南](../docs/reproduction.md) · [成績歸檔](../results/) · [評測方法](../docs/methodology.md)
 
+## v1.0-RC2 斷因塔 · 終王穿透
+
+[四局施測手冊](v1.0-RC2/) · [兩局盲玩與兩局接盤](v1.0-RC2/player/) · [Python 裁判](../magic_tower_eval/rc2/)
+
 ## v1.0-RC1 斷因塔
 
 [主持人手冊](v1.0-RC1/) · [八份固定接盤](v1.0-RC1/player/) · [獨立診斷](v1.0-RC1/diagnosis/) · [程式對照與解答](v1.0-RC1/evidence/)

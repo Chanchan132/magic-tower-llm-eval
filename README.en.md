@@ -8,6 +8,12 @@
 
 [**Try Faultline Tower**](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Contribute](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/)
 
+## v1.0-RC2 · Boss armor penetration
+
+[Four-run protocol (Traditional Chinese)](benchmarks/v1.0-RC2/) · [Opening prompts](benchmarks/v1.0-RC2/player/) · [Python judge](magic_tower_eval/rc2/)
+
+The two towers differ only in when the final boss starts ignoring part of the player's armor. Run each from floor 1 and from a shared floor 11 checkpoint. The report separates the model's own decisions from repairs to an inherited plan.
+
 ## v1.0-RC1 · Faultline Tower
 
 One decision can close the last path to victory long before a player sees a locked gate. In case 7103 J, the last path closes on floor 5. Rewinding to floor 5 takes two edits. Returning to floor 2 takes just one. Both plans win.
