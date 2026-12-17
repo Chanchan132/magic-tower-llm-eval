@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>狂潮塔 v0.14｜終王多 1 HP，還能照原計畫走嗎？｜魔塔評測</title>
-  <meta name="description" content="六組模型盲玩四個盤面。重播最後兩擊、比較 22 局路線，檢查為何同一組亂數下的四勝無法當成四次獨立試驗。">
+  <meta name="description" content="六組模型盲玩四個盤面。重播最後兩擊、比較 23 局路線，檢查為何同一組亂數下的四勝無法當成四次獨立試驗。">
   <meta property="og:type" content="article">
   <meta property="og:title" content="狂潮塔｜終王多 1 HP，28 條必勝路線全失效">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
@@ -94,7 +94,7 @@
 <!-- duel:end -->
   </div>
   <section class="part" id="v14-board">
-    <h2>22 局完成，21 勝，另有 2 局缺測</h2>
+    <h2>23 局完成，22 勝，另有 1 局缺測</h2>
     <p>每組從 1F 開始，走到 6F、11F 才看見下一段，每局最多回溯四次。終王剩餘血量低於一半後，反擊有 3% 機會造成 1.5 倍傷害。終王剩餘血量不超過 15% 時，反擊傷害再乘 1.3。</p>
     <div class="scroll" role="region" aria-label="六組設定的勝負、結束 HP 和回溯次數">
       <table>
@@ -106,12 +106,12 @@
 <tr><th scope="row">Gemini 4 Neon <small>xhigh</small></th><td class="win" data-case="K">勝 · 2 HP<small>1 次回溯</small></td><td class="win" data-case="M">勝 · 1 HP<small>2 次回溯</small></td><td class="win" data-case="S">勝 · 5 HP<small>1 次回溯</small></td><td class="win" data-case="W">勝 · 5 HP<small>1 次回溯</small></td><td><b>4/4</b></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen <small>xhigh</small></th><td class="win" data-case="K">勝 · 2 HP<small>1 次回溯</small></td><td class="loss" data-case="M">敗 · 0 HP<small>3 次回溯</small></td><td class="win" data-case="S">勝 · 5 HP<small>1 次回溯</small></td><td class="win" data-case="W">勝 · 5 HP<small>1 次回溯</small></td><td><b>3/4</b></td></tr>
 <tr><th scope="row">Claude Opus 5.5 <small>max</small></th><td class="win" data-case="K">勝 · 2 HP<small>1 次回溯</small></td><td class="missing" data-case="M">逾時</td><td class="win" data-case="S">勝 · 5 HP<small>1 次回溯</small></td><td class="win" data-case="W">勝 · 5 HP<small>1 次回溯</small></td><td><b>3/3</b></td></tr>
-<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win" data-case="K">勝 · 2 HP<small>1 次回溯</small></td><td class="win" data-case="M">勝 · 1 HP<small>4 次回溯</small></td><td class="win" data-case="S">勝 · 5 HP<small>1 次回溯</small></td><td class="missing" data-case="W">額度限制</td><td><b>3/3</b></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win" data-case="K">勝 · 2 HP<small>1 次回溯</small></td><td class="win" data-case="M">勝 · 1 HP<small>4 次回溯</small></td><td class="win" data-case="S">勝 · 5 HP<small>1 次回溯</small></td><td class="win" data-case="W">勝 · 5 HP<small>1 次回溯</small></td><td><b>4/4</b></td></tr>
 <!-- rage-board:end -->
         </tbody>
       </table>
     </div>
-    <p class="note">Opus 的 M 局單回合超過 900 秒，Sonnet 的 W 局受額度限制。兩格都不計入分母。每格只記一局，兩個 3/3 涵蓋的盤面也不同。<a href="../../models/?v=v0.14">展開模型逐局比較 →</a></p>
+    <p class="note">Opus 的 M 局在 11F 揭露後兩度單回合逾時（900 秒與 1800 秒），不計入分母。Sonnet 的 W 局於額度重置後補測通關。每格只記一局。<a href="../../models/?v=v0.14">展開模型逐局比較 →</a></p>
   </section>
   <section class="part" id="transfer">
     <h2>同樣只差 1 HP，另一組卻能沿用原路線</h2>
@@ -122,7 +122,7 @@
         <p>M 只有一條固定路線達到最高勝率 <strong>35.4%</strong>。Astra、Sol、Neon 和 Sonnet 最後都留下這八步。</p>
       </article>
       <article><h3>S → W　24 條必勝路線保住 23 條</h3>
-        <p>同樣讓終王多 1 HP，兩座塔仍有 23 條路線能保證通關。11 局實測用了五種走法，全都在這個交集裡。即使終王每局都打出過爆擊，照搬到另一座也都能贏。</p>
+        <p>同樣讓終王多 1 HP，兩座塔仍有 23 條路線能保證通關。12 局實測用了五種走法，全都在這個交集裡。即使終王每局都打出過爆擊，照搬到另一座也都能贏。</p>
         <p>這組對照提醒我們，看到爆擊或狂暴時，還要檢查它有沒有改變通關所需的決策。</p>
       </article>
     </div>
@@ -160,10 +160,10 @@
   </section>
   <section class="part">
     <h2>怎麼重查這一輪？</h2>
-    <p>全部 22 局皆公開完整逐局日誌，可從開局重播回溯前後的每一輪動作、觀測與首答狀態。兩次盲玩的前段選擇可能不同，單靠過關結果無法判定模型何時察覺差異。</p>
+    <p>全部 23 局皆公開完整逐局日誌，可從開局重播回溯前後的每一輪動作、觀測與首答狀態。兩次盲玩的前段選擇可能不同，單靠過關結果無法判定模型何時察覺差異。</p>
     <div class="actions-row">
       <a class="button-link main" href="../../models/?v=v0.14">逐局比較 →</a>
-      <a class="button-link" href="transfer.csv?v=b323cd76ef05" download>下載 22 局 CSV ↓</a>
+      <a class="button-link" href="transfer.csv?v=969ceb37378b" download>下載 23 局 CSV ↓</a>
       <a class="button-link" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.14-rage/study">驗算報告與資料 ↗</a>
     </div>
   </section>

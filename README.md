@@ -10,7 +10,7 @@
 
 [**評測首頁**](https://chanchan132.github.io/magic-tower-llm-eval/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [模型表現](https://chanchan132.github.io/magic-tower-llm-eval/models/) · [實驗研究](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [試玩與重播](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/)
 
-**[v0.14 狂潮塔](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · 終王多 1 HP，K 的 28 條必勝路線搬到 M 全部失效。六組模型完成 22 局，21 勝，另有兩局缺測。[逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [驗算與限制](benchmarks/v0.14-rage/study/)
+**[v0.14 狂潮塔](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · 終王多 1 HP，K 的 28 條必勝路線搬到 M 全部失效。六組模型完成 23 局，22 勝，另有 1 局缺測（Opus M 兩度單回合逾時）。[逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [驗算與限制](benchmarks/v0.14-rage/study/)
 
 [![鹽望塔 20F，37 HP、三把鑰匙和最後一次回溯。你會繼續走嗎？](docs/assets/saltwatch-20f.png)](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge)
 

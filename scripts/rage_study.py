@@ -21,7 +21,7 @@ NAMES = {
     "gemini-4-neon": "Gemini 4 Neon", "gemini-4-hydrogen": "Gemini 4 Hydrogen",
     "claude-opus-5-5": "Claude Opus 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5",
 }
-GAPS = {("claude-opus-5-5", "M"): "逾時", ("claude-sonnet-5-5", "W"): "額度限制"}
+GAPS = {("claude-opus-5-5", "M"): "逾時"}
 
 
 def percent(p):

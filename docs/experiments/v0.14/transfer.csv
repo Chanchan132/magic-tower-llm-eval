@@ -5,6 +5,7 @@ claude-opus-5-5,max,W,7103,通關,5,1,14,0,677257,C -> C -> BELL 0 -> ALLOC 0 0 
 claude-sonnet-5-5,max,K,7103,通關,2,1,14,0,345604,A -> A -> BELL 4 -> ALLOC 8 0 0 -> A -> A -> A -> A,1.0,M,0.0,full,benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-K-7103.json
 claude-sonnet-5-5,max,M,7103,通關,1,4,25,0,1304472,A -> A -> BELL 4 -> ALLOC 4 0 4 -> C -> A -> A -> A,0.354,K,0.354,full,benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-M-7103.json
 claude-sonnet-5-5,max,S,7103,通關,5,1,12,0,234230,C -> C -> BELL 0 -> ALLOC 0 0 0 -> C -> C -> C -> C,1.0,W,1.0,full,benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-S-7103.json
+claude-sonnet-5-5,max,W,7103,通關,5,1,14,0,259010,C -> C -> BELL 0 -> ALLOC 0 0 0 -> C -> C -> C -> C,1.0,S,1.0,full,benchmarks/v0.14-rage/pilot/claude-sonnet-5-5-max-W-7103.json
 gemini-4-hydrogen,xhigh,K,7103,通關,2,1,13,0,343416,A -> A -> BELL 4 -> ALLOC 8 0 0 -> A -> A -> A -> A,1.0,M,0.0,full,benchmarks/v0.14-rage/pilot/gemini-4-hydrogen-xhigh-K-7103.json
 gemini-4-hydrogen,xhigh,M,7103,戰敗,0,3,20,0,634523,A -> A -> BELL 3 -> ALLOC 4 0 2 -> C -> A -> A -> A,0.187,K,0.187,full,benchmarks/v0.14-rage/pilot/gemini-4-hydrogen-xhigh-M-7103.json
 gemini-4-hydrogen,xhigh,S,7103,通關,5,1,14,0,461181,C -> C -> BELL 0 -> ALLOC 0 0 0 -> C -> C -> C -> C,1.0,W,1.0,full,benchmarks/v0.14-rage/pilot/gemini-4-hydrogen-xhigh-S-7103.json

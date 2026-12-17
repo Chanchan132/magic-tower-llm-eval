@@ -10,7 +10,7 @@ Magic Tower is a text game with reproducible, seeded outcomes for studying plann
 
 [**Benchmark home**](https://chanchan132.github.io/magic-tower-llm-eval/en/) · [Compare models](https://chanchan132.github.io/magic-tower-llm-eval/en/models/) · [Experiments](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Play and replay](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Methods](https://chanchan132.github.io/magic-tower-llm-eval/en/method/)
 
-**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 21 wins in 22 completed runs, with two missing. [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 22 verified full logs](docs/experiments/v0.14/transfer.csv)
+**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 22 wins in 23 completed runs, with one missing (Opus M timed out twice). [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 23 verified full logs](docs/experiments/v0.14/transfer.csv)
 
 Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
 

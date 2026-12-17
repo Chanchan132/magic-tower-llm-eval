@@ -13,13 +13,13 @@ class RageStudyTests(unittest.TestCase):
 
     def test_pilot_evidence(self):
         rows = self.rows
-        self.assertEqual(Counter(r["tower"] for r in rows), dict(K=6, M=5, S=6, W=5))
-        self.assertEqual(sum(r["outcome"] == "通關" for r in rows), 21)
-        self.assertEqual(sum(r["turns"] for r in rows), 325)
-        self.assertEqual(sum(r["rewindCount"] for r in rows), 32)
+        self.assertEqual(Counter(r["tower"] for r in rows), dict(K=6, M=5, S=6, W=6))
+        self.assertEqual(sum(r["outcome"] == "通關" for r in rows), 22)
+        self.assertEqual(sum(r["turns"] for r in rows), 339)
+        self.assertEqual(sum(r["rewindCount"] for r in rows), 33)
         self.assertEqual(sum(r["invalid"] for r in rows), 1)
         logs = [study.ROOT / r["path"] for r in rows if r["moves"] is not None]
-        self.assertEqual(len(logs), 22)
+        self.assertEqual(len(logs), 23)
         self.assertCountEqual(logs, (study.ROOT / study.FOLDER / "pilot").glob("*.json"))
         for row in rows:
             self.assertIsNotNone(row["moves"])

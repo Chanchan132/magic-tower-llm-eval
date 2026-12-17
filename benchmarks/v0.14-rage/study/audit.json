@@ -132,6 +132,28 @@
     "log": "claude-sonnet-5-5-max-S-7103.json"
   },
   {
+    "log": "claude-sonnet-5-5-max-W-7103.json",
+    "model": "claude-sonnet-5-5 (max)",
+    "case": "W",
+    "seed": 7103,
+    "outcome": "win",
+    "final_hp": 5,
+    "rewinds": 1,
+    "turns": 14,
+    "invalid_inputs": 0,
+    "final_bell": 0,
+    "retained_route": "C -> C -> BELL 0 -> ALLOC 0 0 0 -> C -> C -> C -> C",
+    "uncond_prob_frac": "1",
+    "uncond_prob": 1.0,
+    "cond_pre15_prob_frac": "1",
+    "cond_pre15_prob": 1.0,
+    "hits15": ".....",
+    "rage_counters": 1,
+    "boss_crits": 1,
+    "total_ms": 259010,
+    "tool_violations": 0
+  },
+  {
     "model": "gemini-4-hydrogen (xhigh)",
     "case": "K",
     "seed": 7103,

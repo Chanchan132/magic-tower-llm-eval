@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rage Tower v0.14 · Would you change plans for one extra HP?</title>
-  <meta name="description" content="Six settings, four towers and 22 completed runs. Replay the last two hits and see why four wins on shared rolls are dependent.">
+  <meta name="description" content="Six settings, four towers and 23 completed runs. Replay the last two hits and see why four wins on shared rolls are dependent.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Rage Tower · One extra HP wipes out 28 guaranteed wins">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
@@ -94,7 +94,7 @@
 <!-- duel:end -->
   </div>
   <section class="part" id="v14-board">
-    <h2>21 wins in 22 completed runs, two missing</h2>
+    <h2>22 wins in 23 completed runs, one missing</h2>
     <p>Each agent starts on 1F, sees new blocks on 6F and 11F and can rewind four times. Below half health, the boss has a 3% chance to counter for 1.5× damage. At or below 15% health, rage multiplies counter damage by another 1.3.</p>
     <div class="scroll" role="region" aria-label="Wins, final HP and rewinds for six model settings">
       <table>
@@ -106,12 +106,12 @@
 <tr><th scope="row">Gemini 4 Neon <small>xhigh</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>2 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>4/4</b></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen <small>xhigh</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="loss" data-case="M">Loss · 0 HP<small>3 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>3/4</b></td></tr>
 <tr><th scope="row">Claude Opus 5.5 <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="missing" data-case="M">Timeout</td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>3/3</b></td></tr>
-<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>4 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="missing" data-case="W">Quota</td><td><b>3/3</b></td></tr>
+<tr><th scope="row">Claude Sonnet 5.5 <small>max</small></th><td class="win" data-case="K">Win · 2 HP<small>1 rewind</small></td><td class="win" data-case="M">Win · 1 HP<small>4 rewinds</small></td><td class="win" data-case="S">Win · 5 HP<small>1 rewind</small></td><td class="win" data-case="W">Win · 5 HP<small>1 rewind</small></td><td><b>4/4</b></td></tr>
 <!-- rage-board:end -->
         </tbody>
       </table>
     </div>
-    <p class="note">Opus M exceeded the 900-second limit for one turn. Sonnet W hit a quota limit. Both are excluded from the denominator. Each cell represents a single run. The two 3/3 results cover different cases. <a href="../../models/?v=v0.14">Explore the logs →</a></p>
+    <p class="note">Opus M exceeded both 900-second and 1800-second single-turn limits on 11F and is excluded from the denominator. Sonnet W was completed after quota reset. Each cell represents a single run. <a href="../../models/?v=v0.14">Explore the logs →</a></p>
   </section>
   <section class="part" id="transfer">
     <h2>One extra HP has a different effect in the other pair</h2>
@@ -122,7 +122,7 @@
         <p>Only one fixed route in M reaches the maximum of  <strong>35.4%</strong>. Astra, Sol, Neon and Sonnet all ended up with those eight moves.</p>
       </article>
       <article><h3>S → W · 23 of 24 safe routes stay safe</h3>
-        <p>The same increase leaves 23 shared guaranteed wins. All five routes observed in 11 runs belong to that set. Each run saw a boss crit. Every route still wins on the other map.</p>
+        <p>The same increase leaves 23 shared guaranteed wins. All five routes observed in 12 runs belong to that set. Each run saw a boss crit. Every route still wins on the other map.</p>
         <p>When a crit or rage triggers, check whether it changes the decisions needed to win.</p>
       </article>
     </div>
@@ -160,10 +160,10 @@
   </section>
   <section class="part">
     <h2>Check the evidence</h2>
-    <p>All 22 logs include each observation, submission and rewind, including discarded moves. Blind runs can differ before the reveal. The outcome alone cannot establish when the model noticed the difference.</p>
+    <p>All 23 logs include each observation, submission and rewind, including discarded moves. Blind runs can differ before the reveal. The outcome alone cannot establish when the model noticed the difference.</p>
     <div class="actions-row">
       <a class="button-link main" href="../../models/?v=v0.14">Explore runs →</a>
-      <a class="button-link" href="../../../experiments/v0.14/transfer.csv?v=b323cd76ef05" download>Download 22 runs (CSV) ↓</a>
+      <a class="button-link" href="../../../experiments/v0.14/transfer.csv?v=969ceb37378b" download>Download 23 runs (CSV) ↓</a>
       <a class="button-link" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v0.14-rage/study">Audit and data ↗</a>
     </div>
   </section>
