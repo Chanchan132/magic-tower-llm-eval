@@ -37,14 +37,20 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("mode") == "rc2" or data.get("schema_version") == "faultline-rc2-log-v1":
-        from .rc2.study import verify as verify_rc2
+    if data.get("mode") == "rc3" or data.get("schema_version") == "faultline-rc3-prototype-log-v1":
+        from .rc3 import engine as pair
+    elif data.get("mode") == "rc2" or data.get("schema_version") == "faultline-rc2-log-v1":
+        from .rc2 import engine as pair
+    else:
+        pair = None
+    if pair:
+        from .rc2.study import verify as verify_pair
         from .rc1.protocol import strict_json
         try:
-            diffs, scores = verify_rc2(strict_json(path.read_text(encoding="utf-8")))
+            diffs, scores = verify_pair(strict_json(path.read_text(encoding="utf-8")), rules=pair)
         except ValueError as exc:
             diffs, scores = [str(exc)], {}
-        return VerificationResult(path, "1.0-RC2", str(data.get("tower", "rc2")),
+        return VerificationResult(path, pair.VERSION, str(data.get("tower", pair.MODE)),
                                   str(data.get("model", "unknown")), not diffs,
                                   diffs=diffs, recomputed_scores=scores)
     if data.get("mode") == "rc1" or data.get("schema_version") == "faultline-rc1-log-v1":
@@ -263,6 +269,8 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         vr = verify_log_file(path, registry)
+        if vr.version == "1.0-RC3-prototype":
+            raise ValueError("Use rc3 report to keep self and handoff runs separate")
         if vr.version == "1.0-RC2":
             raise ValueError("Use rc2 report to keep self and handoff runs separate")
         if vr.version == "1.0-RC1":

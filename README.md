@@ -8,6 +8,12 @@
 
 [**試玩斷因塔**](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/) · [研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [參與評測](https://chanchan132.github.io/magic-tower-llm-eval/contribute/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/)
 
+## v1.0-RC3 原型 · 長王戰
+
+[四局施測手冊](benchmarks/v1.0-RC3-prototype/) · [玩家開場](benchmarks/v1.0-RC3-prototype/player/) · [Python 裁判](magic_tower_eval/rc3/)
+
+玩家與終王的數值同步提高，王有固定防禦與分段穿透。每五層開圖，11F 才看到王的 HP 和防禦。兩塔各跑一次盲玩與一次固定接盤。勝局的王戰落在 16 至 24 回合，由裁判自動結算。這個分支供試跑，尚未納入榜單。
+
 ## v1.0-RC2 · 終王穿透
 
 [四局施測手冊](benchmarks/v1.0-RC2/) · [玩家開場](benchmarks/v1.0-RC2/player/) · [Python 裁判](magic_tower_eval/rc2/)

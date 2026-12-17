@@ -8,6 +8,12 @@
 
 [**Try Faultline Tower**](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Contribute](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/)
 
+## v1.0-RC3 prototype · Longer boss fights
+
+[Four-run guide (Chinese)](benchmarks/v1.0-RC3-prototype/) · [Player openings](benchmarks/v1.0-RC3-prototype/player/) · [Python judge](magic_tower_eval/rc3/)
+
+The two bosses differ in HP and flat defense. Both use the same phased armor penetration. The player sees each block of five floors on entry and learns the boss stats on floor 11. Run each tower once from floor 1 and once from a shared floor 11 checkpoint. Winning fights take 16 to 24 automatic rounds. This prototype has no leaderboard results.
+
 ## v1.0-RC2 · Boss armor penetration
 
 [Four-run protocol (Traditional Chinese)](benchmarks/v1.0-RC2/) · [Opening prompts](benchmarks/v1.0-RC2/player/) · [Python judge](magic_tower_eval/rc2/)
