@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../rc1-study.css?v=6ebdcd831d36">
+  <link rel="stylesheet" href="radar.css?v=f03c78f8695e">
   <script defer src="../site.js?v=8b83c4584985"></script>
+  <script defer src="radar.js?v=c2be36d389dd"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -55,7 +57,7 @@
 <p class="kicker">Magic Tower · RC2 / RC1</p>
 <h1 id="wcr-title">WCR 分數榜</h1>
 <p>WCR 衡量還有幾成結尾能直走通關。RC2 看首次抵達 11F，RC1 看接盤後的最終路線。各滿分 100。</p>
-<nav class="study-nav" aria-label="本頁章節"><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
+<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸雷達圖</a><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
 </div>
 <div class="wcr-frame">
 <table class="wcr-table" aria-labelledby="wcr-title">
@@ -80,6 +82,69 @@
 <p>RC2 兩座塔各測一次。分數等於兩座塔首次抵達 11F 時能直走通關的結尾數總和，除以 54 再乘以 100。Helium 使用 Vertex API 預設設定，其餘四組使用 CLI，推理預算不同。</p>
 <p>RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。</p>
 <p>七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。</p>
+</details>
+</section>
+<section id="radar" class="six-panel" aria-labelledby="radar-title">
+<h2 id="radar-title">六軸雷達圖｜比較兩個模型的決策</h2>
+<p>頂端看模型盲玩時保留多少勝路，其餘五軸看它如何診斷和接手別人的計畫。每軸獨立計分，不用面積排名。</p>
+<noscript>開啟 JavaScript 即可切換模型。原始分數與診斷表可直接閱讀。</noscript>
+<div id="radar-ui" hidden>
+  <div class="radar-tools">
+    <label class="series-a"><span>模型 A</span>
+      <select id="radar-a">
+<!-- radar-options:start -->
+<option value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" data-pair="" data-rescue="">Claude Opus 5.5</option>
+<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="" data-rescue="">Claude Sonnet 5.5</option>
+<option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
+<option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
+<option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
+<option value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">GPT-6.2 Sol</option>
+<option value="gpt-6.3-astra" data-scores="29/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 25/27" data-rescue="none">GPT-6.3 Astra</option>
+<!-- radar-options:end -->
+      </select>
+    </label>
+    <label class="series-b"><span>模型 B</span><select id="radar-b"></select></label>
+    <label class="radar-toggle"><input type="checkbox" id="radar-counts">顯示原始計數</label>
+  </div>
+  <div class="radar-results" aria-live="polite" aria-atomic="true">
+    <figure aria-labelledby="radar-title">
+      <div class="radar-grid">
+        <svg viewBox="-104 -120 208 240" aria-hidden="true" focusable="false"></svg>
+        <div class="axis"><small>RC2 · 11F WCR</small><b>盲玩餘裕</b><span></span></div>
+        <div class="axis"><small>RC1 · 診斷</small><b>死局辨識</b><span></span></div>
+        <div class="axis"><small>RC1 · 診斷</small><b>失路定位</b><span></span></div>
+        <div class="axis"><small>RC1 · 診斷</small><b>重播預測</b><span></span></div>
+        <div class="axis"><small>RC1 · 接盤</small><b>最小修復</b><span></span></div>
+        <div class="axis"><small>RC1 · 接盤</small><b>活局直通</b><span></span></div>
+      </div>
+      <figcaption>中心 0 分，外圈 100 分。缺測的軸留空。</figcaption>
+    </figure>
+    <div class="radar-readout">
+      <p class="kicker">RC2 · 1F 盲玩</p>
+      <h3 id="radar-repair">自己的死局，救回幾局？</h3>
+      <p>先看首次抵達 11F 時，N、V 兩塔各有幾種結尾能直走通關。只有當時已無勝路的局，才計入自救。</p>
+      <table aria-labelledby="radar-repair">
+        <thead><tr><th scope="col">模型</th><th scope="col">N</th><th scope="col">V</th><th scope="col">最佳自救</th></tr></thead>
+        <tbody>
+          <tr class="series-a"><th scope="row"></th><td></td><td></td><td></td></tr>
+          <tr class="series-b"><th scope="row"></th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="radar-rule">自救須以最少改動通關，若有多種修法，取重走最短的一種。「未遇死局」代表這兩場沒有自救機會。</p>
+      <div class="radar-notes">
+        <p data-note="claude-opus-5-5" hidden>Opus 有兩份診斷用 Markdown 包住 JSON，三個診斷軸都因此失分。<a href="#format-note">查看格式說明</a></p>
+        <p data-note="gemini-helium" hidden>Helium 在 RC1 使用 agy_cli / xhigh，RC2 使用 Vertex API / default。</p>
+        <p data-note="missing" hidden>缺少 RC2 紀錄，僅比較雙方都有資料的軸。</p>
+      </div>
+      <span id="radar-missing" hidden>缺測</span><span id="radar-none" hidden>未遇死局</span>
+    </div>
+  </div>
+</div>
+<details class="study-detail"><summary>六個分數怎麼算？</summary>
+  <p>每軸都把原始比率乘以 100。RC2 盲玩餘裕以兩場盲玩合計的 54 種結尾為分母。每塔只測一次，這 54 種結尾由裁判列舉。</p>
+  <p>RC1 獨立診斷共八題。死局辨識與失路定位只看六個死局，分別檢查能否判斷必須回頭，以及指出首次失去直走勝路的樓層。重播預測看全部八題，勝負、最終 HP 和開閘前的鑰匙數都須符合裁判重播。</p>
+  <p>RC1 固定接盤另測八局。最小修復看六個死局中有幾局以最少改動通關，活局直通看兩個仍有勝路的盤面中有幾局全程未回溯就通關。這些指標共用題目，同一個錯誤可能影響多軸。</p>
+  <div class="study-links"><a href="rc2-wcr-cases.csv?v=31db637ebd3d">RC2 逐局紀錄 CSV</a><a href="#models">RC1 接盤與診斷資料 ↓</a></div>
 </details>
 </section>
 <section id="models" class="six-panel" aria-labelledby="six-title">

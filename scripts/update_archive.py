@@ -127,6 +127,7 @@ def changes():
         ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
     }
     rc1 = rc1_study.load_report(ROOT / rc1_study.STUDY)
+    blind = rc1_study.blind_scores(ROOT)
     generated.update(rc1_study.exports(ROOT, rc1))
     r1_replays = transfers(r1_audits, "KMQ")
     for version, rows in (("v0.13", transfers(bell13_audits, "AB")), ("v0.13r1", r1_replays)):
@@ -137,7 +138,8 @@ def changes():
             yield path, data
     targets = {
         "docs/leaderboard/index.html": {
-            "wcr-scores": rc1_study.wcr_rows(ROOT, generated),
+            "wcr-scores": rc1_study.wcr_rows(ROOT, generated, blind),
+            "radar-options": rc1_study.radar_options(ROOT, rc1, blind),
             "faultline-models": rc1_study.model_rows(rc1),
             "faultline-cases": rc1_study.case_rows(),
         },

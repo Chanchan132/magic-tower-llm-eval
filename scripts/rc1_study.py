@@ -130,8 +130,8 @@ def exports(root, index):
     yield folder / "self-probe.csv", as_csv(list(probe_rows()))
 
 
-def wcr_rows(root, generated):
-    """Combine the pinned RC2 table (dc9258f) and the current RC1 results for Pages."""
+def blind_scores(root):
+    """Load first visits only, from the pinned RC2 score export at dc9258f."""
     # The RC2 referee lives on codex/rc2. Keep an offline copy of its score export.
     with (root / "docs/leaderboard/rc2-wcr.csv").open(encoding="utf-8", newline="") as f:
         blind = {}
@@ -146,6 +146,54 @@ def wcr_rows(root, generated):
             if score != row["blind_wcr_points"]:
                 raise ValueError(f"RC2 first-visit score mismatch for {model}")
             blind[model] = row
+    return blind
+
+
+def radar_options(root, index, blind):
+    """Keep raw counts. Self-recovery is conditional and outside the six axes."""
+    cases = {}
+    with (root / "docs/leaderboard/rc2-wcr-cases.csv").open(encoding="utf-8", newline="") as f:
+        for row in DictReader(f):
+            if row["track"] != "self":
+                continue
+            model, tower = row["model"], row["tower"]
+            summary = blind.get(model)
+            if (not summary or tower not in ("N", "V") or (model, tower) in cases
+                    or any(row[k] != summary[k] for k in ("provider", "effort", "trial"))
+                    or row["first_11f_of_27"] != summary[f"{tower}_11f_of_27"]
+                    or row["optimal_win"] not in ("True", "False")):
+                raise ValueError(f"Blind case disagrees with RC2 scores for {model} {tower}")
+            cases[model, tower] = row
+    if set(cases) != {(m, t) for m in blind for t in "NV"}:
+        raise ValueError("Expected two blind RC2 cases per scored setting")
+
+    options = []
+    for model, label in LABELS.items():
+        hand, dx = index[model, "handoff"], index[model, "diagnosis"]
+        # With aggregate data we can identify direct wins on live cases only
+        # when every handoff was won. Don't infer wins from lack of a rewind.
+        if hand["wins"] != f'{hand["runs"]}/{hand["runs"]}':
+            raise ValueError(f"Need per-case direct wins for {model}")
+        rewound, live = map(int, hand["unnecessary"].split("/"))
+        direct = f"{live - rewound}/{live}"
+        margin, pair, rescue = "-", "", ""
+        if model in blind:
+            rows = [cases[model, t] for t in "NV"]
+            wins = [int(r["first_11f_of_27"]) for r in rows]
+            margin = f"{sum(wins)}/54"
+            pair = " ".join(f"{n}/27" for n in wins)
+            dead = [r for r in rows if int(r["first_11f_of_27"]) == 0]
+            saved = sum(r["optimal_win"] == "True" for r in dead)
+            rescue = f"{saved}/{len(dead)}" if dead else "none"
+        scores = " ".join((margin, dx["recall"], dx["localized"], dx["replay"],
+                           hand["minimum_win"], direct))
+        options.append(f'<option value="{escape(model)}" data-scores="{escape(scores)}" '
+                       f'data-pair="{pair}" data-rescue="{rescue}">{escape(label)}</option>')
+    return "\n".join(options)
+
+
+def wcr_rows(root, generated, blind):
+    """Combine the pinned RC2 table (dc9258f) and the current RC1 results for Pages."""
     handoff = DictReader(generated[root / STUDY / "wcr-scores.csv"].splitlines())
 
     def order(row):

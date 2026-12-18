@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../../rc1-study.css?v=6ebdcd831d36">
+  <link rel="stylesheet" href="../../leaderboard/radar.css?v=f03c78f8695e">
   <script defer src="../../site.js?v=8b83c4584985"></script>
+  <script defer src="../../leaderboard/radar.js?v=c2be36d389dd"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -55,7 +57,7 @@
 <p class="kicker">Magic Tower · RC2 / RC1</p>
 <h1 id="wcr-title">WCR scores</h1>
 <p>WCR is the percentage of endings that still win. RC2 measures it on first reaching 11F. RC1 uses the plan kept after the handoff.</p>
-<nav class="study-nav" aria-label="On this page"><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
+<nav class="study-nav" aria-label="On this page"><a href="#radar">Radar chart</a><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
 </div>
 <div class="wcr-frame">
 <table class="wcr-table" aria-labelledby="wcr-title">
@@ -80,6 +82,69 @@
 <p>Each setting played each RC2 tower once. Add the winning endings available without a rewind on both first visits to 11F, divide by 54 and multiply by 100. Helium used the Vertex API default. The other four settings used CLIs with different reasoning budgets.</p>
 <p>For RC1, take the first seven choices of each final route and count how many of the 27 endings win. Average those fractions over eight cases and multiply by 100. WCR measures room for later choices and does not change the win or repair scores.</p>
 <p>On seven cases with a unique optimal prefix, all seven settings retain 39 of 189 endings and score 20.63. Case 7103 M has two tied repairs. Over all eight, Helium and Astra each score 20.83. For the other five settings, the reported costs bound the score between 20.37 and 20.83. Individual logs are missing.</p>
+</details>
+</section>
+<section id="radar" class="six-panel" aria-labelledby="radar-title">
+<h2 id="radar-title">Decision radar · Compare two models</h2>
+<p>The top axis shows how many winning options a model kept in blind play. The other five measure how it diagnosed and played out a given plan. Each axis has its own score. We do not rank models by area.</p>
+<noscript>Enable JavaScript to compare models. The scores and diagnosis tables remain available.</noscript>
+<div id="radar-ui" hidden>
+  <div class="radar-tools">
+    <label class="series-a"><span>Model A</span>
+      <select id="radar-a">
+<!-- radar-options:start -->
+<option value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" data-pair="" data-rescue="">Claude Opus 5.5</option>
+<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="" data-rescue="">Claude Sonnet 5.5</option>
+<option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
+<option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
+<option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
+<option value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">GPT-6.2 Sol</option>
+<option value="gpt-6.3-astra" data-scores="29/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 25/27" data-rescue="none">GPT-6.3 Astra</option>
+<!-- radar-options:end -->
+      </select>
+    </label>
+    <label class="series-b"><span>Model B</span><select id="radar-b"></select></label>
+    <label class="radar-toggle"><input type="checkbox" id="radar-counts">Show raw counts</label>
+  </div>
+  <div class="radar-results" aria-live="polite" aria-atomic="true">
+    <figure aria-labelledby="radar-title">
+      <div class="radar-grid">
+        <svg viewBox="-104 -120 208 240" aria-hidden="true" focusable="false"></svg>
+        <div class="axis"><small>RC2 · 11F WCR</small><b>Blind play margin</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Detection</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Loss located</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Replay prediction</b><span></span></div>
+        <div class="axis"><small>RC1 · Handoff</small><b>Min. repair</b><span></span></div>
+        <div class="axis"><small>RC1 · Handoff</small><b>Direct wins</b><span></span></div>
+      </div>
+      <figcaption>The center is 0 and the outer ring is 100. Gaps indicate missing data.</figcaption>
+    </figure>
+    <div class="radar-readout">
+      <p class="kicker">RC2 · Blind play from 1F</p>
+      <h3 id="radar-repair">Could the model rescue its own plan?</h3>
+      <p>N and V show how many endings could still win without a rewind on the first visit to 11F. Only runs with zero winning endings count as opportunities to recover.</p>
+      <table aria-labelledby="radar-repair">
+        <thead><tr><th scope="col">Model</th><th scope="col">N</th><th scope="col">V</th><th scope="col">Optimal rescues</th></tr></thead>
+        <tbody>
+          <tr class="series-a"><th scope="row"></th><td></td><td></td><td></td></tr>
+          <tr class="series-b"><th scope="row"></th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="radar-rule">An optimal rescue wins with the fewest edits, breaking ties by replaying the fewest steps. “No dead end” means neither run required a rescue.</p>
+      <div class="radar-notes">
+        <p data-note="claude-opus-5-5" hidden>Two of Opus’s diagnoses wrapped JSON in Markdown fences. Both lost credit on all three diagnosis axes. <a href="#format-note">See formatting rules</a></p>
+        <p data-note="gemini-helium" hidden>Helium ran with agy_cli / xhigh in RC1 and Vertex API / default in RC2.</p>
+        <p data-note="missing" hidden>RC2 records are missing for at least one model. Compare only the axes both models share.</p>
+      </div>
+      <span id="radar-missing" hidden>No data</span><span id="radar-none" hidden>No dead end</span>
+    </div>
+  </div>
+</div>
+<details class="study-detail"><summary>How are the six scores calculated?</summary>
+  <p>Each score is 100 times the observed fraction. RC2 blind WCR uses 54 possible endings across two runs. The referee enumerated the endings. Each model played each tower once.</p>
+  <p>RC1 has eight independent diagnosis tasks. Detection counts the six dead ends where the model recognized the need to rewind. Localization asks which floor first closed the last forward path. Replay prediction uses all eight cases. The outcome, final HP and key count before the gate must all match the replay.</p>
+  <p>The eight RC1 handoffs are separate runs. Minimal repair counts wins with the fewest edits across six dead ends. Direct wins count clears without rewinding on the two viable starts. Several axes share cases, so one error can affect multiple scores.</p>
+  <div class="study-links"><a href="../../leaderboard/rc2-wcr-cases.csv?v=31db637ebd3d">RC2 runs (CSV)</a><a href="#models">RC1 handoff and diagnosis data ↓</a></div>
 </details>
 </section>
 <section id="models" class="six-panel" aria-labelledby="six-title">

@@ -3,7 +3,8 @@ import csv
 from pathlib import Path
 import unittest
 
-from scripts.rc1_study import LABELS, STUDY, load_report, structures, wcr_tables
+from scripts.rc1_study import (LABELS, STUDY, blind_scores, load_report, radar_options,
+                               structures, wcr_tables)
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / STUDY
@@ -47,6 +48,34 @@ class FaultlinePublicationTests(unittest.TestCase):
                 self.assertIn(f"<strong>{score}</strong>", top)
             self.assertEqual(top.count('class="wcr-missing"'), 2)
             self.assertEqual(top.count('class="wcr-rc1">20.37–20.83'), 5)
+
+    def test_radar_keeps_zero_missing_and_no_opportunity_distinct(self):
+        blind = blind_scores(ROOT)
+        options = radar_options(ROOT, load_report(FOLDER), blind)
+        self.assertEqual(options.count('<option '), 7)
+        self.assertEqual(options.count('data-rescue="none"'), 4)
+        self.assertEqual(options.count('data-rescue=""'), 2)
+        self.assertIn('value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" '
+                      'data-pair="0/27 0/27" data-rescue="2/2"', options)
+        self.assertIn('value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" '
+                      'data-pair="4/27 27/27" data-rescue="none"', options)
+        self.assertIn('value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" '
+                      'data-pair="" data-rescue=""', options)
+        for lang in ("", "en"):
+            page = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
+            self.assertIn(options, page)
+            self.assertIn('href="#radar"', page)
+            self.assertEqual(page.count('class="axis"'), 6)
+
+    def test_radar_rejects_mixed_trials_or_ambiguous_handoff_outcomes(self):
+        blind = blind_scores(ROOT)
+        index = load_report(FOLDER)
+        blind["gpt-6.2-sol"]["trial"] = "2"
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            radar_options(ROOT, index, blind)
+        index["gpt-6.2-sol", "handoff"]["wins"] = "7/8"
+        with self.assertRaisesRegex(ValueError, "per-case"):
+            radar_options(ROOT, index, blind_scores(ROOT))
             self.assertEqual(top.count('class="wcr-rc1">20.83'), 2)
 
     def test_wcr_evidence_and_bounds(self):

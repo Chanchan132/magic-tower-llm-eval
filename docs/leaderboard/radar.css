@@ -1,0 +1,115 @@
+/* The plot scales independently of its HTML labels, including at 320px. */
+#radar { border-top:0; padding-top:4px }
+#radar .series-a { --series:var(--teal) }
+#radar .series-b { --series:var(--rust) }
+.radar-tools {
+  display:grid; grid-template-columns:1fr 1fr auto; align-items:center;
+  padding:15px 20px; gap:12px 28px; background:var(--soft); border-radius:10px;
+}
+.radar-tools label { display:flex; gap:12px; align-items:center; font-weight:650; min-width:0 }
+.radar-tools select {
+  border:1px solid #a5b9ad; border-radius:6px; background:var(--base);
+  min-width:0; flex:1; padding:6px 10px; height:44px;
+}
+.radar-tools label span { display:flex; align-items:center; gap:7px; color:var(--series) }
+.radar-tools label span::before { content:""; width:26px; border-top:3px solid }
+.radar-tools .series-b span::before { border-top-style:dashed }
+.radar-toggle { min-height:44px; font-size:.94rem; cursor:pointer }
+.radar-toggle input { margin:0; width:17px; height:17px; accent-color:var(--teal) }
+.radar-results {
+  display:grid; grid-template-columns:1.12fr 1fr; align-items:center;
+  gap:clamp(18px,4vw,52px); margin:20px 0 26px;
+}
+.radar-results figure { margin:0; min-width:0; container-type:inline-size }
+.radar-grid {
+  display:grid; grid-template-columns:1fr minmax(0, 56%) 1fr;
+  grid-template-rows:auto 1fr 1fr auto; align-items:center;
+  max-width:546px; margin:auto; text-align:center;
+}
+.radar-grid svg {
+  grid-area:2/2/4/3; display:block; width:100%; fill:none; stroke:#c1cdc0; stroke-width:.75;
+}
+.radar-grid line { stroke-dasharray:2 2 }
+.radar-grid g { stroke:var(--series); fill:var(--series); stroke-linejoin:round }
+.radar-grid g polygon { fill-opacity:.07 }
+.radar-grid polyline { fill:none }
+.radar-grid g.series-a { stroke-width:2.5 }
+.radar-grid g.series-b { stroke-width:1.8; stroke-dasharray:4 3 }
+.radar-grid circle { stroke:none }
+.radar-grid path { stroke:var(--base); stroke-width:.9; stroke-dasharray:none }
+.radar-grid .axis { display:grid; gap:2px; font-size:1rem; line-height:1.4 }
+.radar-grid .axis:nth-of-type(1) { grid-area:1/1/2/4 }
+.radar-grid .axis:nth-of-type(2) { grid-area:2/3 }
+.radar-grid .axis:nth-of-type(3) { grid-area:3/3 }
+.radar-grid .axis:nth-of-type(4) { grid-area:4/1/5/4 }
+.radar-grid .axis:nth-of-type(5) { grid-area:3/1 }
+.radar-grid .axis:nth-of-type(6) { grid-area:2/1 }
+.radar-grid .axis small,.radar-results figcaption { color:var(--sub); font-size:.81rem }
+.radar-results figcaption { text-align:center; margin-top:12px }
+.radar-grid .axis > span { display:flex; justify-content:center; gap:6px; font:700 .93rem/1.4 var(--mono) }
+.radar-grid .axis > span > span { color:var(--series); min-width:3ch }
+.radar-grid .axis > span::after { content:"·"; color:var(--sub) }
+.radar-grid .series-b { order:1 }
+.radar-grid .axis > span > .no-value { color:var(--sub) }
+.radar-sr { position:absolute; clip-path:inset(50%); overflow:hidden; width:1px; height:1px }
+#radar .kicker { margin:0 0 8px }
+#radar h3 { font-size:clamp(1.17rem,1.8vw,1.48rem) }
+.radar-readout { min-width:0 }
+.radar-readout table { width:100%; border-spacing:0; font-size:.94rem; line-height:1.4; text-align:center }
+.radar-readout thead { background:var(--cream); color:var(--sub); font-size:.86rem }
+.radar-readout :is(th, td) { padding:12px 6px; border-bottom:1px solid var(--thin) }
+.radar-readout th:first-child { text-align:left; padding-left:10px }
+.radar-readout tbody th { color:var(--series) }
+.radar-readout tbody th::before { content:"●"; margin-right:6px }
+.radar-readout .series-b th::before { content:"◆" }
+.radar-readout td { font-variant-numeric:tabular-nums }
+.radar-readout td:not(:last-child) { font-family:var(--mono); white-space:nowrap }
+.radar-readout td:last-child { font-weight:650; text-wrap:balance }
+#radar .radar-rule,#radar .radar-notes p { font-size:.88rem; line-height:1.65 }
+#radar .radar-notes p { padding-left:12px; border-left:3px solid var(--thin); margin:9px 0 0 }
+@media(max-width:1000px) {
+  .radar-tools { gap:10px 18px }
+  .radar-tools label { gap:8px }
+  .radar-tools select { padding:6px }
+  .radar-results { grid-template-columns:1fr 1fr; gap:20px }
+}
+@media(max-width:965px) {
+  .radar-tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 16px; padding:12px 16px 4px }
+  .radar-tools .radar-toggle { grid-column:1/-1; justify-self:center }
+}
+@media(max-width:910px) {
+  .radar-results { grid-template-columns:100%; gap:24px }
+}
+@media(max-width:710px) {
+  .radar-tools label:not(.radar-toggle) { display:grid; gap:4px; font-size:.91rem }
+  .radar-tools select { width:100%; font-size:1rem }
+  .radar-tools { gap:4px 12px }
+}
+@media(max-width:475px) {
+  .radar-tools { grid-template-columns:100%; gap:9px; padding:12px 10px 2px }
+  .radar-tools label:not(.radar-toggle) { grid-template-columns:6em minmax(0,1fr); gap:6px }
+  .radar-tools label span::before { width:16px }
+  .radar-tools .radar-toggle { justify-self:start }
+  .radar-readout table { font-size:.84rem }
+  .radar-readout thead { font-size:.77rem }
+  .radar-readout :is(th, td) { padding:10px 4px }
+  .radar-readout th:first-child { padding-left:4px }
+  .radar-readout th:last-child { width:28% }
+}
+@media(max-width:345px) {
+  .radar-tools label:not(.radar-toggle) { grid-template-columns:auto minmax(0,1fr) }
+  .radar-tools label span { font-size:.83rem; gap:4px }
+  .radar-tools label span::before { width:12px }
+}
+@container (max-width:475px) {
+  .radar-grid { grid-template-columns:96px minmax(0,1fr) 96px }
+  .radar-grid .axis { font-size:.9rem }
+  .radar-grid .axis small { font-size:.75rem }
+  .radar-grid .axis > span { font-size:.82rem; gap:4px }
+}
+@container (max-width:365px) {
+  .radar-grid { grid-template-columns:82px minmax(0,1fr) 82px }
+  .radar-grid .axis { font-size:.81rem; letter-spacing:-.026em }
+  .radar-grid .axis small { font-size:.7rem }
+  .radar-grid .axis > span { font-size:.75rem; gap:3px }
+}
