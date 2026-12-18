@@ -37,9 +37,6 @@ def load_report(folder):
     return index
 
 
-RAW_MODELS = ("gpt-6.3-astra", "gemini-helium")
-
-
 def verified_logs(folder, index, model):
     """Replay actions and regrade each independent diagnosis before use."""
     logs = [strict_json(p.read_text(encoding="utf-8"))
@@ -71,7 +68,7 @@ def structures():
 
 
 def wcr_tables(folder, index):
-    """Final-prefix margin. Bounds use the reported two-cost optimum, never a guessed path."""
+    """Use the logged final prefix. Retain matching min/max columns for earlier readers."""
     cases = list(structures())
     counts = {}
     for case in cases:
@@ -83,39 +80,31 @@ def wcr_tables(folder, index):
     rows, scores = [], []
     for model in LABELS:
         summary = index[model, "handoff"]
-        actual = {}
-        if model in RAW_MODELS:
-            logs = verified_logs(folder, index, model)
-            actual = {(r["seed"], r["tower"]): r["events"][-1]["path"][:CUT]
-                      for r in logs if r["track"] == "handoff"}
-        elif (summary["minimum_win"], summary["wins"], summary["unnecessary"]) != (
-                "6/6", "8/8", "0/2"):
-            raise ValueError("Reassess the operator summary before bounding new settings")
-        low = high = common = common_n = 0
+        logs = verified_logs(folder, index, model)
+        actual = {(r["seed"], r["tower"]): r["events"][-1]["path"][:CUT]
+                  for r in logs if r["track"] == "handoff"}
+        total_wins = common = common_n = 0
         for case in cases:
             key = case["seed"], case["case"]
-            prefix = actual.get(key)
+            prefix = actual[key]
             options = counts[key]
-            # The operator reports the latest minimum rewind on every handoff.
-            # A tied solution may have a different number of winning continuations.
-            values = [options[prefix]] if prefix else list(options.values())
-            low += min(values)
-            high += max(values)
+            wins = options[prefix]
+            total_wins += wins
             if len(options) == 1:
-                common += values[0]
+                common += wins
                 common_n += 1
             rows.append(dict(model=model, seed=key[0], tower=key[1],
-                             evidence="log" if actual else "operator_optimality",
+                             evidence="log",
                              inherited_11f_of_27=case["forward_wins"], observed_final_prefix=prefix,
-                             final_11f_min_of_27=min(values), final_11f_max_of_27=max(values)))
+                             final_11f_min_of_27=wins, final_11f_max_of_27=wins))
         total = 27 * len(cases)
         scores.append(dict(model=model, provider=summary["provider"], effort=summary["effort"],
-                           evidence="log" if actual else "operator_optimality",
+                           evidence="log",
                            common_wins=common, common_total=27 * common_n,
                            common_points=f"{100 * common / (27 * common_n):.2f}",
-                           all_wins_min=low, all_wins_max=high, all_total=total,
-                           all_points_min=f"{100 * low / total:.2f}",
-                           all_points_max=f"{100 * high / total:.2f}"))
+                           all_wins_min=total_wins, all_wins_max=total_wins, all_total=total,
+                           all_points_min=f"{100 * total_wins / total:.2f}",
+                           all_points_max=f"{100 * total_wins / total:.2f}"))
     return rows, scores
 
 
@@ -130,42 +119,45 @@ def exports(root, index):
     yield folder / "self-probe.csv", as_csv(list(probe_rows()))
 
 
-def blind_scores(root):
-    """Load first visits only, from the pinned RC2 score export at dc9258f."""
-    # The RC2 referee lives on codex/rc2. Keep an offline copy of its score export.
-    with (root / "docs/leaderboard/rc2-wcr.csv").open(encoding="utf-8", newline="") as f:
-        blind = {}
-        for row in DictReader(f):
-            if row["track"] != "self":
-                continue
-            model = row["model"]
-            n, v = (int(row[f"{case}_11f_of_27"]) for case in "NV")
-            if model in blind or model not in LABELS or not (0 <= n <= 27 and 0 <= v <= 27):
-                raise ValueError(f"Unexpected blind WCR record for {model}")
-            score = f"{100 * (n + v) / 54:.2f}"
-            if score != row["blind_wcr_points"]:
-                raise ValueError(f"RC2 first-visit score mismatch for {model}")
-            blind[model] = row
+def _board_rows(root, filename, generated):
+    path = root / "docs/leaderboard" / filename
+    data = generated[path] if generated is not None else path.read_text(encoding="utf-8")
+    return DictReader(data.splitlines())
+
+
+def blind_scores(root, generated=None):
+    """One score per pair, with single-tower results retained separately."""
+    blind = {}
+    for row in _board_rows(root, "rc2-wcr.csv", generated):
+        if row["track"] != "self":
+            continue
+        model = row["model"]
+        counts = [int(row[f"{t}_11f_of_27"]) for t in "NV" if row[f"{t}_11f_of_27"]]
+        if model in blind or model not in LABELS or not counts or any(n not in range(28) for n in counts):
+            raise ValueError(f"Unexpected blind WCR record for {model}")
+        score = f"{100 * sum(counts) / 54:.2f}" if len(counts) == 2 else ""
+        if score != row["blind_wcr_points"] or bool(score) != bool(row["final_11f_pct"]):
+            raise ValueError(f"RC2 first-visit score mismatch for {model}")
+        blind[model] = row
     return blind
 
 
-def radar_options(root, index, blind):
+def radar_options(root, index, blind, generated=None):
     """Keep raw counts. Self-recovery is conditional and outside the six axes."""
     cases = {}
-    with (root / "docs/leaderboard/rc2-wcr-cases.csv").open(encoding="utf-8", newline="") as f:
-        for row in DictReader(f):
-            if row["track"] != "self":
-                continue
-            model, tower = row["model"], row["tower"]
-            summary = blind.get(model)
-            if (not summary or tower not in ("N", "V") or (model, tower) in cases
-                    or any(row[k] != summary[k] for k in ("provider", "effort", "trial"))
-                    or row["first_11f_of_27"] != summary[f"{tower}_11f_of_27"]
-                    or row["optimal_win"] not in ("True", "False")):
-                raise ValueError(f"Blind case disagrees with RC2 scores for {model} {tower}")
-            cases[model, tower] = row
-    if set(cases) != {(m, t) for m in blind for t in "NV"}:
-        raise ValueError("Expected two blind RC2 cases per scored setting")
+    for row in _board_rows(root, "rc2-wcr-cases.csv", generated):
+        if row["track"] != "self":
+            continue
+        model, tower = row["model"], row["tower"]
+        summary = blind.get(model)
+        if (not summary or tower not in ("N", "V") or (model, tower) in cases
+                or any(row[k] != summary[k] for k in ("provider", "effort", "trial"))
+                or row["first_11f_of_27"] != summary[f"{tower}_11f_of_27"]
+                or row["optimal_win"] not in ("True", "False")):
+            raise ValueError(f"Blind case disagrees with RC2 scores for {model} {tower}")
+        cases[model, tower] = row
+    if set(cases) != {(m, t) for m in blind for t in "NV" if blind[m][f"{t}_11f_of_27"]}:
+        raise ValueError("Missing blind RC2 case for a reported score")
 
     options = []
     for model, label in LABELS.items():
@@ -178,10 +170,11 @@ def radar_options(root, index, blind):
         direct = f"{live - rewound}/{live}"
         margin, pair, rescue = "-", "", ""
         if model in blind:
-            rows = [cases[model, t] for t in "NV"]
+            rows = [cases[model, t] for t in "NV" if (model, t) in cases]
             wins = [int(r["first_11f_of_27"]) for r in rows]
-            margin = f"{sum(wins)}/54"
-            pair = " ".join(f"{n}/27" for n in wins)
+            margin = f"{sum(wins)}/54" if len(wins) == 2 else "-"
+            pair = " ".join((blind[model][f"{t}_11f_of_27"] + "/27") if (model, t) in cases else "—"
+                            for t in "NV")
             dead = [r for r in rows if int(r["first_11f_of_27"]) == 0]
             saved = sum(r["optimal_win"] == "True" for r in dead)
             rescue = f"{saved}/{len(dead)}" if dead else "none"
@@ -193,32 +186,31 @@ def radar_options(root, index, blind):
 
 
 def wcr_rows(root, generated, blind):
-    """Combine the pinned RC2 table (dc9258f) and the current RC1 results for Pages."""
+    """Combine verified RC2 first and final visits with RC1 handoffs for Pages."""
     handoff = DictReader(generated[root / STUDY / "wcr-scores.csv"].splitlines())
 
     def order(row):
         model = row["model"]
-        return (-float(blind[model]["blind_wcr_points"]) if model in blind else 1, LABELS[model])
+        score = blind.get(model, {}).get("blind_wcr_points")
+        return (-float(score) if score else 1, LABELS[model])
 
     lines = []
     for row in sorted(handoff, key=order):
         model = row["model"]
-        low, high = row["all_points_min"], row["all_points_max"]
-        margin = low if low == high else f"{low}–{high}"
-        n = v = "—"
-        summary = ""
+        margin = row["all_points_min"]
+        data = blind.get(model, {})
+        n, v = (data[f"{t}_11f_of_27"] + "/27" if data.get(f"{t}_11f_of_27") else "—" for t in "NV")
+        summary = f'<small>N {n} · V {v}</small>'
+        final = data.get("final_11f_pct") or "—"
+        score = data.get("blind_wcr_points")
         points = '<span class="wcr-missing">缺測</span>'
-        if model in blind:
-            data = blind[model]
-            n, v = (data[f"{case}_11f_of_27"] + "/27" for case in "NV")
-            score = data["blind_wcr_points"]
+        if score:
             points = (f'<strong>{score}</strong>'
                       f'<span class="wcr-bar" aria-hidden="true"><i style="width:{score}%"></i></span>')
-            summary = f'<small>N {n} · V {v}</small>'
         lines.append(f'<tr data-wcr="{escape(model)}"><th scope="row">{escape(LABELS[model])}{summary}</th>'
                      f'<td><div class="wcr-value">{points}</div></td>'
                      f'<td class="wcr-path">{n}</td><td class="wcr-path">{v}</td>'
-                     f'<td class="wcr-rc1">{margin}</td></tr>')
+                     f'<td class="wcr-final">{final}</td><td class="wcr-rc1">{margin}</td></tr>')
     return "\n".join(lines)
 
 

@@ -20,7 +20,7 @@ from magic_tower_eval.report import build_summary, collect_json_files, format_ma
 from magic_tower_eval.runner import run_batch
 
 ROOT = Path(__file__).resolve().parents[1]
-V08_PLAYER = ROOT / "benchmarks" / "v0.8-tide-lantern" / "player"
+V08_PLAYER = ROOT / "benchmarks" / "archive" / "v0.8-tide-lantern" / "player"
 
 
 class TestV08TideLanternAndAgyAdapter(unittest.TestCase):

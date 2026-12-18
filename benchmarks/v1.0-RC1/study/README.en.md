@@ -23,24 +23,19 @@ Every player inherited a specified seven-choice history on floor 11. For diagnos
 
 [Handoff CSV](handoff.csv) · [Diagnosis CSV](diagnosis.csv) · [Report JSON](rc1-report.json) · [Operator notes in Chinese](operator-summary.md)
 
-The operator reports that Opus wrapped its JSON in Markdown fences on 7103 K and 8248 K. Both passed when the operator removed the fences in a separate check. Strict scoring remains 6/8. The invalid responses count against localization, so the 4/6 score alone cannot establish two wrong floor choices. Hydrogen corrected one rejected action on 7103 J.
+Opus wrapped its JSON in Markdown fences on 7103 K and 8248 K. A [separate regrade](../../../tests/test_rc1_study.py) removed only the fences. Both answers passed. Strict scoring remains 6/8. The invalid responses count against localization, so the 4/6 score alone cannot establish two wrong floor choices. Hydrogen corrected one rejected action on 7103 J.
 
 Dead-end recall, localization, resource classification and local-repair prediction each reached 40/42. False alarms were 0/14. Play and diagnosis come from separate sessions. The gap between 42 minimal repairs and 40 localizations cannot identify two lucky wins.
 
-**Evidence coverage.** The operator reported verifying the initial 96 records. The later Helium submission added 16. The [Helium](logs/gemini-helium/) and [Astra](logs/gpt-6.3-astra/) logs reproduce 32 records. The other five settings have 80 aggregate-only records. All interfaces reported zero tool calls. The Gemini CLI could not enforce a block on built-in search. Provider and effort settings differ.
+**Evidence coverage.** All [112 raw records](logs/) are available. The 56 handoffs and 56 diagnoses reproduce all seven settings in the report. All interfaces reported zero tool calls. The Gemini CLI could not enforce a block on built-in search. Provider and effort settings differ.
 
 ## WCR after the handoff
 
-[Scores by setting](wcr-scores.csv) · [All 56 cases and evidence labels](wcr-cases.csv) · [Separate RC2 blind scores](https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study)
+[Scores by setting](wcr-scores.csv) · [All 56 cases and evidence labels](wcr-cases.csv) · [Separate RC2 blind scores](../../v1.0-RC2/study/README.en.md)
 
 WCR is the fraction of all possible remaining choice sequences that win without rewinding. At 11F there are 27 endings. We score the final seven choices retained in each handoff, including the two viable cases. Points equal 100 times the equal-weight mean WCR. Every setting inherited the same 15 winning endings out of 216, so the initial handoff carries no planning credit.
 
-| Evidence | Seven unambiguous cases / 100 | All eight / 100 |
-|---|---:|---:|
-| Helium and Astra, replayed separately | 20.63 | 20.83 |
-| Hydrogen, Neon, Sol, Opus and Sonnet, each conditional on the operator report | 20.63 | 20.37–20.83 |
-
-With minimum edits and then shortest replay, seven cases have a single optimal prefix each. Together they leave 39 winning endings out of 189. In 7103 M the optimal prefixes ACCBCCC and ACCCCBC leave five and six respectively. Both logged settings took the latter, giving 45/216. For the other five settings the reported costs only establish 44–45/216. This is a bound from missing routes, not a confidence interval. No missing route was filled in.
+**All seven settings scored 20.83 (45/216).** Seven cases had only one optimal seven-choice prefix apiece, totaling 39/189 winning endings. On 7103 M, all seven used `ACCCCBC` (6/27) over the tied `ACCBCCC` (5/27). The two endpoints in the CSV now agree for every setting because each prefix comes from its own log.
 
 Helium changed the same old decisions in play and diagnosis on all eight tasks. Only the last move in 7103 M differed, with both paths ending at 10 HP. In 8248 M, returning to 10F leaves only one winning ending. Changing 1F would leave five but replay six extra decisions. WCR describes the margin for subsequent choices. It does not replace the original repair objective or estimate model win probability.
 
@@ -88,4 +83,4 @@ python -m scripts.update_archive --check
 python -m unittest discover -s tests -p 'test_rc1*.py'
 ~~~
 
-The [study builder](../../../scripts/rc1_study.py) derives the model tables from the report, reconstructs the solver table and reruns the bot. Run python -m scripts.update_archive to refresh generated outputs. Only the individual logs are inputs to the replay verifier.
+The [study builder](../../../scripts/rc1_study.py) checks the report against all logs, reconstructs the solver table and reruns the bot. Run python -m scripts.update_archive to refresh generated outputs. Only the individual logs are inputs to the replay verifier.

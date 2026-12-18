@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="rc1.css?v=9c974635d4c9">
-  <link rel="stylesheet" href="rc1-study.css?v=6ebdcd831d36">
+  <link rel="stylesheet" href="assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="assets/rc1-study.css?v=0310f6299ed0">
   <script defer src="site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/">
@@ -51,7 +51,7 @@
 <main id="content" class="landing">
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
-    <p class="kicker">Magic Tower · v1.0-RC1</p>
+    <p class="kicker">Magic Tower · RC2 / RC1</p>
     <h1 id="main-title">計畫走不通了，<br>AI 該改哪一步<span>?</span></h1>
     <p class="thesis">11 樓才看見終門需要三把鑰匙。AI 能找出勝路在哪一層消失，保留原本做對的選擇嗎？</p>
     <div class="actions-row">
@@ -62,7 +62,7 @@
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
 </section>
 <section class="container round-strip" aria-labelledby="first-round">
-<div><p class="kicker">斷因塔 · 首輪結果</p><h2 id="first-round">七組模型接手同樣的八局</h2></div>
+<div><p class="kicker">斷因塔 · RC1 接盤</p><h2 id="first-round">七組模型接手同樣的八局</h2></div>
 <div class="round-stats">
 <div><strong>56/56</strong><span>固定接盤通關</span></div>
 <div><strong>42/42</strong><span>死局最少改動通關</span></div>
@@ -71,16 +71,15 @@
 <div class="round-links"><a href="./leaderboard/#models">比較七組表現 →</a><a href="./leaderboard/#probe">看 1F 策略 Bot →</a></div>
 </section>
 <section class="container home-block" id="latest">
-  <div class="row-heading"><h2>兩條救法，都能登頂</h2><a class="more" href="./method/">怎麼計算改動 →</a></div>
+  <div class="row-heading"><h2>RC2 盲玩，13 局有 5 局靠回溯救回</h2><a class="more" href="./leaderboard/#rc2">看雙塔分析 →</a></div>
   <div class="rc-split">
-    <div><span class="tag-version">7103 · J</span><h3>退得更遠，反而改得更少</h3>
-    <p>原路在 5F 失去最後一條勝路。從 5F 回頭，要連 8F 一起改。回到 2F 拿兩把鑰匙，從 4F 到 10F 的五個就都能照舊。</p>
-    <a class="more" href="./playground/?seed=7103&amp;case=J">自己改一次看看 →</a></div>
+    <div><span class="tag-version">RC2 · Opus · N</span><h3>退得更遠，反而改得更少</h3>
+    <p>Opus 到 11F 才看到終王的穿透規則。裁判回放發現，原路在 4F 就失去最後一條勝路。退到 4F 至少得改五步。它退到 2F，只改三步就以 2 HP 通關。</p>
+    <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json">看 Opus 原始指令 ↗</a></div>
     <figure class="rc-comparison"><figcaption>七個舊決策 · 橘色框標出改選</figcaption>
     <div class="rc-line"><strong>樓層</strong><i>1</i><i>2</i><i>4</i><i>5</i><i>7</i><i>8</i><i>10</i></div>
-    <div class="rc-line"><strong>原路</strong><b>A</b><b>A</b><b>C</b><b>C</b><b>C</b><b>C</b><b>C</b></div>
-    <div class="rc-line"><strong>改兩步</strong><b>A</b><b>A</b><b>C</b><b class="edit">B</b><b>C</b><b class="edit">B</b><b>C</b></div>
-    <div class="rc-line"><strong>改一步</strong><b>A</b><b class="edit">C</b><b>C</b><b>C</b><b>C</b><b>C</b><b>C</b></div>
+    <div class="rc-line"><strong>原路</strong><b>C</b><b>C</b><b>A</b><b>A</b><b>B</b><b>A</b><b>B</b></div>
+    <div class="rc-line"><strong>改三步</strong><b>C</b><b class="edit">A</b><b>A</b><b class="edit">C</b><b>B</b><b>A</b><b class="edit">A</b></div>
     </figure>
   </div>
 </section>
@@ -93,7 +92,7 @@
 </div></section>
 <section class="container rc-foot"><h2>從小塔到斷因塔</h2>
 <p>前十四版留下了反事實重播、分段開圖和機率風險的實驗紀錄。RC1 先用確定的戰鬥規則，單獨研究計畫修正。</p>
-<div class="actions-row"><a href="./experiments/">六個研究階段 →</a><a href="./models/">歷代模型紀錄 →</a><a href="./contribute/">重現 RC1 →</a></div></section>
+<div class="actions-row"><a href="./experiments/">六個研究階段 →</a><a href="./models/">歷代模型紀錄 →</a><a href="./contribute/#verify">RC1 及 RC2 的驗算指令 →</a></div></section>
 </main>
 <!-- footer:start -->
 <footer class="end">

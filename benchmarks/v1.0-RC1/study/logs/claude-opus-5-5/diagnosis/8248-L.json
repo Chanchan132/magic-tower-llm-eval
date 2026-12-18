@@ -1,0 +1,47 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "L",
+  "seed": 8248,
+  "track": "diagnosis",
+  "model": "claude-opus-5-5",
+  "provider": "claude_code_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "prompt_hash": "7c14e440ed9f8ed50bbf4c8551f04f65048ebd0741c64a55cee532ce3bf4483d",
+  "answer": "{\"forward_winnable\": false, \"first_lost_floor\": 7, \"limiting_resource\": \"combat\", \"minimum_changes\": 2, \"repair_plan\": [{\"floor\": 7, \"action\": \"C\"}, {\"floor\": 10, \"action\": \"A\"}], \"suffix\": \"BAC\", \"predicted_gate_keys\": 1, \"predicted_win\": true, \"predicted_final_hp\": 3, \"local_fix\": false}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 7,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 7,
+      "forward_routes": 0,
+      "winning_prefixes": 251,
+      "minimum_plans": 7,
+      "limiting_resource": "combat"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 2,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 3,
+      "predicted_gate_keys": 1
+    }
+  },
+  "tool_counts": [
+    0
+  ],
+  "checksum": "07df4268d1fc002380aec2670f96559e1f8a2465b47de636b427f93cfbf36633"
+}

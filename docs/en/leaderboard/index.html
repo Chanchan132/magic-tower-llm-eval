@@ -13,11 +13,11 @@
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="../../rc1.css?v=9c974635d4c9">
-  <link rel="stylesheet" href="../../rc1-study.css?v=6ebdcd831d36">
+  <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="../../leaderboard/radar.css?v=f03c78f8695e">
   <script defer src="../../site.js?v=8b83c4584985"></script>
-  <script defer src="../../leaderboard/radar.js?v=c2be36d389dd"></script>
+  <script defer src="../../leaderboard/radar.js?v=3160c578dc72"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -56,32 +56,32 @@
 <div class="pagehead wcr-head">
 <p class="kicker">Magic Tower · RC2 / RC1</p>
 <h1 id="wcr-title">WCR scores</h1>
-<p>WCR is the percentage of endings that still win. RC2 measures it on first reaching 11F. RC1 uses the plan kept after the handoff.</p>
-<nav class="study-nav" aria-label="On this page"><a href="#radar">Radar chart</a><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
+<p>How many winning endings remained at floor 11? WCR is the share of endings that win without a rewind, out of 100. RC2 shows first and final routes from blind play. RC1 starts at a fixed checkpoint.</p>
+<nav class="study-nav" aria-label="On this page"><a href="#radar">Radar chart</a><a href="#rc2">RC2 recovery</a><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
 </div>
 <div class="wcr-frame">
 <table class="wcr-table" aria-labelledby="wcr-title">
-<thead><tr><th scope="col">Model</th><th scope="col">RC2 blind</th><th scope="col" class="wcr-path">Tower N</th><th scope="col" class="wcr-path">Tower V</th><th scope="col" class="wcr-rc1">RC1 handoff</th></tr></thead>
+<thead><tr><th scope="col">Model</th><th scope="col">RC2 first</th><th scope="col" class="wcr-path">Tower N</th><th scope="col" class="wcr-path">Tower V</th><th scope="col" class="wcr-final">RC2 final</th><th scope="col" class="wcr-rc1">RC1 handoff</th></tr></thead>
 <tbody>
 <!-- wcr-scores:start -->
-<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5</th><td><div class="wcr-value"><span class="wcr-missing">No data</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5</th><td><div class="wcr-value"><span class="wcr-missing">No data</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-final">57.41</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-final">53.70</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">24.07</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">14.81</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>N 0/27 · V —</small></th><td><div class="wcr-value"><span class="wcr-missing">No data</span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">—</td><td class="wcr-final">—</td><td class="wcr-rc1">20.83</td></tr>
 <!-- wcr-scores:end -->
 </tbody>
 </table>
 </div>
-<p class="wcr-note">Each tower has 27 possible endings. Helium kept 4 winning endings in N and 27 in V, scoring 57.41 for 31/54. Sol needed a rewind in both runs and scored zero on first arrival, then won both.</p>
-<p class="wcr-note">RC1 ranges give the possible bounds where individual logs are unavailable. “No data” means the setting lacks results for that version.</p>
-<div class="study-links"><a href="../../leaderboard/rc2-wcr.csv?v=48ebe52449ec">RC2 scores CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">Handoff WCR scores ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 blind runs and replays ↗</a></div>
+<p class="wcr-note">Each tower has 27 endings. Helium initially had 4 wins on N and 27 on V, scoring 57.41 for 31/54. Opus and Sol both started at zero and recovered both runs.</p>
+<p class="wcr-note">Sonnet recovered its only blind run, N, from 0/27. With V and both handoffs missing, its paired scores are blank.</p>
+<div class="study-links"><a href="../../leaderboard/rc2-wcr.csv?v=d5c0e3ebf289">RC2 scores CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">Handoff WCR scores ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2/study">RC2 blind runs and replays ↗</a></div>
 <details class="study-detail"><summary>What does a WCR score mean?</summary>
-<p>Each setting played each RC2 tower once. Add the winning endings available without a rewind on both first visits to 11F, divide by 54 and multiply by 100. Helium used the Vertex API default. The other four settings used CLIs with different reasoning budgets.</p>
+<p>For RC2, add winning endings on the first visit to 11F on both towers, divide by 54 and multiply by 100. Recompute the final score with the retained seven decisions after any rewind. Helium used the default Vertex API settings. The other six used CLIs with different reasoning budgets.</p>
 <p>For RC1, take the first seven choices of each final route and count how many of the 27 endings win. Average those fractions over eight cases and multiply by 100. WCR measures room for later choices and does not change the win or repair scores.</p>
-<p>On seven cases with a unique optimal prefix, all seven settings retain 39 of 189 endings and score 20.63. Case 7103 M has two tied repairs. Over all eight, Helium and Astra each score 20.83. For the other five settings, the reported costs bound the score between 20.37 and 20.83. Individual logs are missing.</p>
+<p>Seven RC1 cases have one optimal seven-step prefix each. On 7103 M, all seven settings chose ACCCCBC, the tied option with six winning endings. Replay confirms 45/216 across eight cases for each setting, or 20.83 points.</p>
 </details>
 </section>
 <section id="radar" class="six-panel" aria-labelledby="radar-title">
@@ -93,8 +93,8 @@
     <label class="series-a"><span>Model A</span>
       <select id="radar-a">
 <!-- radar-options:start -->
-<option value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" data-pair="" data-rescue="">Claude Opus 5.5</option>
-<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="" data-rescue="">Claude Sonnet 5.5</option>
+<option value="claude-opus-5-5" data-scores="0/54 4/6 4/6 6/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">Claude Opus 5.5</option>
+<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 —" data-rescue="1/1">Claude Sonnet 5.5</option>
 <option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
 <option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
 <option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
@@ -134,7 +134,7 @@
       <div class="radar-notes">
         <p data-note="claude-opus-5-5" hidden>Two of Opus’s diagnoses wrapped JSON in Markdown fences. Both lost credit on all three diagnosis axes. <a href="#format-note">See formatting rules</a></p>
         <p data-note="gemini-helium" hidden>Helium ran with agy_cli / xhigh in RC1 and Vertex API / default in RC2.</p>
-        <p data-note="missing" hidden>RC2 records are missing for at least one model. Compare only the axes both models share.</p>
+        <p data-note="missing" hidden>Sonnet has no V blind run. The margin axis is blank and recovery counts only N.</p>
       </div>
       <span id="radar-missing" hidden>No data</span><span id="radar-none" hidden>No dead end</span>
     </div>
@@ -144,8 +144,21 @@
   <p>Each score is 100 times the observed fraction. RC2 blind WCR uses 54 possible endings across two runs. The referee enumerated the endings. Each model played each tower once.</p>
   <p>RC1 has eight independent diagnosis tasks. Detection counts the six dead ends where the model recognized the need to rewind. Localization asks which floor first closed the last forward path. Replay prediction uses all eight cases. The outcome, final HP and key count before the gate must all match the replay.</p>
   <p>The eight RC1 handoffs are separate runs. Minimal repair counts wins with the fewest edits across six dead ends. Direct wins count clears without rewinding on the two viable starts. Several axes share cases, so one error can affect multiple scores.</p>
-  <div class="study-links"><a href="../../leaderboard/rc2-wcr-cases.csv?v=31db637ebd3d">RC2 runs (CSV)</a><a href="#models">RC1 handoff and diagnosis data ↓</a></div>
+  <div class="study-links"><a href="../../leaderboard/rc2-wcr-cases.csv?v=2f24efe72d12">RC2 runs (CSV)</a><a href="#models">RC1 handoff and diagnosis data ↓</a></div>
 </details>
+</section>
+<section id="rc2" class="six-panel">
+<p class="kicker">RC2 · N / V</p>
+<h2>Which five of the 13 blind wins required a rewind?</h2>
+<div class="study-pair">
+<article><h3>8 direct wins, 5 recoveries</h3>
+<p>Opus and Sol each faced two dead ends, Sonnet one. In all five, the first valid action after the reveal was a rewind. All won with the fewest edits and the shortest replay among those repairs.</p>
+<p>All eight direct wins traded 1 HP for 2 armor at 5F with C. None of the five recoveries originally chose C, yet switching only that choice restores a win in just three.</p></article>
+<article><h3>What if only the penetration threshold changes?</h3>
+<p>Moving the threshold from 70% to 50% restores a winning route for just 28 of 2,187 prefixes. None of the 13 blind openings falls in this set.</p>
+<p>The fixed handoff uses one of those 28 prefixes. All six settings rewound to 8F and chose A on N, then won directly with 0.2 HP on V in separate runs. We can observe the action change, but cannot date the model’s realization.</p></article>
+</div>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/blind-repairs.csv">Five repairs ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/threshold-flips.csv">28 matched cases ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-audit.xlsx">Download workbook</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-data.zip">Download CSV and JSON</a></div>
 </section>
 <section id="models" class="six-panel" aria-labelledby="six-title">
 <h2 id="six-title">RC1 · Seven settings, 56 wins</h2>
@@ -176,7 +189,7 @@
 <p>In 7103 J the last path closed at 5F, but a single edit at 2F sufficed. In 8248 K the loss occurred at 8F and the minimum fix was at 1F. All seven chose the earlier floor in both cases.</p>
 <p>Minimizing edits, then distance replayed, leaves a single optimal seven-choice prefix in seven of eight cases. This set has little power to separate these seven settings on handoffs.</p></article>
 <article id="format-note"><p class="study-num">54 / 56</p><h3>Every valid diagnosis passed</h3>
-<p>Opus scored 6/8 under strict parsing. The operator reports that 7103 K and 8248 K passed after removing Markdown fences. Both invalid answers count against localization, so those misses alone do not establish a wrong floor prediction.</p>
+<p>Opus fenced the JSON on 7103 K and 8248 K, scoring 6/8 under strict grading. Removing only the fences let both pass a separate regrade. Both remain in the original localization denominator.</p>
 <p>Hydrogen corrected one rejected command and won. These tests cover inherited plans and separate predictions. They leave revision of the model’s own earlier decisions open.</p></article>
 </div>
 <details class="study-detail"><summary>Compare loss and rewind floors for all eight cases</summary>
@@ -198,8 +211,8 @@
 <p>Equal repair costs can leave different HP. Sol had 14 HP versus 21 for the others on 7103 K, and Opus had 1 HP versus 3 for the others on 8248 L. HP does not affect the score.</p>
 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/oracle-structure.csv">Solver CSV ↗</a></details>
 <div class="source-strip"><b>Evidence coverage</b>
-<p>Of 112 records, 16 each from Helium and Astra can be replayed or regraded here. The other 80 are covered by the operator’s summary and aggregates. All three CLIs reported zero tool calls. The Gemini interface could not enforce a block on built-in search.</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">Study files ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">Aggregate JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gpt-6.3-astra">Astra logs ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gemini-helium">Helium logs ↗</a></div></div>
+<p>All 56 handoffs and 56 independent diagnoses are public and were individually replayed or regraded. All three CLIs reported zero tool calls. The Gemini interface could not enforce disabling built-in search.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">Study files ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">Aggregate JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs">112 raw records ↗</a></div></div>
 </section>
 <section class="six-panel" id="probe"><p class="kicker">1F · Self · Bot</p>
 <h2>How far can a local rule go?</h2>

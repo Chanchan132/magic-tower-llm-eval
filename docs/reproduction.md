@@ -1,5 +1,7 @@
 # 施測與重現指南
 
+[RC2 雙塔](../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../reports/rc1-rc2/)
+
 **v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
 
 [返回專案首頁](../README.md) · [閱讀評測方法](methodology.md) · [查看公開成績](https://chanchan132.github.io/magic-tower-llm-eval/)
@@ -9,6 +11,15 @@
 需要 Python 3.11 以上。請在專案根目錄執行。以下指令不會呼叫外部模型，也不需要額外套件。
 
 ```bash
+# RC2 的 13 局盲玩與 12 局固定接盤
+python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
+python -m magic_tower_eval rc2 report benchmarks/v1.0-RC2/study/logs
+python -m scripts.rc2_wcr --check
+
+# RC1 的 56 局固定接盤與 56 份獨立診斷
+python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
+python -m magic_tower_eval rc1 report benchmarks/v1.0-RC1/study/logs
+
 # 列出題組與模型可執行的塔
 python -m magic_tower_eval list
 
@@ -124,7 +135,7 @@ python -m magic_tower_eval report runs/v07-smoke
 
 ## 用瀏覽器或終端機手動施測
 
-- **v0.1**：執行 `python benchmarks/v0.1-five-floor/referee.py` 列出「霧港」與「石潮」所有組合。
+- **v0.1**：執行 `python benchmarks/archive/v0.1-five-floor/referee.py` 列出「霧港」與「石潮」所有組合。
 - **v0.3 – v0.6**：直接以瀏覽器開啟各版本目錄內的 `*.html` 裁判檔，即可免安裝進行人工逐輪施測並匯出 JSON（與 CLI 產出的 JSON 格式相容）。
 
 > **施測提醒**：施測時請勿將「主持人手冊／說明（含解答）」、`specs/` 或裁判檔案內容提供給受測模型。

@@ -1,0 +1,6 @@
+model,provider,effort,trial,tower,original,nearest_floor,nearest_edits,nearest_example,played_floor,played_edits,changed_floors,final_prefix,final_wins,only_5F_C_wins,wins_if_one_edit_reverted
+claude-opus-5-5,claude_code_cli,max,1,N,CCAABAB,4,5,CCBCCCAABA,2,3,2 5 10,CAACBAA,2,0,"{""10"": 0, ""2"": 0, ""5"": 0}"
+claude-opus-5-5,claude_code_cli,max,1,V,AACAAAB,8,2,AACAABAABB,5,1,5,AACCAAB,11,11,"{""5"": 0}"
+claude-sonnet-5-5,claude_code_cli,max,1,N,AAAAAAB,8,2,AAAAACABBA,5,1,5,AAACAAB,4,4,"{""5"": 0}"
+gpt-6.2-sol,codex_cli,max,1,N,ACCBBAB,5,2,ACCCBAAABA,5,2,5 8,ACCCBCB,4,0,"{""5"": 0, ""8"": 0}"
+gpt-6.2-sol,codex_cli,max,1,V,ACAABAA,5,1,ACACBAAABB,5,1,5,ACACBAA,4,4,"{""5"": 0}"

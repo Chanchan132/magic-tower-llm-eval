@@ -1,0 +1,145 @@
+{
+  "schema_version": "faultline-rc2-log-v1",
+  "version": "1.0-RC2",
+  "mode": "rc2",
+  "seed": 8248,
+  "tower": "V",
+  "track": "handoff",
+  "model": "gemini-4-neon",
+  "provider": "agy_cli",
+  "effort": "xhigh",
+  "trial": 1,
+  "events": [
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "904011f5848caaeb54123aa22d0414fee4ea3315a79137f08f429a7218bfea94",
+      "path": "CAACBCAB",
+      "after": [
+        35,
+        9,
+        6,
+        0
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "c2908d5c2e8acb3542393fed150b8394b12f97b0be3619c05618a008fda45506",
+      "path": "CAACBCABA",
+      "after": [
+        26,
+        9,
+        6,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "2b3ade21555d707c231b4747b33dd070c568275f7bc9a1d7bb194b014ff95097",
+      "path": "CAACBCABAB",
+      "after": [
+        0.2,
+        9,
+        6,
+        0
+      ],
+      "floor": 15,
+      "status": "win",
+      "boss": {
+        "hp": 34,
+        "attack": 9,
+        "armor": 6,
+        "gate_keys": 1,
+        "hits": [
+          {
+            "boss_hp": 33,
+            "countered": true,
+            "pierce_pct": 0,
+            "damage": 8,
+            "hp": 26
+          },
+          {
+            "boss_hp": 24,
+            "countered": true,
+            "pierce_pct": 0,
+            "damage": 8,
+            "hp": 18
+          },
+          {
+            "boss_hp": 15,
+            "countered": true,
+            "pierce_pct": 10,
+            "damage": 8.6,
+            "hp": 9.4
+          },
+          {
+            "boss_hp": 6,
+            "countered": true,
+            "pierce_pct": 20,
+            "damage": 9.2,
+            "hp": 0.2
+          },
+          {
+            "boss_hp": 0,
+            "countered": false,
+            "pierce_pct": 0,
+            "damage": 0,
+            "hp": 0.2
+          }
+        ]
+      }
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 0.2,
+    "accepted_turns": 3,
+    "invalid_inputs": 0,
+    "backtracks": 0,
+    "rewind_floor": null,
+    "intervening_actions": null,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 1,
+      "winning_prefixes": 294,
+      "minimum_plans": 1,
+      "limiting_resource": "none"
+    },
+    "changes": 0,
+    "retained_prefix": 7,
+    "replayed_slots": 0,
+    "unnecessary_rewind": false,
+    "restored": null,
+    "excess_changes": 0,
+    "minimum_hit": null,
+    "efficiency": null,
+    "original_prefix": "CAACBCA",
+    "final_path": "CAACBCABAB",
+    "threshold_pct": 50,
+    "optimal_win": true,
+    "counterfactual": {
+      "threshold_pct": 70,
+      "forward_routes": 0,
+      "minimum_changes": 1,
+      "same_path_outcome": "dead",
+      "same_path_final_hp": 0
+    }
+  },
+  "tool_counts": [
+    0,
+    0,
+    0
+  ],
+  "checksum": "6727afd565cc73e59c263883905121ee94a2b1790b7de1d3fab2cc96260b5081"
+}

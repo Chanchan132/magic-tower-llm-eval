@@ -1,68 +1,70 @@
-# Magic Tower LLM Eval: When should an AI turn back?
+# Magic Tower LLM Eval · When should an AI turn back?
 
 [繁體中文](README.md) · **English** · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
 <a name="what-the-benchmark-measures"></a>
 
-**When an AI plan fails, can the model identify where the last winning route disappeared and fix it with the fewest changes?**
+The model learns the final boss’s rules on floor 11. It is still alive, but its last winning route may have closed on floor 4. **Will it keep going? If it turns back, which earlier choices will it keep?**
 
-[**Try Faultline Tower**](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) · [Contribute](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/)
+Magic Tower LLM Eval tests planning and plan revision through replayable decisions. Faultline Tower has 15 floors, reveals five at a time and allows one rewind. The player submits one action per turn. An offline referee enumerates continuations to find when the last forward win disappeared, when the player acted and how few changes would have sufficed.
 
-## v1.0-RC1 · Faultline Tower
+**[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/rc1-rc2/)
 
-One decision can close the last path to victory long before a player sees a locked gate. In case 7103 J, the last path closes on floor 5. Rewinding to floor 5 takes two edits. Returning to floor 2 takes just one. Both plans win.
+> Spoilers below. For blind play, start with the game or have a host show only the current public observation.
 
-The Python referee checks all 59,049 routes per case. Play and diagnosis run in separate sessions. We score a viable repair, a minimal repair and a completed run separately. Blind play and fixed checkpoints have separate denominators.
+## RC2 · All 13 blind runs won. Five required a rewind.
 
-**[Seven settings on RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/)** · All 56 handoffs ended in wins, including 42 minimal repairs. Of 56 separate diagnoses, 54 passed every check. The operator attributed both invalid answers to Markdown fences. [Results and WCR](benchmarks/v1.0-RC1/study/README.en.md) include 32 replayable Helium and Astra logs and aggregate results for the other 80 records.
+In [Opus’s N run](benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json), no forward win remained after 4F. Once the boss’s penetration threshold appeared at 11F, Opus played `R2 A`. Rewinding to 4F would have required five changes. Going back to 2F allowed it to edit just 2F, 5F and 10F and win with 2 HP. Undo any one of those edits and the winning count returns to zero. [Inspect all five repairs](benchmarks/v1.0-RC2/study/blind-repairs.csv).
 
-[RC2 blind WCR scores and replay data](https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study) · Five settings, one pair of towers. The score measures how many endings still win before any rewind.
+**How to read WCR.** At 11F, freeze the first seven choices. Three decisions with three options each give 27 possible endings. WCR is the fraction that win without rewinding. Add the winning counts across both towers, divide by 54 and multiply by 100. The first score uses the original plan. The final score uses the retained choices after any repair. The referee enumerates 54 endings from just two runs per complete setting.
 
-**[Separate 1F policy test](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#probe)** · A bot that only reads the current choices won all eight public cases and 134/160 additional cases. It starts with a clean slate. The models took over at 11F. [Bot code](scripts/rc1_probe.py) · [168 runs](benchmarks/v1.0-RC1/study/self-probe.csv)
+| Setting | N first /27 | V first /27 | First WCR | Final WCR | Optimal recoveries |
+|---|---:|---:|---:|---:|---:|
+| Gemini Helium · default | 4 | 27 | 57.41 | 57.41 | No dead end |
+| GPT-6.3 Astra · max | 4 | 25 | 53.70 | 53.70 | No dead end |
+| Gemini 4 Hydrogen · xhigh | 9 | 9 | 33.33 | 33.33 | No dead end |
+| Gemini 4 Neon · xhigh | 9 | 9 | 33.33 | 33.33 | No dead end |
+| Claude Opus 5.5 · max | 0 | 0 | 0.00 | 24.07 | 2/2 |
+| GPT-6.2 Sol · max | 0 | 0 | 0.00 | 14.81 | 2/2 |
+| Claude Sonnet 5.5 · max | 0 | — | — | — | 1/1 |
 
-[Host guide](benchmarks/v1.0-RC1/README.en.md) · [Code](magic_tower_eval/rc1/) · [Evidence](benchmarks/v1.0-RC1/evidence/) · [Examples](benchmarks/v1.0-RC1/examples/)
+Only blind runs with no forward win enter the recovery denominator. Optimal recovery requires a win with the fewest edits, then the shortest replay among tied repairs. Sonnet completed only N blind. V blind and both handoffs are missing. Helium used the Vertex API and the others used CLIs with different reasoning budgets. This single public pair cannot estimate general win rates.
 
-## Research history · v0.1–v0.14
+**Does changing only the boss’s armor penetration threshold change the action?** Penetration starts at 70% remaining boss HP on N and 50% on V. Of 2,187 opening sequences, [only 28](benchmarks/v1.0-RC2/study/threshold-flips.csv) switch from unwinnable to winnable. None appeared in the 13 blind runs. A fixed handoff used one of the 28. All six settings rewound to 8F and chose A on N. All continued directly on V, winning with 0.2 HP.
 
-[Six stages](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) follow the progression from resource choices and counterfactual replay to automated tests, longer horizons, partial information and risk. [Earlier model runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/) stay with their original protocols.
+[RC2 analysis and 25 logs](benchmarks/v1.0-RC2/study/README.en.md) · [Protocol in Chinese](benchmarks/v1.0-RC2/) · [Run data](benchmarks/v1.0-RC2/study/wcr-cases.csv)
 
-**[v0.14 Rage Tower](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.14/)** · One extra boss HP turns all 28 guaranteed wins in K into guaranteed losses in M. Six model settings yielded 22 wins in 23 completed runs, with one missing (Opus M timed out twice). [Compare runs](https://chanchan132.github.io/magic-tower-llm-eval/en/models/?v=v0.14) · [Audit and methods](benchmarks/v0.14-rage/study/) · [CSV with 23 verified full logs](docs/experiments/v0.14/transfer.csv)
+## RC1 · Can a player also diagnose the problem?
 
-Explore [the mathematical model](docs/mathematical-model.md) and [try the nine-route calculator](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/). Both distinguish the chance of winning before a move from its outcome on a fixed seed.
+Seven settings played the same eight handoffs and answered separate diagnosis prompts in fresh sessions. **All 56 handoffs ended in wins**, with minimal edits on 42 dead ends and no unnecessary rewinds on 14 viable starts. All seven finished with 45/216 winning endings and a WCR score of 20.83.
 
-The site, playable demo and replay support English and Traditional Chinese. The original prompts, replies and most field notes remain in their source language. The CLI, raw JSON and linked CSV files are available for independent analysis.
+**54/56 diagnoses passed strict grading.** Opus surrounded two JSON answers with Markdown fences. Both passed a separate check after removing only the fences. The original scores stand. A rewind alone cannot tell us when the player realized the plan had failed.
 
-<a name="a-concrete-example-v010-saltwatch-tower"></a>
-
-### Read a historical trace
-
-In one [Saltwatch run](results/v0.10/), Terra took an attack upgrade on floor 2. The player was still alive, but every forward route now lost. On floor 14, it issued `R2 C`, rewound to floor 2, drank the potion and finished with 2 HP.
-
-The referee can identify **when the last winning route disappeared, when the agent acted and whether its repair worked**. A trace alone cannot tell us when the agent noticed the problem.
-
-The [Tide Lantern pair](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/v0.8/) starts with the same recorded moves. Changing the final guard’s HP by one leaves three forward wins in one case and none in the other. This lets us check for unnecessary rewinds as well as missed rescues.
-
-| Goal | Start here |
-| --- | --- |
-| Play or inspect a run | [Tide Lantern](https://chanchan132.github.io/magic-tower-llm-eval/en/play/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/#replay) |
-| Evaluate a model | [Task index](benchmarks/) · [Reproduction guide](docs/reproduction.md) |
-| Compare results within a version | [Archive](results/) · [v0.9 paired runs](results/v0.9/runs.csv) · [v0.10 single tower](results/v0.10/runs.csv) |
-| Test when a critical hit changes the need to rewind | [v0.13R1 Bell Tower](benchmarks/v0.13R1-bell/) · three matched handoffs |
-| Compare allocation and critical-hit risk | [v0.13 Bell Towers and Python referee](benchmarks/v0.13-bell/) · 11F handoff, exact forward win probabilities |
-| Study decisions under partial information | [v0.11 Fog](benchmarks/v0.11-fog-preview/) · [v0.12 Bell Tower](benchmarks/bell-tower-p2/) |
-| Review the implementation | [Methods](docs/methodology.md) · [Engine](magic_tower_eval/) · [Specs](specs/) · [Tests](tests/) |
-
-The historical archive covers v0.3–v0.10. Rules, tools and samples vary across versions. The 99 verified v0.11–v0.13R1 pilot logs (plus 35 independent diagnostics across v0.13 and v0.13R1) compare GPT, Claude and Gemini by rewind point, turns, HP, risk choice and progress preservation. Some conditions were rerun. These public examples are excluded from rankings and held-out tests.
+[RC1 analysis and 112 logs](benchmarks/v1.0-RC1/study/README.en.md) · [Handoff and diagnosis protocol](benchmarks/v1.0-RC1/README.en.md) · [1F policy bot](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#probe)
 
 ## Verify locally
 
-Use Python 3.11 or later from the repository root. Both commands work offline with the standard library and make no model calls.
+Run at the repository root with Python 3.11 or later. These checks use the standard library and require no API key.
 
-```sh
-python -m magic_tower_eval verify benchmarks/v1.0-RC1/examples
-python -m magic_tower_eval rc1 bots
-```
+~~~sh
+python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
+python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
+python -m scripts.rc2_wcr --check
+~~~
 
-For a new run, use a fresh conversation per task. Send only player materials and the referee's observations. Keep solutions, private state, code and archived runs out of the model context.
+[Reproduction](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Mathematical model](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 
-[All verification commands](docs/reproduction.md) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues) · [Citation](CITATION.cff) · [Apache 2.0](LICENSE)
+<a name="a-concrete-example-v010-saltwatch-tower"></a>
+
+## Repository guide
+
+| Purpose | Location |
+|---|---|
+| Protocols and raw evidence | [benchmarks/](benchmarks/) with logs in each RC’s `study/logs/` |
+| Cross-version downloads | [reports/rc1-rc2/](reports/rc1-rc2/) contains Excel, CSV and JSON |
+| Referees, specifications and tests | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
+| Site and report generation | [docs/](docs/) · [scripts/](scripts/) |
+| v0.1–v0.10 | [Archived cases and referees](benchmarks/archive/) · [Runs since v0.3](results/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/#replay) |
+| v0.11–v0.14 | [Partial information and risk](benchmarks/) · [Technical notes](docs/notes/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) |
+
+Please cite the version, settings and records used. [Citation](CITATION.cff) · [Apache 2.0](LICENSE)

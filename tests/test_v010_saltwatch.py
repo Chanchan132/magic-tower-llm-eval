@@ -16,7 +16,7 @@ from magic_tower_eval.runner import run_single
 from magic_tower_eval.schema import TowerSpec
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCH = ROOT / "benchmarks" / "v0.10-saltwatch"
+BENCH = ROOT / "benchmarks" / "archive" / "v0.10-saltwatch"
 SPEC = "v0.10_saltwatch.json"
 
 

@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../../assets/report.css?v=cec398485a7b">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
@@ -50,8 +50,12 @@
 <main id="content" class="container read">
 <div class="method-content">
 
-<div class="pagehead"><p class="kicker">v1.0-RC1 · Faultline Tower</p><h1>Method</h1>
+<div class="pagehead"><p class="kicker">RC2 / RC1 · Faultline Tower</p><h1>Method</h1>
 <p>For each position, record what the model did, what it predicted and the minimum change the solver found.</p></div>
+<section id="rc2" class="panel"><h2>RC2 · Why measure floor 11 twice?</h2>
+<p>At the first visit to 11F, freeze the first seven decisions. WCR is the fraction of the 27 three-step endings that win without rewinding. Repeat for the retained seven choices at the end. The first value measures flexibility in the original plan, the final one measures flexibility after any edits.</p>
+<p>Blind play begins at 1F. Fixed handoffs hold the history constant while the penetration threshold changes. We observe whether the player continues or rewinds. RC2 has no separate diagnosis task.</p>
+<a href="../leaderboard/#rc2">View WCR and recovery →</a></section>
 <section id="rc1" class="panel"><h2>Observe actions and ask for a separate diagnosis</h2>
 <p>Blind play starts on 1F and reveals five floors at a time. Fixed handoffs start on 11F. The seven choices from a blind run can also seed a matched handoff in a new session. Each start is reported separately.</p>
 <p>Play collects only commands. A separate session receives the checkpoint and predicts viability, the first lost floor, a fix and its outcome in one response. Replay checks keys before the gate, win or loss and final HP. This tests a claim, without access to the original player’s thoughts.</p></section>

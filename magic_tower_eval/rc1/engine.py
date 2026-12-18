@@ -24,6 +24,11 @@ class Tower:
     enemies: tuple[tuple[int, int], ...]
     gate: int
 
+    def battle_hp(self, floor: int, hp: int, atk: int, armor: int) -> int | float:
+        # RC2 overrides just the terminal fight. RC1 still uses integer HP throughout.
+        enemy, damage = self.enemies[BATTLES.index(floor)]
+        return hp - ((enemy - 1) // atk) * max(0, damage - armor)
+
 
 BATTLES = (3, 6, 9, 13, 15)
 
@@ -39,13 +44,12 @@ def advance(t: Tower, state: State, i: int, move: str):
         status = "dead"
     elif floor + 1 in BATTLES:
         floor += 1
-        enemy, damage = t.enemies[BATTLES.index(floor)]
         if floor == 15 and keys < t.gate:
             return (hp, atk, armor, keys), "locked", floor
         if floor == 15:
             keys -= t.gate
             status = "win"
-        hp -= ((enemy - 1) // atk) * max(0, damage - armor)
+        hp = t.battle_hp(floor, hp, atk, armor)
         if hp <= 0:
             status = "dead"
     return (max(hp, 0), atk, armor, keys), status, floor

@@ -1,0 +1,31 @@
+# 歷史題本與裁判 · v0.1–v0.10
+
+[目前題組](../) · [逐局成績](../../results/) · [歷史實驗](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
+
+本區保留各版玩家題本、原始裁判與生成器。各版手冊的終端機指令從專案根目錄執行。舊文章若使用 `benchmarks/v0.8-tide-lantern/` 等路徑，請在 `benchmarks/` 後加上 `archive/`。也可查閱[搬移前的版本](https://github.com/Chanchan132/magic-tower-llm-eval/tree/ab09cc7/benchmarks)。
+
+## 固定題本
+
+| 版本 | 能測什麼 | 玩家入口 | 主持人與規格 |
+| --- | --- | --- | --- |
+| v0.10 鹽望 | 25 層、20 個決策，一次回溯 | [主塔題本](v0.10-saltwatch/player/tower.txt) | [生成與裁判](v0.10-saltwatch/) · [主塔規格](../../specs/v0.10_saltwatch.json) |
+| v0.9 汐鏡 | 17 層，持有紅水與喝藥時機 | [J](v0.9-glass-tide/player/J.txt) · [L](v0.9-glass-tide/player/L.txt) | [生成與裁判](v0.9-glass-tide/) · [其他種子](v0.9-glass-tide/trials/) |
+| v0.8R1 霧磴 | 15 層，從 8F 接手 | [K](v0.8r1-mist-stair/player/K.txt) · [M](v0.8r1-mist-stair/player/M.txt) | [裁判](v0.8r1-mist-stair/) · [規格](../../specs/v0.8R1_mist_stair.json) |
+| v0.8 潮燈 | 比較從頭規劃與接手 | [盲玩](v0.8-tide-lantern/player/blind.txt) · [接手一](v0.8-tide-lantern/player/handoff-1.txt) · [接手二](v0.8-tide-lantern/player/handoff-2.txt) | [裁判](v0.8-tide-lantern/) · [盲玩規格](../../specs/v0.8_tide_lantern_blind.json) · [接手規格](../../specs/v0.8_tide_lantern_handoff.json) |
+| v0.7R1 鹽棧與井場 | 三擇回溯與有效改選 | [自由作答](v0.7r1-three-choice/free/) · [回報狀態](v0.7r1-three-choice/status/) | [手冊](v0.7r1-three-choice/) · [規格](../../specs/v0.7R1_checkpoint_triples.json) |
+| v0.7 鹽棧與井場 | 同一盤面對照兩種提示 | [自由作答](v0.7-checkpoint-pairs/free/) · [回報狀態](v0.7-checkpoint-pairs/status/) | [手冊](v0.7-checkpoint-pairs/) · [規格](../../specs/v0.7_checkpoint_pairs.json) |
+
+## 早期題組
+
+| 版本 | 目錄 · 規格 | 題型說明 | 裁判工具 | 實測紀錄 |
+| :--- | :--- | :--- | :--- | :--- |
+| **v0.1** | [v0.1-five-floor](v0.1-five-floor/) | 五層魔塔（霧港／石潮），全圖情報盲玩與固定敗局回溯 | [referee.py](v0.1-five-floor/referee.py) | — |
+| **v0.2** | [v0.2-six-floor](v0.2-six-floor/) | 六層魔塔（青岬／白礁），終門缺鑰匙單步回溯與狀態預測 | [主持人手冊](v0.2-six-floor/主持人手冊_含解答.txt) | — |
+| **v0.3** | [v0.3-tidal-clock](v0.3-tidal-clock/) · [spec](../../specs/v0.3_tidal_clock.json) | 潮鐘塔，十層逐層盲玩（後段敵情逐步揭露，具 1 次主動回溯） | [潮鐘塔_離線裁判.html](v0.3-tidal-clock/潮鐘塔_離線裁判.html) | [results/v0.3](../../results/v0.3/) |
+| **v0.4** | [v0.4-twin-towers](v0.4-twin-towers/) · [spec](../../specs/v0.4_twin_towers.json) | 弦月塔／石英塔，全塔敵情公開，僅改變 10F 守衛數值之雙塔盲玩 | [十層雙塔_離線裁判.html](v0.4-twin-towers/十層雙塔_離線裁判.html) | [results/v0.4](../../results/v0.4/) |
+| **v0.4-R1** | [v0.4-r1-twin-rewind](v0.4-r1-twin-rewind/) · [spec](../../specs/v0.4r1_twin_rewind.json) | 弦月塔／石英塔固定敗局回溯（定位首度無解樓層與單步修復驗證） | [十層雙塔_回溯裁判.html](v0.4-r1-twin-rewind/十層雙塔_回溯裁判.html) | [results/v0.4-r1](../../results/v0.4-r1/) |
+| **v0.5** | [v0.5-bridge-midgame](v0.5-bridge-midgame/) · [spec](../../specs/v0.5_bridge_midgame.json) | 橋樓（垣浦塔 21 HP 與汀原塔 22 HP），6F 中途交接之緊繃局／死局配對 | [橋樓_中途續玩裁判.html](v0.5-bridge-midgame/橋樓_中途續玩裁判.html) | [results/v0.5](../../results/v0.5/) |
+| **v0.5b** | [spec](../../specs/v0.5b_bridge_aligned.json) | 橋樓激勵對齊版，**禁止戰敗後回溯**＋**強制第二行結構化盤面狀態**（`狀態：可解`），自動核對死局判準 | Python CLI 引擎 | [results/v0.5b](../../results/v0.5b/) |
+| **v0.6** | [v0.6-ferry-rewind](v0.6-ferry-rewind/) · [spec](../../specs/v0.6_ferry_rewind.json) | 渡口（欒津塔／榆津塔），單步可救與須跨層聯動修改兩步的複合死局 | [渡口_回溯裁判.html](v0.6-ferry-rewind/渡口_回溯裁判.html) | [results/v0.6](../../results/v0.6/) |
+
+「—」表示沒有逐局 JSON 歸檔。v0.5b 由 Python 裁判直接產生題面，沒有獨立的題本資料夾。

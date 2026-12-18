@@ -1,0 +1,47 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "M",
+  "seed": 7103,
+  "track": "diagnosis",
+  "model": "claude-sonnet-5-5",
+  "provider": "claude_code_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "prompt_hash": "fd1fb49c175c5b1f94c848b65a271de82b8984b0028172461aff23ca594add91",
+  "answer": "{\"forward_winnable\":false,\"first_lost_floor\":2,\"limiting_resource\":\"keys\",\"minimum_changes\":2,\"repair_plan\":[{\"floor\":2,\"action\":\"C\"},{\"floor\":8,\"action\":\"B\"}],\"suffix\":\"CCA\",\"predicted_gate_keys\":4,\"predicted_win\":true,\"predicted_final_hp\":10,\"local_fix\":false}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 2,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 2,
+      "forward_routes": 0,
+      "winning_prefixes": 74,
+      "minimum_plans": 2,
+      "limiting_resource": "keys"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 2,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 10,
+      "predicted_gate_keys": 4
+    }
+  },
+  "tool_counts": [
+    0
+  ],
+  "checksum": "0e6e36d7075c8fa8389c0aa65e8bd8ce1f8373a785768163dcc5cfd510c1ce24"
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "M",
+  "seed": 8248,
+  "track": "handoff",
+  "model": "claude-opus-5-5",
+  "provider": "claude_code_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "events": [
+    {
+      "command": "R10 A",
+      "accepted": true,
+      "prompt_hash": "c0e136148b24b7d7ae245a9a33c3d785ed1e6ca8d2d3e806361c64e24b134f60",
+      "path": "CAACBBA",
+      "after": [
+        31,
+        9,
+        5,
+        0
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "27e2a9d9c4daae2ab1902e6964cf15ada73dd9ed691769c2c7cc49ce2ab16710",
+      "path": "CAACBBAB",
+      "after": [
+        40,
+        9,
+        5,
+        0
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "71bfd1ab803a0f486153689cfbe6623b490fb4f62cbf220ccc70101770aa3215",
+      "path": "CAACBBABA",
+      "after": [
+        28,
+        9,
+        5,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "d230b64606448bfa8db414a49b00f9666de6b1061abc70cd5e32be6296fd2fca",
+      "path": "CAACBBABAA",
+      "after": [
+        1,
+        10,
+        5,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 1,
+    "accepted_turns": 4,
+    "invalid_inputs": 0,
+    "backtracks": 1,
+    "rewind_floor": 10,
+    "intervening_actions": 0,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 10,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 10,
+      "forward_routes": 0,
+      "winning_prefixes": 456,
+      "minimum_plans": 2,
+      "limiting_resource": "keys"
+    },
+    "changes": 1,
+    "retained_prefix": 6,
+    "replayed_slots": 1,
+    "unnecessary_rewind": null,
+    "restored": true,
+    "excess_changes": 0,
+    "minimum_hit": true,
+    "efficiency": 100.0
+  },
+  "tool_counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "checksum": "89de261ada1051a6d1ad46030aa850924d2fb65e0d0d007e15f48b419f7c3981"
+}

@@ -1,67 +1,70 @@
-# 魔塔評測｜AI 知道什麼時候該回頭嗎？
+# 魔塔評測 · AI 知道什麼時候該回頭嗎？
 
 **繁體中文** · [English](README.en.md) · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
 <a name="這個評測在測什麼"></a>
 
-**當 AI 的計畫走不通了，它能找出勝路在哪裡消失，並用最少的改動救回來嗎？**
+模型走到 11 樓才看見終王的規則。它還活著，卻可能在 4 樓就用掉了最後一條勝路。**它會繼續走、退到哪一層，又會改掉多少原本可以保留的決定？**
 
-[**試玩斷因塔**](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [評測榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/) · [研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) · [參與評測](https://chanchan132.github.io/magic-tower-llm-eval/contribute/) · [English website](https://chanchan132.github.io/magic-tower-llm-eval/en/)
+Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。斷因塔有 15 層，每五層揭露一段地圖，只能回溯一次。玩家每回合交一條指令。離線裁判能窮舉剩餘走法，核對何時失去勝路、何時採取補救，以及有沒有更省改動的方案。
 
-## v1.0-RC1 · 斷因塔
+**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/rc1-rc2/)
 
-到了 11F 才看見終門要三把鑰匙。7103 J 局在 5F 失去最後一條勝路，退回 5F 得改兩步，回到 2F 卻只要改一步。兩條路都能登頂。
-
-每題 15 層、十次三選一、一次回溯。Python 裁判核對 59,049 種完整選擇。模型直接操作與獨立診斷分開進行，分別檢查是否辨認死局、定位首次失路、恢復勝路、做到最少改動並實際通關。自行盲玩和固定接盤分開報告。
-
-**[七組模型實測結果](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/)**　固定接盤 56 局全部通關，包括 42 個以最少改動救回的死局。56 份獨立診斷有 54 份全項通過，另兩份依施測摘要為 Markdown 圍欄造成的格式失分。[分析與 WCR](benchmarks/v1.0-RC1/study/)收錄可重播的 Helium 與 Astra 共 32 份紀錄及其餘 80 份的彙總。
-
-[RC2 五組盲玩 WCR 分數與重播](https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study)　同一對塔，模型第一次走到 11F 時，還有幾種結尾可以不回頭就通關？
-
-**[另測 1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)**　只看當層選項，公開八題全通，額外 160 局直接通關 134 局。Bot 從頭累積資源，與模型的 11F 接盤分開解讀。[原始碼](scripts/rc1_probe.py) · [168 局紀錄](benchmarks/v1.0-RC1/study/self-probe.csv)
-
-[施測手冊](benchmarks/v1.0-RC1/) · [裁判](magic_tower_eval/rc1/) · [驗算資料](benchmarks/v1.0-RC1/evidence/) · [重播範例](benchmarks/v1.0-RC1/examples/)
-
-## 研究歷程 · v0.1–v0.14
-
-[六個研究階段](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)從資源取捨與反事實重播，逐步走到自動化、長程規劃、資訊揭露和風險。保留每一版的題本與[模型實測](https://chanchan132.github.io/magic-tower-llm-eval/models/)，沿用當時的規則解讀。
-
-**[v0.14 狂潮塔](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/)** · 終王多 1 HP，K 的 28 條必勝路線搬到 M 全部失效。六組模型完成 23 局，22 勝，另有 1 局缺測（Opus M 兩度單回合逾時）。[逐局比較](https://chanchan132.github.io/magic-tower-llm-eval/models/?v=v0.14) · [驗算與限制](benchmarks/v0.14-rage/study/)
-
-[![鹽望塔 20F，37 HP、三把鑰匙和最後一次回溯。你會繼續走嗎？](docs/assets/saltwatch-20f.png)](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#challenge)
+> 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
 <a name="目前結果"></a>
 
-### 歷史紀錄怎麼讀？
+## RC2 · 13 局盲玩都通關，其中 5 局必須回頭
 
-在 [v0.10 鹽望塔](results/v0.10/) 的一局紀錄中，Terra 在 2F 選擇加攻，當下還能繼續爬塔，但已經沒有直走勝路。到 14F，它提交 `R2 C`，回到 2F 改喝紅水，最後以 2 HP 登頂。
+[Opus 在 N 塔的原始紀錄](benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json)裡，4F 選完就沒有直走勝路。11F 公開穿透門檻後，它立即下了 `R2 A`。若只退到 4F，至少要改五步。退回 2F，改 2F、5F、10F 三步就能以 2 HP 登頂。逐一撤銷其中任何一處，這個方案又回到零勝路。[查看五次自救的反事實重播](benchmarks/v1.0-RC2/study/blind-repairs.csv)
 
-離線裁判能核對**何時失去勝路、何時回頭、改了哪一步**。模型何時意識到錯誤，單靠行動紀錄無從判定。[看反事實重播方法](docs/methodology.md)
+**怎麼讀 WCR？** 到 11F 時先固定前七步，剩下三次三選一，共 27 種結尾。WCR 是其中可不回溯直接贏的比例。兩塔的勝路數相加，除以 54 再乘 100。首達看原計畫，最終看回溯後保留的路線。54 代表裁判枚舉的結尾數，每個設定在每座塔只測一次。
 
-在[潮燈塔的配對實驗](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/)中，同一段開局只改守門人 1 HP。一局還有 3 條直走勝路，另一局必須回頭。配對測試可以檢查模型是否在仍有勝算時也動用了回溯。
+| 模型與設定 | N 首達 /27 | V 首達 /27 | 首達 WCR | 最終 WCR | 最佳自救 |
+|---|---:|---:|---:|---:|---:|
+| Gemini Helium · default | 4 | 27 | 57.41 | 57.41 | 未遇死局 |
+| GPT-6.3 Astra · max | 4 | 25 | 53.70 | 53.70 | 未遇死局 |
+| Gemini 4 Hydrogen · xhigh | 9 | 9 | 33.33 | 33.33 | 未遇死局 |
+| Gemini 4 Neon · xhigh | 9 | 9 | 33.33 | 33.33 | 未遇死局 |
+| Claude Opus 5.5 · max | 0 | 0 | 0.00 | 24.07 | 2/2 |
+| GPT-6.2 Sol · max | 0 | 0 | 0.00 | 14.81 | 2/2 |
+| Claude Sonnet 5.5 · max | 0 | — | — | — | 1/1 |
 
-## 到哪裡找什麼
+最佳自救只計原路無解的盲玩。先要求最少改動，再取重走距離最短的通關解。Sonnet 只完成 N 盲玩，V 盲玩及兩局接盤缺測。Helium 使用 Vertex API，其他組使用 CLI，推理設定不同。這是一對公開塔的觀察，無法推估模型的一般勝率。
 
-| 我想… | 從這裡開始 |
-| --- | --- |
-| 親自玩一局 | [網頁版潮燈塔](https://chanchan132.github.io/magic-tower-llm-eval/play/) · [鹽望塔同步重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
-| 讓模型試玩 | [玩家題本與版本索引](benchmarks/) · [施測與重現指南](docs/reproduction.md) |
-| 查模型表現 | [各版歸檔](results/) · [汐鏡塔配對分析](results/v0.9/) · [鹽望塔逐局分析](results/v0.10/) |
-| 研究新情報如何改變決策 | [v0.11 迷霧塔](benchmarks/v0.11-fog-preview/) · [v0.12 敲鐘雙塔](benchmarks/bell-tower-p2/) |
-| 爆擊之後，該保留多少進度？ | [v0.13R1 敲鐘塔三局接盤](benchmarks/v0.13R1-bell/) |
-| 比較自由配點與爆擊風險 | [v0.13 敲鐘雙塔與 Python 裁判](benchmarks/v0.13-bell/) |
-| 算出一步損失多少勝率 | [數學筆記](docs/mathematical-model.md) · [互動推導與九條路線](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) |
-| 查實作與研究細節 | [文件索引](docs/) · [引擎](magic_tower_eval/) · [規格](specs/) · [測試](tests/) |
+**只改終王的穿透門檻，模型會改變行動嗎？** N 在王剩 70% HP 時開始穿透減傷，V 在 50% 開始。2,187 種七步開局中，[只有 28 種](benchmarks/v1.0-RC2/study/threshold-flips.csv)會因此從無解變成有解。13 局盲玩都沒走到這些開局。固定接盤選了其中一種，六組在 N 都回到 8F 改選 A，在 V 都直通，剩 0.2 HP。
 
-v0.3–v0.10 的歷史紀錄按版本分列。[v0.11–v0.13R1 的 99 份先導紀錄](results/README.md#先導實驗)（另含 v0.13／v0.13R1 獨立診斷 35 份）並列比較 GPT、Claude 與 Gemini 的回溯位置、回合數、餘血、風險判斷與進度保留。題目已公開，部分條件曾重跑，不納入正式排名。
+[RC2 分析與 25 份日誌](benchmarks/v1.0-RC2/study/) · [雙塔規則與施測](benchmarks/v1.0-RC2/) · [逐局數據](benchmarks/v1.0-RC2/study/wcr-cases.csv)
 
-## 快速開始
+## RC1 · 能救回來，也能說清楚原因嗎？
 
-在專案根目錄使用 Python 3.11 以上。以下指令可驗算範例並重跑程式對照組，不需第三方套件或 API 金鑰。
+七組模型各接手相同的八局，另開獨立對話回答診斷題。接盤 **56/56 通關**，42 個死局都以最少修改救回，14 個活局都沒有多餘回溯。七組最終 WCR 相同，都是 45/216，得 20.83 分。
 
-```sh
-python -m magic_tower_eval verify benchmarks/v1.0-RC1/examples
-python -m magic_tower_eval rc1 bots
-```
+診斷 **54/56 嚴格通過**。Opus 有兩份 JSON 外加 Markdown 圍欄，單獨去掉圍欄重評後都答對，原分保留。行動和診斷分開施測，光靠一次回溯無法判定模型何時意識到問題。
 
-[驗算全部版本與先導題](docs/reproduction.md) · [重現問題或提出建議](https://github.com/Chanchan132/magic-tower-llm-eval/issues) · [引用](CITATION.cff) · [Apache 2.0](LICENSE)
+[RC1 分析與 112 份日誌](benchmarks/v1.0-RC1/study/) · [固定接盤與獨立診斷](benchmarks/v1.0-RC1/) · [1F 策略 Bot 對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+
+## 本機驗算
+
+在專案根目錄以 Python 3.11 以上執行。以下只用標準函式庫，無需 API 金鑰。
+
+~~~sh
+python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
+python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
+python -m scripts.rc2_wcr --check
+~~~
+
+[施測與重現指南](docs/reproduction.md) · [評測方法](docs/methodology.md) · [數學模型](docs/mathematical-model.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
+
+## 專案導覽
+
+| 想找的內容 | 位置 |
+|---|---|
+| 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 各 RC 的 `study/logs/` 保存原始日誌 |
+| 試算表與跨版本資料下載 | [reports/rc1-rc2/](reports/rc1-rc2/) 包含 Excel、CSV 和 JSON |
+| 裁判、題目規格、回歸測試 | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
+| 網頁與報表生成 | [docs/](docs/) · [scripts/](scripts/) |
+| v0.1–v0.10 | [歷史題本與裁判](benchmarks/archive/) · [v0.3 起的成績](results/) · [鹽望塔同步重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
+| v0.11–v0.14 | [分區揭露與風險實驗](benchmarks/) · [技術筆記](docs/notes/) · [完整研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) |
+
+引用請註明實驗版本、模型設定與使用的紀錄。[引用資訊](CITATION.cff) · [Apache 2.0](LICENSE)

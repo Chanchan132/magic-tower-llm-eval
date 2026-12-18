@@ -25,7 +25,7 @@ SALT_LOCKED_HP = {"AAAAA": 23, "AAAAB": 12, "AABAA": 18, "AABAB": 7,
                   "BAAAA": 21, "BAAAB": 10, "BABAA": 16, "BABAB": 5}
 SALT_EARLY_LOSS = ("ABAB", "ABBA", "ABBB", "BBAB", "BBBA", "BBBB")
 WELL_EARLY_LOSS = ("AABA", "AABB", "ABBB")
-PROMPTS = Path(__file__).resolve().parents[1] / "benchmarks/v0.7-checkpoint-pairs"
+PROMPTS = Path(__file__).resolve().parents[1] / "benchmarks/archive/v0.7-checkpoint-pairs"
 
 
 class CheckpointExperiment(unittest.TestCase):

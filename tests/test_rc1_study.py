@@ -1,8 +1,11 @@
 """Check the publication without inferring missing model paths from solver witnesses."""
 import csv
+import json
 from pathlib import Path
 import unittest
 
+from magic_tower_eval.rc1.engine import get, quartet
+from magic_tower_eval.rc1.protocol import grade
 from scripts.rc1_study import (LABELS, STUDY, blind_scores, load_report, radar_options,
                                structures, wcr_tables)
 
@@ -46,21 +49,23 @@ class FaultlinePublicationTests(unittest.TestCase):
                 self.assertEqual(top.count(f'data-wcr="{model}"'), 1)
             for score in ("57.41", "53.70", "33.33", "0.00"):
                 self.assertIn(f"<strong>{score}</strong>", top)
-            self.assertEqual(top.count('class="wcr-missing"'), 2)
-            self.assertEqual(top.count('class="wcr-rc1">20.37–20.83'), 5)
+            self.assertEqual(top.count('class="wcr-missing"'), 1)
+            self.assertEqual(top.count('class="wcr-rc1">20.83'), 7)
 
     def test_radar_keeps_zero_missing_and_no_opportunity_distinct(self):
         blind = blind_scores(ROOT)
         options = radar_options(ROOT, load_report(FOLDER), blind)
         self.assertEqual(options.count('<option '), 7)
         self.assertEqual(options.count('data-rescue="none"'), 4)
-        self.assertEqual(options.count('data-rescue=""'), 2)
+        self.assertEqual(options.count('data-rescue="2/2"'), 2)
         self.assertIn('value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" '
                       'data-pair="0/27 0/27" data-rescue="2/2"', options)
         self.assertIn('value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" '
                       'data-pair="4/27 27/27" data-rescue="none"', options)
-        self.assertIn('value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" '
-                      'data-pair="" data-rescue=""', options)
+        self.assertIn('value="claude-opus-5-5" data-scores="0/54 4/6 4/6 6/8 6/6 2/2" '
+                      'data-pair="0/27 0/27" data-rescue="2/2"', options)
+        self.assertIn('value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" '
+                      'data-pair="0/27 —" data-rescue="1/1"', options)
         for lang in ("", "en"):
             page = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
             self.assertIn(options, page)
@@ -76,26 +81,34 @@ class FaultlinePublicationTests(unittest.TestCase):
         index["gpt-6.2-sol", "handoff"]["wins"] = "7/8"
         with self.assertRaisesRegex(ValueError, "per-case"):
             radar_options(ROOT, index, blind_scores(ROOT))
-            self.assertEqual(top.count('class="wcr-rc1">20.83'), 2)
 
     def test_wcr_evidence_and_bounds(self):
         rows, scores = wcr_tables(FOLDER, load_report(FOLDER))
         self.assertEqual((len(rows), len(scores)), (56, 7))
         for row in rows:
-            logged = row["model"] in {"gemini-helium", "gpt-6.3-astra"}
-            self.assertEqual(bool(row["observed_final_prefix"]), logged)
-            tied = (row["seed"], row["tower"]) == (7103, "M")
-            self.assertEqual(row["final_11f_max_of_27"] - row["final_11f_min_of_27"],
-                             int(tied and not logged))
+            self.assertEqual(row["evidence"], "log")
+            self.assertEqual(len(row["observed_final_prefix"]), 7)
+            self.assertEqual(row["final_11f_max_of_27"], row["final_11f_min_of_27"])
+            if (row["seed"], row["tower"]) == (7103, "M"):
+                self.assertEqual(row["observed_final_prefix"], "ACCCCBC")
         for score in scores:
             self.assertEqual((score["common_wins"], score["common_total"]), (39, 189))
+            self.assertEqual((score["all_wins_min"], score["all_total"]), (45, 216))
             self.assertEqual(score["all_points_max"], "20.83")
-            self.assertEqual(score["all_points_min"],
-                             "20.83" if score["evidence"] == "log" else "20.37")
+            self.assertEqual(score["all_points_min"], "20.83")
         for name, expected in (("wcr-cases", rows), ("wcr-scores", scores)):
             with (FOLDER / (name + ".csv")).open(encoding="utf-8") as f:
                 self.assertEqual(list(csv.DictReader(f)), [
                     {k: str(v) if v is not None else "" for k, v in r.items()} for r in expected])
+
+    def test_opus_fence_regrade_is_separate_from_strict_scoring(self):
+        for seed in (7103, 8248):
+            path = FOLDER / "logs/claude-opus-5-5/diagnosis" / f"{seed}-K.json"
+            raw = json.loads(path.read_text(encoding="utf-8"))["answer"]
+            tower, old = get(seed, "K"), quartet(seed)[0]
+            self.assertFalse(grade(tower, old, raw)["valid"])
+            clean = raw.removeprefix("```json\n").removesuffix("\n```")
+            self.assertTrue(grade(tower, old, clean)["joint"])
 
     def test_distinct_prefixes_are_not_full_routes(self):
         rows = list(structures())

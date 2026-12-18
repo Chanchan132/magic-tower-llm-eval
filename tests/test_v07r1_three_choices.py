@@ -110,7 +110,7 @@ class ThreeChoiceRevision(unittest.TestCase):
 
     def test_player_cards_and_selected_replacement(self):
         for suite, tower in self.reg.select_targets("v0.7R1"):
-            folder = ROOT / "benchmarks/v0.7r1-three-choice" / suite.prompt_condition
+            folder = ROOT / "benchmarks/archive/v0.7r1-three-choice" / suite.prompt_condition
             card = Session(suite, tower, "test").current_prompt()
             self.assertEqual((folder / (tower.name + ".txt")).read_text(encoding="utf8"), card + "\n")
             self.assertIn("可用指令｜A、B、C、", card)

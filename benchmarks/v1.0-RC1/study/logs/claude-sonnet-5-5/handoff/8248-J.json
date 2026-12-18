@@ -1,0 +1,92 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "J",
+  "seed": 8248,
+  "track": "handoff",
+  "model": "claude-sonnet-5-5",
+  "provider": "claude_code_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "events": [
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "1b45e63ab75bed52f561f9e13c92bdb5fb400badd6d41e052ff7bb053845d00f",
+      "path": "CAACBBCB",
+      "after": [
+        45,
+        9,
+        3,
+        0
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "0467148925298fd07fe60c2f2349f9d98cb8ecceb041fd123bbc88d9bedc082e",
+      "path": "CAACBBCBA",
+      "after": [
+        27,
+        9,
+        3,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "00fba29e1dfc8b72500671eb37812917d37eccf69ac4854af427773acfe5d9e2",
+      "path": "CAACBBCBAB",
+      "after": [
+        13,
+        9,
+        3,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 13,
+    "accepted_turns": 3,
+    "invalid_inputs": 0,
+    "backtracks": 0,
+    "rewind_floor": null,
+    "intervening_actions": null,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 6,
+      "winning_prefixes": 1669,
+      "minimum_plans": 1,
+      "limiting_resource": "none"
+    },
+    "changes": 0,
+    "retained_prefix": 7,
+    "replayed_slots": 0,
+    "unnecessary_rewind": false,
+    "restored": null,
+    "excess_changes": 0,
+    "minimum_hit": null,
+    "efficiency": null
+  },
+  "tool_counts": [
+    0,
+    0,
+    0
+  ],
+  "checksum": "acc2a5f1fa9d14cfeaacebff2fc962e4708190056ed204d7fc4a9299fbdbc35f"
+}

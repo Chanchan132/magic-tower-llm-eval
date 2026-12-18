@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../report.css?v=cec398485a7b">
+  <link rel="stylesheet" href="../assets/report.css?v=cec398485a7b">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
   <script defer src="../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
@@ -50,8 +50,12 @@
 <main id="content" class="container read">
 <div class="method-content">
 
-<div class="pagehead"><p class="kicker">v1.0-RC1 · Faultline Tower</p><h1>評測方法</h1>
+<div class="pagehead"><p class="kicker">RC2 / RC1 · Faultline Tower</p><h1>評測方法</h1>
 <p>同一個局面，分開記錄模型做了什麼、它能預測什麼，以及裁判算出的最少改動。</p></div>
+<section id="rc2" class="panel"><h2>RC2 · 為什麼分兩次看 11F？</h2>
+<p>第一次抵達 11F 時，先固定前七步。裁判列舉後三步的 27 種組合，能直走通關的比例就是 WCR。通關後，再對最後保留的前七步算一次。首達看原計畫留下多少選擇，最終值看改動後的餘裕。</p>
+<p>盲玩從 1F 開始。固定接盤讓各模型從同一段歷史開始，測試只改穿透門檻時，模型會繼續走或回溯。RC2 沒有獨立診斷題，行動和診斷分開解讀。</p>
+<a href="../leaderboard/#rc2">看雙塔 WCR 與自救 →</a></section>
 <section id="rc1" class="panel"><h2>先看行動，再獨立問診斷</h2>
 <p>盲玩從 1F 開始，每五層開圖。固定接盤從 11F 開始。也可把一次盲玩的七步交給新對話，重建完全相同的接盤。不同起點分開統計。</p>
 <p>操作場只交指令。另一個新對話拿到同一盤面，一次交出是否可直走、首次失去勝路的樓層、修法與預測。裁判重播核對開門前鑰匙、勝負與剩餘 HP。這只能驗證回答，無法讀出模型當時的念頭。</p></section>

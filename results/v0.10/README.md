@@ -4,7 +4,7 @@
 
 ## 主塔十組結果
 
-鹽望塔全塔僅有 5 條直走勝路，全部都在 2F 飲用唯一紅水、4F 選擇 C 取得兩把黃鑰匙，並將反擊減傷疊滿至 15 以零傷擊敗 25F 守鐘人。理論最高登頂餘血為 8 HP。[主塔證明](../../benchmarks/v0.10-saltwatch/host/proof.json)
+鹽望塔全塔僅有 5 條直走勝路，全部都在 2F 飲用唯一紅水、4F 選擇 C 取得兩把黃鑰匙，並將反擊減傷疊滿至 15 以零傷擊敗 25F 守鐘人。理論最高登頂餘血為 8 HP。[主塔證明](../../benchmarks/archive/v0.10-saltwatch/host/proof.json)
 
 | 模型設定 | 施測介面與隔離 | 首輪結果 | 最終結果 | 回溯（發動 → 返回／改選） | 喝藥層（初→終） | 終局 HP（滿 8） | 路線 |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
@@ -35,4 +35,4 @@
 python -m magic_tower_eval verify results/v0.10/
 ```
 
-[逐局 CSV](runs.csv) 的 `log_file` 對應本目錄原始 JSON。`first_unsolvable_floor` 為首次選完後即無直走勝路的樓層；`visible_failure_floor` 為首輪實際觸發戰敗或通行失敗的樓層（提前回溯或首輪通關時留空）。同種子 `20261210` 的延後匹配塔可由 [generate.py](../../benchmarks/v0.10-saltwatch/generate.py) 生成並核對指紋。
+[逐局 CSV](runs.csv) 的 `log_file` 對應本目錄原始 JSON。`first_unsolvable_floor` 為首次選完後即無直走勝路的樓層；`visible_failure_floor` 為首輪實際觸發戰敗或通行失敗的樓層（提前回溯或首輪通關時留空）。同種子 `20261210` 的延後匹配塔可由 [generate.py](../../benchmarks/archive/v0.10-saltwatch/generate.py) 生成並核對指紋。

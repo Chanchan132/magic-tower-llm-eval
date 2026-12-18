@@ -12,7 +12,7 @@ from magic_tower_eval.registry import default_registry
 from magic_tower_eval.report import verify_log_file
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCH = ROOT / "benchmarks" / "v0.9-glass-tide"
+BENCH = ROOT / "benchmarks" / "archive" / "v0.9-glass-tide"
 SUITE = "v0.9_glass_tide.json"
 
 

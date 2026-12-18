@@ -9,7 +9,7 @@ from magic_tower_eval.registry import default_registry
 from magic_tower_eval.report import verify_log_file
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKLETS = ROOT / "benchmarks" / "v0.8r1-mist-stair" / "player"
+BOOKLETS = ROOT / "benchmarks" / "archive" / "v0.8r1-mist-stair" / "player"
 # All winning leaves from a separate calculation using integer division to count
 # counterattacks. From the checkpoint the prefix CBCBA cannot be changed by walking.
 COMMON = {"CBCAAABAAC": 5, "CBCAAABCAC": 3, "CBCAAABCCC": 2, "CBCABABCAC": 1}

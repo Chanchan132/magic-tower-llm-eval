@@ -13,11 +13,11 @@
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="../rc1.css?v=9c974635d4c9">
-  <link rel="stylesheet" href="../rc1-study.css?v=6ebdcd831d36">
+  <link rel="stylesheet" href="../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="radar.css?v=f03c78f8695e">
   <script defer src="../site.js?v=8b83c4584985"></script>
-  <script defer src="radar.js?v=c2be36d389dd"></script>
+  <script defer src="radar.js?v=3160c578dc72"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -56,32 +56,32 @@
 <div class="pagehead wcr-head">
 <p class="kicker">Magic Tower · RC2 / RC1</p>
 <h1 id="wcr-title">WCR 分數榜</h1>
-<p>WCR 衡量還有幾成結尾能直走通關。RC2 看首次抵達 11F，RC1 看接盤後的最終路線。各滿分 100。</p>
-<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸雷達圖</a><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
+<p>同樣通關，走到 11F 時還有多少條路？WCR 是能直走通關的結尾比例，滿分 100。RC2 盲玩分列第一次到達與最後保留的路線，RC1 從指定盤面接手。</p>
+<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸雷達圖</a><a href="#rc2">RC2 自救</a><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
 </div>
 <div class="wcr-frame">
 <table class="wcr-table" aria-labelledby="wcr-title">
-<thead><tr><th scope="col">模型</th><th scope="col">RC2 盲玩</th><th scope="col" class="wcr-path">N 塔勝路</th><th scope="col" class="wcr-path">V 塔勝路</th><th scope="col" class="wcr-rc1">RC1 接盤後</th></tr></thead>
+<thead><tr><th scope="col">模型</th><th scope="col">RC2 首達</th><th scope="col" class="wcr-path">N 塔勝路</th><th scope="col" class="wcr-path">V 塔勝路</th><th scope="col" class="wcr-final">RC2 最終</th><th scope="col" class="wcr-rc1">RC1 接盤後</th></tr></thead>
 <tbody>
 <!-- wcr-scores:start -->
-<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5</th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
-<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5</th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-final">57.41</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-final">53.70</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">24.07</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">14.81</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>N 0/27 · V —</small></th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">—</td><td class="wcr-final">—</td><td class="wcr-rc1">20.83</td></tr>
 <!-- wcr-scores:end -->
 </tbody>
 </table>
 </div>
-<p class="wcr-note">每座塔有 27 種結尾。Helium 在 N 塔留下 4 種勝法，在 V 塔留下 27 種，合計 31/54，得 57.41 分。Sol 兩局都得回溯，首達分數為 0，最後兩局都贏了。</p>
-<p class="wcr-note">RC1 的區間表示缺少逐局紀錄，只能推算上下限。缺測代表沒有該版本的成績。</p>
-<div class="study-links"><a href="rc2-wcr.csv?v=48ebe52449ec">RC2 盲玩分數 CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 盲玩分數與重播 ↗</a></div>
+<p class="wcr-note">每塔有 27 種結尾。Helium 首次到達 11F 時在 N 留下 4 條勝路，V 留下 27 條，共 31/54，得 57.41 分。Opus 和 Sol 首達都是 0 分，兩組後來都救回兩局。</p>
+<p class="wcr-note">Sonnet 只完成 N 盲玩，首達 0/27，成功救回。V 盲玩與兩局接盤缺測，保留單局結果，雙塔分數留空。</p>
+<div class="study-links"><a href="rc2-wcr.csv?v=d5c0e3ebf289">RC2 盲玩分數 CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2/study">RC2 盲玩分數與重播 ↗</a></div>
 <details class="study-detail"><summary>WCR 分數怎麼看？</summary>
-<p>RC2 兩座塔各測一次。分數等於兩座塔首次抵達 11F 時能直走通關的結尾數總和，除以 54 再乘以 100。Helium 使用 Vertex API 預設設定，其餘四組使用 CLI，推理預算不同。</p>
+<p>RC2 兩塔首達 11F 時的勝路數相加，除以 54 再乘以 100。最終分數用回溯後保留的前七步重算，未回溯就沿用首達值。Helium 使用 Vertex API 預設設定，其他六組使用 CLI，推理預算不同。</p>
 <p>RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。</p>
-<p>七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。</p>
+<p>RC1 有七題各只有一組最優的前七步。7103 M 有兩組同成本選擇，七組模型都選了留下 6 條勝路的 ACCCCBC。逐局重播確認每組八題都是 45/216，得 20.83 分。</p>
 </details>
 </section>
 <section id="radar" class="six-panel" aria-labelledby="radar-title">
@@ -93,8 +93,8 @@
     <label class="series-a"><span>模型 A</span>
       <select id="radar-a">
 <!-- radar-options:start -->
-<option value="claude-opus-5-5" data-scores="- 4/6 4/6 6/8 6/6 2/2" data-pair="" data-rescue="">Claude Opus 5.5</option>
-<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="" data-rescue="">Claude Sonnet 5.5</option>
+<option value="claude-opus-5-5" data-scores="0/54 4/6 4/6 6/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">Claude Opus 5.5</option>
+<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 —" data-rescue="1/1">Claude Sonnet 5.5</option>
 <option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
 <option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
 <option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
@@ -134,7 +134,7 @@
       <div class="radar-notes">
         <p data-note="claude-opus-5-5" hidden>Opus 有兩份診斷用 Markdown 包住 JSON，三個診斷軸都因此失分。<a href="#format-note">查看格式說明</a></p>
         <p data-note="gemini-helium" hidden>Helium 在 RC1 使用 agy_cli / xhigh，RC2 使用 Vertex API / default。</p>
-        <p data-note="missing" hidden>缺少 RC2 紀錄，僅比較雙方都有資料的軸。</p>
+        <p data-note="missing" hidden>Sonnet 缺少 V 盲玩，盲玩餘裕軸留空。自救只計已完成的 N 局。</p>
       </div>
       <span id="radar-missing" hidden>缺測</span><span id="radar-none" hidden>未遇死局</span>
     </div>
@@ -144,8 +144,21 @@
   <p>每軸都把原始比率乘以 100。RC2 盲玩餘裕以兩場盲玩合計的 54 種結尾為分母。每塔只測一次，這 54 種結尾由裁判列舉。</p>
   <p>RC1 獨立診斷共八題。死局辨識與失路定位只看六個死局，分別檢查能否判斷必須回頭，以及指出首次失去直走勝路的樓層。重播預測看全部八題，勝負、最終 HP 和開閘前的鑰匙數都須符合裁判重播。</p>
   <p>RC1 固定接盤另測八局。最小修復看六個死局中有幾局以最少改動通關，活局直通看兩個仍有勝路的盤面中有幾局全程未回溯就通關。這些指標共用題目，同一個錯誤可能影響多軸。</p>
-  <div class="study-links"><a href="rc2-wcr-cases.csv?v=31db637ebd3d">RC2 逐局紀錄 CSV</a><a href="#models">RC1 接盤與診斷資料 ↓</a></div>
+  <div class="study-links"><a href="rc2-wcr-cases.csv?v=2f24efe72d12">RC2 逐局紀錄 CSV</a><a href="#models">RC1 接盤與診斷資料 ↓</a></div>
 </details>
+</section>
+<section id="rc2" class="six-panel">
+<p class="kicker">RC2 · N / V</p>
+<h2>13 局盲玩都贏了，哪五局必須回頭？</h2>
+<div class="study-pair">
+<article><h3>8 局直通，5 局自救</h3>
+<p>Opus、Sol 各兩局，Sonnet 一局。這五局在 11F 首達時都無法直走通關，揭露後第一個有效行動都是回溯，最後都以最少改動和最短重走距離救回。</p>
+<p>八局直通在 5F 都選了 C，花 1 HP 換 2 減傷。五局自救原先都沒選 C，但單改這一步只救得回三局。</p></article>
+<article><h3>同一段開局，換穿透門檻會怎樣？</h3>
+<p>把終王開始穿透的門檻從 70% 改為 50%，2,187 種前七步中只有 28 種從無解變有解。13 局盲玩的原路都不在這 28 種之內。</p>
+<p>固定接盤刻意選中其中一種。六組在 N 都回到 8F 改選 A，在 V 都直接通關，剩 0.2 HP。這對盤面能檢查行動是否改變，無法判定模型何時察覺。</p></article>
+</div>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/blind-repairs.csv">五局自救明細 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/threshold-flips.csv">28 個對照盤面 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-audit.xlsx">下載驗算表</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-data.zip">下載 CSV 與 JSON</a></div>
 </section>
 <section id="models" class="six-panel" aria-labelledby="six-title">
 <h2 id="six-title">RC1 七組模型，56 局全數通關</h2>
@@ -176,7 +189,7 @@
 <p>7103 J 在 5F 失去最後一條勝路，退回 2F 只需改一格。8248 K 在 8F 失去勝路，最少改法卻得退回 1F。七組在這兩題都選對了較早的樓層。</p>
 <p>裁判先取最少修改，再取最短重走距離。八題中有七題只剩一種最優的前七步組合。結果顯示這批題目已很難區分七組的接盤表現。</p></article>
 <article id="format-note"><p class="study-num">54 / 56</p><h3>有效的診斷全部答對</h3>
-<p>Opus 在 7103 K 和 8248 K 用 Markdown 圍住 JSON，嚴格計分為 6/8。施測者另報移除圍欄後兩題都通過。這兩份失分也計入定位分母，不能據此認定模型找錯樓層。</p>
+<p>Opus 在 7103 K 和 8248 K 用 Markdown 圍住 JSON，嚴格計分為 6/8。只移除圍欄再送回裁判，兩題都通過。這兩題仍計入原始定位分母。</p>
 <p>Hydrogen 有一次操作指令遭拒，下一輪修正後通關。這次只測接手既有計畫及獨立預測，還無法判定模型如何修改自己先前的選擇。</p></article>
 </div>
 <details class="study-detail"><summary>逐題看首次失路與最省改動的回溯點</summary>
@@ -198,8 +211,8 @@
 <p>同樣做到最少改動，仍可能有不同餘血。7103 K 的 Sol 剩 14 HP，其餘六組剩 21 HP。8248 L 的 Opus 剩 1 HP，其餘六組剩 3 HP。餘血不影響本次分數。</p>
 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/oracle-structure.csv">裁判逐題資料 ↗</a></details>
 <div class="source-strip"><b>資料範圍</b>
-<p>七組共 112 份紀錄。Helium 和 Astra 各有 16 份原始紀錄，可獨立重播或重評。其餘五組的 80 份依施測摘要與彙總列出。三種 CLI 回報工具呼叫均為零，Gemini 介面未能強制關閉內建搜尋。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">研究資料 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">七組彙總 JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gpt-6.3-astra">Astra 原始紀錄 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gemini-helium">Helium 原始紀錄 ↗</a></div></div>
+<p>七組的 56 份接盤和 56 份獨立診斷都已公開，逐一重播或重評。三種 CLI 回報工具呼叫均為零，Gemini 介面未能強制關閉內建搜尋。</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">研究資料 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">七組彙總 JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs">112 份原始紀錄 ↗</a></div></div>
 </section>
 <section class="six-panel" id="probe"><p class="kicker">1F · Self · Bot</p>
 <h2>只看當層選項，能走多遠？</h2>

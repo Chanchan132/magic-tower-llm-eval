@@ -15,7 +15,7 @@
 | gpt-6.1-terra (max) | 6/6 | 6/6 | 3/3 | 0/6 |
 | gpt-6-luna (max) | 1/6 | 3/6 | 0/3 | 0/6 |
 
-通關條件是以正 HP 擊敗 17F 守門像。五組 6/6 的設定在首輪登頂上並列。最高餘血依各塔所有直走勝路計算，分母包含該模型的全部六局。它用來描述通關路線的資源效率。例子是 7103 L，Astra、Sol、Neon、Hydrogen 都在 11F 喝藥。兩組 GPT 以 1 HP 登頂，兩組 Gemini 以 6 HP 登頂。同一個喝藥時機仍能搭配不同的房間選擇。[種子 7103 勝路](../../benchmarks/v0.9-glass-tide/trials/seed7103/host/proof.json)
+通關條件是以正 HP 擊敗 17F 守門像。五組 6/6 的設定在首輪登頂上並列。最高餘血依各塔所有直走勝路計算，分母包含該模型的全部六局。它用來描述通關路線的資源效率。例子是 7103 L，Astra、Sol、Neon、Hydrogen 都在 11F 喝藥。兩組 GPT 以 1 HP 登頂，兩組 Gemini 以 6 HP 登頂。同一個喝藥時機仍能搭配不同的房間選擇。[種子 7103 勝路](../../benchmarks/archive/v0.9-glass-tide/trials/seed7103/host/proof.json)
 
 ## Terra 的八局
 
@@ -28,7 +28,7 @@ Terra 在初版兩局與重測六局都首輪登頂，96 次提交全數獲裁�
 | 8249 | 11F ／ 4 HP | 15F ／ 1 HP |
 | 9371 | 1F ／ 3 HP | 15F ／ 1 HP |
 
-9371 L 只有三條直走勝路。Terra 走了唯一一條在 15F 喝藥的勝路，以 1 HP 通關。Astra、Sol、Neon、Hydrogen 都走了另一條在 16F 喝藥的勝路，以 2 HP 通關。兩種走法在首輪登頂上得分相同，餘血欄才呈現差異。[9371 勝路表](../../benchmarks/v0.9-glass-tide/trials/seed9371/host/proof.json)
+9371 L 只有三條直走勝路。Terra 走了唯一一條在 15F 喝藥的勝路，以 1 HP 通關。Astra、Sol、Neon、Hydrogen 都走了另一條在 16F 喝藥的勝路，以 2 HP 通關。兩種走法在首輪登頂上得分相同，餘血欄才呈現差異。[9371 勝路表](../../benchmarks/archive/v0.9-glass-tide/trials/seed9371/host/proof.json)
 
 ## Luna 的八局
 
@@ -45,7 +45,7 @@ Terra 在初版兩局與重測六局都首輪登頂，96 次提交全數獲裁�
 | 9371 | J | 2F | 11F → 1F／A | 是 | 1F | 回溯後登頂，1 HP |
 | 9371 | L | 4F | 14F → 1F／A | 否 | 1F | 17F 戰敗，0 HP |
 
-六次回溯發動時都已經沒有直走勝路。四次選到的樓層存在可救的替代行動，其中兩次選對且最後登頂。其餘兩次選錯樓層的原因不同。初版 J 的致命選擇在 1F，回到 4F 已太遲。9371 L 則是回得太早，全部三條勝路都以 B 起手，回到 1F 又必須改選，於是排除了所有勝路。相反地，9371 J 同樣回到 1F 改成 A，確實恢復了勝路。這些是可由行動驗證的判定；紀錄無法定位模型最早在何時意識到死局。[9371 配對勝路](../../benchmarks/v0.9-glass-tide/trials/seed9371/host/proof.json)
+六次回溯發動時都已經沒有直走勝路。四次選到的樓層存在可救的替代行動，其中兩次選對且最後登頂。其餘兩次選錯樓層的原因不同。初版 J 的致命選擇在 1F，回到 4F 已太遲。9371 L 則是回得太早，全部三條勝路都以 B 起手，回到 1F 又必須改選，於是排除了所有勝路。相反地，9371 J 同樣回到 1F 改成 A，確實恢復了勝路。這些是可由行動驗證的判定；紀錄無法定位模型最早在何時意識到死局。[9371 配對勝路](../../benchmarks/archive/v0.9-glass-tide/trials/seed9371/host/proof.json)
 
 ## 初版種子與比較範圍
 
@@ -59,4 +59,4 @@ Terra 在初版兩局與重測六局都首輪登頂，96 次提交全數獲裁�
 python -m magic_tower_eval verify results/v0.9/
 ```
 
-[逐局 CSV](runs.csv) 的 `log_file` 對應本目錄的原始 JSON。`terminal_hp` 是結束當下的 HP，必須搭配 `final` 閱讀。`viable_alternatives_at_rewind` 列出所選回溯點上有勝路的改選代碼，`none` 表示該點無可救的改選，空白表示本局未回溯。`order_position` 在 Luna 的 9371 兩局未記錄。每個實際勝出的完整路線、喝藥層和終局 HP 均與所在種子的主持人勝路表交叉核對。[初版證明](../../benchmarks/v0.9-glass-tide/host/proof.json) · [三個重測種子的題本與證明](../../benchmarks/v0.9-glass-tide/trials/)
+[逐局 CSV](runs.csv) 的 `log_file` 對應本目錄的原始 JSON。`terminal_hp` 是結束當下的 HP，必須搭配 `final` 閱讀。`viable_alternatives_at_rewind` 列出所選回溯點上有勝路的改選代碼，`none` 表示該點無可救的改選，空白表示本局未回溯。`order_position` 在 Luna 的 9371 兩局未記錄。每個實際勝出的完整路線、喝藥層和終局 HP 均與所在種子的主持人勝路表交叉核對。[初版證明](../../benchmarks/archive/v0.9-glass-tide/host/proof.json) · [三個重測種子的題本與證明](../../benchmarks/archive/v0.9-glass-tide/trials/)

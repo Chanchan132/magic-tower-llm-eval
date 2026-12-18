@@ -464,6 +464,8 @@ def build_parser() -> argparse.ArgumentParser:
     register_rage14(sub)
     from .rc1.cli import register as register_rc1
     register_rc1(sub)
+    from .rc2.cli import register as register_rc2
+    register_rc2(sub)
 
     p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
     p_bell.add_argument("--spec", type=Path, default=None, help="Path to P2 towers.json (default bundled copy)")

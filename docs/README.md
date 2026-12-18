@@ -1,5 +1,7 @@
 # 文件索引
 
+[RC2 雙塔](../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../reports/rc1-rc2/)
+
 **v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
 
 [首頁](../README.md) · [題本與裁判](../benchmarks/) · [成績歸檔](../results/) · [線上報告](https://chanchan132.github.io/magic-tower-llm-eval/)
@@ -19,7 +21,7 @@
 
 | 問題 | 報告 | 可重播資料 |
 | --- | --- | --- |
-| 一步就能救，還是得改兩步？ | [早期配對實驗](results-analysis.md) | [v0.6 渡口](../results/v0.6/) |
+| 一步就能救，還是得改兩步？ | [早期配對實驗](notes/results-analysis.md) | [v0.6 渡口](../results/v0.6/) |
 | 要求回報狀態會改變行動嗎？ | [v0.7 提示對照](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.7/#prompts) | [逐局分數 CSV](v07-scores.csv) |
 | 要留著回溯，還是立刻用掉？ | [v0.8 與 v0.8R1](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.8/) | [潮燈塔](../results/v0.8/) · [霧磴塔](../results/v0.8r1/) |
 | 敵人數值改變後，喝藥時機會跟著變嗎？ | [v0.9 汐鏡塔](../results/v0.9/README.md) | [四組種子 CSV](../results/v0.9/runs.csv) |
@@ -29,8 +31,8 @@
 
 | 版本 | 設計與方法 | 裁判與先導日誌 |
 | --- | --- | --- |
-| v0.11 迷霧塔 | [技術筆記](tech_note.md) · [觀測與日誌契約](v0.11-observation-contract.md) · [手工塔驗收](v0.11-handcrafted-audit.md) | [執行說明](../benchmarks/v0.11-fog-preview/) · [pilot](../benchmarks/v0.11-fog-preview/pilot/) |
-| v0.12 敲鐘雙塔 | [敲鐘、配點與回溯範圍](v0.12-tech-note.md) | [執行說明](../benchmarks/bell-tower-p2/) · [pilot](../benchmarks/bell-tower-p2/pilot/) |
+| v0.11 迷霧塔 | [技術筆記](notes/tech_note.md) · [觀測與日誌契約](notes/v0.11-observation-contract.md) · [手工塔驗收](notes/v0.11-handcrafted-audit.md) | [執行說明](../benchmarks/v0.11-fog-preview/) · [pilot](../benchmarks/v0.11-fog-preview/pilot/) |
+| v0.12 敲鐘雙塔 | [敲鐘、配點與回溯範圍](notes/v0.12-tech-note.md) | [執行說明](../benchmarks/bell-tower-p2/) · [pilot](../benchmarks/bell-tower-p2/pilot/) |
 | v0.13 敲鐘雙塔 | [減鐘與爆擊](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13/#v13-analysis) · [14 次換塔重播](experiments/v0.13/replay.csv) | [執行說明](../benchmarks/v0.13-bell/) · [主測](../benchmarks/v0.13-bell/pilot/) |
 | v0.13R1 敲鐘塔 | [爆擊時機與保留進度](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.13r1/#v13r1-analysis) · [42 次換局重播](experiments/v0.13r1/replay.csv) | [執行說明](../benchmarks/v0.13R1-bell/) · [主測](../benchmarks/v0.13R1-bell/pilot/) |
 | v0.14 狂潮塔 | [單一種子下的配對盲玩](https://chanchan132.github.io/magic-tower-llm-eval/experiments/v0.14/) · [23 局換塔 CSV](experiments/v0.14/transfer.csv) | [驗算報告](../benchmarks/v0.14-rage/study/) · [23 份完整日誌](../benchmarks/v0.14-rage/pilot/) |

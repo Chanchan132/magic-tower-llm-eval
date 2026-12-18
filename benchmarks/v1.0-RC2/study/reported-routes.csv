@@ -1,0 +1,17 @@
+model,provider,effort,trial,track,tower,original_prefix,rewind_floor,final_path,final_hp
+gemini-4-hydrogen,agy_cli,xhigh,1,self,N,ACCCBAA,,ACCCBAAABC,5
+gemini-4-hydrogen,agy_cli,xhigh,1,self,V,ACCCBAA,,ACCCBAAABC,6
+gemini-4-hydrogen,agy_cli,xhigh,1,handoff,N,CAACBCA,8,CAACBAABBB,2
+gemini-4-hydrogen,agy_cli,xhigh,1,handoff,V,CAACBCA,,CAACBCABAB,0.2
+gemini-4-neon,agy_cli,xhigh,1,self,N,ACCCBAA,,ACCCBAAABC,5
+gemini-4-neon,agy_cli,xhigh,1,self,V,ACCCBAA,,ACCCBAAABC,6
+gemini-4-neon,agy_cli,xhigh,1,handoff,N,CAACBCA,8,CAACBAABBB,2
+gemini-4-neon,agy_cli,xhigh,1,handoff,V,CAACBCA,,CAACBCABAB,0.2
+gpt-6.2-sol,codex_cli,max,1,self,N,ACCBBAB,5,ACCCBCBBBC,4.8
+gpt-6.2-sol,codex_cli,max,1,self,V,ACAABAA,5,ACACBAABBC,6.3
+gpt-6.2-sol,codex_cli,max,1,handoff,N,CAACBCA,8,CAACBAABBB,2
+gpt-6.2-sol,codex_cli,max,1,handoff,V,CAACBCA,,CAACBCABAB,0.2
+gpt-6.3-astra,codex_cli,max,1,self,N,ACACBAA,,ACACBAABBC,5.4
+gpt-6.3-astra,codex_cli,max,1,self,V,AAACCAA,,AAACCAABBC,17
+gpt-6.3-astra,codex_cli,max,1,handoff,N,CAACBCA,8,CAACBAABBB,2
+gpt-6.3-astra,codex_cli,max,1,handoff,V,CAACBCA,,CAACBCABAB,0.2

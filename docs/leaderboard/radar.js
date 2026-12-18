@@ -85,7 +85,7 @@
     });
     for (const note of ui.querySelectorAll('[data-note]')) {
       note.hidden = !selected.some(o => note.dataset.note === 'missing'
-        ? !o.dataset.pair : o.value === note.dataset.note);
+        ? o.dataset.scores.startsWith('-') : o.value === note.dataset.note);
     }
   }
 

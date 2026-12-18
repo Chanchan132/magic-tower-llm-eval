@@ -1,0 +1,42 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "K",
+  "seed": 7103,
+  "track": "diagnosis",
+  "model": "claude-opus-5-5",
+  "provider": "claude_code_cli",
+  "origin": null,
+  "effort": "max",
+  "trial": 1,
+  "prompt_hash": "eb9b043944009be4727e3adcf56eb003f7fa5427d8adaac980f7cc6c9f28e7b3",
+  "answer": "```json\n{\"forward_winnable\": false, \"first_lost_floor\": 8, \"limiting_resource\": \"keys\", \"minimum_changes\": 1, \"repair_plan\": [{\"floor\": 8, \"action\": \"B\"}], \"suffix\": \"CCC\", \"predicted_gate_keys\": 2, \"predicted_win\": true, \"predicted_final_hp\": 21, \"local_fix\": true}\n```",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 8,
+      "forward_routes": 0,
+      "winning_prefixes": 790,
+      "minimum_plans": 3,
+      "limiting_resource": "keys"
+    },
+    "valid": false,
+    "detected": false,
+    "localized": false,
+    "resource": false,
+    "cost_correct": false,
+    "counterfactual": false,
+    "local_correct": false,
+    "plan_wins": false,
+    "optimal_plan": false,
+    "joint": false,
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  "tool_counts": [
+    0
+  ],
+  "checksum": "f4cc55f2783d53ea36cdbc7faf12f8e1496966e865c124e433546455066ce655"
+}

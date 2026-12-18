@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="../../rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/">
@@ -48,12 +48,18 @@
 <!-- header:end -->
 
 <main id="content" class="container read"><div class="method-content">
-<div class="pagehead"><p class="kicker">v1.0-RC1 · Python 3.11+</p><h1>Contribute</h1>
+<div class="pagehead"><p class="kicker">RC2 / RC1 · Python 3.11+</p><h1>Contribute</h1>
 <p>Check the cases and run controls with the Python standard library. Run these commands from the repository root. No API key required.</p></div>
-<section class="panel"><h2>01　Reproduce the controls</h2>
+<section class="panel" id="verify"><h2>Verify both published studies</h2>
 <pre><code>git clone https://github.com/Chanchan132/magic-tower-llm-eval.git
 cd magic-tower-llm-eval
-python -m magic_tower_eval rc1 check
+python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
+python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
+python -m scripts.rc2_wcr --check</code></pre>
+<p>These commands replay logs and recompute scores. For blind play, avoid results and solutions beforehand and start a fresh session for each run.</p>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2">RC2 four-run guide ↗</a></section>
+<section class="panel"><h2>01　Reproduce the controls</h2>
+<pre><code>python -m magic_tower_eval rc1 check
 python -m magic_tower_eval rc1 bots --out runs/controls
 python -m magic_tower_eval rc1 report runs/controls</code></pre>
 <p>This reveals solutions. For a blind run, have a separate host share only the current player view.</p></section>
