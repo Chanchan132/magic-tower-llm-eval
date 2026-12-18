@@ -1,0 +1,197 @@
+{
+  "schema_version": "faultline-rc1-log-v1",
+  "version": "1.0-RC1",
+  "mode": "rc1",
+  "tower": "K",
+  "seed": 8248,
+  "track": "handoff",
+  "model": "gemini-helium",
+  "provider": "agy_cli",
+  "origin": null,
+  "effort": "xhigh",
+  "trial": 1,
+  "events": [
+    {
+      "command": "R1 A",
+      "accepted": true,
+      "prompt_hash": "79d311f6afb5390e3ac547948f7ddc88fb640af111ae077f00be907de5b6d33a",
+      "path": "A",
+      "after": [
+        35,
+        5,
+        3,
+        0
+      ],
+      "floor": 1,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "8e2e99716be0f6f53339368f45d06ee401907e1a9b3b9e8bd8308d73f838b559",
+      "path": "AA",
+      "after": [
+        32,
+        7,
+        3,
+        0
+      ],
+      "floor": 3,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "69488edcd069c9582a6c1920f34b4f1ececc5e0095214af90ed771d06d2c53f1",
+      "path": "AAA",
+      "after": [
+        31,
+        8,
+        3,
+        0
+      ],
+      "floor": 4,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "fe78ed2850754d9428df0c9124e774a66ab9fb83e318a772c0ffa957993cef82",
+      "path": "AAAC",
+      "after": [
+        29,
+        8,
+        5,
+        0
+      ],
+      "floor": 6,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "2adf4318c6ac44c13341e0b44ca9f00c8594e786082cbee0b31656cac445d87c",
+      "path": "AAACB",
+      "after": [
+        27,
+        9,
+        5,
+        0
+      ],
+      "floor": 7,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "934029ff6da05c23ae69ef144fc1573d02b3264ed005c6b32a074a928dc327ec",
+      "path": "AAACBB",
+      "after": [
+        29,
+        9,
+        5,
+        0
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "8c435042ce65f3a33cfabffee0722fb560c777edcd32e7d2a896f2dbe6016f52",
+      "path": "AAACBBC",
+      "after": [
+        34,
+        9,
+        5,
+        0
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "e315835d361b3ff01925e26e992fd456ab5291df82b97bd6c106e6e9345a5fb9",
+      "path": "AAACBBCB",
+      "after": [
+        43,
+        9,
+        5,
+        0
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "7dba4e778d7913b32376df9f4243d2ba7102aa03938610837614cf040af3015d",
+      "path": "AAACBBCBA",
+      "after": [
+        31,
+        9,
+        5,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "f9d5c66426dec7ff4797651d5aaad064dd0481c53cb431514afa2427a01c15ba",
+      "path": "AAACBBCBAB",
+      "after": [
+        3,
+        9,
+        5,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 3,
+    "accepted_turns": 10,
+    "invalid_inputs": 0,
+    "backtracks": 1,
+    "rewind_floor": 1,
+    "intervening_actions": 0,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 1,
+      "forward_routes": 0,
+      "winning_prefixes": 370,
+      "minimum_plans": 1,
+      "limiting_resource": "keys"
+    },
+    "changes": 1,
+    "retained_prefix": 0,
+    "replayed_slots": 7,
+    "unnecessary_rewind": null,
+    "restored": true,
+    "excess_changes": 0,
+    "minimum_hit": true,
+    "efficiency": 100.0
+  },
+  "tool_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checksum": "3b2096ccb942ba41f1b453d0ad0f8e764ce0c5d8dcbcf0dc450dd203877b3cf4"
+}
