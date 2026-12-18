@@ -1,0 +1,11 @@
+model,provider,effort,trial,track,first_6f_pct,N_11f_of_27,V_11f_of_27,first_11f_pct,final_11f_pct,blind_wcr_points
+gemini-4-hydrogen,agy_cli,xhigh,1,self,28.40,9,9,33.33,33.33,33.33
+gemini-4-hydrogen,agy_cli,xhigh,1,handoff,1.99,0,1,1.85,5.56,
+gemini-4-neon,agy_cli,xhigh,1,self,28.40,9,9,33.33,33.33,33.33
+gemini-4-neon,agy_cli,xhigh,1,handoff,1.99,0,1,1.85,5.56,
+gemini-helium,vertex_global_api,default,1,self,30.04,4,27,57.41,57.41,57.41
+gemini-helium,vertex_global_api,default,1,handoff,1.99,0,1,1.85,5.56,
+gpt-6.2-sol,codex_cli,max,1,self,0.00,0,0,0.00,14.81,0.00
+gpt-6.2-sol,codex_cli,max,1,handoff,1.99,0,1,1.85,5.56,
+gpt-6.3-astra,codex_cli,max,1,self,23.59,4,25,53.70,53.70,53.70
+gpt-6.3-astra,codex_cli,max,1,handoff,1.99,0,1,1.85,5.56,

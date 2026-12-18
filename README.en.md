@@ -10,7 +10,7 @@
 
 ## v1.0-RC2 · Boss armor penetration
 
-[Four-run protocol (Traditional Chinese)](benchmarks/v1.0-RC2/) · [Opening prompts](benchmarks/v1.0-RC2/player/) · [Python judge](magic_tower_eval/rc2/)
+[Four-run protocol (Traditional Chinese)](benchmarks/v1.0-RC2/) · [Opening prompts](benchmarks/v1.0-RC2/player/) · [Python judge](magic_tower_eval/rc2/) · [RC2 blind WCR scores and Helium logs](benchmarks/v1.0-RC2/study/)
 
 The two towers differ only in when the final boss starts ignoring part of the player's armor. Run each from floor 1 and from a shared floor 11 checkpoint. The report separates the model's own decisions from repairs to an inherited plan.
 

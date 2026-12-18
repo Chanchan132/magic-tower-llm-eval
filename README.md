@@ -10,7 +10,7 @@
 
 ## v1.0-RC2 · 終王穿透
 
-[四局施測手冊](benchmarks/v1.0-RC2/) · [玩家開場](benchmarks/v1.0-RC2/player/) · [Python 裁判](magic_tower_eval/rc2/)
+[四局施測手冊](benchmarks/v1.0-RC2/) · [玩家開場](benchmarks/v1.0-RC2/player/) · [Python 裁判](magic_tower_eval/rc2/) · [RC2 盲玩 WCR 與 Helium 紀錄](benchmarks/v1.0-RC2/study/)
 
 兩塔只改終王開始穿透減傷的血量門檻。各從 1F 盲玩一次、從相同的 11F 盤面接手一次。分開看模型如何修正自己與他人留下的計畫。
 
