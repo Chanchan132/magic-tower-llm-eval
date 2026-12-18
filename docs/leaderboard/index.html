@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>評測榜單｜魔塔評測</title>
-  <meta name="description" content="斷因塔七組模型完成 56 局接盤，42 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
+  <meta name="description" content="RC2 盲玩與 RC1 接盤後的 WCR 分數、七組模型的通關與診斷結果，以及策略 Bot 對照。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="評測榜單｜魔塔評測">
-  <meta property="og:description" content="斷因塔七組模型完成 56 局接盤，42 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
+  <meta property="og:description" content="RC2 盲玩與 RC1 接盤後的 WCR 分數、七組模型的通關與診斷結果，以及策略 Bot 對照。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../rc1.css?v=9c974635d4c9">
-  <link rel="stylesheet" href="../rc1-study.css?v=bc09e60d8301">
+  <link rel="stylesheet" href="../rc1-study.css?v=6ebdcd831d36">
   <script defer src="../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -50,14 +50,41 @@
 
 <main id="content" class="container faultline">
 
-<div class="pagehead study-head">
-<p class="kicker">v1.0-RC1 · Faultline Tower · 2026-12-18</p>
-<h1>七組模型，56 局全數通關</h1>
-<p>七組接手同一批 11F 紀錄，遇到死局時都回頭，原路能贏時都直接走完。另開對話預測修復結果，56 份回答中有 54 份通過全部檢查。</p>
-<nav class="study-nav" aria-label="本頁章節"><a href="#models">模型成績</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
+<section id="wcr" class="wcr-board" aria-labelledby="wcr-title">
+<div class="pagehead wcr-head">
+<p class="kicker">Magic Tower · RC2 / RC1</p>
+<h1 id="wcr-title">WCR 分數榜</h1>
+<p>WCR 衡量還有幾成結尾能直走通關。RC2 看首次抵達 11F，RC1 看接盤後的最終路線。各滿分 100。</p>
+<nav class="study-nav" aria-label="本頁章節"><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
 </div>
+<div class="wcr-frame">
+<table class="wcr-table" aria-labelledby="wcr-title">
+<thead><tr><th scope="col">模型</th><th scope="col">RC2 盲玩</th><th scope="col" class="wcr-path">N 塔勝路</th><th scope="col" class="wcr-path">V 塔勝路</th><th scope="col" class="wcr-rc1">RC1 接盤後</th></tr></thead>
+<tbody>
+<!-- wcr-scores:start -->
+<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5</th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5</th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<!-- wcr-scores:end -->
+</tbody>
+</table>
+</div>
+<p class="wcr-note">每座塔有 27 種結尾。Helium 在 N 塔留下 4 種勝法，在 V 塔留下 27 種，合計 31/54，得 57.41 分。Sol 兩局都得回溯，首達分數為 0，最後兩局都贏了。</p>
+<p class="wcr-note">RC1 的區間表示缺少逐局紀錄，只能推算上下限。缺測代表沒有該版本的成績。</p>
+<div class="study-links"><a href="rc2-wcr.csv?v=48ebe52449ec">RC2 盲玩分數 CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 盲玩分數與重播 ↗</a></div>
+<details class="study-detail"><summary>WCR 分數怎麼看？</summary>
+<p>RC2 兩座塔各測一次。分數等於兩座塔首次抵達 11F 時能直走通關的結尾數總和，除以 54 再乘以 100。Helium 使用 Vertex API 預設設定，其餘四組使用 CLI，推理預算不同。</p>
+<p>RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。</p>
+<p>七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。</p>
+</details>
+</section>
 <section id="models" class="six-panel" aria-labelledby="six-title">
-<h2 id="six-title">同一個盤面，分兩次測</h2>
+<h2 id="six-title">RC1 七組模型，56 局全數通關</h2>
+<p>七組接手同一批 11F 紀錄，遇到死局時都回頭，原路能贏時都直接走完。另開對話預測修復結果，56 份回答中有 54 份通過全部檢查。</p>
 <p>每組各做八局操作和八題診斷。兩個公開種子 7103、8248 各有四題，每題只跑一次。表格依模型名稱排列。</p>
 <div class="six-frame"><table class="six-table" aria-labelledby="six-title">
 <thead><tr><th rowspan="2" scope="col">模型與設定</th><th colspan="3" scope="colgroup">11F 固定接盤</th><th colspan="3" scope="colgroup">獨立診斷</th></tr>
@@ -76,12 +103,6 @@
 <p class="study-key"><a href="#format-note">Opus 的兩題格式失分怎麼算？</a></p>
 <p class="study-key">六個死局看能否以最少改動通關，以及能否指出首次失去勝路的樓層。兩個活局看是否多餘回頭，這欄越低越好。診斷必須同時答對定位、限制因素、修法和重播預測，並符合 JSON 格式。</p>
 <div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/handoff.csv">接盤數據 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/diagnosis.csv">診斷數據 ↗</a><a href="../method/#rc1">評分定義 →</a></div>
-<details id="wcr" class="study-detail"><summary>WCR 分數怎麼看？</summary>
-<p>把最後保留的前七步固定下來，27 種結尾裡有多少能直走通關？每題的比例取平均，再乘以 100，就是接盤後的 WCR 分數。這個分數描述還有多少選擇餘裕，不影響通關與最少修改評分。</p>
-<p>七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。</p>
-<p>11F 起點由題目指定。想看模型自己的前段規劃，請看 RC2 盲玩首次到達 11F 的 WCR。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 盲玩 WCR ↗</a></div>
-</details>
 </section>
 <section id="findings" class="six-panel">
 <h2>分數相同，可以得出什麼結論？</h2>

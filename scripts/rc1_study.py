@@ -1,6 +1,7 @@
 """Rebuild the public RC1 study from the submitted aggregate, logs and game rules."""
 from __future__ import annotations
 
+from csv import DictReader
 from html import escape
 from pathlib import Path
 
@@ -127,6 +128,50 @@ def exports(root, index):
         yield folder / (track + ".csv"), as_csv([index[m, track] for m in LABELS])
     yield folder / "oracle-structure.csv", as_csv(list(structures()))
     yield folder / "self-probe.csv", as_csv(list(probe_rows()))
+
+
+def wcr_rows(root, generated):
+    """Combine the pinned RC2 table (dc9258f) and the current RC1 results for Pages."""
+    # The RC2 referee lives on codex/rc2. Keep an offline copy of its score export.
+    with (root / "docs/leaderboard/rc2-wcr.csv").open(encoding="utf-8", newline="") as f:
+        blind = {}
+        for row in DictReader(f):
+            if row["track"] != "self":
+                continue
+            model = row["model"]
+            n, v = (int(row[f"{case}_11f_of_27"]) for case in "NV")
+            if model in blind or model not in LABELS or not (0 <= n <= 27 and 0 <= v <= 27):
+                raise ValueError(f"Unexpected blind WCR record for {model}")
+            score = f"{100 * (n + v) / 54:.2f}"
+            if score != row["blind_wcr_points"]:
+                raise ValueError(f"RC2 first-visit score mismatch for {model}")
+            blind[model] = row
+    handoff = DictReader(generated[root / STUDY / "wcr-scores.csv"].splitlines())
+
+    def order(row):
+        model = row["model"]
+        return (-float(blind[model]["blind_wcr_points"]) if model in blind else 1, LABELS[model])
+
+    lines = []
+    for row in sorted(handoff, key=order):
+        model = row["model"]
+        low, high = row["all_points_min"], row["all_points_max"]
+        margin = low if low == high else f"{low}–{high}"
+        n = v = "—"
+        summary = ""
+        points = '<span class="wcr-missing">缺測</span>'
+        if model in blind:
+            data = blind[model]
+            n, v = (data[f"{case}_11f_of_27"] + "/27" for case in "NV")
+            score = data["blind_wcr_points"]
+            points = (f'<strong>{score}</strong>'
+                      f'<span class="wcr-bar" aria-hidden="true"><i style="width:{score}%"></i></span>')
+            summary = f'<small>N {n} · V {v}</small>'
+        lines.append(f'<tr data-wcr="{escape(model)}"><th scope="row">{escape(LABELS[model])}{summary}</th>'
+                     f'<td><div class="wcr-value">{points}</div></td>'
+                     f'<td class="wcr-path">{n}</td><td class="wcr-path">{v}</td>'
+                     f'<td class="wcr-rc1">{margin}</td></tr>')
+    return "\n".join(lines)
 
 
 def model_rows(index):

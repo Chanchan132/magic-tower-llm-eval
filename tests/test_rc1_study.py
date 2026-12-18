@@ -36,6 +36,19 @@ class FaultlinePublicationTests(unittest.TestCase):
             for value in ("56/56", "42/42", "54/56"):
                 self.assertIn(f"<strong>{value}</strong>", home)
 
+    def test_scores_show_before_details_in_both_languages(self):
+        for lang in ("", "en"):
+            board = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
+            top = board.split('<section id="models"', 1)[0].split("<details", 1)[0]
+            self.assertIn('id="wcr"', top)
+            for model in LABELS:
+                self.assertEqual(top.count(f'data-wcr="{model}"'), 1)
+            for score in ("57.41", "53.70", "33.33", "0.00"):
+                self.assertIn(f"<strong>{score}</strong>", top)
+            self.assertEqual(top.count('class="wcr-missing"'), 2)
+            self.assertEqual(top.count('class="wcr-rc1">20.37–20.83'), 5)
+            self.assertEqual(top.count('class="wcr-rc1">20.83'), 2)
+
     def test_wcr_evidence_and_bounds(self):
         rows, scores = wcr_tables(FOLDER, load_report(FOLDER))
         self.assertEqual((len(rows), len(scores)), (56, 7))

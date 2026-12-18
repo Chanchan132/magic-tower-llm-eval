@@ -1289,5 +1289,21 @@
   "七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。": "On seven cases with a unique optimal prefix, all seven settings retain 39 of 189 endings and score 20.63. Case 7103 M has two tied repairs. Over all eight, Helium and Astra each score 20.83. For the other five settings, the reported costs bound the score between 20.37 and 20.83. Individual logs are missing.",
   "11F 起點由題目指定。想看模型自己的前段規劃，請看 RC2 盲玩首次到達 11F 的 WCR。": "The 11F handoff is assigned. To assess a model’s own early plan, see WCR on its first visit to 11F in RC2 blind runs.",
   "接盤 WCR 分數 ↗": "Handoff WCR scores ↗",
-  "RC2 盲玩 WCR ↗": "RC2 blind WCR ↗"
+  "RC2 盲玩 WCR ↗": "RC2 blind WCR ↗",
+  "WCR 分數榜": "WCR scores",
+  "WCR 衡量還有幾成結尾能直走通關。RC2 看首次抵達 11F，RC1 看接盤後的最終路線。各滿分 100。": "WCR is the percentage of endings that still win. RC2 measures it on first reaching 11F. RC1 uses the plan kept after the handoff.",
+  "RC1 通關與診斷": "RC1 wins and diagnoses",
+  "RC2 盲玩": "RC2 blind",
+  "N 塔勝路": "Tower N",
+  "V 塔勝路": "Tower V",
+  "RC1 接盤後": "RC1 handoff",
+  "缺測": "No data",
+  "每座塔有 27 種結尾。Helium 在 N 塔留下 4 種勝法，在 V 塔留下 27 種，合計 31/54，得 57.41 分。Sol 兩局都得回溯，首達分數為 0，最後兩局都贏了。": "Each tower has 27 possible endings. Helium kept 4 winning endings in N and 27 in V, scoring 57.41 for 31/54. Sol needed a rewind in both runs and scored zero on first arrival, then won both.",
+  "RC1 的區間表示缺少逐局紀錄，只能推算上下限。缺測代表沒有該版本的成績。": "RC1 ranges give the possible bounds where individual logs are unavailable. “No data” means the setting lacks results for that version.",
+  "RC2 盲玩分數 CSV": "RC2 scores CSV",
+  "RC2 盲玩分數與重播 ↗": "RC2 blind runs and replays ↗",
+  "RC2 兩座塔各測一次。分數等於兩座塔首次抵達 11F 時能直走通關的結尾數總和，除以 54 再乘以 100。Helium 使用 Vertex API 預設設定，其餘四組使用 CLI，推理預算不同。": "Each setting played each RC2 tower once. Add the winning endings available without a rewind on both first visits to 11F, divide by 54 and multiply by 100. Helium used the Vertex API default. The other four settings used CLIs with different reasoning budgets.",
+  "RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。": "For RC1, take the first seven choices of each final route and count how many of the 27 endings win. Average those fractions over eight cases and multiply by 100. WCR measures room for later choices and does not change the win or repair scores.",
+  "RC1 七組模型，56 局全數通關": "RC1 · Seven settings, 56 wins",
+  "RC2 盲玩與 RC1 接盤後的 WCR 分數、七組模型的通關與診斷結果，以及策略 Bot 對照。": "Compare RC2 blind and RC1 handoff WCR scores, wins and diagnoses for seven settings, and policy bot results."
 }

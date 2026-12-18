@@ -95,3 +95,50 @@
   .case-matrix thead { font-size:.79rem }
   .study-nav { gap:8px 18px; font-size:.89rem }
 }
+
+/* Keep the two WCR measurements in view, including on narrow screens. */
+.wcr-head.pagehead { margin:clamp(20px,3vw,38px) 0 18px }
+.wcr-head h1 { font-size:clamp(1.8rem,3.2vw,2.65rem); line-height:1.2; margin:8px 0 10px }
+.wcr-head .study-nav { margin-top:14px }
+.wcr-frame { border:1px solid var(--thin); border-radius:10px; overflow:hidden }
+.wcr-table { width:100%; border-spacing:0; line-height:1.4; text-align:left; font-variant-numeric:tabular-nums }
+.wcr-table thead { background:var(--deep); color:white; font-size:.91rem }
+.wcr-table th,.wcr-table td { padding:13px clamp(10px,1.7vw,20px) }
+.wcr-table tbody tr+tr>* { border-top:1px solid var(--thin) }
+.wcr-table tbody tr:hover { background:var(--soft) }
+.wcr-table td { font:500 .96rem var(--mono) }
+.wcr-table .wcr-path,.wcr-table .wcr-rc1 { text-align:center }
+.wcr-table .wcr-rc1 { border-left:1px solid var(--thin) }
+.wcr-table tbody .wcr-rc1 { color:var(--sub); white-space:nowrap }
+.wcr-table tr>:nth-child(2) { width:32% }
+.wcr-table thead tr>:nth-child(2) { background:var(--teal) }
+.wcr-table small { display:none }
+.wcr-value { display:flex; align-items:center; gap:16px }
+.wcr-value strong { color:var(--teal); width:5ch; text-align:right; font-size:1.24rem }
+.wcr-bar { flex:1; background:#e1eae1; border-radius:3px; overflow:hidden }
+.wcr-bar i { display:block; height:10px; background:var(--teal) }
+.wcr-missing { color:var(--sub); font:500 .89rem/1.4 system-ui,sans-serif }
+.wcr-note { font-size:.92rem; line-height:1.65; color:var(--sub); margin:12px 0 }
+.wcr-board { margin-bottom:32px }
+.wcr-board .study-detail { margin-top:15px }
+.wcr-board .study-detail p { margin:10px 0 }
+@media(max-width:820px) {
+  .wcr-table .wcr-path { display:none }
+  .wcr-table small { display:block; font:500 .76rem/1.4 var(--mono); color:var(--sub); margin-top:3px }
+  .wcr-table th,.wcr-table td { padding:11px 9px }
+}
+@media(max-width:595px) {
+  .wcr-table thead { font-size:.79rem }
+  .wcr-table th,.wcr-table td { padding:11px 5px }
+  .wcr-table th[scope=row] { font-size:.85rem }
+  .wcr-table tr>:first-child { padding-left:9px }
+  .wcr-table tr>:nth-child(2) { width:23%; text-align:center }
+  .wcr-table tr>:last-child { width:32% }
+  .wcr-table small { font-size:clamp(.68rem,3.08vw,.78rem); letter-spacing:-.04em }
+  .wcr-table tbody .wcr-rc1 { font-size:clamp(.75rem,3.45vw,.9rem); letter-spacing:-.04em }
+  .wcr-value { justify-content:center; flex-direction:column; gap:5px }
+  .wcr-value strong { font-size:1.02rem; text-align:center }
+  .wcr-bar { flex:none; width:80% }
+  .wcr-bar i { height:5px }
+  .wcr-missing { font-size:.79rem }
+}

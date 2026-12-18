@@ -137,6 +137,7 @@ def changes():
             yield path, data
     targets = {
         "docs/leaderboard/index.html": {
+            "wcr-scores": rc1_study.wcr_rows(ROOT, generated),
             "faultline-models": rc1_study.model_rows(rc1),
             "faultline-cases": rc1_study.case_rows(),
         },

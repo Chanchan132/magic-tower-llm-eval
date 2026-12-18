@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results · Magic Tower LLM Eval</title>
-  <meta name="description" content="Seven settings cleared 56 handoffs with minimal repairs in all 42 dead ends. Explore a separate 168-run test of a simple policy from 1F.">
+  <meta name="description" content="Compare RC2 blind and RC1 handoff WCR scores, wins and diagnoses for seven settings, and policy bot results.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Results · Magic Tower LLM Eval">
-  <meta property="og:description" content="Seven settings cleared 56 handoffs with minimal repairs in all 42 dead ends. Explore a separate 168-run test of a simple policy from 1F.">
+  <meta property="og:description" content="Compare RC2 blind and RC1 handoff WCR scores, wins and diagnoses for seven settings, and policy bot results.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../rc1.css?v=9c974635d4c9">
-  <link rel="stylesheet" href="../../rc1-study.css?v=bc09e60d8301">
+  <link rel="stylesheet" href="../../rc1-study.css?v=6ebdcd831d36">
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/">
@@ -50,14 +50,41 @@
 
 <main id="content" class="container faultline">
 
-<div class="pagehead study-head">
-<p class="kicker">v1.0-RC1 · Faultline Tower · 2026-12-18</p>
-<h1>Seven model settings, 56 wins</h1>
-<p>All seven settings rewound on every dead end and stayed the course on every viable start. In separate sessions, 54 of 56 diagnoses passed every check.</p>
-<nav class="study-nav" aria-label="On this page"><a href="#models">Model results</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
+<section id="wcr" class="wcr-board" aria-labelledby="wcr-title">
+<div class="pagehead wcr-head">
+<p class="kicker">Magic Tower · RC2 / RC1</p>
+<h1 id="wcr-title">WCR scores</h1>
+<p>WCR is the percentage of endings that still win. RC2 measures it on first reaching 11F. RC1 uses the plan kept after the handoff.</p>
+<nav class="study-nav" aria-label="On this page"><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
 </div>
+<div class="wcr-frame">
+<table class="wcr-table" aria-labelledby="wcr-title">
+<thead><tr><th scope="col">Model</th><th scope="col">RC2 blind</th><th scope="col" class="wcr-path">Tower N</th><th scope="col" class="wcr-path">Tower V</th><th scope="col" class="wcr-rc1">RC1 handoff</th></tr></thead>
+<tbody>
+<!-- wcr-scores:start -->
+<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5</th><td><div class="wcr-value"><span class="wcr-missing">No data</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5</th><td><div class="wcr-value"><span class="wcr-missing">No data</span></div></td><td class="wcr-path">—</td><td class="wcr-path">—</td><td class="wcr-rc1">20.37–20.83</td></tr>
+<!-- wcr-scores:end -->
+</tbody>
+</table>
+</div>
+<p class="wcr-note">Each tower has 27 possible endings. Helium kept 4 winning endings in N and 27 in V, scoring 57.41 for 31/54. Sol needed a rewind in both runs and scored zero on first arrival, then won both.</p>
+<p class="wcr-note">RC1 ranges give the possible bounds where individual logs are unavailable. “No data” means the setting lacks results for that version.</p>
+<div class="study-links"><a href="../../leaderboard/rc2-wcr.csv?v=48ebe52449ec">RC2 scores CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">Handoff WCR scores ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 blind runs and replays ↗</a></div>
+<details class="study-detail"><summary>What does a WCR score mean?</summary>
+<p>Each setting played each RC2 tower once. Add the winning endings available without a rewind on both first visits to 11F, divide by 54 and multiply by 100. Helium used the Vertex API default. The other four settings used CLIs with different reasoning budgets.</p>
+<p>For RC1, take the first seven choices of each final route and count how many of the 27 endings win. Average those fractions over eight cases and multiply by 100. WCR measures room for later choices and does not change the win or repair scores.</p>
+<p>On seven cases with a unique optimal prefix, all seven settings retain 39 of 189 endings and score 20.63. Case 7103 M has two tied repairs. Over all eight, Helium and Astra each score 20.83. For the other five settings, the reported costs bound the score between 20.37 and 20.83. Individual logs are missing.</p>
+</details>
+</section>
 <section id="models" class="six-panel" aria-labelledby="six-title">
-<h2 id="six-title">Two tests of the same position</h2>
+<h2 id="six-title">RC1 · Seven settings, 56 wins</h2>
+<p>All seven settings rewound on every dead end and stayed the course on every viable start. In separate sessions, 54 of 56 diagnoses passed every check.</p>
 <p>Each setting played eight handoffs and answered eight independent diagnoses. Public seeds 7103 and 8248 supply four related cases each, with one trial per case. Rows are alphabetical.</p>
 <div class="six-frame"><table class="six-table" aria-labelledby="six-title">
 <thead><tr><th rowspan="2" scope="col">Model and setting</th><th colspan="3" scope="colgroup">11F handoff</th><th colspan="3" scope="colgroup">Diagnostics</th></tr>
@@ -76,12 +103,6 @@
 <p class="study-key"><a href="#format-note">How did formatting affect two Opus scores?</a></p>
 <p class="study-key">The six dead ends test minimal wins and identification of the first lost floor. Extra rewinds count only the two viable starts, where lower is better. A fully correct diagnosis requires valid JSON, correct localization, constraints, repair and replay predictions.</p>
 <div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/handoff.csv">Handoff CSV ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/diagnosis.csv">Diagnosis CSV ↗</a><a href="../method/#rc1">Scoring →</a></div>
-<details id="wcr" class="study-detail"><summary>What does a WCR score mean?</summary>
-<p>Hold the final seven-choice prefix fixed. How many of the 27 endings still win? The handoff WCR score is 100 times the mean fraction across cases. It describes the room for later choices without changing the win or minimal repair results.</p>
-<p>On seven cases with a unique optimal prefix, all seven settings retain 39 of 189 endings and score 20.63. Case 7103 M has two tied repairs. Over all eight, Helium and Astra each score 20.83. For the other five settings, the reported costs bound the score between 20.37 and 20.83. Individual logs are missing.</p>
-<p>The 11F handoff is assigned. To assess a model’s own early plan, see WCR on its first visit to 11F in RC2 blind runs.</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">Handoff WCR scores ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 blind WCR ↗</a></div>
-</details>
 </section>
 <section id="findings" class="six-panel">
 <h2>What do the tied scores tell us?</h2>
