@@ -208,5 +208,40 @@
     "restored": "6/6",
     "minimum": "6/6",
     "minimum_win": "6/6"
+  },
+  {
+    "provider": "agy_cli",
+    "model": "gemini-helium",
+    "effort": "xhigh",
+    "track": "diagnosis",
+    "runs": 8,
+    "dead": 6,
+    "live": 2,
+    "valid": "8/8",
+    "recall": "6/6",
+    "specificity": "2/2",
+    "false_alarm": "0/2",
+    "localized": "6/6",
+    "resource": "6/6",
+    "local_fix": "6/6",
+    "cost": "8/8",
+    "replay": "8/8",
+    "optimal_plan": "8/8",
+    "joint": "8/8"
+  },
+  {
+    "provider": "agy_cli",
+    "model": "gemini-helium",
+    "effort": "xhigh",
+    "track": "handoff",
+    "runs": 8,
+    "dead": 6,
+    "live": 2,
+    "reached": "8/8",
+    "wins": "8/8",
+    "unnecessary": "0/2",
+    "restored": "6/6",
+    "minimum": "6/6",
+    "minimum_win": "6/6"
   }
 ]

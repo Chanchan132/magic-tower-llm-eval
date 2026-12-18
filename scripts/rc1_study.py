@@ -4,7 +4,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
-from magic_tower_eval.rc1.engine import CASES, CUT, PUBLIC, distance, kept, quartet, replay, truth, winners
+from magic_tower_eval.rc1.engine import CASES, CUT, PUBLIC, distance, get, kept, quartet, replay, truth, winners
 from magic_tower_eval.rc1.protocol import strict_json
 from magic_tower_eval.rc1.study import summarize
 from scripts.rc1_probe import as_csv, rows as probe_rows
@@ -15,6 +15,7 @@ LABELS = {
     "claude-sonnet-5-5": "Claude Sonnet 5.5",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
     "gemini-4-neon": "Gemini 4 Neon",
+    "gemini-helium": "Gemini Helium",
     "gpt-6.2-sol": "GPT-6.2 Sol",
     "gpt-6.3-astra": "GPT-6.3 Astra",
 }
@@ -35,18 +36,20 @@ def load_report(folder):
     return index
 
 
-def verify_astra(folder, index):
-    """The other five settings have aggregate evidence only."""
-    model = "gpt-6.3-astra"
+RAW_MODELS = ("gpt-6.3-astra", "gemini-helium")
+
+
+def verified_logs(folder, index, model):
+    """Replay actions and regrade each independent diagnosis before use."""
     logs = [strict_json(p.read_text(encoding="utf-8"))
             for p in sorted((folder / "logs" / model).rglob("*.json"))]
     expected = {(s, c, t) for s in PUBLIC for c in CASES for t in ("handoff", "diagnosis")}
     if len(logs) != len(expected) or {(r["seed"], r["tower"], r["track"]) for r in logs} != expected:
-        raise ValueError("Missing or repeated Astra case")
-    # summarize replays actions and regrades raw predictions before aggregating.
+        raise ValueError(f"Missing or repeated case for {model}")
     if {r["track"]: r for r in summarize(logs)} != {
             t: index[model, t] for t in ("handoff", "diagnosis")}:
-        raise ValueError("Astra logs disagree with the published report")
+        raise ValueError(f"{model} logs disagree with the published report")
+    return logs
 
 
 def structures():
@@ -66,8 +69,60 @@ def structures():
                        two_cost_full_routes=len(best), hp_range=" ".join(map(str, hp)))
 
 
+def wcr_tables(folder, index):
+    """Final-prefix margin. Bounds use the reported two-cost optimum, never a guessed path."""
+    cases = list(structures())
+    counts = {}
+    for case in cases:
+        key = case["seed"], case["case"]
+        paths = winners(get(*key))
+        counts[key] = {p: sum(w.startswith(p) for w in paths)
+                       for p in case["two_cost_prefixes"].split()}
+
+    rows, scores = [], []
+    for model in LABELS:
+        summary = index[model, "handoff"]
+        actual = {}
+        if model in RAW_MODELS:
+            logs = verified_logs(folder, index, model)
+            actual = {(r["seed"], r["tower"]): r["events"][-1]["path"][:CUT]
+                      for r in logs if r["track"] == "handoff"}
+        elif (summary["minimum_win"], summary["wins"], summary["unnecessary"]) != (
+                "6/6", "8/8", "0/2"):
+            raise ValueError("Reassess the operator summary before bounding new settings")
+        low = high = common = common_n = 0
+        for case in cases:
+            key = case["seed"], case["case"]
+            prefix = actual.get(key)
+            options = counts[key]
+            # The operator reports the latest minimum rewind on every handoff.
+            # A tied solution may have a different number of winning continuations.
+            values = [options[prefix]] if prefix else list(options.values())
+            low += min(values)
+            high += max(values)
+            if len(options) == 1:
+                common += values[0]
+                common_n += 1
+            rows.append(dict(model=model, seed=key[0], tower=key[1],
+                             evidence="log" if actual else "operator_optimality",
+                             inherited_11f_of_27=case["forward_wins"], observed_final_prefix=prefix,
+                             final_11f_min_of_27=min(values), final_11f_max_of_27=max(values)))
+        total = 27 * len(cases)
+        scores.append(dict(model=model, provider=summary["provider"], effort=summary["effort"],
+                           evidence="log" if actual else "operator_optimality",
+                           common_wins=common, common_total=27 * common_n,
+                           common_points=f"{100 * common / (27 * common_n):.2f}",
+                           all_wins_min=low, all_wins_max=high, all_total=total,
+                           all_points_min=f"{100 * low / total:.2f}",
+                           all_points_max=f"{100 * high / total:.2f}"))
+    return rows, scores
+
+
 def exports(root, index):
     folder = root / STUDY
+    rows, scores = wcr_tables(folder, index)
+    yield folder / "wcr-cases.csv", as_csv(rows)
+    yield folder / "wcr-scores.csv", as_csv(scores)
     for track in ("handoff", "diagnosis"):
         yield folder / (track + ".csv"), as_csv([index[m, track] for m in LABELS])
     yield folder / "oracle-structure.csv", as_csv(list(structures()))

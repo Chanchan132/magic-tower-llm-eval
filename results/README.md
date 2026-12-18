@@ -4,7 +4,7 @@
 
 ## v1.0-RC1 · 斷因塔
 
-[RC1 六組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
 
 兩軌各 48 份，另有 168 局 1F 策略測試。六組結果與可重播日誌放在同一份研究資料夾，與下方歷史統計分開計算。
 

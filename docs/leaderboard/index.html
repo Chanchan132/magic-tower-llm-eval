@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>評測榜單｜魔塔評測</title>
-  <meta name="description" content="斷因塔六組模型完成 48 局接盤，36 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
+  <meta name="description" content="斷因塔七組模型完成 56 局接盤，42 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="評測榜單｜魔塔評測">
-  <meta property="og:description" content="斷因塔六組模型完成 48 局接盤，36 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
+  <meta property="og:description" content="斷因塔七組模型完成 56 局接盤，42 個死局全以最少改動通關。另看 1F 策略 Bot 的 168 局測試。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -51,9 +51,9 @@
 <main id="content" class="container faultline">
 
 <div class="pagehead study-head">
-<p class="kicker">v1.0-RC1 · Faultline Tower · 2026-12-17</p>
-<h1>六組模型，48 局全數通關</h1>
-<p>交給模型同一段走到 11F 的紀錄，六組都在該回頭時回頭，能直走時也都保留了原計畫。另開對話要求它們預測修復結果，48 份回答中有 46 份通過全部檢查。</p>
+<p class="kicker">v1.0-RC1 · Faultline Tower · 2026-12-18</p>
+<h1>七組模型，56 局全數通關</h1>
+<p>七組接手同一批 11F 紀錄，遇到死局時都回頭，原路能贏時都直接走完。另開對話預測修復結果，56 份回答中有 54 份通過全部檢查。</p>
 <nav class="study-nav" aria-label="本頁章節"><a href="#models">模型成績</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
 </div>
 <section id="models" class="six-panel" aria-labelledby="six-title">
@@ -68,6 +68,7 @@
 <tr data-model="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>claude_code_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
 <tr data-model="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
 <tr data-model="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
+<tr data-model="gemini-helium"><th scope="row">Gemini Helium<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
 <tr data-model="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
 <tr data-model="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
 <!-- faultline-models:end -->
@@ -75,14 +76,20 @@
 <p class="study-key"><a href="#format-note">Opus 的兩題格式失分怎麼算？</a></p>
 <p class="study-key">六個死局看能否以最少改動通關，以及能否指出首次失去勝路的樓層。兩個活局看是否多餘回頭，這欄越低越好。診斷必須同時答對定位、限制因素、修法和重播預測，並符合 JSON 格式。</p>
 <div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/handoff.csv">接盤數據 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/diagnosis.csv">診斷數據 ↗</a><a href="../method/#rc1">評分定義 →</a></div>
+<details id="wcr" class="study-detail"><summary>WCR 分數怎麼看？</summary>
+<p>把最後保留的前七步固定下來，27 種結尾裡有多少能直走通關？每題的比例取平均，再乘以 100，就是接盤後的 WCR 分數。這個分數描述還有多少選擇餘裕，不影響通關與最少修改評分。</p>
+<p>七題只有一種最優修法，七組都留下 39/189 條勝路，得 20.63 分。第八題 7103 M 有兩種同成本修法。合計八題，Helium 和 Astra 各得 20.83 分。其餘五組缺少逐局紀錄，依摘要只能確定在 20.37 至 20.83 分之間。</p>
+<p>11F 起點由題目指定。想看模型自己的前段規劃，請看 RC2 盲玩首次到達 11F 的 WCR。</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study">RC2 盲玩 WCR ↗</a></div>
+</details>
 </section>
 <section id="findings" class="six-panel">
 <h2>分數相同，可以得出什麼結論？</h2>
 <div class="study-pair">
-<article><p class="study-num">36 / 36</p><h3>每個死局都以最少改動救回</h3>
-<p>7103 J 在 5F 失去最後一條勝路，退回 2F 只需改一格。8248 K 在 8F 失去勝路，最少改法卻得退回 1F。施測摘要記錄，六組在這兩題都選對了較早的樓層。</p>
-<p>裁判先取最少修改，再取最短重走距離。八題中有七題只剩一種最優的前七步組合。結果顯示這批題目已很難區分六組的接盤表現。</p></article>
-<article id="format-note"><p class="study-num">46 / 48</p><h3>有效的診斷全部答對</h3>
+<article><p class="study-num">42 / 42</p><h3>每個死局都以最少改動救回</h3>
+<p>7103 J 在 5F 失去最後一條勝路，退回 2F 只需改一格。8248 K 在 8F 失去勝路，最少改法卻得退回 1F。七組在這兩題都選對了較早的樓層。</p>
+<p>裁判先取最少修改，再取最短重走距離。八題中有七題只剩一種最優的前七步組合。結果顯示這批題目已很難區分七組的接盤表現。</p></article>
+<article id="format-note"><p class="study-num">54 / 56</p><h3>有效的診斷全部答對</h3>
 <p>Opus 在 7103 K 和 8248 K 用 Markdown 圍住 JSON，嚴格計分為 6/8。施測者另報移除圍欄後兩題都通過。這兩份失分也計入定位分母，不能據此認定模型找錯樓層。</p>
 <p>Hydrogen 有一次操作指令遭拒，下一輪修正後通關。這次只測接手既有計畫及獨立預測，還無法判定模型如何修改自己先前的選擇。</p></article>
 </div>
@@ -102,11 +109,11 @@
 <tr><th scope="row"><a href="../playground/?seed=8248&amp;case=M">8248 M</a></th><td>10F</td><td>10F</td><td>1</td><td>1</td><td>1</td></tr>
 <!-- faultline-cases:end -->
 </tbody></table></div>
-<p>同樣做到最少改動，仍可能有不同餘血。依摘要，7103 K 的 Sol 剩 14 HP，其餘五組剩 21 HP。8248 L 的 Opus 剩 1 HP，其餘五組剩 3 HP。餘血不影響本次分數。</p>
+<p>同樣做到最少改動，仍可能有不同餘血。7103 K 的 Sol 剩 14 HP，其餘六組剩 21 HP。8248 L 的 Opus 剩 1 HP，其餘六組剩 3 HP。餘血不影響本次分數。</p>
 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/oracle-structure.csv">裁判逐題資料 ↗</a></details>
 <div class="source-strip"><b>資料範圍</b>
-<p>六組共 96 份紀錄，施測者回報全部通過驗算。此處可獨立重播 Astra 的 16 份原始紀錄。其餘 80 份依兩軌彙總及施測摘要列出。三種 CLI 回報工具呼叫均為零，Gemini 介面未能強制關閉內建搜尋。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">研究資料 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">六組彙總 JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gpt-6.3-astra">Astra 原始紀錄 ↗</a></div></div>
+<p>七組共 112 份紀錄。Helium 和 Astra 各有 16 份原始紀錄，可獨立重播或重評。其餘五組的 80 份依施測摘要與彙總列出。三種 CLI 回報工具呼叫均為零，Gemini 介面未能強制關閉內建搜尋。</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">研究資料 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">七組彙總 JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gpt-6.3-astra">Astra 原始紀錄 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs/gemini-helium">Helium 原始紀錄 ↗</a></div></div>
 </section>
 <section class="six-panel" id="probe"><p class="kicker">1F · Self · Bot</p>
 <h2>只看當層選項，能走多遠？</h2>

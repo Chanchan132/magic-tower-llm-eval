@@ -8,7 +8,7 @@
 
 同一局的操作與診斷各開新對話，先做操作。完整驗算範例與自行盲玩請見手冊。
 
-[RC1 六組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
 
 ## 研究歷程 · v0.1–v0.14
 

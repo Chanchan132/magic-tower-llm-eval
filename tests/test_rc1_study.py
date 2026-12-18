@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 import unittest
 
-from scripts.rc1_study import LABELS, STUDY, load_report, structures, verify_astra
+from scripts.rc1_study import LABELS, STUDY, load_report, structures, wcr_tables
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / STUDY
@@ -12,19 +12,18 @@ FOLDER = ROOT / STUDY
 class FaultlinePublicationTests(unittest.TestCase):
     def test_report_totals_and_coverage(self):
         table = load_report(FOLDER)
-        verify_astra(FOLDER, table)
 
         def total(track, metric):
             pairs = [map(int, table[m, track][metric].split("/")) for m in LABELS]
             return tuple(map(sum, zip(*pairs)))
 
-        self.assertEqual(total("handoff", "wins"), (48, 48))
-        self.assertEqual(total("handoff", "minimum_win"), (36, 36))
-        self.assertEqual(total("handoff", "unnecessary"), (0, 12))
+        self.assertEqual(total("handoff", "wins"), (56, 56))
+        self.assertEqual(total("handoff", "minimum_win"), (42, 42))
+        self.assertEqual(total("handoff", "unnecessary"), (0, 14))
         for field in ("valid", "joint"):
-            self.assertEqual(total("diagnosis", field), (46, 48))
-        self.assertEqual(total("diagnosis", "localized"), (34, 36))
-        self.assertEqual(total("diagnosis", "false_alarm"), (0, 12))
+            self.assertEqual(total("diagnosis", field), (54, 56))
+        self.assertEqual(total("diagnosis", "localized"), (40, 42))
+        self.assertEqual(total("diagnosis", "false_alarm"), (0, 14))
         self.assertEqual(table["claude-opus-5-5", "diagnosis"]["joint"], "6/8")
         for lang in ("", "en"):
             pages = ROOT / "docs" / lang
@@ -34,8 +33,27 @@ class FaultlinePublicationTests(unittest.TestCase):
             self.assertIn("134 / 160", board)
             self.assertIn("83.75%", board)
             home = (pages / "index.html").read_text(encoding="utf-8")
-            for value in ("48/48", "36/36", "46/48"):
+            for value in ("56/56", "42/42", "54/56"):
                 self.assertIn(f"<strong>{value}</strong>", home)
+
+    def test_wcr_evidence_and_bounds(self):
+        rows, scores = wcr_tables(FOLDER, load_report(FOLDER))
+        self.assertEqual((len(rows), len(scores)), (56, 7))
+        for row in rows:
+            logged = row["model"] in {"gemini-helium", "gpt-6.3-astra"}
+            self.assertEqual(bool(row["observed_final_prefix"]), logged)
+            tied = (row["seed"], row["tower"]) == (7103, "M")
+            self.assertEqual(row["final_11f_max_of_27"] - row["final_11f_min_of_27"],
+                             int(tied and not logged))
+        for score in scores:
+            self.assertEqual((score["common_wins"], score["common_total"]), (39, 189))
+            self.assertEqual(score["all_points_max"], "20.83")
+            self.assertEqual(score["all_points_min"],
+                             "20.83" if score["evidence"] == "log" else "20.37")
+        for name, expected in (("wcr-cases", rows), ("wcr-scores", scores)):
+            with (FOLDER / (name + ".csv")).open(encoding="utf-8") as f:
+                self.assertEqual(list(csv.DictReader(f)), [
+                    {k: str(v) if v is not None else "" for k, v in r.items()} for r in expected])
 
     def test_distinct_prefixes_are_not_full_routes(self):
         rows = list(structures())

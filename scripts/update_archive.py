@@ -127,7 +127,6 @@ def changes():
         ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
     }
     rc1 = rc1_study.load_report(ROOT / rc1_study.STUDY)
-    rc1_study.verify_astra(ROOT / rc1_study.STUDY, rc1)
     generated.update(rc1_study.exports(ROOT, rc1))
     r1_replays = transfers(r1_audits, "KMQ")
     for version, rows in (("v0.13", transfers(bell13_audits, "AB")), ("v0.13r1", r1_replays)):

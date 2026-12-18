@@ -1,0 +1,8 @@
+model,provider,effort,evidence,common_wins,common_total,common_points,all_wins_min,all_wins_max,all_total,all_points_min,all_points_max
+claude-opus-5-5,claude_code_cli,max,operator_optimality,39,189,20.63,44,45,216,20.37,20.83
+claude-sonnet-5-5,claude_code_cli,max,operator_optimality,39,189,20.63,44,45,216,20.37,20.83
+gemini-4-hydrogen,agy_cli,xhigh,operator_optimality,39,189,20.63,44,45,216,20.37,20.83
+gemini-4-neon,agy_cli,xhigh,operator_optimality,39,189,20.63,44,45,216,20.37,20.83
+gemini-helium,agy_cli,xhigh,log,39,189,20.63,45,45,216,20.83,20.83
+gpt-6.2-sol,codex_cli,max,operator_optimality,39,189,20.63,44,45,216,20.37,20.83
+gpt-6.3-astra,codex_cli,max,log,39,189,20.63,45,45,216,20.83,20.83

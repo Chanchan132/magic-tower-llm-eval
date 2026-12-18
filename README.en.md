@@ -14,7 +14,9 @@ One decision can close the last path to victory long before a player sees a lock
 
 The Python referee checks all 59,049 routes per case. Play and diagnosis run in separate sessions. We score a viable repair, a minimal repair and a completed run separately. Blind play and fixed checkpoints have separate denominators.
 
-**[Six settings on RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/)** · All 48 fixed handoffs ended in wins, including 36 minimal repairs. Of 48 independent diagnoses, 46 passed every check. The operator attributed both invalid answers to Markdown fences. [Analysis and evidence](benchmarks/v1.0-RC1/study/README.en.md) include 16 replayable Astra records and aggregate results for the other 80 records.
+**[Seven settings on RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/)** · All 56 handoffs ended in wins, including 42 minimal repairs. Of 56 separate diagnoses, 54 passed every check. The operator attributed both invalid answers to Markdown fences. [Results and WCR](benchmarks/v1.0-RC1/study/README.en.md) include 32 replayable Helium and Astra logs and aggregate results for the other 80 records.
+
+[RC2 blind WCR scores and replay data](https://github.com/Chanchan132/magic-tower-llm-eval/tree/dc9258ff05678371bef0db50cd828c56ae134fc2/benchmarks/v1.0-RC2/study) · Five settings, one pair of towers. The score measures how many endings still win before any rewind.
 
 **[Separate 1F policy test](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#probe)** · A bot that only reads the current choices won all eight public cases and 134/160 additional cases. It starts with a clean slate. The models took over at 11F. [Bot code](scripts/rc1_probe.py) · [168 runs](benchmarks/v1.0-RC1/study/self-probe.csv)
 

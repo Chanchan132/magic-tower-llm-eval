@@ -2,7 +2,7 @@
 
 [繁中試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [English guide](README.en.md) · [評測方法](https://chanchan132.github.io/magic-tower-llm-eval/method/) · [裁判原始碼](../../magic_tower_eval/rc1/)
 
-本頁給主持人，有解答。給模型的只有每輪觀測，或獨立的診斷題全文。公開題用於校準和重現，模型接觸過題目或解答就要標明。[六組模型首輪分析](study/)列出 48 局固定接盤、48 題獨立診斷與另外 168 局 1F 程式測試。
+本頁給主持人，有解答。給模型的只有每輪觀測，或獨立的診斷題全文。公開題用於校準和重現，模型接觸過題目或解答就要標明。[七組模型分析](study/)列出 56 局固定接盤、56 題獨立診斷與另外 168 局 1F 程式測試。
 
 ## 先跑一局
 
