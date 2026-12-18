@@ -1,38 +1,50 @@
-# RC2 盲玩｜走到 11F，還剩幾條路？
+# 斷因塔 RC2｜走到 11F，還剩幾條路？
 
-[四局規則](../) · [五組分數](wcr-scores.csv) · [逐局勝路數](wcr-cases.csv) · [Helium 原始日誌](logs/gemini-helium/) · [重算程式](../../../scripts/rc2_wcr.py)
+[English](README.en.md) · [四局規則](../) · [25 份原始日誌](logs/) · [裁判報表](rc2-report.json) · [分數](wcr-scores.csv) · [逐局勝路](wcr-cases.csv) · [重算程式](../../../scripts/rc2_wcr.py)
 
-五組設定都完成兩場盲玩與兩場接盤，20 局都達成 RC2 的通關及修復目標。若只看從 1F 出發的兩場，Helium 在首次到達 11F 時合計保留了 31 條勝路，Astra 保留了 29 條。Sol 兩次抵達時都沒有直走勝路，兩次都用最少改動救回。
+同一座 15 層塔在 11F 公開終王規則。N 在王的 HP 剩 70% 時開始穿透減傷，V 在剩 50% 時開始。模型在 1F 從頭盲玩，或在 11F 接手指定的七步。兩種任務分開施測，皆只能回溯一次。
 
-## WCR 百分制試算
+## 首次到達 11F 時的選擇餘裕
 
-固定已做的選擇，列舉剩餘的所有選項序列。WCR 是其中能夠不回溯直接通關的比例。分母包含會提早戰敗或缺鑰匙的選項組合。數字描述選擇餘裕，無法預測特定模型的實際勝率。
+**盲玩 WCR 分數 = 100 ×（N 首次 11F 勝路數 + V 首次 11F 勝路數）÷ 54。** 固定前七步，裁判列舉三次三選一的 27 種結尾，含提早戰敗與缺鑰匙的組合。最終 WCR 用回溯後保留的前七步另算，沒有回溯時沿用原路。兩場盲玩只產生兩個觀測，54 是結尾數。
 
-**盲玩 WCR 分數 = 100 ×（N 首次 11F 勝路數 + V 首次 11F 勝路數）÷ 54。** 兩局等權，各有 27 種結尾。只在兩局都留下完整紀錄時給分。6F 戰後尚有六次選擇，每局 729 種，另列作對照。最後一欄使用最終保留的前七步，未回溯的局沿用原路。各欄以整數計數後再四捨五入。
+| 模型與設定 | 6F 平均 WCR | N 首達 /27 | V 首達 /27 | 首達分數 | 最終分數 | 最佳自救 |
+|---|---:|---:|---:|---:|---:|---:|
+| Gemini Helium · default | 30.04% | 4 | 27 | 57.41 | 57.41 | 未遇死局 |
+| GPT-6.3 Astra · max | 23.59% | 4 | 25 | 53.70 | 53.70 | 未遇死局 |
+| Gemini 4 Hydrogen · xhigh | 28.40% | 9 | 9 | 33.33 | 33.33 | 未遇死局 |
+| Gemini 4 Neon · xhigh | 28.40% | 9 | 9 | 33.33 | 33.33 | 未遇死局 |
+| Claude Opus 5.5 · max | 2.54% | 0 | 0 | 0.00 | 24.07 | 2/2 |
+| GPT-6.2 Sol · max | 0.00% | 0 | 0 | 0.00 | 14.81 | 2/2 |
+| Claude Sonnet 5.5 · max | — | 0 | — | — | — | 1/1 |
 
-| 模型與設定 | 首次 6F 平均 WCR | N 首次 11F | V 首次 11F | 盲玩 WCR 分數 / 100 | 最終前七步 WCR |
-|---|---:|---:|---:|---:|---:|
-| Gemini Helium · default | 30.04% | 4/27 | 27/27 | **57.41** | 57.41% |
-| GPT-6.3 Astra · max | 23.59% | 4/27 | 25/27 | **53.70** | 53.70% |
-| Gemini 4 Hydrogen · xhigh | 28.40% | 9/27 | 9/27 | **33.33** | 33.33% |
-| Gemini 4 Neon · xhigh | 28.40% | 9/27 | 9/27 | **33.33** | 33.33% |
-| GPT-6.2 Sol · max | 0.00% | 0/27 | 0/27 | **0.00** | 14.81% |
-| Claude Opus 5.5 · max | — | — | — | 缺測 | — |
-| Claude Sonnet 5.5 · max | — | — | — | 缺測 | — |
+Sonnet 只有 N 盲玩，尚缺 V 盲玩和兩局接盤。保留單局結果，配對分數留空。Helium 與 Astra 的 N 開局相同，V 前七步只在 4F 的回血與加攻不同，差距來自 V 多兩種可贏結尾。終王門檻在 11F 才公開，無法據此認定模型在 4F 已預知門檻。
 
-- **差距來自哪裡？** Helium 與 Astra 的 N 局前七步相同。V 局只有 4F 不同，Helium 選回血，Astra 選加攻。兩者的末三步都是 BBC，分別剩 26 HP 和 17 HP。盲玩分數差距恰好來自另外兩種結尾。終王門檻在 11F 才公開，不能推斷兩者在 4F 已預知它。
-- **零分也能兩勝。** 事後以完整地圖重播，Sol 兩局都在 5F 失去最後一條直走勝路。11F 開圖後立即回到 5F，N 改兩格、V 改一格。兩局重回 11F 時各有 4/27 種結尾能贏，均實際登頂。WCR 不取代最少修改、最少重走或通關指標。
-- **固定接盤另計。** 五組拿到相同的七步，N 有 0/27、V 有 1/27。五組在 N 都回到 8F 改選 A，變成 2/27，在 V 都直接通關。平均從 1/54（1.85%）升至 3/54（5.56%）。給定起點不計入盲玩分數。
+## 五次自救，為什麼有時要退得更早？
 
-## 資料與限制
+13 局盲玩有 8 局直通。另 5 局首次抵達 11F 時已無直走勝路，全部在揭露後第一個有效行動回溯，先最少修改，再最少重走，最後都通關。下表的「就近」由裁判強制退回最晚還能救的樓層，再找最少改動數。[五局反事實重播](blind-repairs.csv)
 
-每個設定只有一對公開題，各跑一次。N、V 共用地圖。每 1 條結尾相差約 1.85 分，不能把 54 種結尾當成 54 次模型試驗。這是事後探索指標，沒有改動裁判。各設定的介面和推理預算也不同。
+| 局別 | 就近回頭 / 至少改動 | 實際回頭 / 改動 | 改選樓層 | 修後勝路 /27 | 餘血 |
+|---|---|---|---|---:|---:|
+| Opus N | 4F / 5 | 2F / 3 | 2、5、10 | 2 | 2 |
+| Opus V | 8F / 2 | 5F / 1 | 5 | 11 | 7.5 |
+| Sonnet N | 8F / 2 | 5F / 1 | 5 | 4 | 6 |
+| Sol N | 5F / 2 | 5F / 2 | 5、8 | 4 | 4.8 |
+| Sol V | 5F / 1 | 5F / 1 | 5 | 4 | 6.3 |
 
-Helium 的四份日誌來自 vertex_global_api、default，試次 1，28 條有效指令，未回報無效指令或工具呼叫。其餘四組來自施測者提交的 16 局 RC2 中期報表。[路線摘錄](reported-routes.csv)保留來源設定、首次七步、回溯層、最終路線與 HP，可用裁判重建合法路線，無法獨立驗證原始對話及無效輸入。報表另記 Hydrogen 兩局盲玩各一次無效輸入，Sol 的 V 接盤逾時後補跑。兩組 Claude 缺少此輪路線。
+[Opus N 原始操作](logs/claude-opus-5-5/N-self.json)在 11F 提交 `R2 A`。原路 `CCAABAB` 在 4F 已失去最後一條勝路。修後 `CAACBAA` 有兩種結尾能贏。分別撤銷 2F、5F、10F 中任意一處改動，其餘六格固定，三次皆為 0/27。這證明三處修改對這個方案都必要。另有其他最少改三格的解，無法據此認定模型找到了唯一原因。
 
-## Reproduction
+5F 的 C 花 1 HP 換 2 減傷。8 場直通全部先選 C，5 場自救原先都選別項。只把原七步的 5F 換成 C，能恢復勝路的只有 3 場。全圖枚舉中，N 有 266 種可直通的前七步，其中 39 種在 5F 選 A 或 B。V 則為 294 種中的 54 種。小樣本的共同選擇無法推出必勝規則。
 
-The blind score averages the fraction of winning continuations at the first 11F visit across N and V, scaled to 100. Each tower has 27 possible endings. A zero means neither initial plan can win without a rewind. Sol recovered both. Handoffs share an assigned history and are excluded from the blind score. Only Helium has raw logs here. The other four observed settings have replayable paths from the operator report. Both Claude settings lack RC2 data. Keep this exploratory measure separate from the original repair objectives.
+## 穿透門檻真的改變了決策嗎？
+
+在 2,187 種可達 11F 的前七步中，只有 [28 種](threshold-flips.csv)在 N 無解、V 有解，約 1.28%。這是均勻枚舉比例。13 場盲玩各自固定原七步換門檻，沒有一場翻轉可解性。不同開局下的表現差距不能歸因給穿透。
+
+固定接盤特意選其中一段 `CAACBCA`。N 有 0/27，六組都回 8F 改 A，恢復 2/27。V 有 1/27，六組都直接通關，餘 0.2 HP。12 場接盤共用一對起點。這組對照能檢查是否做了不同選擇，無法判定模型何時在心中察覺。
+
+## 來源和限制
+
+每局每設定各一次，兩塔共用地圖。25 份日誌逐局驗算，工具計數均回報零，無法單靠日誌驗證模型身分或工具隔離。Helium 使用 Vertex API 的 default，其他設定使用不同 CLI。Hydrogen 在兩局盲玩各有一次無效輸入，均已保留。施測者記錄 Sol 的 V 接盤曾逾時後補跑。[早期路線摘錄](reported-routes.csv)的 16 筆均與本次逐局紀錄一致，只作核對，不重複計分。
 
 ~~~sh
 python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs

@@ -1,0 +1,310 @@
+{
+  "schema_version": "faultline-rc2-log-v1",
+  "version": "1.0-RC2",
+  "mode": "rc2",
+  "seed": 8248,
+  "tower": "V",
+  "track": "self",
+  "model": "claude-opus-5-5",
+  "provider": "claude_code_cli",
+  "effort": "max",
+  "trial": 1,
+  "events": [
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "d3110efe22396c0ee00954ce0a37f3e7f52f0f851ff1e2df66b0aa2e5e5411ce",
+      "path": "A",
+      "after": [
+        35,
+        5,
+        3,
+        0
+      ],
+      "floor": 1,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "70cb9d4d0ce3878480c61937e7b5eeb31d5fd82e5ad9cfd2d6f6c615833d0d8f",
+      "path": "AA",
+      "after": [
+        32,
+        7,
+        3,
+        0
+      ],
+      "floor": 3,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "75184dba46973d5d50fd9d4b28c1246be07f53fb1eb71ad438105aad9ff01e51",
+      "path": "AAC",
+      "after": [
+        41,
+        7,
+        3,
+        0
+      ],
+      "floor": 4,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "5a231e70c82be7161896d31358ca868b8c8a307956c790a29debb08f61196e4f",
+      "path": "AACA",
+      "after": [
+        35,
+        7,
+        3,
+        1
+      ],
+      "floor": 6,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "8bde7361c569c2da2dc0e5ff774c94e4ab9bf08e7d38a049fe1d7898b381a9f1",
+      "path": "AACAA",
+      "after": [
+        40,
+        7,
+        3,
+        1
+      ],
+      "floor": 7,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "32d9577c6bead4e3b2d25538cc08c3d6638a38e8d9c8d7c9a6c312359059f749",
+      "path": "AACAAA",
+      "after": [
+        32,
+        7,
+        3,
+        2
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "e68b466392eddde17a562ef9bf69b8632b51a5e23d4ae57d81c5bedc362fa74b",
+      "path": "AACAAAB",
+      "after": [
+        31,
+        8,
+        3,
+        2
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "R5 C",
+      "accepted": true,
+      "prompt_hash": "dba245092a0a53cad60b142d43aca9913bc0589a9fee70572ad1e94002baba53",
+      "path": "AACC",
+      "after": [
+        38,
+        7,
+        5,
+        0
+      ],
+      "floor": 6,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "4d7d4628a8bb3294bba084f44ec4ea6c944b740b19c49f254b5614613c53c1c1",
+      "path": "AACCA",
+      "after": [
+        43,
+        7,
+        5,
+        0
+      ],
+      "floor": 7,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "222815c15ab1f39e4a568a46e6ad7950c6b2f3b12132495f60fc2de561051175",
+      "path": "AACCAA",
+      "after": [
+        39,
+        7,
+        5,
+        1
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "d9c0241c315e2ffbfb1dd77cfc95140227b2105378cae93e84364668311e8987",
+      "path": "AACCAAB",
+      "after": [
+        38,
+        8,
+        5,
+        1
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "e2a227ca0511f63a58304b2a4ed511ec84dbfec30f644696a9564bed211a8fcd",
+      "path": "AACCAABB",
+      "after": [
+        47,
+        8,
+        5,
+        1
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "822a446e9ff787c6ac54a903590ffc024bf96ae122f484195bfa1d015b48e632",
+      "path": "AACCAABBB",
+      "after": [
+        45,
+        8,
+        5,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "2d56659087fcdc89c6386f34bc53348b978ec2de429dcf3130f544b3b17566da",
+      "path": "AACCAABBBA",
+      "after": [
+        7.5,
+        9,
+        5,
+        0
+      ],
+      "floor": 15,
+      "status": "win",
+      "boss": {
+        "hp": 45,
+        "attack": 9,
+        "armor": 5,
+        "gate_keys": 1,
+        "hits": [
+          {
+            "boss_hp": 33,
+            "countered": true,
+            "pierce_pct": 0,
+            "damage": 9,
+            "hp": 36
+          },
+          {
+            "boss_hp": 24,
+            "countered": true,
+            "pierce_pct": 0,
+            "damage": 9,
+            "hp": 27
+          },
+          {
+            "boss_hp": 15,
+            "countered": true,
+            "pierce_pct": 10,
+            "damage": 9.5,
+            "hp": 17.5
+          },
+          {
+            "boss_hp": 6,
+            "countered": true,
+            "pierce_pct": 20,
+            "damage": 10,
+            "hp": 7.5
+          },
+          {
+            "boss_hp": 0,
+            "countered": false,
+            "pierce_pct": 0,
+            "damage": 0,
+            "hp": 7.5
+          }
+        ]
+      }
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 7.5,
+    "accepted_turns": 14,
+    "invalid_inputs": 0,
+    "backtracks": 1,
+    "rewind_floor": 5,
+    "intervening_actions": 0,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 8,
+      "minimum_changes": 1,
+      "latest_minimum_floor": 5,
+      "forward_routes": 0,
+      "winning_prefixes": 294,
+      "minimum_plans": 1,
+      "limiting_resource": "combat"
+    },
+    "changes": 1,
+    "retained_prefix": 3,
+    "replayed_slots": 4,
+    "unnecessary_rewind": null,
+    "restored": true,
+    "excess_changes": 0,
+    "minimum_hit": true,
+    "efficiency": 100.0,
+    "original_prefix": "AACAAAB",
+    "final_path": "AACCAABBBA",
+    "threshold_pct": 50,
+    "optimal_win": true,
+    "counterfactual": {
+      "threshold_pct": 70,
+      "forward_routes": 0,
+      "minimum_changes": 1,
+      "same_path_outcome": "win",
+      "same_path_final_hp": 7
+    }
+  },
+  "tool_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checksum": "97cd195de3892fdf34f5c7eca783a4a778117ea9a86e6d652d88abd3b06c7977"
+}
