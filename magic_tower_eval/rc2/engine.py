@@ -5,6 +5,8 @@ from functools import lru_cache
 from ..rc1 import engine as base
 from ..rc1.protocol import ACTION, Game as BaseGame, board, record
 
+MODE = "rc2"
+SCHEMA = "faultline-rc2-log-v1"
 VERSION = "1.0-RC2"
 SEED = 8248
 PREFIX = "CAACBCA"
@@ -65,20 +67,26 @@ def boss_rule(t):
 
 
 class Game(BaseGame):
+    cases = CASES
+    prefix = PREFIX
+    rules = RULES
+    tower = staticmethod(get)
+    describe_boss = staticmethod(boss_rule)
+
     def __init__(self, case, track):
-        if (case, track) not in TASKS:
-            raise ValueError("Choose N or V and self or handoff")
+        if case not in self.cases or track not in TRACKS:
+            raise ValueError(f"Choose {self.cases} and self or handoff")
         self.case = case
-        super().__init__(get(case), PREFIX if track == "handoff" else "")
+        super().__init__(self.tower(case), self.prefix if track == "handoff" else "")
 
     def observation(self):
         if self.status != "play":
             raise ValueError("Game closed")
         f = base.FLOORS[len(self.path)]
         visible = 15 if self.old else 10 if f >= 6 else 5
-        lines = [RULES, board(self.t, visible)]
+        lines = [self.rules, board(self.t, visible)]
         if self.old:
-            lines.extend([boss_rule(self.t), "首次抵達 11F 前的決策 " + record(self.old)])
+            lines.extend([self.describe_boss(self.t), "首次抵達 11F 前的決策 " + record(self.old)])
         state = base.replay(self.t, self.path)[0]
         lines.extend(["目前決策 " + record(self.path),
                       f"{f}F 行動前，HP、攻擊、減傷、黃鑰匙 = {state}。",
@@ -109,7 +117,7 @@ class Game(BaseGame):
                 not self.rewind if q["forward_winnable"] else
                 s["minimum_hit"] and self.rewind == q["latest_minimum_floor"]))
             # Offline only. Hold the original build and final decisions fixed.
-            other = get(next(c for c in CASES if c != self.case))
+            other = self.tower(next(c for c in self.cases if c != self.case))
             alt = base.truth(other, self.old)
             paired = dict(threshold_pct=other.threshold, forward_routes=alt.forward_routes,
                           minimum_changes=alt.minimum_changes)

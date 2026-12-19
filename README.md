@@ -10,6 +10,18 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 **[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/rc1-rc2/)
 
+## v1.0-RC4 · 同一盤面，換個目標還能救對嗎？
+
+[六局起步與分批施測](benchmarks/v1.0-RC4/) · [玩家開場](benchmarks/v1.0-RC4/player/) · [固定策略對照與方法](benchmarks/v1.0-RC4/DESIGN.md)
+
+四組雙塔沿用 RC1 整數戰鬥。先測模型能否看出何時該回頭，再交換「少改動」和「少重走」的優先順序。同面板試題另測模型是否使用過往決策。這版提供離線對照，尚未收錄模型成績。
+
+## v1.0-RC3 原型 · 長王戰
+
+[四局施測手冊](benchmarks/v1.0-RC3-prototype/) · [玩家開場](benchmarks/v1.0-RC3-prototype/player/) · [Python 裁判](magic_tower_eval/rc3/)
+
+玩家與終王的數值同步提高，王有固定防禦與分段穿透。每五層開圖，11F 才看到王的 HP 和防禦。兩塔各跑一次盲玩與一次固定接盤。勝局的王戰落在 16 至 24 回合，由裁判自動結算。這個分支供試跑，尚未納入榜單。
+
 > 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
 <a name="目前結果"></a>

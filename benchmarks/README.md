@@ -2,6 +2,14 @@
 
 [首頁](../README.md) · [施測指南](../docs/reproduction.md) · [成績歸檔](../results/) · [評測方法](../docs/methodology.md)
 
+## v1.0-RC4 斷因塔 · 計畫變更
+
+[六局起步](v1.0-RC4/) · [固定開場](v1.0-RC4/player/) · [離線壓測與推導](v1.0-RC4/DESIGN.md) · [Python 裁判](../magic_tower_eval/rc4/)
+
+## v1.0-RC3 原型 · 長王戰
+
+[四局施測手冊](v1.0-RC3-prototype/) · [Python 裁判](../magic_tower_eval/rc3/)
+
 ## v1.0-RC2 斷因塔 · 終王穿透
 
 [四局施測手冊](v1.0-RC2/) · [兩局盲玩與兩局接盤](v1.0-RC2/player/) · [Python 裁判](../magic_tower_eval/rc2/)

@@ -10,6 +10,18 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 **[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/rc1-rc2/)
 
+## v1.0-RC4 · Does the repair change when the objective changes?
+
+[Six-session start](benchmarks/v1.0-RC4/README.en.md) · [Player openings](benchmarks/v1.0-RC4/player/) · [Offline controls](benchmarks/v1.0-RC4/evidence/)
+
+Four pairs use RC1 integer combat. Replay the same checkpoint with different priorities or hold the current stats fixed and change the history. The branch includes offline controls. Model evaluations are pending.
+
+## v1.0-RC3 prototype · Longer boss fights
+
+[Four-run guide (Chinese)](benchmarks/v1.0-RC3-prototype/) · [Player openings](benchmarks/v1.0-RC3-prototype/player/) · [Python judge](magic_tower_eval/rc3/)
+
+The two bosses differ in HP and flat defense. Both use the same phased armor penetration. The player sees each block of five floors on entry and learns the boss stats on floor 11. Run each tower once from floor 1 and once from a shared floor 11 checkpoint. Winning fights take 16 to 24 automatic rounds. This prototype has no leaderboard results.
+
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
 
 ## RC2 · All 13 blind runs won. Five required a rewind.

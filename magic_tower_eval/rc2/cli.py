@@ -2,23 +2,23 @@
 from pathlib import Path
 
 from ..rc1.cli import emit, read
-from .engine import CASES, SEED, TASKS, Game, certificate
+from . import engine
 from .study import run, summarize, verify
 
 
-def register(sub):
-    p = sub.add_parser("rc2", help="v1.0-RC2 Faultline Tower, two towers × two starts")
+def register(sub, rules=engine):
+    p = sub.add_parser(rules.MODE, help=f"v{rules.VERSION} Faultline Tower, two towers × two starts")
     commands = p.add_subparsers(dest="operation", required=True)
     for op in ("prompt", "play", "batch", "check", "verify", "report"):
         c = commands.add_parser(op)
-        c.set_defaults(func=main)
+        c.set_defaults(func=main, rules=rules)
         if op in ("verify", "report"):
             c.add_argument("files", type=Path, nargs="+")
             continue
         c.add_argument("--out", type=Path, required=op in ("play", "batch"))
-        c.add_argument("--seed", type=int, choices=[SEED], default=SEED)
+        c.add_argument("--seed", type=int, choices=[rules.SEED], default=rules.SEED)
         if op in ("prompt", "play"):
-            c.add_argument("case", choices=CASES)
+            c.add_argument("case", choices=rules.CASES)
             c.add_argument("--self", "--blind", dest="blind", action="store_true",
                            help="Start at 1F instead of the fixed 11F handoff")
         if op in ("play", "batch"):
@@ -55,11 +55,11 @@ def play(args, case, track, path):
         if adapter is not None:
             adapter.start_conversation(None, None)
         log = run(case, track, args.model or "manual", respond, provider=args.provider or "manual",
-                  effort=args.reasoning_effort, trial=args.trial, tool_counts=counts)
+                  effort=args.reasoning_effort, trial=args.trial, tool_counts=counts, rules=args.rules)
     finally:
         if adapter is not None:
             adapter.close()
-    errors, scores = verify(log)
+    errors, scores = verify(log, rules=args.rules)
     if errors:
         raise ValueError(errors)
     emit(log, path)
@@ -75,23 +75,23 @@ def execute(args):
             raise ValueError("No logs found")
         logs = [read(p) for p in files]
         if op == "report":
-            emit(summarize(logs))
+            emit(summarize(logs, rules=args.rules))
         else:
             for path, log in zip(files, logs):
-                errors, _ = verify(log)
+                errors, _ = verify(log, rules=args.rules)
                 if errors:
                     raise ValueError(f"{path} {errors}")
                 print(f"OK {path}")
         return
     if op == "check":
-        emit(certificate(), args.out)
+        emit(args.rules.certificate(), args.out)
         return
     if op == "batch":
-        runs = [(c, t, args.out / f"{c}-{t}.json") for c, t in TASKS]
+        runs = [(c, t, args.out / f"{c}-{t}.json") for c, t in args.rules.TASKS]
     else:
         track = "self" if args.blind else "handoff"
         if op == "prompt":
-            emit(Game(args.case, track).observation(), args.out)
+            emit(args.rules.Game(args.case, track).observation(), args.out)
             return
         runs = [(args.case, track, args.out)]
     for _, _, path in runs:
@@ -107,5 +107,5 @@ def main(args):
     try:
         execute(args)
     except (ValueError, OSError, EOFError, KeyError, TypeError, AttributeError) as exc:
-        raise SystemExit(f"rc2: {exc}") from exc
+        raise SystemExit(f"{args.rules.MODE}: {exc}") from exc
     return 0
