@@ -37,6 +37,16 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
     data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("mode") == "rc4" or data.get("schema_version") == "faultline-rc4-log-v1":
+        from .rc4.study import verify as verify_rc4
+        from .rc1.protocol import strict_json
+        try:
+            diffs, scores = verify_rc4(strict_json(path.read_text(encoding="utf-8")))
+        except ValueError as exc:
+            diffs, scores = [str(exc)], {}
+        return VerificationResult(path, "1.0-RC4", str(data.get("tower", "rc4")),
+                                  str(data.get("model", "unknown")), not diffs,
+                                  diffs=diffs, recomputed_scores=scores)
     if data.get("mode") == "rc2" or data.get("schema_version") == "faultline-rc2-log-v1":
         from .rc2.study import verify as verify_rc2
         from .rc1.protocol import strict_json
@@ -263,6 +273,8 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         vr = verify_log_file(path, registry)
+        if vr.version == "1.0-RC4":
+            raise ValueError("Use rc4 report to keep objectives and tracks separate")
         if vr.version == "1.0-RC2":
             raise ValueError("Use rc2 report to keep self and handoff runs separate")
         if vr.version == "1.0-RC1":

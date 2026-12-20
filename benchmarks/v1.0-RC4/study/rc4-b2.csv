@@ -1,0 +1,5 @@
+f8,f10,path,observed,hp,damage,armor,final_hp,outcome,wins_after_8f
+A,A,CBBBAAACBB,1,16,24,6,0,dead,0
+A,B,CBBBAABCBB,0,24,25,5,0,dead,0
+B,A,CBBBABACBB,0,21,26,4,0,dead,1
+B,B,CBBBABBCBB,4,29,27,3,2,win,1

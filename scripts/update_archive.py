@@ -16,7 +16,7 @@ from scripts.pilot_tables import (
     BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
 )
 from scripts.model_index import model_index
-from scripts import rage_study, rc1_study, rc2_wcr
+from scripts import rage_study, rc1_study, rc2_wcr, rc4_study
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell
 from scripts.site_i18n import bilingual
@@ -131,6 +131,8 @@ def changes():
     generated.update({ROOT / rc2_wcr.STUDY / name: data for name, data in rc2.items()})
     generated[ROOT / "docs/leaderboard/rc2-wcr.csv"] = rc2["wcr-scores.csv"]
     generated[ROOT / "docs/leaderboard/rc2-wcr-cases.csv"] = rc2["wcr-cases.csv"]
+    rc4, scores, b2 = rc4_study.outputs(ROOT)
+    generated.update(rc4)
     blind = rc1_study.blind_scores(ROOT, generated)
     generated.update(rc1_study.exports(ROOT, rc1))
     r1_replays = transfers(r1_audits, "KMQ")
@@ -142,6 +144,8 @@ def changes():
             yield path, data
     targets = {
         "docs/leaderboard/index.html": {
+            "rc4-scores": "\n".join(rc4_study.score_tables(scores)),
+            "rc4-replay": "\n".join(rc4_study.replay_buttons(b2)),
             "wcr-scores": rc1_study.wcr_rows(ROOT, generated, blind),
             "radar-options": rc1_study.radar_options(ROOT, rc1, blind, generated),
             "faultline-models": rc1_study.model_rows(rc1),

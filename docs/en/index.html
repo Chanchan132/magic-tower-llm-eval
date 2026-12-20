@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magic Tower LLM Eval · Can an AI find the smallest repair?</title>
-  <meta name="description" content="Eight replayable checkpoints test whether an AI can detect a dead end, locate the lost opportunity and repair its plan with the fewest edits.">
+  <meta name="description" content="Five model settings, two tower pairs and 220 records. Compare plan revisions and replay a rescue.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Magic Tower LLM Eval · Can an AI find the smallest repair?">
-  <meta property="og:description" content="Eight replayable checkpoints test whether an AI can detect a dead end, locate the lost opportunity and repair its plan with the fewest edits.">
+  <meta property="og:description" content="Five model settings, two tower pairs and 220 records. Compare plan revisions and replay a rescue.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -51,48 +51,49 @@
 <main id="content" class="landing">
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
-    <p class="kicker">Magic Tower · RC2 / RC1</p>
+    <p class="kicker">Magic Tower · v1.0-RC4</p>
     <h1 id="main-title">A plan falls apart.<br>What should AI fix<span>?</span></h1>
-    <p class="thesis">The gate needs three keys. You learn that on floor 11. Can an AI trace where it lost its last path to victory and keep the choices that still work?</p>
+    <p class="thesis">The boss stats appear on floor 11. Can AI tell which decision closed the last winning route and keep the choices that still work?</p>
     <div class="actions-row">
       <a class="button-link main" href="./playground/">Try Faultline Tower <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="./leaderboard/">See results</a>
+      <a class="button-link" href="./leaderboard/#rc4">RC4 results</a>
     </div>
   </div>
   <img class="pixel" src="../assets/summit.png" width="424" height="238" fetchpriority="high" alt="A traveler in a red cape looks across a stone bridge toward the tower.">
 </section>
 <section class="container round-strip" aria-labelledby="first-round">
-<div><p class="kicker">Faultline · RC1 handoffs</p><h2 id="first-round">Seven settings, the same eight cases</h2></div>
+<div><p class="kicker">RC4 · 4203 + 4259</p><h2 id="first-round">Five settings, 220 records</h2></div>
 <div class="round-stats">
-<div><strong>56/56</strong><span>Handoff wins</span></div>
-<div><strong>42/42</strong><span>Minimal repairs</span></div>
-<div><strong>54/56</strong><span>Strict diagnoses</span></div>
+<div><strong>139/140</strong><span>Optimal wins</span></div>
+<div><strong>40/40</strong><span>Diagnostics</span></div>
+<div><strong>39/40</strong><span>Fixed replays</span></div>
 </div>
-<div class="round-links"><a href="./leaderboard/#models">Compare models →</a><a href="./leaderboard/#probe">See the 1F bot →</a></div>
+<div class="round-links"><a href="./leaderboard/#rc4">Compare seeds →</a><a href="./contribute/#verify">Verify in Python →</a></div>
 </section>
 <section class="container home-block" id="latest">
-  <div class="row-heading"><h2>RC2 blind play · 5 of 13 runs needed a rewind</h2><a class="more" href="./leaderboard/#rc2">Explore the pair →</a></div>
+  <div class="row-heading"><h2>All five rewound to floor 4. Why did one lose?</h2><a class="more" href="./leaderboard/#rc4-b2">Try two changes →</a></div>
   <div class="rc-split">
-    <div><span class="tag-version">RC2 · Opus · N</span><h3>Rewind further, change less</h3>
-    <p>Opus saw the final boss’s penetration rule at 11F. Replay shows the last winning path had closed at 4F. Rewinding to 4F would require five edits. Opus went back to 2F, changed three decisions and won with 2 HP.</p>
-    <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json">Read the Opus run ↗</a></div>
-    <figure class="rc-comparison"><figcaption>Seven earlier decisions · edits outlined in orange</figcaption>
+    <div><span class="tag-version">RC4 · 4203 · B2</span><h3>Floor 8 · Heal or add armor?</h3>
+    <p>All five inherited the same dead end and gave the same first three commands. Astra then chose armor twice. The other four healed twice. The boss hit back once. Astra fell and the others won with 2 HP.</p>
+    <a class="more" href="./leaderboard/#rc4-b2">Would changing just one choice help? →</a></div>
+    <figure class="rc-comparison"><figcaption>Revised plan · Differences in orange</figcaption>
     <div class="rc-line"><strong>Floor</strong><i>1</i><i>2</i><i>4</i><i>5</i><i>7</i><i>8</i><i>10</i></div>
-    <div class="rc-line"><strong>Original</strong><b>C</b><b>C</b><b>A</b><b>A</b><b>B</b><b>A</b><b>B</b></div>
-    <div class="rc-line"><strong>3 edits</strong><b>C</b><b class="edit">A</b><b>A</b><b class="edit">C</b><b>B</b><b>A</b><b class="edit">A</b></div>
+    <div class="rc-line"><strong>Astra</strong><b>C</b><b>B</b><b>B</b><b>B</b><b>A</b><b class="edit">A</b><b class="edit">A</b></div>
+    <div class="rc-line"><strong>Others</strong><b>C</b><b>B</b><b>B</b><b>B</b><b>A</b><b class="edit">B</b><b class="edit">B</b></div>
     </figure>
   </div>
 </section>
-<section class="container rc-overview"><p class="kicker">Faultline Tower · RC1</p>
+<section class="container rc-overview"><p class="kicker">Faultline Tower</p>
 <h2>How do we know what the AI identified?</h2>
 <div class="rc-cols">
 <div><em>01</em><h3>Watch it act</h3><p>Reveal five floors at a time. Collect only actions and check for rewinds when a forward win was still possible.</p></div>
 <div><em>02</em><h3>Ask separately</h3><p>In a fresh session, ask when the last path closed and how much HP the proposed fix leaves. Replay the prediction.</p></div>
-<div><em>03</em><h3>Check every route</h3><p>Each case has 59,049 possible sequences. Any winning repair with the minimum number of changes qualifies.</p></div>
+<div><em>03</em><h3>Check every route</h3><p>Each tower has 59,049 possible choice sequences. The referee compares edits and replayed decisions in the order specified for that task.</p></div>
 </div></section>
 <section class="container rc-foot"><h2>From early puzzles to Faultline</h2>
 <p>Fourteen earlier versions explored counterfactual replay, staged reveals and combat risk. RC1 isolates plan repair with deterministic battles.</p>
-<div class="actions-row"><a href="./experiments/">Six research stages →</a><a href="./models/">Earlier model runs →</a><a href="./contribute/#verify">Verify RC1 and RC2 →</a></div></section>
+<p><a href="./leaderboard/#models">RC1 handoffs</a> · Wins <strong>56/56</strong> · Minimum edits on dead ends <strong>42/42</strong> · Strict diagnoses <strong>54/56</strong></p>
+<div class="actions-row"><a href="./leaderboard/#wcr">RC2 winning routes →</a><a href="./experiments/">Six research stages →</a><a href="./models/">Earlier model runs →</a><a href="./contribute/#verify">Verify the data →</a></div></section>
 </main>
 <!-- footer:start -->
 <footer class="end">

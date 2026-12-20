@@ -8,11 +8,25 @@
 
 Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。斷因塔有 15 層，每五層揭露一段地圖，只能回溯一次。玩家每回合交一條指令。離線裁判能窮舉剩餘走法，核對何時失去勝路、何時採取補救，以及有沒有更省改動的方案。
 
-**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/rc1-rc2/)
+**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/)
 
 > 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
 <a name="目前結果"></a>
+
+## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
+
+[互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4) · [220 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
+
+種子 `4203` 與 `4259` 各有五組模型、每組各跑 22 題。**139/140 局最優通關，獨立診斷 40/40，指定重播 39/40**。在 20 局從頭盲玩的紀錄中，3 局直通，17 局都在 11F 揭露後立即回溯並完成最優修復。
+
+唯一的戰敗發生在固定接盤。五組都回到 4F，前三個指令完全相同。Astra 在 8F 選了減傷，最後的勝路就此消失。其他四組選了補血，最後剩 2 HP。[試著只改 8F 或 10F](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4-b2)。
+
+每題僅一次試測。Hydrogen 有一份重播答案的內容正確，因 Markdown 圍欄而未通過嚴格 JSON 格式檢查。不同測項分開呈現。
+
+~~~sh
+python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
+~~~
 
 ## RC2 · 13 局盲玩都通關，其中 5 局必須回頭
 

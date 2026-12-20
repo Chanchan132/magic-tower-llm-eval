@@ -1,0 +1,49 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 4203,
+  "tower": "A1",
+  "layout": 0,
+  "objective": "edits",
+  "track": "diagnosis",
+  "origin": null,
+  "model": "gpt-6.2-sol",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "145465156ad1c1af9e873142c0328a3f24a7447dbf67d5c0b8adf14f0a367c12",
+  "answer": "{\n  \"forward_winnable\": false,\n  \"first_lost_floor\": 7,\n  \"limiting_resource\": \"combat\",\n  \"minimum_changes\": 2,\n  \"repair_plan\": [\n    {\"floor\": 5, \"action\": \"A\"},\n    {\"floor\": 8, \"action\": \"A\"}\n  ],\n  \"suffix\": \"BAC\",\n  \"predicted_gate_keys\": 1,\n  \"predicted_win\": true,\n  \"predicted_final_hp\": 2,\n  \"local_fix\": false\n}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 7,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 5,
+      "forward_routes": 0,
+      "winning_prefixes": 23,
+      "minimum_plans": 1,
+      "limiting_resource": "combat"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 2,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 2,
+      "predicted_gate_keys": 1
+    }
+  },
+  "checksum": "1730dd313a8191961cd92cd9f3c1dc8b34140a2890ad899b1dcdc6f7a0aa348f"
+}

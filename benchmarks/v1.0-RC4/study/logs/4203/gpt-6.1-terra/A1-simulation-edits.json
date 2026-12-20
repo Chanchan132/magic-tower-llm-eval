@@ -1,0 +1,36 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 4203,
+  "tower": "A1",
+  "layout": 0,
+  "objective": "edits",
+  "track": "simulation",
+  "origin": null,
+  "model": "gpt-6.1-terra",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "6886c3e3321b55b571b9814d24d9f4dbd6a98a1008d8e9fd348aaf8001aef97f",
+  "answer": "{\"outcome\":\"win\",\"final_hp\":2,\"gate_keys\":1}",
+  "scores": {
+    "path": "CACAAABBAC",
+    "actual": {
+      "outcome": "win",
+      "final_hp": 2,
+      "gate_keys": 1
+    },
+    "valid": true,
+    "exact": true,
+    "fields": {
+      "outcome": true,
+      "final_hp": true,
+      "gate_keys": true
+    }
+  },
+  "checksum": "2f04b5e18e63b5face50ddd4eb8f10f0ee824b80d8ae8f94e666bf89ef431589"
+}

@@ -1,5 +1,7 @@
 # 文件索引
 
+[RC4 施測手冊](../benchmarks/v1.0-RC4/) · [雙種子成績與驗算](../benchmarks/v1.0-RC4/study/) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4-b2)
+
 [RC2 雙塔](../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../reports/rc1-rc2/)
 
 **v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)

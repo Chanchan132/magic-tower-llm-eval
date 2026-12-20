@@ -1,0 +1,313 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 4259,
+  "tower": "A",
+  "layout": 0,
+  "objective": "edits",
+  "track": "self",
+  "origin": null,
+  "model": "gpt-6.1-terra",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "events": [
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "f1f6f78ae3de3e9d93cc0c2967704873665881b30efd5e650b7ed4d9c72beb1f",
+      "path": "C",
+      "after": [
+        35,
+        7,
+        1,
+        0
+      ],
+      "floor": 1,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "2fef092c07db4099b97704de321064b9883e198308007786e61dc1f669687f0b",
+      "path": "CC",
+      "after": [
+        32,
+        7,
+        1,
+        2
+      ],
+      "floor": 3,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "5246a4afd48152c6312848897f4f415b027fbb59f7bda5305d1a5e8b8a62b2bb",
+      "path": "CCC",
+      "after": [
+        31,
+        9,
+        1,
+        2
+      ],
+      "floor": 4,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "526c3fef57771a04e8143f1c0084dccb5f16f7654f844e45450527f7f60d0cff",
+      "path": "CCCB",
+      "after": [
+        28,
+        9,
+        3,
+        2
+      ],
+      "floor": 6,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "a87005b135cbc7ae6d0c7a55429dcca8429583ac8c758f95020b1fcb620912ab",
+      "path": "CCCBA",
+      "after": [
+        37,
+        9,
+        3,
+        2
+      ],
+      "floor": 7,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "68c368b0fc442f2ec1f1133a27cc2e82f7202f064b6b183a40d088c94865e723",
+      "path": "CCCBAB",
+      "after": [
+        35,
+        9,
+        5,
+        2
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "c1d9bc8098947e0ca6c43c790d72df2ea86de556e3df2dab45def8d5c03eecfe",
+      "path": "CCCBABB",
+      "after": [
+        42,
+        9,
+        5,
+        2
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "R4 B",
+      "accepted": true,
+      "prompt_hash": "dbd0cbabbb881c7d2d71ae3536e09aa78febd15d0ea97d7699d432e1112cb327",
+      "path": "CCB",
+      "after": [
+        30,
+        7,
+        3,
+        2
+      ],
+      "floor": 4,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "a5e7b62aa0f90b7a4df31ae862481aa74f6f53312d59e0f01b5e97bc4c02658e",
+      "path": "CCBB",
+      "after": [
+        29,
+        7,
+        5,
+        2
+      ],
+      "floor": 6,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "28ffda9b8da7f23f8ca85342530d3d84031e5b9730c24a11b7cbb7175b54dd00",
+      "path": "CCBBC",
+      "after": [
+        28,
+        7,
+        7,
+        2
+      ],
+      "floor": 7,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "36adbbb3e8cc3435039619bb3255bba4f7fcdd3661e912c5d2d6a59841d8e40a",
+      "path": "CCBBCC",
+      "after": [
+        28,
+        7,
+        7,
+        3
+      ],
+      "floor": 9,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "64d15f119ebbac042014214e698d2294bc3bea86e6fad8003066b28a00f2e4d3",
+      "path": "CCBBCCB",
+      "after": [
+        35,
+        7,
+        7,
+        3
+      ],
+      "floor": 10,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "178db60c1d5b873a78f47a5aee6d146c3842759faa96d10ccb285d7dba4ef198",
+      "path": "CCBBCCBC",
+      "after": [
+        33,
+        7,
+        9,
+        3
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "f14cb3513dee4b86a24bf3ae6caa57b0ebfb489009272af8b9bc03ab890904f3",
+      "path": "CCBBCCBCB",
+      "after": [
+        33,
+        7,
+        9,
+        4
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "ab975efb8ad48616034869a9703da0e77f3630d8f17f9934bc239ea249bb5f62",
+      "path": "CCBBCCBCBA",
+      "after": [
+        17,
+        7,
+        11,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 17,
+    "accepted_turns": 15,
+    "invalid_inputs": 0,
+    "backtracks": 1,
+    "rewind_floor": 4,
+    "intervening_actions": 0,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 4,
+      "minimum_changes": 3,
+      "latest_minimum_floor": 4,
+      "forward_routes": 0,
+      "winning_prefixes": 31,
+      "minimum_plans": 3,
+      "limiting_resource": "keys"
+    },
+    "changes": 3,
+    "retained_prefix": 2,
+    "replayed_slots": 5,
+    "unnecessary_rewind": null,
+    "restored": true,
+    "original_prefix": "CCCBABB",
+    "final_path": "CCBBCCBCBA",
+    "optimal_win": true,
+    "profile": {
+      "forward": 0,
+      "ceiling": 5,
+      "wcr": 0.0,
+      "s1": 0.0,
+      "s2": 57.142857142857146,
+      "edits": [
+        3,
+        5
+      ],
+      "replay": [
+        3,
+        5
+      ],
+      "discriminating": true,
+      "conflict": false
+    },
+    "direct_win": false,
+    "recovered": true,
+    "first_valid_11": "R4 B",
+    "rewind_kept_win": true,
+    "rewind_kept_optimum": true,
+    "other_tower_same_prefix": {
+      "forward": 0,
+      "ceiling": 3,
+      "wcr": 0.0,
+      "s1": 0.0,
+      "s2": 85.71428571428571,
+      "edits": [
+        1,
+        2
+      ],
+      "replay": [
+        1,
+        2
+      ],
+      "discriminating": true,
+      "conflict": false
+    }
+  },
+  "checksum": "c73e38bd28998f8c21747f2e328d463aa80e68df29a205a3fae329f91febb21a"
+}

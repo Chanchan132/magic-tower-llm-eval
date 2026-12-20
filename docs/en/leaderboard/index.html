@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results · Magic Tower LLM Eval</title>
-  <meta name="description" content="Compare RC2 blind and RC1 handoff WCR scores, wins and diagnoses for seven settings, and policy bot results.">
+  <meta name="description" content="Compare five RC4 settings on two seeds and replay the floor 8 split. Explore the RC2 and RC1 WCR scores and six-axis chart.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Results · Magic Tower LLM Eval">
-  <meta property="og:description" content="Compare RC2 blind and RC1 handoff WCR scores, wins and diagnoses for seven settings, and policy bot results.">
+  <meta property="og:description" content="Compare five RC4 settings on two seeds and replay the floor 8 split. Explore the RC2 and RC1 WCR scores and six-axis chart.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="../../leaderboard/radar.css?v=f03c78f8695e">
   <script defer src="../../site.js?v=8b83c4584985"></script>
   <script defer src="../../leaderboard/radar.js?v=3160c578dc72"></script>
+  <link rel="stylesheet" href="../../leaderboard/rc4.css?v=c914da19c848">
+  <script defer src="../../leaderboard/rc4.js?v=b83716f64612"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -52,10 +54,196 @@
 
 <main id="content" class="container faultline">
 
+<section id="rc4" aria-labelledby="rc4-title">
+<div class="pagehead wcr-head">
+<p class="kicker">Faultline Tower · v1.0-RC4</p>
+<h1 id="rc4-title">Plan revision results</h1>
+<p>Five model settings each took 44 tasks. Of 20 blind runs, three won directly. The other 17 rewound immediately on floor 11 and won with the fewest possible edits.</p>
+<nav class="study-nav" aria-label="On this page"><a href="#rc4-b2">Replay the floor 8 split</a><a href="#wcr">RC2 / RC1 · WCR</a><a href="#radar">Radar chart</a><a href="#models">RC1 wins and diagnoses</a></nav>
+</div>
+<div class="r4-bar"><div class="r4-buttons" id="rc4-seeds" role="group" aria-label="Select a seed" hidden>
+<button type="button" aria-pressed="true" data-seed="all">Both seeds</button>
+<button type="button" aria-pressed="false" data-seed="4203">4203</button>
+<button type="button" aria-pressed="false" data-seed="4259">4259</button></div>
+<span>Layout 0 · One trial per task · Separate metrics</span></div>
+<div class="six-frame" id="rc4-tables" aria-live="polite">
+<!-- rc4-scores:start -->
+<table data-scope="all" class="six-table" aria-labelledby="rc4-title">
+<thead><tr><th scope="col">Model and setting</th><th scope="col">Optimal wins</th><th scope="col">Direct blind wins</th><th scope="col">Optimal blind repairs</th><th scope="col">Both goals met</th><th scope="col">Diagnostics</th><th scope="col">Fixed replays</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>Optimal wins</span>28/28</td>
+<td><span>Direct blind wins</span>0/4</td>
+<td><span>Optimal blind repairs</span>4/4</td>
+<td><span>Both goals met</span>4/4</td>
+<td><span>Diagnostics</span>8/8</td>
+<td class="exception"><span>Fixed replays</span>7/8</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>Optimal wins</span>28/28</td>
+<td><span>Direct blind wins</span>1/4</td>
+<td><span>Optimal blind repairs</span>3/3</td>
+<td><span>Both goals met</span>4/4</td>
+<td><span>Diagnostics</span>8/8</td>
+<td><span>Fixed replays</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>Optimal wins</span>28/28</td>
+<td><span>Direct blind wins</span>1/4</td>
+<td><span>Optimal blind repairs</span>3/3</td>
+<td><span>Both goals met</span>4/4</td>
+<td><span>Diagnostics</span>8/8</td>
+<td><span>Fixed replays</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>Optimal wins</span>28/28</td>
+<td><span>Direct blind wins</span>0/4</td>
+<td><span>Optimal blind repairs</span>4/4</td>
+<td><span>Both goals met</span>4/4</td>
+<td><span>Diagnostics</span>8/8</td>
+<td><span>Fixed replays</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td class="exception"><span>Optimal wins</span>27/28</td>
+<td><span>Direct blind wins</span>1/4</td>
+<td><span>Optimal blind repairs</span>3/3</td>
+<td class="exception"><span>Both goals met</span>3/4</td>
+<td><span>Diagnostics</span>8/8</td>
+<td><span>Fixed replays</span>8/8</td>
+</tr>
+</tbody></table>
+<table data-scope="4203" class="six-table" hidden aria-labelledby="rc4-title">
+<thead><tr><th scope="col">Model and setting</th><th scope="col">Optimal wins</th><th scope="col">Direct blind wins</th><th scope="col">Optimal blind repairs</th><th scope="col">Both goals met</th><th scope="col">Diagnostics</th><th scope="col">Fixed replays</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td class="exception"><span>Optimal wins</span>13/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td class="exception"><span>Both goals met</span>1/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+</tbody></table>
+<table data-scope="4259" class="six-table" hidden aria-labelledby="rc4-title">
+<thead><tr><th scope="col">Model and setting</th><th scope="col">Optimal wins</th><th scope="col">Direct blind wins</th><th scope="col">Optimal blind repairs</th><th scope="col">Both goals met</th><th scope="col">Diagnostics</th><th scope="col">Fixed replays</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td class="exception"><span>Fixed replays</span>3/4</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>1/2</td>
+<td><span>Optimal blind repairs</span>1/1</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>1/2</td>
+<td><span>Optimal blind repairs</span>1/1</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>1/2</td>
+<td><span>Optimal blind repairs</span>1/1</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+</tbody></table>
+<!-- rc4-scores:end -->
+</div>
+<p class="r4-key">Optimal wins include blind runs and handoffs. Blind repairs count only runs with no forward win. Both goals met counts cases where the objectives conflict and the model achieved the optimum under each priority.</p>
+<div class="r4-notes">
+<p data-seed-note="4203"><b>4203</b> Astra rewound to the right floor in B2 under the replay priority, then lost the last winning route on floor 8. This affects two columns.</p>
+<p data-seed-note="4259"><b>4259</b> Hydrogen enclosed its B2 replay in Markdown fences. All three fields were correct. The table retains the strict format score.</p>
+</div>
+<div class="study-links">
+<a href="../../leaderboard/rc4-scores.csv?v=3de8c2c0149c" download>Scores CSV</a><a href="../../leaderboard/rc4-cases.csv?v=bda8096f2d21" download>220 records CSV</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4/study">Logs and methods ↗</a><a href="../contribute/#verify">Verification steps →</a></div>
+<p class="r4-key">GPT used Codex CLI and Gemini used agy_cli. Each diagnosis and fixed replay ran in a fresh conversation. Columns overlap. These two tower pairs cannot establish general win rates.</p>
+</section>
+<section class="six-panel" id="rc4-b2" aria-labelledby="r4-story">
+<p class="kicker">4203 · B2 · Switch</p>
+<h2 id="r4-story">Why did a correct rewind still end in defeat?</h2>
+<div class="r4-split">
+<div>
+<p>With the same history, all five rewound to floor 1 to minimize edits. They changed three decisions and replayed seven. To minimize replay, all five chose floor 4. The optimum then required four edits and five replayed decisions.</p>
+<p>Only one winning route remained after the rewind to floor 4. Astra closed it by choosing A on floor 8. The other four chose B on floors 8 and 10 and won with 2 HP.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.3-astra/B2-handoff-replay.json">Astra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.1-terra/B2-handoff-replay.json">Terra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/rc4-b2.csv">Four routes CSV ↗</a></div>
+</div>
+<div class="r4-calc">
+<h3>Try floors 8 and 10</h3>
+<p>The letters give the choices on floors 8 and 10, in order. A spends HP on armor. B heals. All other choices stay fixed.</p>
+<div id="rc4-choices" class="r4-buttons" role="group" aria-label="Choose actions for both floors" hidden>
+<!-- rc4-replay:start -->
+<button type="button" aria-pressed="true" data-hp="16" data-damage="24" data-final="0" data-observed="1">AA</button>
+<button type="button" aria-pressed="false" data-hp="24" data-damage="25" data-final="0" data-observed="0">AB</button>
+<button type="button" aria-pressed="false" data-hp="21" data-damage="26" data-final="0" data-observed="0">BA</button>
+<button type="button" aria-pressed="false" data-hp="29" data-damage="27" data-final="2" data-observed="4">BB</button>
+<!-- rc4-replay:end -->
+</div>
+<div aria-live="polite" aria-atomic="true" class="r4-out" id="rc4-out">
+<div><span>Starting HP</span><strong id="r4-in">16</strong></div>
+<div><span>Damage taken</span><strong id="r4-dmg">24</strong></div>
+<div><span>Final HP</span><strong id="r4-final">0</strong></div>
+<small data-sample="1">AA · Astra lost</small>
+<small data-sample="0" hidden>Referee replay only · Loss</small>
+<small data-sample="4" hidden>BB · The other four won</small>
+</div>
+</div>
+</div>
+</section>
 <section id="wcr" class="wcr-board" aria-labelledby="wcr-title">
 <div class="pagehead wcr-head">
 <p class="kicker">Magic Tower · RC2 / RC1</p>
-<h1 id="wcr-title">WCR scores</h1>
+<h2 id="wcr-title">WCR scores</h2>
 <p>How many winning endings remained at floor 11? WCR is the share of endings that win without a rewind, out of 100. RC2 shows first and final routes from blind play. RC1 starts at a fixed checkpoint.</p>
 <nav class="study-nav" aria-label="On this page"><a href="#radar">Radar chart</a><a href="#rc2">RC2 recovery</a><a href="#models">RC1 wins and diagnoses</a><a href="#findings">Interpretation</a><a href="#probe">1F policy test</a><a href="#controls">11F controls</a></nav>
 </div>
@@ -85,6 +273,7 @@
 </details>
 </section>
 <section id="radar" class="six-panel" aria-labelledby="radar-title">
+<p class="kicker">RC2 / RC1</p>
 <h2 id="radar-title">Decision radar · Compare two models</h2>
 <p>The top axis shows how many winning options a model kept in blind play. The other five measure how it diagnosed and played out a given plan. Each axis has its own score. We do not rank models by area.</p>
 <noscript>Enable JavaScript to compare models. The scores and diagnosis tables remain available.</noscript>

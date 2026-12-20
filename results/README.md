@@ -2,6 +2,10 @@
 
 [首頁](../README.md) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [題本與裁判](../benchmarks/) · [重播指令](../docs/reproduction.md)
 
+## v1.0-RC4 · 計畫修正
+
+[4203 與 4259 五組實測](../benchmarks/v1.0-RC4/study/) · [分項成績](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [220 份可驗算紀錄](../benchmarks/v1.0-RC4/study/logs/)
+
 ## v1.0-RC2 · 分段穿透
 
 [13 局盲玩和 12 局接盤](../benchmarks/v1.0-RC2/study/) · [兩版驗算表](../reports/rc1-rc2/) · [首達與最終 WCR](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#wcr)

@@ -8,9 +8,23 @@ The model learns the final boss’s rules on floor 11. It is still alive, but it
 
 Magic Tower LLM Eval tests planning and plan revision through replayable decisions. Faultline Tower has 15 floors, reveals five at a time and allows one rewind. The player submits one action per turn. An offline referee enumerates continuations to find when the last forward win disappeared, when the player acted and how few changes would have sufficed.
 
-**[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/rc1-rc2/)
+**[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/)
 
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
+
+## RC4 · All five rewound to the right floor. Why did one lose?
+
+[Compare seeds](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#rc4) · [220 records and verification](benchmarks/v1.0-RC4/study/README.en.md) · [Study guide and referee](benchmarks/v1.0-RC4/README.en.md)
+
+Five settings completed 22 tasks each on seeds `4203` and `4259`. **139/140 optimal wins, 40/40 independent diagnoses and 39/40 strict fixed replays.** Of 20 blind runs, three won directly. All 17 that needed recovery rewound immediately on floor 11 and achieved an optimal repair.
+
+The only loss came in a fixed handoff. All five rewound to floor 4 and gave the same first three commands. Astra chose armor on floor 8, closing the last winning route. The other four healed and won with 2 HP. [Change the choices on floors 8 and 10](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#rc4-b2).
+
+Each task had one trial. Hydrogen gave the correct fields in one replay but Markdown fences failed the strict JSON check. Read these measures separately.
+
+~~~sh
+python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
+~~~
 
 ## RC2 · All 13 blind runs won. Five required a rewind.
 

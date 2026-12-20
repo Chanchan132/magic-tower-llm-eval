@@ -1,0 +1,34 @@
+#rc4 { margin-bottom:32px }
+.r4-bar,.r4-buttons,.r4-notes { display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px }
+.r4-bar { justify-content:space-between; color:var(--sub); font-size:.91rem }
+.r4-buttons { display:inline-flex; background:var(--soft); border-radius:9px; padding:4px; gap:3px }
+.r4-buttons button { border:0; background:transparent; border-radius:6px; padding:7px 16px; min-height:40px; color:var(--deep); font-weight:670 }
+.r4-buttons button:hover { background:#d9e6d9 }
+.r4-buttons button[aria-pressed=true] { background:var(--teal); color:white }
+#rc4-tables { margin:14px 0 }
+#rc4-tables .exception { background:#ffead5; color:#8f3716 }
+.r4-key,.r4-notes p { font-size:.92rem; line-height:1.7; color:var(--sub); margin:12px 0 }
+.r4-notes { align-items:stretch; margin:14px 0 }
+.r4-notes p { flex:1 1 340px; margin:0; border-left:3px solid #d96b39; padding:3px 14px; color:var(--deep) }
+.r4-notes b { font-family:var(--mono); color:var(--rust) }
+.r4-split { display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:18px }
+.r4-calc { background:var(--soft); border-radius:12px; padding:20px 24px }
+#rc4-b2 .r4-calc p { margin-top:6px; font-size:.93rem }
+#rc4-choices { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; padding:0 }
+#rc4-choices button { font-family:var(--mono); border:1px solid #acc1b5; background:var(--base); padding:5px }
+#rc4-choices button:hover { border-color:var(--teal) }
+#rc4-choices [aria-pressed=true] { border-color:var(--deep); background:var(--deep) }
+.r4-out { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; margin-top:16px; font-size:.85rem }
+.r4-out div { display:flex; flex-direction:column; justify-content:space-between }
+.r4-out strong { font:700 1.65rem/1.4 var(--mono) }
+.r4-out small { grid-column:1/-1; font-size:.9rem; font-weight:600 }
+.r4-out small,#r4-final { color:#993c19 }
+.r4-out.won small,.won #r4-final { color:var(--teal) }
+#wcr { border-top:1px solid var(--thin) }
+#wcr-title { margin:8px 0; font-size:clamp(1.5rem,2.5vw,2rem) }
+@media(max-width:760px) {
+  .r4-split { grid-template-columns:1fr; gap:16px }
+  .r4-calc { padding:16px }
+  .r4-buttons button { padding-inline:12px }
+  #rc4-tables td { padding-inline:3px }
+}

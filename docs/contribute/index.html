@@ -48,16 +48,18 @@
 <!-- header:end -->
 
 <main id="content" class="container read"><div class="method-content">
-<div class="pagehead"><p class="kicker">RC2 / RC1 · Python 3.11+</p><h1>參與評測</h1>
+<div class="pagehead"><p class="kicker">RC4 / RC2 / RC1 · Python 3.11+</p><h1>參與評測</h1>
 <p>只用 Python 標準函式庫就能檢查題目和跑對照組。以下指令在專案根目錄執行，無需模型金鑰。</p></div>
-<section class="panel" id="verify"><h2>驗算已公開的兩版結果</h2>
+<section class="panel" id="verify"><h2>驗算已公開的結果</h2>
 <pre><code>git clone https://github.com/Chanchan132/magic-tower-llm-eval.git
 cd magic-tower-llm-eval
 python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
 python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
-python -m scripts.rc2_wcr --check</code></pre>
+python -m scripts.rc2_wcr --check
+python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
+python -m magic_tower_eval rc4 report benchmarks/v1.0-RC4/study/logs --out rc4-report.json</code></pre>
 <p>這些指令只重播日誌與重算分數。盲玩前請避開成績與解答，並為每局開全新對話。</p>
-<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2">RC2 四局手冊 ↗</a></section>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2">RC2 四局手冊 ↗</a> · <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4">RC4 施測手冊 ↗</a></section>
 <section class="panel"><h2>01　重現對照組</h2>
 <pre><code>python -m magic_tower_eval rc1 check
 python -m magic_tower_eval rc1 bots --out runs/controls

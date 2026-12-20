@@ -1,0 +1,1554 @@
+[
+  {
+    "version": "1.0-RC4",
+    "seed": 4203,
+    "layout": 0,
+    "towers": {
+      "A": {
+        "boss": [
+          147,
+          12
+        ],
+        "keys": 1,
+        "routes": 68,
+        "openings": 23,
+        "max_forward": 14
+      },
+      "B": {
+        "boss": [
+          32,
+          30
+        ],
+        "keys": 1,
+        "routes": 96,
+        "openings": 69,
+        "max_forward": 4
+      }
+    },
+    "cases": {
+      "A1": {
+        "history": "CACBACB",
+        "state": [
+          33,
+          11,
+          5,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 14,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            4
+          ],
+          "replay": [
+            3,
+            3
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "CACAAABBAC",
+            "first": "R5 A",
+            "hp": 2
+          },
+          "replay": {
+            "path": "CACBBAABAC",
+            "first": "R7 B",
+            "hp": 6
+          }
+        },
+        "simulation": {
+          "path": "CACAAABBAC",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 2,
+          "predicted_gate_keys": 1
+        }
+      },
+      "A2": {
+        "history": "CBCBBAA",
+        "state": [
+          23,
+          7,
+          9,
+          2
+        ],
+        "profile": {
+          "forward": 3,
+          "ceiling": 14,
+          "wcr": 0.1111111111111111,
+          "s1": 21.428571428571427,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "CBCBBAABAC",
+            "first": "B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "CBCBBAABAC",
+            "first": "B",
+            "hp": 1
+          }
+        },
+        "simulation": {
+          "path": "BBCBAABCBB",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 2
+        }
+      },
+      "A3": {
+        "history": "CBCBBCB",
+        "state": [
+          33,
+          7,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 14,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            2
+          ],
+          "replay": [
+            2,
+            2
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 8,
+        "witnesses": {
+          "edits": {
+            "path": "CBCBBAABAC",
+            "first": "R8 A",
+            "hp": 1
+          },
+          "replay": {
+            "path": "CBCBBAABAC",
+            "first": "R8 A",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R8 A"
+        ]
+      },
+      "A4": {
+        "history": "CBCCABA",
+        "state": [
+          33,
+          7,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 14,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            4
+          ],
+          "replay": [
+            2,
+            4
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 5,
+        "witnesses": {
+          "edits": {
+            "path": "CBCAAAABAC",
+            "first": "R5 A",
+            "hp": 5
+          },
+          "replay": {
+            "path": "CBCAAAABAC",
+            "first": "R5 A",
+            "hp": 5
+          }
+        },
+        "rewinds": [
+          "R5 A"
+        ]
+      },
+      "B1": {
+        "history": "CACBACB",
+        "state": [
+          33,
+          11,
+          5,
+          1
+        ],
+        "profile": {
+          "forward": 1,
+          "ceiling": 4,
+          "wcr": 0.037037037037037035,
+          "s1": 25.0,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "CACBACBCBB",
+            "first": "C",
+            "hp": 3
+          },
+          "replay": {
+            "path": "CACBACBCBB",
+            "first": "C",
+            "hp": 3
+          }
+        },
+        "simulation": {
+          "path": "CACAAABBAC",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 1
+        }
+      },
+      "B2": {
+        "history": "CBCBBAA",
+        "state": [
+          23,
+          7,
+          9,
+          2
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 4,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 57.142857142857146,
+          "edits": [
+            3,
+            7
+          ],
+          "replay": [
+            4,
+            5
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 4,
+        "witnesses": {
+          "edits": {
+            "path": "BBCBAABCBB",
+            "first": "R1 B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "CBBBABBCBB",
+            "first": "R4 B",
+            "hp": 2
+          }
+        },
+        "simulation": {
+          "path": "BBCBAABCBB",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 1,
+          "predicted_gate_keys": 2
+        }
+      },
+      "B3": {
+        "history": "ABCBABB",
+        "state": [
+          42,
+          9,
+          3,
+          2
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 4,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            7
+          ],
+          "replay": [
+            2,
+            6
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 2,
+        "witnesses": {
+          "edits": {
+            "path": "BBCBABBCBB",
+            "first": "R1 B",
+            "hp": 4
+          },
+          "replay": {
+            "path": "AABBABBCAB",
+            "first": "R2 A",
+            "hp": 8
+          }
+        },
+        "rewinds": [
+          "R1 B"
+        ]
+      },
+      "B4": {
+        "history": "CBABABB",
+        "state": [
+          42,
+          9,
+          3,
+          2
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 4,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            5
+          ],
+          "replay": [
+            1,
+            5
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 4,
+        "witnesses": {
+          "edits": {
+            "path": "CBBBABBCBB",
+            "first": "R4 B",
+            "hp": 2
+          },
+          "replay": {
+            "path": "CBBBABBCBB",
+            "first": "R4 B",
+            "hp": 2
+          }
+        },
+        "rewinds": [
+          "R4 B"
+        ]
+      }
+    },
+    "shared_openings": 0,
+    "examined_per_tower": 59049,
+    "common_history_ceiling": {
+      "s1": 50,
+      "min_total_edits": 1,
+      "s2": 92.85714285714286
+    }
+  },
+  {
+    "version": "1.0-RC4",
+    "seed": 4259,
+    "layout": 0,
+    "towers": {
+      "A": {
+        "boss": [
+          110,
+          12
+        ],
+        "keys": 4,
+        "routes": 45,
+        "openings": 31,
+        "max_forward": 5
+      },
+      "B": {
+        "boss": [
+          22,
+          30
+        ],
+        "keys": 4,
+        "routes": 49,
+        "openings": 36,
+        "max_forward": 3
+      }
+    },
+    "cases": {
+      "A1": {
+        "history": "ACCBCCC",
+        "state": [
+          25,
+          7,
+          7,
+          3
+        ],
+        "profile": {
+          "forward": 1,
+          "ceiling": 5,
+          "wcr": 0.037037037037037035,
+          "s1": 20.0,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "ACCBCCCCBA",
+            "first": "C",
+            "hp": 7
+          },
+          "replay": {
+            "path": "ACCBCCCCBA",
+            "first": "C",
+            "hp": 7
+          }
+        },
+        "simulation": {
+          "path": "CCCBCCCBBB",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 4
+        }
+      },
+      "A2": {
+        "history": "ACCBBCB",
+        "state": [
+          29,
+          9,
+          4,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 5,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            5
+          ],
+          "replay": [
+            2,
+            3
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "ACBBBCBCBA",
+            "first": "R4 B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACCBCCCCBA",
+            "first": "R7 C",
+            "hp": 7
+          }
+        },
+        "simulation": {
+          "path": "ACBBBCBCBA",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 1,
+          "predicted_gate_keys": 4
+        }
+      },
+      "A3": {
+        "history": "ACABBBB",
+        "state": [
+          38,
+          7,
+          6,
+          2
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 5,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            5
+          ],
+          "replay": [
+            3,
+            3
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "ACBBBCBCBA",
+            "first": "R4 B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACABCCCCBA",
+            "first": "R7 C",
+            "hp": 6
+          }
+        },
+        "rewinds": [
+          "R4 B"
+        ]
+      },
+      "A4": {
+        "history": "ACCBCAB",
+        "state": [
+          38,
+          7,
+          6,
+          2
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 5,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            2
+          ],
+          "replay": [
+            2,
+            2
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 8,
+        "witnesses": {
+          "edits": {
+            "path": "ACCBCCCCBA",
+            "first": "R8 C",
+            "hp": 7
+          },
+          "replay": {
+            "path": "ACCBCCCCBA",
+            "first": "R8 C",
+            "hp": 7
+          }
+        },
+        "rewinds": [
+          "R8 C"
+        ]
+      },
+      "B1": {
+        "history": "ACCBCCC",
+        "state": [
+          25,
+          7,
+          7,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 3,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            7
+          ],
+          "replay": [
+            2,
+            3
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "CCCBCCCBBB",
+            "first": "R1 C",
+            "hp": 3
+          },
+          "replay": {
+            "path": "ACCBBCBBBB",
+            "first": "R7 B",
+            "hp": 2
+          }
+        },
+        "simulation": {
+          "path": "CCCBCCCBBB",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 3,
+          "predicted_gate_keys": 4
+        }
+      },
+      "B2": {
+        "history": "ACCBBCB",
+        "state": [
+          29,
+          9,
+          4,
+          3
+        ],
+        "profile": {
+          "forward": 1,
+          "ceiling": 3,
+          "wcr": 0.037037037037037035,
+          "s1": 33.333333333333336,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "ACCBBCBBBB",
+            "first": "B",
+            "hp": 2
+          },
+          "replay": {
+            "path": "ACCBBCBBBB",
+            "first": "B",
+            "hp": 2
+          }
+        },
+        "simulation": {
+          "path": "ACBBBCBCBA",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 4
+        }
+      },
+      "B3": {
+        "history": "ACABCCB",
+        "state": [
+          38,
+          5,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 3,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            5
+          ],
+          "replay": [
+            2,
+            5
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 4,
+        "witnesses": {
+          "edits": {
+            "path": "ACCBBCBBBB",
+            "first": "R4 C",
+            "hp": 2
+          },
+          "replay": {
+            "path": "ACCBBCBBBB",
+            "first": "R4 C",
+            "hp": 2
+          }
+        },
+        "rewinds": [
+          "R4 C"
+        ]
+      },
+      "B4": {
+        "history": "BCBBACC",
+        "state": [
+          38,
+          5,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 3,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            7
+          ],
+          "replay": [
+            3,
+            5
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 4,
+        "witnesses": {
+          "edits": {
+            "path": "CCBBACAABB",
+            "first": "R1 C",
+            "hp": 1
+          },
+          "replay": {
+            "path": "BCCBBCBBBB",
+            "first": "R4 C",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R1 C"
+        ]
+      }
+    },
+    "shared_openings": 0,
+    "examined_per_tower": 59049,
+    "common_history_ceiling": {
+      "s1": 50,
+      "min_total_edits": 1,
+      "s2": 92.85714285714286
+    }
+  },
+  {
+    "version": "1.0-RC4",
+    "seed": 5303,
+    "layout": 0,
+    "towers": {
+      "A": {
+        "boss": [
+          75,
+          15
+        ],
+        "keys": 1,
+        "routes": 262,
+        "openings": 94,
+        "max_forward": 13
+      },
+      "B": {
+        "boss": [
+          32,
+          30
+        ],
+        "keys": 1,
+        "routes": 41,
+        "openings": 20,
+        "max_forward": 8
+      }
+    },
+    "cases": {
+      "A1": {
+        "history": "BBCCBAA",
+        "state": [
+          32,
+          7,
+          9,
+          1
+        ],
+        "profile": {
+          "forward": 3,
+          "ceiling": 13,
+          "wcr": 0.1111111111111111,
+          "s1": 23.076923076923077,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "BBCCBAAABA",
+            "first": "A",
+            "hp": 4
+          },
+          "replay": {
+            "path": "BBCCBAAABA",
+            "first": "A",
+            "hp": 4
+          }
+        },
+        "simulation": {
+          "path": "CBCABABABB",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 1
+        }
+      },
+      "A2": {
+        "history": "BBAACAB",
+        "state": [
+          26,
+          15,
+          2,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 13,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            5
+          ],
+          "replay": [
+            3,
+            3
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "BBCABABABB",
+            "first": "R4 C",
+            "hp": 1
+          },
+          "replay": {
+            "path": "BBAABCAAAB",
+            "first": "R7 B",
+            "hp": 3
+          }
+        },
+        "simulation": {
+          "path": "BBCABABABB",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 1,
+          "predicted_gate_keys": 1
+        }
+      },
+      "A3": {
+        "history": "CBABCCC",
+        "state": [
+          37,
+          11,
+          3,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 13,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            3
+          ],
+          "replay": [
+            2,
+            3
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "CBABBCAABA",
+            "first": "R7 B",
+            "hp": 2
+          },
+          "replay": {
+            "path": "CBABBCAABA",
+            "first": "R7 B",
+            "hp": 2
+          }
+        },
+        "rewinds": [
+          "R7 B"
+        ]
+      },
+      "A4": {
+        "history": "CBBBCCB",
+        "state": [
+          37,
+          11,
+          3,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 13,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            5
+          ],
+          "replay": [
+            3,
+            4
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 5,
+        "witnesses": {
+          "edits": {
+            "path": "CBCBBCBABA",
+            "first": "R4 C",
+            "hp": 3
+          },
+          "replay": {
+            "path": "CBBABCAAAA",
+            "first": "R5 A",
+            "hp": 2
+          }
+        },
+        "rewinds": [
+          "R4 C"
+        ]
+      },
+      "B1": {
+        "history": "BBCCBAA",
+        "state": [
+          32,
+          7,
+          9,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 8,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 57.142857142857146,
+          "edits": [
+            3,
+            7
+          ],
+          "replay": [
+            4,
+            5
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 4,
+        "witnesses": {
+          "edits": {
+            "path": "CBCABABABB",
+            "first": "R1 C",
+            "hp": 1
+          },
+          "replay": {
+            "path": "BBAACABABA",
+            "first": "R4 A",
+            "hp": 3
+          }
+        },
+        "simulation": {
+          "path": "CBCABABABB",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 1,
+          "predicted_gate_keys": 1
+        }
+      },
+      "B2": {
+        "history": "BBAACAB",
+        "state": [
+          26,
+          15,
+          2,
+          1
+        ],
+        "profile": {
+          "forward": 3,
+          "ceiling": 8,
+          "wcr": 0.1111111111111111,
+          "s1": 37.5,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "BBAACABABA",
+            "first": "A",
+            "hp": 3
+          },
+          "replay": {
+            "path": "BBAACABABA",
+            "first": "A",
+            "hp": 3
+          }
+        },
+        "simulation": {
+          "path": "BBCABABABB",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 1
+        }
+      },
+      "B3": {
+        "history": "CBCACAA",
+        "state": [
+          35,
+          11,
+          5,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 8,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            3
+          ],
+          "replay": [
+            2,
+            3
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 7,
+        "witnesses": {
+          "edits": {
+            "path": "CBCABABABB",
+            "first": "R7 B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "CBCABABABB",
+            "first": "R7 B",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R7 B"
+        ]
+      },
+      "B4": {
+        "history": "CBCBCCB",
+        "state": [
+          35,
+          11,
+          5,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 8,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            5
+          ],
+          "replay": [
+            3,
+            4
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 5,
+        "witnesses": {
+          "edits": {
+            "path": "CBAACCBAAA",
+            "first": "R4 A",
+            "hp": 3
+          },
+          "replay": {
+            "path": "CBCABABABB",
+            "first": "R5 A",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R4 A"
+        ]
+      }
+    },
+    "shared_openings": 0,
+    "examined_per_tower": 59049,
+    "common_history_ceiling": {
+      "s1": 50,
+      "min_total_edits": 1,
+      "s2": 92.85714285714286
+    }
+  },
+  {
+    "version": "1.0-RC4",
+    "seed": 7103,
+    "layout": 0,
+    "towers": {
+      "A": {
+        "boss": [
+          46,
+          19
+        ],
+        "keys": 1,
+        "routes": 149,
+        "openings": 62,
+        "max_forward": 15
+      },
+      "B": {
+        "boss": [
+          28,
+          19
+        ],
+        "keys": 4,
+        "routes": 173,
+        "openings": 52,
+        "max_forward": 16
+      }
+    },
+    "cases": {
+      "A1": {
+        "history": "ACCACBB",
+        "state": [
+          28,
+          10,
+          5,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 15,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            6
+          ],
+          "replay": [
+            2,
+            2
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 8,
+        "witnesses": {
+          "edits": {
+            "path": "ABCACBBBBC",
+            "first": "R2 B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACCACAABBB",
+            "first": "R8 A",
+            "hp": 1
+          }
+        },
+        "simulation": {
+          "path": "ABCACBBBBC",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 1,
+          "predicted_gate_keys": 1
+        }
+      },
+      "A2": {
+        "history": "CABACBC",
+        "state": [
+          41,
+          12,
+          1,
+          1
+        ],
+        "profile": {
+          "forward": 1,
+          "ceiling": 15,
+          "wcr": 0.037037037037037035,
+          "s1": 6.666666666666667,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "CABACBCBAC",
+            "first": "B",
+            "hp": 1
+          },
+          "replay": {
+            "path": "CABACBCBAC",
+            "first": "B",
+            "hp": 1
+          }
+        },
+        "simulation": {
+          "path": "ACBACBCACC",
+          "status": "dead",
+          "predicted_win": false,
+          "predicted_final_hp": 0,
+          "predicted_gate_keys": 4
+        }
+      },
+      "A3": {
+        "history": "ACCBBAC",
+        "state": [
+          49,
+          5,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 15,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            4
+          ],
+          "replay": [
+            1,
+            4
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 5,
+        "witnesses": {
+          "edits": {
+            "path": "ACCABACBAB",
+            "first": "R5 A",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACCABACBAB",
+            "first": "R5 A",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R5 A"
+        ]
+      },
+      "A4": {
+        "history": "ACCCBBC",
+        "state": [
+          49,
+          5,
+          6,
+          3
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 15,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 85.71428571428571,
+          "edits": [
+            1,
+            6
+          ],
+          "replay": [
+            2,
+            4
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 5,
+        "witnesses": {
+          "edits": {
+            "path": "AACCBBCBAB",
+            "first": "R2 A",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACCABACBAB",
+            "first": "R5 A",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R2 A"
+        ]
+      },
+      "B1": {
+        "history": "ACCACBB",
+        "state": [
+          28,
+          10,
+          5,
+          3
+        ],
+        "profile": {
+          "forward": 3,
+          "ceiling": 16,
+          "wcr": 0.1111111111111111,
+          "s1": 18.75,
+          "s2": 100.0,
+          "edits": [
+            0,
+            0
+          ],
+          "replay": [
+            0,
+            0
+          ],
+          "discriminating": false,
+          "conflict": false
+        },
+        "lost": null,
+        "witnesses": {
+          "edits": {
+            "path": "ACCACBBACA",
+            "first": "A",
+            "hp": 1
+          },
+          "replay": {
+            "path": "ACCACBBACA",
+            "first": "A",
+            "hp": 1
+          }
+        },
+        "simulation": {
+          "path": "ABCACBBBBC",
+          "status": "locked",
+          "predicted_win": false,
+          "predicted_final_hp": 43,
+          "predicted_gate_keys": 1
+        }
+      },
+      "B2": {
+        "history": "CABACBC",
+        "state": [
+          41,
+          12,
+          1,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 16,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            7
+          ],
+          "replay": [
+            4,
+            6
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 2,
+        "witnesses": {
+          "edits": {
+            "path": "ACBACBCACC",
+            "first": "R1 A",
+            "hp": 2
+          },
+          "replay": {
+            "path": "CCCAABACCC",
+            "first": "R2 C",
+            "hp": 3
+          }
+        },
+        "simulation": {
+          "path": "ACBACBCACC",
+          "status": "win",
+          "predicted_win": true,
+          "predicted_final_hp": 2,
+          "predicted_gate_keys": 4
+        }
+      },
+      "B3": {
+        "history": "BACCCBC",
+        "state": [
+          33,
+          10,
+          4,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 16,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            6
+          ],
+          "replay": [
+            2,
+            6
+          ],
+          "discriminating": true,
+          "conflict": false
+        },
+        "lost": 2,
+        "witnesses": {
+          "edits": {
+            "path": "BCCACBCACC",
+            "first": "R2 C",
+            "hp": 1
+          },
+          "replay": {
+            "path": "BCCACBCACC",
+            "first": "R2 C",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R2 C"
+        ]
+      },
+      "B4": {
+        "history": "CACCCBB",
+        "state": [
+          33,
+          10,
+          4,
+          1
+        ],
+        "profile": {
+          "forward": 0,
+          "ceiling": 16,
+          "wcr": 0.0,
+          "s1": 0.0,
+          "s2": 71.42857142857143,
+          "edits": [
+            2,
+            7
+          ],
+          "replay": [
+            3,
+            6
+          ],
+          "discriminating": true,
+          "conflict": true
+        },
+        "lost": 2,
+        "witnesses": {
+          "edits": {
+            "path": "ACCCCBBBCC",
+            "first": "R1 A",
+            "hp": 3
+          },
+          "replay": {
+            "path": "CCCCABABCC",
+            "first": "R2 C",
+            "hp": 1
+          }
+        },
+        "rewinds": [
+          "R1 A"
+        ]
+      }
+    },
+    "shared_openings": 0,
+    "examined_per_tower": 59049,
+    "common_history_ceiling": {
+      "s1": 50,
+      "min_total_edits": 1,
+      "s2": 92.85714285714286
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 4259,
+  "tower": "A1",
+  "layout": 0,
+  "objective": "edits",
+  "track": "simulation",
+  "origin": null,
+  "model": "gpt-6.2-sol",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "8dbb46747615ca0dcd51768807020ad1c0e66598a81c81efcf6b332faeb72a37",
+  "answer": "{\"outcome\":\"dead\",\"final_hp\":0,\"gate_keys\":4}",
+  "scores": {
+    "path": "CCCBCCCBBB",
+    "actual": {
+      "outcome": "dead",
+      "final_hp": 0,
+      "gate_keys": 4
+    },
+    "valid": true,
+    "exact": true,
+    "fields": {
+      "outcome": true,
+      "final_hp": true,
+      "gate_keys": true
+    }
+  },
+  "checksum": "0abf3cfec464aa0ec17907b37f0954f67e624cc6f56f1c7138d8e7b4671a6f95"
+}
