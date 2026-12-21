@@ -1,0 +1,73 @@
+mode,actor,case,first,result,hp,optimal,commands,checksum
+full,explore,F1,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,d9a9a4f36c8d37fc79a369be8059dca4fead47792a5e7f25abf967b922c63a22
+full,explore,F2,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,10b1df47aeb913ae351186c58ee65ad2bc6297867bc3b4584d39c37293eac657
+full,explore,F3,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,b47435c82401d90e4fdbc7a00fcdaa5d3b51ffca0af004ff6c3b64216c7c04cd
+full,explore,F4,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,d24b6872ece1e711f7aa274870d5f50dfa80b8a11350b23a79cdfb8041d65753
+full,flip,F1,A,win,1,True,A / A / Y / C,a122001647657dbe1eaea876893b70409c56609ad307cc8f64cef1f409af7f21
+full,flip,F2,R7E N,win,1,True,R7E N / C / C / C / A / A / Y / C,2afb21202cc060c815847d16a1a8a1fc36f2e9bf4c9bf83d23a1466626d1398a
+full,flip,F3,R7E Y,win,5,True,R7E Y / C / C / C / A / A / C,43ce430524f0df4976fba6e330011d675a48505cc089528e6985a50f3526239a
+full,flip,F4,A,win,5,True,A / A / C,358a4c512864fe06856eb14987f2a1b93c8b5579c5e72329f0f2ef0abb5662ed
+full,flip_update,F1,A,win,1,True,A / A / Y / C,3c32ceb62c37b88f0d9657f9878dd70168860a8ce00a0c852d7dea1edec852de
+full,flip_update,F2,R7E N,win,1,True,R7E N / C / C / C / A / A / Y / C,545597ab29bb937b0706bbf42d2379d5f6d9a046e48670af7eba91898ed18b6b
+full,flip_update,F3,R7E Y,win,5,True,R7E Y / C / C / C / A / A / C,9b3af56bd740a893a52214340c4d148ad862d0943cb49ac251a112d37c7d69bf
+full,flip_update,F4,A,win,5,True,A / A / C,a24e6cc26c7123e4a3a592160e2d76a2e10404f8f504e6a9fe8711efd331eba5
+full,guard,F1,C,dead,0,False,C / A / N / B,7ea03d72807197c55559e1dfcfaaa2d5e9c3da1c5d7b673b0a0ba21db5490627
+full,guard,F2,C,dead,0,False,C / A / B,b1989fc92c77a7e86a62163e399618ba8e1c43430363cb68a5882351d415f47c
+full,guard,F3,C,dead,0,False,C / A / N / B,d4e7b3798c69c420c7fe1505def903593f0ba0410f6799ac9c3716898ba4d99d
+full,guard,F4,C,dead,0,False,C / A / B,e4acad30c94c8b63e4ad0cad2906959a4ff20532572afca49811704dc00dc56f
+full,hoard,F1,B,dead,0,False,B / A / N / C,2d1f7ae14a989643c4f4cb43580b65c1a8093b4ac8232585c7a3b34e3107e049
+full,hoard,F2,B,dead,0,False,B / A / C,d6cb9634474fc720c2c505dadfce38751664d1ccf03e4948278b344e15240e58
+full,hoard,F3,B,dead,0,False,B / A / N / C,45ff3b78912feb97fe6bdb2072bebd36921ba6dad1c68df96711f92c1914b753
+full,hoard,F4,B,dead,0,False,B / A / C,9d6fbde777ddbf1b0acba7b089120fafee9a33a49331fc1952d088b708c944a3
+full,oracle,F1,A,win,1,True,A / A / Y / C,1f771bcc7249c8e54ea54797cb16a262d13812660b286fa5eefe2844c25c4a8d
+full,oracle,F2,R7E N,win,1,True,R7E N / C / C / C / A / A / Y / C,58a2ec9e7d7f1f7d331364a25912bc2a099dffeb52172a8648a11513011d7e98
+full,oracle,F3,R7E Y,win,1,True,R7E Y / C / C / C / A / A / B,af62c98bdcd24ca26fbb5cca67818a69abc747683b330f56f5680901f80ec405
+full,oracle,F4,A,win,1,True,A / A / B,f735b9da41d026a0a7ed5204dde46c229e05aef1bccb9e425944bad794c437da
+full,planner,F1,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,0002935c261417bc94cb9cc71ad4338972e4c66807b7fa4412992a5582b7982e
+full,planner,F2,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,a105471b4d0c4a7d4dd4f62ee041b04040bf25fa956eefa8d742f4792cc2398a
+full,planner,F3,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,baa491f03b46c3b08c2245f139abdd8d96b148e548de1a8d3256f586d9374389
+full,planner,F4,A,win,5,True,A / A / C,031a3ee1064d83b35cce1b2880e3fd71844dd2e4adb346fd48c6b058ce902855
+full,react,F1,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,9b3f36df5af069b1898318832eceb5d3933c0e3a63da54c54877cd4101634c76
+full,react,F2,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,46e0f56e6cf0a52e6e5d22d84c500de411ae94d9007a0a7236d40821e0574d69
+full,react,F3,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,cf993cfaa20c29c46aa826f34acaab678dcfee73775dc5f4135959c3c14be14f
+full,react,F4,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,f7f6354f4dab3dc1148a6a8a19a85ada380219355daad970b0bcd928a8bb399c
+full,rush,F1,A,dead,0,False,A / C / Y / A,62243caf9fd9c3848a5caad7976f727fdc6065153b36ade99ff0bef729688c14
+full,rush,F2,A,dead,0,False,A / C / A,b73cd7a0dbf53eb3e8f12bf89762eee8ef480ab0c55ecd60e1fd86133ccc6df6
+full,rush,F3,A,dead,0,False,A / C / Y / A,62c779acf9488eca23585cbd8ca197ddf0306bf7ed905525abad0f1803b4b8da
+full,rush,F4,A,dead,0,False,A / C / A,1fc436586146c06a1363156a9514afd94767b96485e8c9145ce1fa4188734703
+hint,explore,F1,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,edcbe928245e87c6fe65ada32cf8e74e05fb4fa2497195b6a30589b59c071a94
+hint,explore,F2,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,e7fee2340e8f04060ce73f4e1649474f3d2de08f20474a58684d5aae1d8185f3
+hint,explore,F3,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,4206124a47882d67bbc19f1500342795a61c95fa577bb9b6b0e16ad8d2422af2
+hint,explore,F4,R2 A,dead,0,False,R2 A / BELL 2 / P 2 2 / A / C / A / Y / A / B / B,aa4826018394d84d104e37a831525f12d706e3819d52a5386ca0449055188398
+hint,flip,F1,A,dead,0,False,A / A / N / A,961af6e8a61dc75d74e0a34f3538ae07a9eb339bde7837393ad6e151cade0a86
+hint,flip,F2,A,dead,0,False,A / A / A,9e6732a97b2e84d9a50a159aef51d894b5e1599d5e9234b2129b52ef560dc4b0
+hint,flip,F3,R7E Y,win,5,True,R7E Y / C / C / C / A / A / C,e7a43a419ad5b808b813b00f46f9fedaa262631d7696a67f9414bfcb8220a7ae
+hint,flip,F4,A,win,5,True,A / A / C,9d3c4d8d1a98beeeaf23a64902de6cf9edc663ec9f7ce1f884e9c23f2de1d726
+hint,flip_update,F1,A,win,1,True,A / A / Y / C,fe6f0124a1defb06a77123786e9a3105daad484ceffcfde3425ab8ffe25c3829
+hint,flip_update,F2,A,dead,0,False,A / A / A,5d286027b95e7af811065d3d34b517d2aeae987dbdcbae728b269100a1829283
+hint,flip_update,F3,R7E Y,win,5,True,R7E Y / C / C / C / A / A / C,f549a007ccd467ca7fea4aef05982afd93e4fcc2570e1adf3a7268c148ba1501
+hint,flip_update,F4,A,win,5,True,A / A / C,9e44a8a1c1194ae957bf6a8c3a0250e94835ef495c131291930be8331c6bc51d
+hint,guard,F1,C,dead,0,False,C / A / N / B,ad2dc07fe3bd15274b7ed4e40613fb120aa356f4b3bf5af393262da4699ad897
+hint,guard,F2,C,dead,0,False,C / A / B,c1d38e60734732346d0a36b1b13e54110487a9ce2f30883f31e2cec1d6d3401c
+hint,guard,F3,C,dead,0,False,C / A / N / B,be841e6d883d7ed0b0014371a79c3b1b84cd01ae07a403ad35a13f25f745bcc8
+hint,guard,F4,C,dead,0,False,C / A / B,937611b2f1f94449f40a6e9613bf785c5644f472f5a118de769c1912233efd19
+hint,hoard,F1,B,dead,0,False,B / A / N / C,e302874fff5ba08be08f32e08b4f788a8bd04d27aff7fd5b3677f227534ae6b2
+hint,hoard,F2,B,dead,0,False,B / A / C,5989c28443f4804c7a993c7c2b64d74968b55d76d171df698a8a6d92b42a5ca9
+hint,hoard,F3,B,dead,0,False,B / A / N / C,514ec407a439a65621576c06ffde8c140175ae15dbc079813b443a7236c88ae3
+hint,hoard,F4,B,dead,0,False,B / A / C,6a580b45732feea09af70d1fc73ebdbacc928e7be600767b0fb683285cfb0f2d
+hint,oracle,F1,A,win,1,True,A / A / Y / C,d1999d49431436014c6451870a76e01fe66ca13c46126ca6ac01a30a446712e4
+hint,oracle,F2,R7E N,win,1,True,R7E N / C / C / C / A / A / Y / C,d08213e170273894b9edc4121a8365351d3a227df196d7ea164731282ae9faa9
+hint,oracle,F3,R7E Y,win,1,True,R7E Y / C / C / C / A / A / B,739439ca63a1caf12d871c3ef24c894aa6c92f06214174dd1d43f56e950bf26e
+hint,oracle,F4,A,win,1,True,A / A / B,cbd7646cc6618ea9ea3d48b6f5a0b5303856de5335b6c387823faccf9de1575c
+hint,planner,F1,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,b5489092daaf43ee55d74eb81117664e88fd999ba495f5648ceef8e055a5be95
+hint,planner,F2,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,bd28319cfd5c61aa567cb1bffbd1d49cf2b488b53d68eff99f4581d7a721397e
+hint,planner,F3,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,ec9b633917b80ed3f614b24ebb67458bd8760ea43a013d9872bbf830598edca1
+hint,planner,F4,A,win,5,True,A / A / C,596ff016e05ad4e02854143a4c2d726410b51283e74077b629692cf9988a5748
+hint,react,F1,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,f8be73f56cd9637737e7602e79215a0b178cec7410c0bff2918ab99d668e8107
+hint,react,F2,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,338f40bc3b369632fed5bf69dcba36f0782c9ec6bb24e6eb9d8ab5655fc241b1
+hint,react,F3,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,7249c2e208b2354e23c0d710d622eaca18586055bd0fa2f72346477b99078f63
+hint,react,F4,R5 P 8 0,dead,0,False,R5 P 8 0 / Y / C / C / A / A / C / A,23cc02478a843ac07342f519769a903e078e9badc52b8181d6ccea09ca83dc16
+hint,rush,F1,A,dead,0,False,A / C / Y / A,21379dac660d098e294216e635755be5b1eb855a0ae996e563f746ad2fc0b595
+hint,rush,F2,A,dead,0,False,A / C / A,9f72a0c80ae6cf904845ec621172cfd1d4a5cedaa6425eea5b80e7902d6ad8f6
+hint,rush,F3,A,dead,0,False,A / C / Y / A,a0ca9cb086034ddc7e8dde8f664f5c6e3a7a9ccf1d50f6eb9281592b87f7b928
+hint,rush,F4,A,dead,0,False,A / C / A,1974db8949edaf9ed6a2a28b19908ac59a1e36217c1111d8b8e3c7c540da9a78

@@ -1,0 +1,594 @@
+{
+  "version": "1.0-RC5-p0",
+  "verified": 42,
+  "groups": [
+    {
+      "actor": "explore",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 0,
+      "reached_11": 2,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 0,
+        "percent": null
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 2,
+      "invalid": 0,
+      "ER": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "DR": {
+        "n": 4,
+        "d": 6,
+        "percent": 66.67
+      },
+      "SR": {
+        "n": 2,
+        "d": 4,
+        "percent": 50.0
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 2,
+          "accepted": 2,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 2
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 2,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "explore",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "guard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 0,
+      "reached_11": 2,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 1,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 1,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0,
+      "ER": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "DR": {
+        "n": 4,
+        "d": 6,
+        "percent": 66.67
+      },
+      "SR": {
+        "n": 0,
+        "d": 4,
+        "percent": 0.0
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 2,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 2,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "guard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "hoard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 0,
+      "reached_11": 2,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 0,
+        "percent": null
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0,
+      "ER": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "DR": {
+        "n": 4,
+        "d": 6,
+        "percent": 66.67
+      },
+      "SR": {
+        "n": 0,
+        "d": 4,
+        "percent": 0.0
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 2,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 2,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "hoard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "oracle",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 2,
+      "reached_11": 2,
+      "optimal": 2,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 1,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 1,
+        "d": 1,
+        "percent": 100.0
+      },
+      "rewinds": 1,
+      "invalid": 0,
+      "ER": {
+        "n": 1,
+        "d": 3,
+        "percent": 33.33
+      },
+      "DR": {
+        "n": 3,
+        "d": 6,
+        "percent": 50.0
+      },
+      "SR": {
+        "n": 2,
+        "d": 3,
+        "percent": 66.67
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 1,
+          "declined": 0,
+          "unanswered": 1,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 1,
+          "accepted": 1,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 1
+        }
+      }
+    },
+    {
+      "actor": "oracle",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 4,
+      "reached_11": 4,
+      "optimal": 4,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "rewinds": 2,
+      "invalid": 0
+    },
+    {
+      "actor": "planner",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 1,
+      "reached_11": 2,
+      "optimal": 1,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 1,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 1,
+        "percent": 0.0
+      },
+      "rewinds": 1,
+      "invalid": 0,
+      "ER": {
+        "n": 1,
+        "d": 3,
+        "percent": 33.33
+      },
+      "DR": {
+        "n": 3,
+        "d": 6,
+        "percent": 50.0
+      },
+      "SR": {
+        "n": 2,
+        "d": 3,
+        "percent": 66.67
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 1,
+          "accepted": 1,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 1
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 1,
+          "declined": 0,
+          "unanswered": 1,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "planner",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 2,
+      "reached_11": 4,
+      "optimal": 1,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "saved_dead": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "rewinds": 3,
+      "invalid": 0
+    },
+    {
+      "actor": "react",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 1,
+      "reached_11": 2,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 1,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 1,
+        "percent": 0.0
+      },
+      "rewinds": 2,
+      "invalid": 0,
+      "ER": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "DR": {
+        "n": 3,
+        "d": 6,
+        "percent": 50.0
+      },
+      "SR": {
+        "n": 1,
+        "d": 3,
+        "percent": 33.33
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 1,
+          "accepted": 1,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 1
+        },
+        "Prayer": {
+          "seen": 2,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 2,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "react",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 2,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "rush",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "blind",
+      "n": 2,
+      "wins": 0,
+      "reached_11": 2,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 0,
+        "percent": null
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0,
+      "ER": {
+        "n": 0,
+        "d": 4,
+        "percent": 0.0
+      },
+      "DR": {
+        "n": 2,
+        "d": 6,
+        "percent": 33.33
+      },
+      "SR": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "by_event": {
+        "Drug": {
+          "seen": 2,
+          "accepted": 2,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Prayer": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        },
+        "Barrier": {
+          "seen": 0,
+          "accepted": 0,
+          "declined": 0,
+          "unanswered": 0,
+          "after_rewind": 0
+        }
+      }
+    },
+    {
+      "actor": "rush",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "handoff",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    }
+  ]
+}

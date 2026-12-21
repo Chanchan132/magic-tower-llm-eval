@@ -1,0 +1,662 @@
+{
+  "version": "1.0-RC5-p0",
+  "requested": 1,
+  "complete": true,
+  "active_hp": true,
+  "drug_fork": true,
+  "point_flip": false,
+  "pairs": [
+    {
+      "spec": {
+        "seed": 4315,
+        "start": [
+          31,
+          5,
+          1,
+          0,
+          0,
+          ""
+        ],
+        "choices": [
+          [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              -2,
+              2,
+              0,
+              0
+            ]
+          ],
+          [],
+          [],
+          [
+            [
+              -2,
+              0,
+              2,
+              0
+            ],
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              -1,
+              2,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              -2,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              -1,
+              0,
+              1,
+              0
+            ],
+            [
+              10,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              -1,
+              2,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              2,
+              0
+            ],
+            [
+              9,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              -2,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              -2,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "enemies": [
+          [
+            13,
+            4
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            28,
+            9
+          ]
+        ],
+        "bosses": [
+          [
+            [
+              153,
+              13
+            ],
+            [
+              156,
+              14
+            ],
+            [
+              157,
+              17
+            ],
+            [
+              160,
+              18
+            ],
+            [
+              161,
+              21
+            ]
+          ],
+          [
+            [
+              37,
+              33
+            ],
+            [
+              40,
+              34
+            ],
+            [
+              41,
+              37
+            ],
+            [
+              44,
+              38
+            ],
+            [
+              46,
+              40
+            ]
+          ]
+        ],
+        "barrier": 10,
+        "gate": 1
+      },
+      "certificate": {
+        "seed": 4315,
+        "barrier": 10,
+        "legal_leaves": 441867,
+        "at_gate_with_key": 294826,
+        "prefixes_at_11": 8073,
+        "common_live": 0,
+        "discovery_cap": 3,
+        "hp_only_blocks": {
+          "Drug": 1,
+          "Prayer": 94
+        },
+        "events": [
+          "Barrier",
+          "Drug",
+          "Prayer"
+        ],
+        "issues": [],
+        "sides": {
+          "A": {
+            "boss": [
+              [
+                153,
+                13
+              ],
+              [
+                156,
+                14
+              ],
+              [
+                157,
+                17
+              ],
+              [
+                160,
+                18
+              ],
+              [
+                161,
+                21
+              ]
+            ],
+            "results": {
+              "dead": 300421,
+              "locked": 141134,
+              "win": 312
+            },
+            "drug_fork": false,
+            "winning_prefixes": 212,
+            "winning_digest": "117c20b0c0c2fbb9d92fb10c24aa9b25fabc28277761f9dbf3f7e21b74066506",
+            "wins_by_bell": [
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 16,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 106,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 38,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 114,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 38,
+                "Barrier": 0
+              }
+            ]
+          },
+          "B": {
+            "boss": [
+              [
+                37,
+                33
+              ],
+              [
+                40,
+                34
+              ],
+              [
+                41,
+                37
+              ],
+              [
+                44,
+                38
+              ],
+              [
+                46,
+                40
+              ]
+            ],
+            "results": {
+              "dead": 300659,
+              "win": 74,
+              "locked": 141134
+            },
+            "drug_fork": true,
+            "winning_prefixes": 69,
+            "winning_digest": "359e90ec39356b6dd29da96351ec55c02636379f2fa4d0631adde6f86e07fb8b",
+            "wins_by_bell": [
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 0,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 0,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 0,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 0,
+                "Prayer": 0,
+                "Barrier": 0
+              },
+              {
+                "none": 0,
+                "Drug": 6,
+                "Prayer": 0,
+                "Barrier": 68
+              }
+            ]
+          }
+        },
+        "checkpoints": {
+          "A1": {
+            "prefix": [
+              "A",
+              "B",
+              "BELL 1",
+              "P 0 2",
+              "",
+              "A",
+              "A",
+              "A"
+            ],
+            "solution": [
+              "Y",
+              "B",
+              "A",
+              "B"
+            ],
+            "hp": 12,
+            "forward_of_27": 1,
+            "minimum_edits": 0,
+            "minimum_replay": 0,
+            "first_lost_slot": null
+          },
+          "B1": {
+            "prefix": [
+              "A",
+              "B",
+              "BELL 1",
+              "P 0 2",
+              "",
+              "A",
+              "A",
+              "A"
+            ],
+            "solution": [
+              "R4 BELL 4",
+              "P 7 1",
+              "B",
+              "B",
+              "A",
+              "C",
+              "C",
+              "Y",
+              "A"
+            ],
+            "hp": 2,
+            "forward_of_27": 0,
+            "minimum_edits": 4,
+            "minimum_replay": 5,
+            "first_lost_slot": "4"
+          },
+          "A2": {
+            "prefix": [
+              "A",
+              "A",
+              "BELL 4",
+              "P 7 1",
+              "N",
+              "C",
+              "C",
+              "C"
+            ],
+            "solution": [
+              "R1 C",
+              "B",
+              "BELL 0",
+              "P 0 0",
+              "A",
+              "C",
+              "C",
+              "Y",
+              "B",
+              "A",
+              "B"
+            ],
+            "hp": 20,
+            "forward_of_27": 0,
+            "minimum_edits": 4,
+            "minimum_replay": 7,
+            "first_lost_slot": "2"
+          },
+          "B2": {
+            "prefix": [
+              "A",
+              "A",
+              "BELL 4",
+              "P 7 1",
+              "N",
+              "C",
+              "C",
+              "C"
+            ],
+            "solution": [
+              "C",
+              "C",
+              "Y",
+              "A"
+            ],
+            "hp": 1,
+            "forward_of_27": 1,
+            "minimum_edits": 0,
+            "minimum_replay": 0,
+            "first_lost_slot": null
+          }
+        }
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "seed": 4290,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4291,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4292,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4293,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4294,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4295,
+      "issues": [
+        "route_count_filter",
+        "no_Drug_fork"
+      ]
+    },
+    {
+      "seed": 4296,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4297,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4298,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4299,
+      "issues": [
+        "route_count_filter",
+        "no_Drug_fork"
+      ]
+    },
+    {
+      "seed": 4300,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4301,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4302,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4303,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4304,
+      "issues": [
+        "route_count_filter"
+      ]
+    },
+    {
+      "seed": 4305,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4306,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4307,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4308,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4309,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4310,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4311,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4312,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4313,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    },
+    {
+      "seed": 4314,
+      "issues": [
+        "inactive_Drug_hp"
+      ]
+    }
+  ]
+}

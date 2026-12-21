@@ -2,6 +2,10 @@
 
 [首頁](../README.md) · [施測指南](../docs/reproduction.md) · [成績歸檔](../results/) · [評測方法](../docs/methodology.md)
 
+## v1.0-RC5 黑塔 · 離線原型
+
+[主持人手冊與數值分析](v1.0-RC5/) · [Bot 對照與生成器驗算](v1.0-RC5/evidence/) · [Python 裁判](../magic_tower_eval/rc5/)
+
 ## v1.0-RC4 斷因塔 · 計畫修正
 
 [施測手冊](v1.0-RC4/) · [五組模型與 220 份紀錄](v1.0-RC4/study/) · [離線策略對照](v1.0-RC4/DESIGN.md) · [Python 裁判](../magic_tower_eval/rc4/)

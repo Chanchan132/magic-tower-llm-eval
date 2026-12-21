@@ -1,0 +1,10 @@
+OK 4203 Barrier -10 leaves=452333 A=20 B=16222
+OK 4259 Barrier -10 leaves=435199 A=100 B=103
+OK 4279 Barrier -10 leaves=443100 A=264 B=264
+OK 4260 Barrier -10 leaves=445037 A=11 B=49
+OK 4264 Barrier -10 leaves=447925 A=101 B=424
+OK 4281 Barrier -10 leaves=436694 A=413 B=889
+OK 4203 Barrier -8 leaves=453017 A=20 B=20002
+OK 4259 Barrier -8 leaves=437385 A=100 B=138
+OK 4279 Barrier -8 leaves=444652 A=264 B=433
+OK 4315 Barrier -10 leaves=441867 A=312 B=74

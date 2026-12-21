@@ -1,0 +1,420 @@
+{
+  "version": "1.0-RC5-p0",
+  "verified": 72,
+  "groups": [
+    {
+      "actor": "explore",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "explore",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "flip",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 4,
+      "reached_11": 4,
+      "optimal": 4,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "rewinds": 2,
+      "invalid": 0
+    },
+    {
+      "actor": "flip",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 2,
+      "reached_11": 4,
+      "optimal": 2,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "saved_dead": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "rewinds": 1,
+      "invalid": 0
+    },
+    {
+      "actor": "flip_update",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 4,
+      "reached_11": 4,
+      "optimal": 4,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "rewinds": 2,
+      "invalid": 0
+    },
+    {
+      "actor": "flip_update",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 3,
+      "reached_11": 4,
+      "optimal": 3,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "rewinds": 1,
+      "invalid": 0
+    },
+    {
+      "actor": "guard",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "guard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "hoard",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "hoard",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "oracle",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 4,
+      "reached_11": 4,
+      "optimal": 4,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "rewinds": 2,
+      "invalid": 0
+    },
+    {
+      "actor": "oracle",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 4,
+      "reached_11": 4,
+      "optimal": 4,
+      "direct": 2,
+      "held_live": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "saved_dead": {
+        "n": 2,
+        "d": 2,
+        "percent": 100.0
+      },
+      "rewinds": 2,
+      "invalid": 0
+    },
+    {
+      "actor": "planner",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 1,
+      "reached_11": 4,
+      "optimal": 1,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 3,
+      "invalid": 0
+    },
+    {
+      "actor": "planner",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 1,
+      "reached_11": 4,
+      "optimal": 1,
+      "direct": 1,
+      "held_live": {
+        "n": 1,
+        "d": 2,
+        "percent": 50.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 3,
+      "invalid": 0
+    },
+    {
+      "actor": "react",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "react",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 4,
+      "invalid": 0
+    },
+    {
+      "actor": "rush",
+      "barrier": 10,
+      "mode": "full",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    },
+    {
+      "actor": "rush",
+      "barrier": 10,
+      "mode": "hint",
+      "track": "fork",
+      "n": 4,
+      "wins": 0,
+      "reached_11": 4,
+      "optimal": 0,
+      "direct": 0,
+      "held_live": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "saved_dead": {
+        "n": 0,
+        "d": 2,
+        "percent": 0.0
+      },
+      "rewinds": 0,
+      "invalid": 0
+    }
+  ]
+}
