@@ -1,5 +1,7 @@
 # 文件索引
 
+[RC5 黑塔前瞻](https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/) · [Hint / Hint+ 20 局分析與驗算](../reports/rc5-4259/) · [English](../reports/rc5-4259/README.en.md)
+
 [RC4 施測手冊](../benchmarks/v1.0-RC4/) · [雙種子成績與驗算](../benchmarks/v1.0-RC4/study/) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4-b2)
 
 [RC2 雙塔](../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../reports/rc1-rc2/)

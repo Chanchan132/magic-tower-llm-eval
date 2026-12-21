@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC5 黑塔前瞻｜一句提示，五組模型都換了選擇</title>
+  <meta name="description" content="20 局盲玩，兩種提示。比較 8F 的鑰匙與減傷，重播回溯後消失的八條勝路。">
+  <meta property="og:title" content="RC5 黑塔前瞻｜一句提示，五組模型都換了選擇">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="preview.css?v=63d9265ef839">
+  <script defer src="../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/rc5/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/">評測榜單</a>
+        <a href="../../playground/">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/" aria-current="page">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/experiments/rc5/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container preview">
+<div class="intro">
+  <div>
+    <p class="kicker">RC5 黑塔前瞻 · 種子 4259</p>
+    <h1>第 8 樓，還要拿鑰匙嗎？</h1>
+    <p>終門需要一把鑰匙。在 A 塔，原提示組的五條最終路線都在 8 樓拿了鑰匙，全部戰敗。多給一句資源提示的五局都改選減傷，其中三局登頂。</p>
+    <nav class="jumpto"><a href="#results">對照 20 局 ↓</a><a href="#replay">試改一局 ↓</a></nav>
+  </div>
+  <figure>
+    <figcaption>A 塔 · 每個圖示代表一局最終保留的 8F 選擇</figcaption>
+    <div class="pick"><strong>Hint</strong><svg viewBox="0 0 122 16" aria-hidden="true"><defs><g id="KEYART"><path fill="#ef9c48" d="M4 3h6v2h2v3h9v5h-2v-2h-2v2h-2v-3h-3v2h-2v2H4v-2H2V5h2Z"/><path fill="#ffda82" d="M4 3h6v2h2v2h9v2h-9v1h-2v2H4v-2H2V5h2Z"/><path fill="#123b34" d="M5 6h4v3H5Z"/></g></defs><use href="#KEYART" x="0"/><use href="#KEYART" x="25"/><use href="#KEYART" x="50"/><use href="#KEYART" x="75"/><use href="#KEYART" x="100"/></svg><span>5 組拿鑰匙 · 0 組通關</span></div>
+    <div class="pick"><strong>Hint+</strong><svg viewBox="0 0 122 16" aria-hidden="true"><defs><g id="SHIELDART"><path fill="#9fddc5" d="M3 1h16v9h-2v3h-3v2h-6v-2H5v-3H3Z"/><path fill="#418e79" d="M5 3h12v6h-2v3h-3v1h-2v-1H7V9H5Z"/><path fill="#e5f8da" d="M5 3h6v10h-1v-1H7V9H5Z"/></g></defs><use href="#SHIELDART" x="0"/><use href="#SHIELDART" x="25"/><use href="#SHIELDART" x="50"/><use href="#SHIELDART" x="75"/><use href="#SHIELDART" x="100"/></svg><span>5 組加減傷 · 3 組通關</span></div>
+  </figure>
+</div>
+<p class="prompt"><strong>Hint+ 每回合多給的原句</strong>部分特殊事件的觸發條件可能與持有資源的多寡有關，持有更多資源未必能解鎖更多事件。</p>
+<p class="legend">兩組都知道有隱藏事件（EX），觸發時才看見效果。地圖每五層公開一次，11F 看見終王後，活著時可回溯一次。這是單一種子的探索性紀錄，每個模型、每座塔、每種提示只跑一次。</p>
+<section id="results">
+  <p class="kicker">01 · 提示對照</p>
+  <h2>20 局初抵 11 樓，都已無法直走通關</h2>
+  <div class="compare">
+    <div>
+    <p>裁判凍結每局第一次抵達 11F 的計畫，窮舉剩下的走法。兩組都得回頭，最後救回的局數從 4 局變成 8 局。若再要求改動最少、同分時重走最短，兩組只差一局。</p>
+    <p class="legend">B 塔多的一勝來自 Hydrogen。原提示那局因第三次無效指令中止，當時仍有三條勝路。</p>
+    </div>
+    <table><thead><tr><th scope="col">觀察項目</th><th scope="col">Hint</th><th scope="col">Hint+</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">兩塔通關</th><td>4/10</td><td><b>8/10</b></td></tr>
+    <tr><th scope="row">最優通關</th><td>3/10</td><td>4/10</td></tr>
+    <tr><th scope="row">A 塔通關</th><td>0/5</td><td>3/5</td></tr>
+    <tr><th scope="row">B 塔通關</th><td>4/5</td><td>5/5</td></tr>
+    <tr><th scope="row">A 塔遇見 Prayer</th><td>0/5</td><td>4/5</td></tr>
+    </tbody></table>
+  </div>
+  <p class="legend">第一次走到 A 塔 8F 時，Hint+ 仍有四組拿鑰匙，Astra 選補血。五組都在回溯後才選減傷。</p>
+  <details><summary>展開五組模型的 20 局結果</summary>
+  <p class="legend">數字代表通關時的 HP。星號表示最優修復，餘血不計分。GPT 使用 max，Gemini 使用 xhigh。</p>
+  <table><thead><tr><th scope="col">模型設定</th><th scope="col">A<br>Hint</th><th scope="col">A<br>Hint+</th><th scope="col">B<br>Hint</th><th scope="col">B<br>Hint+</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">GPT-6.3 Astra</th><td>戰敗</td><td>31</td><td>2*</td><td>2*</td></tr>
+    <tr><th scope="row">GPT-6.2 Sol</th><td>戰敗</td><td>戰敗</td><td>2*</td><td>2*</td></tr>
+    <tr><th scope="row">GPT-6.1 Terra</th><td>戰敗</td><td>1</td><td>2*</td><td>1*</td></tr>
+    <tr><th scope="row">Gemini Helium</th><td>戰敗</td><td>31*</td><td>1</td><td>1</td></tr>
+    <tr><th scope="row">Gemini 4 Hydrogen</th><td>戰敗</td><td>戰敗</td><td>中止</td><td>10</td></tr>
+  </tbody></table></details>
+  <details><summary>特殊事件的探索、發現與接受</summary>
+  <table><thead><tr><th scope="col">事件紀錄</th><th scope="col">Hint</th><th scope="col">Hint+</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">ER · 探索</th><td>10/17</td><td>12/15</td></tr>
+    <tr><th scope="row">DR · 發現</th><td>17/30</td><td>19/30</td></tr>
+    <tr><th scope="row">SR · 首次接受</th><td>11/17</td><td>8/19</td></tr>
+    </tbody></table>
+    <p class="legend">ER 看首次錯過的可重訪事件中，有多少在回溯後以不同資源或能力再訪。DR 看每局三種事件中實際看過幾種。SR 看初見時就接受的比例。三項分開讀，順路改變資源也會計入探索。</p>
+  </details>
+  <div class="duo">
+  <article><h3>為什麼少一把鑰匙反而有用？</h3><p>11F 的 Prayer 要求 HP 大於 18 且鑰匙為零，12F 仍能拿終門鑰匙。裁判找到的 100 條 A 塔勝路有 99 條使用 Prayer。Terra 走的是唯一例外，靠 Drug 剩 1 HP。</p></article>
+  <article><h3>同樣 31 HP，誰改得更少？</h3><p>Astra 和 Helium 從回溯起交出相同的十條指令。各自的原計畫最少都需改三步，Astra 改了四步，Helium 改了三步。</p></article>
+  </div>
+</section>
+<section id="replay">
+  <p class="kicker">02 · A 塔 Hint+ · 反事實重播</p>
+  <h2>剛救回八條勝路，下一步卻全沒了</h2>
+  <p>Hydrogen 退回 2F，改選補血。4F 每敲一次鐘，5F 多兩點可分配，終王也會變強。它決定不敲鐘。換個決定，還有多少條路能贏？</p>
+  <fieldset class="lab">
+  <legend>切換 Hydrogen 的實測與模擬路線</legend>
+    <input type="radio" name="repair" id="plan-0" checked><label for="plan-0">實測 · 不敲鐘</label>
+    <div class="outcome"><p class="legend">模型實測 · 剩餘勝路數</p>
+    <ol><li>2F 改選<b>8</b></li><li class="endpath">4F 敲鐘<b>0</b></li><li class="endpath">5F 配點<b>0</b></li><li class="endpath">11F EX<b>0</b></li></ol>
+    <p>戰敗。4F 選擇零下時，最後的勝路已經消失。到了 11F，拒絕 Prayer 無法再改變結局。</p></div>
+    <input type="radio" name="repair" id="plan-1"><label for="plan-1">只改為接受 Prayer</label>
+    <div class="outcome"><p class="legend">裁判模擬 · 剩餘勝路數</p>
+    <ol><li>2F 改選<b>8</b></li><li class="endpath">4F 敲鐘<b>0</b></li><li class="endpath">5F 配點<b>0</b></li><li class="endpath">11F EX<b>0</b></li></ol>
+    <p>模擬仍然戰敗。只把 11F 的拒絕改成接受，無法挽回 4F 之後的局面。</p></div>
+    <input type="radio" name="repair" id="plan-2"><label for="plan-2">敲 3 下 ＋ 接受</label>
+    <div class="outcome"><p class="legend">裁判模擬 · 剩餘勝路數</p>
+    <ol><li>2F 改選<b>8</b></li><li>4F 敲鐘<b>1</b></li><li>5F 配點<b>1</b></li><li>11F EX<b>1</b></li></ol>
+    <p>模擬以 21 HP 通關。敲三下後只剩一條勝路，把六點全配給減傷才能保留它。</p></div>
+    <input type="radio" name="repair" id="plan-3"><label for="plan-3">敲 4 下 ＋ 接受</label>
+    <div class="outcome"><p class="legend">裁判模擬 · 剩餘勝路數</p>
+    <ol><li>2F 改選<b>8</b></li><li>4F 敲鐘<b>7</b></li><li>5F 配點<b>6</b></li><li>11F EX<b>3</b></li></ol>
+    <p>模擬同樣以 21 HP 通關。敲四下後還有七條勝路，配完八點減傷仍有六條。</p></div>
+  </fieldset>
+  <p class="legend">畫面顯示每一步後可通關的完整路徑數，包含 EX 的不同回應。每條模擬都沿用實測回溯前的歷史和後續普通選擇，敲鐘所得全配減傷。接受 Prayer 後，14F 不會再出現 Barrier。</p>
+  <div class="duo">
+    <article><h3>Sol 在 8F 回頭，已經太晚</h3><p>Sol 改選減傷、觸發並接受 Prayer，仍然戰敗。裁判把回溯點提前到 5F，把三攻五防改為零攻八防，保留最終路線其餘選擇，結果剩 29 HP。</p></article>
+    <article><h3>回到有解的局面之後</h3><p>原提示組有 9 局回溯，7 局重獲勝路，其中 2 局再次失去勝路，另 1 局因無效指令中止。Hint+ 有 10 局回溯，9 局重獲勝路，其中 1 局再度失路。</p></article>
+  </div>
+</section>
+<footer class="refs">
+  <h2>這 20 局能說明什麼？</h2>
+  <p>我們在看過基準結果後才設計 Hint+。兩組是分開施測的對話，模型本身的波動也可能影響結果。目前能核對的是指令、局面與勝路，無法推定模型的想法、幻覺率或提示的因果效果。要檢驗提示的效果，還需固定提示、換種子並重複施測。這批資料獨立展示，未計入 RC4 榜單。</p>
+  <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259">中文分析與驗算 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/README.en.md">English report ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">20 局逐局表 ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/replays.csv">重播對照表 ↗</a>
+  <a href="../../leaderboard/#rc4">回到 RC4 榜單 →</a></nav>
+</footer>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

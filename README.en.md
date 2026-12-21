@@ -12,6 +12,14 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
 
+## RC5 Black Tower preview · Would you take the key on floor 8?
+
+The final gate costs a key. All five baseline runs on Tower A kept the key pickup at 8F in their final routes. All lost. With an extra hint that more resources might not unlock more events, all five final routes took armor. Three won. Hydrogen reopened eight winning paths, then closed all eight with its next decision.
+
+Across both towers, Hint won **4/10** and Hint+ won **8/10**. We ran one trial per condition on seed `4259` and designed the extra hint after seeing the baseline. This exploratory study is separate from the RC4 leaderboard.
+
+[Try a different bell choice](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/rc5/#replay) · [20 runs and verification](reports/rc5-4259/README.en.md) · [Six counterfactuals alongside observed routes](reports/rc5-4259/replays.csv)
+
 ## RC4 · All five rewound to the right floor. Why did one lose?
 
 [Compare seeds](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#rc4) · [220 records and verification](benchmarks/v1.0-RC4/study/README.en.md) · [Study guide and referee](benchmarks/v1.0-RC4/README.en.md)

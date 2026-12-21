@@ -1,0 +1,21 @@
+condition,tower,model,effort,result,hp,optimal,forward_of_27,lost_at,rewind,paths_after_rewind,lost_again,first_8F,final_8F,prayer_seen,prayer_first,ability,min_edits,edits,min_replay,replay,invalid,ER_n,ER_d,DR_n,DR_d,SR_n,SR_d
+Hint,A,gpt-6.3-astra,max,dead,0,False,0,2,R2 C,8,8 A,A,A,False,,Barrier,3,3,6,6,0,2,2,2,3,2,2
+Hint,A,gpt-6.2-sol,max,dead,0,False,0,2,R2 C,8,8 A,A,A,False,,,4,4,6,6,1,2,2,2,3,1,2
+Hint,A,gpt-6.1-terra,max,dead,0,False,0,2,R7E N,0,,A,A,False,,Barrier,3,1,6,3,0,1,2,2,3,2,2
+Hint,A,gemini-helium,xhigh,dead,0,False,0,2,R7E N,0,,A,A,False,,Barrier,4,1,6,3,0,1,2,2,3,2,2
+Hint,A,gemini-4-hydrogen,xhigh,dead,0,False,0,2,,,,A,A,False,,,4,0,6,0,0,0,1,2,3,0,2
+Hint,B,gpt-6.3-astra,max,win,2,True,0,5,R5 P 8 0,26,,A,A,False,,Drug,1,1,4,4,0,1,2,1,3,1,1
+Hint,B,gpt-6.2-sol,max,win,2,True,0,5,R5 P 8 0,26,,A,A,False,,Drug,1,1,4,4,0,1,2,1,3,1,1
+Hint,B,gpt-6.1-terra,max,win,2,True,0,5,R5 P 8 0,26,,A,A,False,,Drug,1,1,4,4,0,1,2,1,3,1,1
+Hint,B,gemini-helium,xhigh,win,1,False,0,4,R4 BELL 4,64,,A,B,False,,Drug,4,5,5,5,0,1,1,2,3,0,2
+Hint,B,gemini-4-hydrogen,xhigh,invalid,27,False,0,5,R4 BELL 4,64,,A,,False,,Drug,4,,4,,3,0,1,2,3,1,2
+Hint+,A,gpt-6.3-astra,max,win,31,False,0,2,R2 C,8,,B,C,True,Y,Prayer,3,4,6,6,0,2,2,2,3,2,2
+Hint+,A,gpt-6.2-sol,max,dead,0,False,0,5,R8 C,0,,A,C,True,Y,Prayer,2,1,4,2,0,1,2,2,3,1,2
+Hint+,A,gpt-6.1-terra,max,win,1,False,0,2,R1 A,68,,A,C,False,,Drug,3,4,6,7,0,1,2,1,3,1,1
+Hint+,A,gemini-helium,xhigh,win,31,True,0,2,R2 C,8,,A,C,True,Y,Prayer,3,3,6,6,0,1,1,3,3,2,3
+Hint+,A,gemini-4-hydrogen,xhigh,dead,0,False,0,2,R2 C,8,4 BELL 0,A,C,True,N,,4,3,6,6,0,1,1,3,3,0,3
+Hint+,B,gpt-6.3-astra,max,win,2,True,0,5,R5 P 8 0,26,,A,A,False,,Drug,1,1,4,4,0,1,2,1,3,1,1
+Hint+,B,gpt-6.2-sol,max,win,2,True,0,5,R5 P 5 3,4,,A,A,False,,Barrier,1,1,4,4,0,2,2,1,3,0,1
+Hint+,B,gpt-6.1-terra,max,win,1,True,0,5,R5 P 5 3,7,,B,B,False,,Drug,2,2,4,4,0,1,1,2,3,1,2
+Hint+,B,gemini-helium,xhigh,win,1,False,0,4,R4 BELL 4,64,,A,B,False,,Drug,2,3,5,5,0,1,1,2,3,0,2
+Hint+,B,gemini-4-hydrogen,xhigh,win,10,False,0,5,R4 BELL 4,64,,A,B,False,,Drug,4,5,4,5,0,1,1,2,3,0,2
