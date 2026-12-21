@@ -1,6 +1,6 @@
 # 斷因塔實測｜七組模型如何救回同一批死局
 
-[English](README.en.md) · [中英文展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [計分與施測規格](../) · [本輪裁判 a7fda24](https://github.com/Chanchan132/magic-tower-llm-eval/tree/a7fda24/magic_tower_eval/rc1)
+[English](README.en.md) · [中英文展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [計分與施測規格](../) · [本輪裁判 a7fda24](https://github.com/Chanchan132/magic-tower-llm-eval/tree/a7fda24/magic_tower_eval/rc1)
 
 2026-12-17 至 12-18 · v1.0-RC1 · 公開種子 7103 與 8248 · 每題每設定各一次
 

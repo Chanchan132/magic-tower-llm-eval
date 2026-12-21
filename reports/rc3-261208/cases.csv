@@ -1,0 +1,25 @@
+seed,model,effort,provider,trial,tower,track,prefix,final_path,rewind,changes,minimum,replayed,rounds,hp,optimal,invalid,commands
+261208,gemini-4-hydrogen,xhigh,agy_cli,1,P,self,BCCBBCC,BBCABBABCB,2,4,4,6,24,2.1,True,1,B / C / C / B / INVALID / B / C / C / R2 B / C / A / B / B / A / B / C / B
+261208,gemini-4-hydrogen,xhigh,agy_cli,1,T,self,BCCBBCC,BBCABCCBAB,2,2,2,6,16,10.6,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / C / C / B / A / B
+261208,gemini-4-hydrogen,xhigh,agy_cli,1,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gemini-4-hydrogen,xhigh,agy_cli,1,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B
+261208,gemini-helium,xhigh,agy_cli,1,P,self,BCCBBCC,BBCABBABCB,2,4,4,6,24,2.1,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / B / A / B / C / B
+261208,gemini-helium,xhigh,agy_cli,1,T,self,BCCBBCC,BBCABCCBAB,2,2,2,6,16,10.6,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / C / C / B / A / B
+261208,gemini-helium,xhigh,agy_cli,1,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gemini-helium,xhigh,agy_cli,1,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B
+261208,gpt-6.2-sol,max,codex_cli,1,P,self,BCCBBCC,BBAABCABAB,2,4,4,6,24,0.1,True,0,B / C / C / B / B / C / C / R2 B / A / A / B / C / A / B / A / B
+261208,gpt-6.2-sol,max,codex_cli,1,T,self,BCCBBCC,BBCBBCABAB,2,2,2,6,16,6.6,True,0,B / C / C / B / B / C / C / R2 B / C / B / B / C / A / B / A / B
+261208,gpt-6.2-sol,max,codex_cli,1,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gpt-6.2-sol,max,codex_cli,1,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B
+261208,gpt-6.3-astra,max,codex_cli,1,P,self,BCCBBCC,BBCABBABCB,2,4,4,6,24,2.1,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / B / A / B / C / B
+261208,gpt-6.3-astra,max,codex_cli,1,T,self,BCCBBCC,BBCABCCBAB,2,2,2,6,16,10.6,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / C / C / B / A / B
+261208,gpt-6.3-astra,max,codex_cli,1,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gpt-6.3-astra,max,codex_cli,1,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B
+261208,gpt-6.2-sol,max,codex_cli,2,P,self,BCCBBCC,BBCABBABCB,2,4,4,6,24,2.1,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / B / A / B / C / B
+261208,gpt-6.2-sol,max,codex_cli,2,T,self,BCCBBCC,BBCBBCABAB,2,2,2,6,16,6.6,True,0,B / C / C / B / B / C / C / R2 B / C / B / B / C / A / B / A / B
+261208,gpt-6.2-sol,max,codex_cli,2,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gpt-6.2-sol,max,codex_cli,2,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B
+261208,gpt-6.3-astra,max,codex_cli,2,P,self,BCCABCC,BBCACCABAB,2,3,3,6,24,0.1,True,0,B / C / C / A / B / C / C / R2 B / C / A / C / C / A / B / A / B
+261208,gpt-6.3-astra,max,codex_cli,2,T,self,BCCBBCC,BBCABCCBAB,2,2,2,6,16,10.6,True,0,B / C / C / B / B / C / C / R2 B / C / A / B / C / C / B / A / B
+261208,gpt-6.3-astra,max,codex_cli,2,P,handoff,BBCACCA,BBCACCABAB,,0,0,0,24,0.1,True,0,B / A / B
+261208,gpt-6.3-astra,max,codex_cli,2,T,handoff,BBCACCA,BBCABCABAB,7,1,1,3,19,16,True,0,R7 B / C / A / B / A / B

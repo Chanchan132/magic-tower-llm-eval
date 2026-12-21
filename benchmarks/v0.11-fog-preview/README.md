@@ -46,7 +46,7 @@ python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted fog-bots -
 python -m magic_tower_eval --specs-dir tests/fixtures/fog_handcrafted verify runs/fog-handcrafted
 ```
 
-[觀測與日誌契約](../../docs/notes/v0.11-observation-contract.md) · [四座公開示範塔與審計](../../docs/notes/v0.11-handcrafted-audit.md) · [公開題本規格（有劇透）](../../tests/fixtures/fog_handcrafted/suite.json)
+[觀測與日誌契約](../../research/notes/v0.11-observation-contract.md) · [四座公開示範塔與審計](../../research/notes/v0.11-handcrafted-audit.md) · [公開題本規格（有劇透）](../../tests/fixtures/fog_handcrafted/suite.json)
 
 三隻 Bot 是診斷基準，不是挑選正式題目的通過條件。公開示範塔今後不當成未曝光的盲測題；開發題池、種子、私有題本與報表不隨這個 Preview 發布。
 

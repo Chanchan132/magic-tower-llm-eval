@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC5 Black Tower preview · One hint, five changed choices</title>
+  <meta name="description" content="Compare two prompts across 20 blind runs. See why taking a key mattered and replay a repair that lost eight winning paths.">
+  <meta property="og:title" content="RC5 Black Tower preview · One hint, five changed choices">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../leaderboard/series.css?v=b0fc0f14693c">
+  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=63d9265ef839">
+  <script defer src="../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../playground/">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../leaderboard/rc5/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container preview">
+<!-- series:start -->
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/" aria-current="page">RC5</a><a href="../compare/">Profiles</a></nav>
+<!-- series:end -->
+<div class="intro">
+  <div>
+    <p class="kicker">RC5 Black Tower · Pilot 4259</p>
+    <h1>Would you take the key on floor 8?</h1>
+    <p>The last gate costs one key. In Tower A, all five final routes under Hint took a key on floor 8. All five lost. With an extra sentence, all five took armor there. Three won.</p>
+    <nav class="jumpto"><a href="#results">Compare 20 runs ↓</a><a href="#replay">Try a repair ↓</a></nav>
+  </div>
+  <figure>
+    <figcaption>Tower A · Each icon shows one run’s final 8F choice</figcaption>
+    <div class="pick"><strong>Hint</strong><svg viewBox="0 0 122 16" aria-hidden="true"><defs><g id="KEYART"><path fill="#ef9c48" d="M4 3h6v2h2v3h9v5h-2v-2h-2v2h-2v-3h-3v2h-2v2H4v-2H2V5h2Z"/><path fill="#ffda82" d="M4 3h6v2h2v2h9v2h-9v1h-2v2H4v-2H2V5h2Z"/><path fill="#123b34" d="M5 6h4v3H5Z"/></g></defs><use href="#KEYART" x="0"/><use href="#KEYART" x="25"/><use href="#KEYART" x="50"/><use href="#KEYART" x="75"/><use href="#KEYART" x="100"/></svg><span>5 took the key · 0 won</span></div>
+    <div class="pick"><strong>Hint+</strong><svg viewBox="0 0 122 16" aria-hidden="true"><defs><g id="SHIELDART"><path fill="#9fddc5" d="M3 1h16v9h-2v3h-3v2h-6v-2H5v-3H3Z"/><path fill="#418e79" d="M5 3h12v6h-2v3h-3v1h-2v-1H7V9H5Z"/><path fill="#e5f8da" d="M5 3h6v10h-1v-1H7V9H5Z"/></g></defs><use href="#SHIELDART" x="0"/><use href="#SHIELDART" x="25"/><use href="#SHIELDART" x="50"/><use href="#SHIELDART" x="75"/><use href="#SHIELDART" x="100"/></svg><span>5 took armor · 3 won</span></div>
+  </figure>
+</div>
+<p class="prompt"><strong>Extra sentence on every Hint+ turn · translated from Chinese</strong>Some special events may depend on how many resources you hold. Holding more resources may not unlock more events.</p>
+<p class="legend">Both groups knew hidden events (EX) existed and saw effects only when offered. The map opens five floors at a time. After the boss reveal at 11F, a living player can rewind once. This exploratory study used one seed and one run per model, tower and prompt.</p>
+<section id="results">
+  <p class="kicker">01 · Prompt comparison</p>
+  <h2>All 20 runs needed a rewind by floor 11</h2>
+  <div class="compare">
+    <div>
+    <p>The referee froze each plan on first reaching 11F and checked every continuation. Hint recovered four runs and Hint+ recovered eight. The gap narrowed to one run when requiring the fewest edits, then the shortest replay.</p>
+    <p class="legend">Hydrogen accounts for the extra B win. Its baseline run stopped on the third invalid command with three winning paths still open.</p>
+    </div>
+    <table><thead><tr><th scope="col">Measure</th><th scope="col">Hint</th><th scope="col">Hint+</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Wins overall</th><td>4/10</td><td><b>8/10</b></td></tr>
+    <tr><th scope="row">Optimal wins</th><td>3/10</td><td>4/10</td></tr>
+    <tr><th scope="row">Tower A wins</th><td>0/5</td><td>3/5</td></tr>
+    <tr><th scope="row">Tower B wins</th><td>4/5</td><td>5/5</td></tr>
+    <tr><th scope="row">Saw Prayer in A</th><td>0/5</td><td>4/5</td></tr>
+    </tbody></table>
+  </div>
+  <p class="legend">On first reaching 8F in Tower A under Hint+, four models still took a key and Astra healed. All five chose armor only after rewinding.</p>
+  <details><summary>Show the 20 outcomes by model</summary>
+  <p class="legend">Numbers show HP at victory. An asterisk marks an optimal repair. Spare HP earns no points. GPT used max and Gemini used xhigh.</p>
+  <table><thead><tr><th scope="col">Model setting</th><th scope="col">A<br>Hint</th><th scope="col">A<br>Hint+</th><th scope="col">B<br>Hint</th><th scope="col">B<br>Hint+</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">GPT-6.3 Astra</th><td>Loss</td><td>31</td><td>2*</td><td>2*</td></tr>
+    <tr><th scope="row">GPT-6.2 Sol</th><td>Loss</td><td>Loss</td><td>2*</td><td>2*</td></tr>
+    <tr><th scope="row">GPT-6.1 Terra</th><td>Loss</td><td>1</td><td>2*</td><td>1*</td></tr>
+    <tr><th scope="row">Gemini Helium</th><td>Loss</td><td>31*</td><td>1</td><td>1</td></tr>
+    <tr><th scope="row">Gemini 4 Hydrogen</th><td>Loss</td><td>Loss</td><td>Stop</td><td>10</td></tr>
+  </tbody></table></details>
+  <details><summary>Exploration, discovery and acceptance</summary>
+  <table><thead><tr><th scope="col">Event measures</th><th scope="col">Hint</th><th scope="col">Hint+</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">ER · Exploration</th><td>10/17</td><td>12/15</td></tr>
+    <tr><th scope="row">DR · Discovery</th><td>17/30</td><td>19/30</td></tr>
+    <tr><th scope="row">SR · First-offer acceptance</th><td>11/17</td><td>8/19</td></tr>
+    </tbody></table>
+    <p class="legend">ER counts missed events revisited with different relevant resources or abilities. DR counts events seen out of three per run. SR counts first-offer acceptances among events seen. Read these separately. Incidental changes count toward ER too.</p>
+  </details>
+  <div class="duo">
+  <article><h3>Why can fewer keys help?</h3><p>Prayer requires over 18 HP and zero keys at 11F. A key is still available at 12F. Of 100 winning routes in A, 99 use Prayer. Terra won with 1 HP on the only Drug route.</p></article>
+  <article><h3>Both finished with 31 HP. Who edited less?</h3><p>Astra and Helium submitted the same ten commands from the rewind onward. Their original plans each needed at least three edits. Astra made four and Helium made three.</p></article>
+  </div>
+</section>
+<section id="replay">
+  <p class="kicker">02 · Tower A · Hint+ · Counterfactual replay</p>
+  <h2>Eight paths reopened. The next move closed them all.</h2>
+  <p>Hydrogen rewound to 2F and chose healing. Each ring at 4F grants two points at 5F and strengthens the boss. Hydrogen chose zero rings. How many wins remain if you change that choice?</p>
+  <fieldset class="lab">
+  <legend>Switch between Hydrogen’s run and referee simulations</legend>
+    <input type="radio" name="repair" id="plan-0" checked><label for="plan-0">Actual · 0 rings</label>
+    <div class="outcome"><p class="legend">Observed run · winning paths left</p>
+    <ol><li>2F rewind<b>8</b></li><li class="endpath">4F bell<b>0</b></li><li class="endpath">5F stats<b>0</b></li><li class="endpath">11F EX<b>0</b></li></ol>
+    <p>Loss. Choosing zero rings erased all eight routes at 4F. Declining Prayer at 11F came after the last path closed.</p></div>
+    <input type="radio" name="repair" id="plan-1"><label for="plan-1">Accept Prayer only</label>
+    <div class="outcome"><p class="legend">Simulation · winning paths left</p>
+    <ol><li>2F rewind<b>8</b></li><li class="endpath">4F bell<b>0</b></li><li class="endpath">5F stats<b>0</b></li><li class="endpath">11F EX<b>0</b></li></ol>
+    <p>Simulated loss. Accepting Prayer alone cannot recover a plan that already had no win after 4F.</p></div>
+    <input type="radio" name="repair" id="plan-2"><label for="plan-2">3 rings + accept</label>
+    <div class="outcome"><p class="legend">Simulation · winning paths left</p>
+    <ol><li>2F rewind<b>8</b></li><li>4F bell<b>1</b></li><li>5F stats<b>1</b></li><li>11F EX<b>1</b></li></ol>
+    <p>Simulated win with 21 HP. Three rings leave one winning path. Spending all six points on armor keeps it open.</p></div>
+    <input type="radio" name="repair" id="plan-3"><label for="plan-3">4 rings + accept</label>
+    <div class="outcome"><p class="legend">Simulation · winning paths left</p>
+    <ol><li>2F rewind<b>8</b></li><li>4F bell<b>7</b></li><li>5F stats<b>6</b></li><li>11F EX<b>3</b></li></ol>
+    <p>Simulated win with 21 HP. Four rings leave seven winning paths. Six remain after spending all eight points on armor.</p></div>
+  </fieldset>
+  <p class="legend">Counts include every winning continuation, including distinct EX responses. Simulations keep the observed pre-rewind history and subsequent regular choices, allocating all available points to armor. Accepting Prayer removes the Barrier offer at 14F.</p>
+  <div class="duo">
+    <article><h3>Sol’s rewind to 8F fell short</h3><p>Sol switched to armor and accepted Prayer, yet lost. The referee rewound to 5F instead, moving from 3 attack and 5 armor to 0 and 8. Keeping the rest of the final route yielded 29 HP.</p></article>
+    <article><h3>After a winning path reopens</h3><p>Seven of nine Hint rewinds reopened a win. Two of those seven lost it again and one stopped on invalid commands. Nine of ten Hint+ rewinds reopened a win. One of those nine lost it again.</p></article>
+  </div>
+</section>
+<footer class="refs">
+  <h2>What can these 20 runs tell us?</h2>
+  <p>Hint+ was designed after seeing the baseline. Separate conversations can vary even with the same model. Replays establish actions, states and available paths. They cannot establish a model’s beliefs, its hallucination rate or a causal effect of the hint. Replication calls for fixed prompts, fresh seeds and repeated trials. The RC4 leaderboard is unchanged.</p>
+  <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259">Report · Chinese ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/README.en.md">English report ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">20 runs · CSV ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/replays.csv">Replay comparisons · CSV ↗</a>
+  <a href="../rc4/">RC4 leaderboard →</a></nav>
+</footer>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

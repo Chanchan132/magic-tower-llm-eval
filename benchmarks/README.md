@@ -1,10 +1,18 @@
 # 題本與裁判
 
-[首頁](../README.md) · [施測指南](../docs/reproduction.md) · [成績歸檔](../results/) · [評測方法](../docs/methodology.md)
+[首頁](../README.md) · [施測指南](../research/methodology/reproduction.md) · [成績歸檔](../results/) · [評測方法](../research/methodology/README.md)
+
+## v1.0-RC5 黑塔 · 隱藏事件前瞻
+
+[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5) · [4259 提示實驗與重播](../reports/rc5-4259/)
 
 ## v1.0-RC4 斷因塔 · 計畫修正
 
 [施測手冊](v1.0-RC4/) · [五組模型與 220 份紀錄](v1.0-RC4/study/) · [離線策略對照](v1.0-RC4/DESIGN.md) · [Python 裁判](../magic_tower_eval/rc4/)
+
+## v1.0-RC3 斷因塔 · 長王戰原型
+
+[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/02e3399b7861c9409521e823ad7522d41d82ca05/benchmarks/v1.0-RC3-prototype) · [24 局與驗算說明](../reports/rc3-261208/)
 
 ## v1.0-RC2 斷因塔 · 終王穿透
 
@@ -18,11 +26,11 @@
 
 同一局的操作與診斷各開新對話，先做操作。完整驗算範例與自行盲玩請見手冊。
 
-[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/#probe)
 
 ## 研究歷程 · v0.1–v0.14
 
-[早期題本、裁判與生成器 v0.1–v0.10](archive/) · [歷史逐局資料](../results/) · [技術筆記](../docs/notes/)
+[早期題本、裁判與生成器 v0.1–v0.10](archive/) · [歷史逐局資料](../results/) · [技術筆記](../research/notes/)
 
 [研究時間線](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)保留早期原型、各版試驗與當年的評測條件。若想重跑早期固定題，可從 v0.8R1 開始。
 
@@ -42,5 +50,5 @@
 | --- | --- | --- |
 | v0.13R1 敲鐘塔 | 11F 接盤，爆擊時機與進度保留 | [K](v0.13R1-bell/player/K.txt) · [M](v0.13R1-bell/player/M.txt) · [Q](v0.13R1-bell/player/Q.txt) · [施測說明](v0.13R1-bell/) |
 | v0.13 敲鐘雙塔 | 11F 接盤，自由敲鐘、配點與爆擊 | [A](v0.13-bell/player/A.txt) · [B](v0.13-bell/player/B.txt) · [施測說明](v0.13-bell/) |
-| v0.12 敲鐘雙塔 | 1F 盲玩與 11F 固定接盤 | [Bell Tower P2](bell-tower-p2/) · [技術筆記](../docs/notes/v0.12-tech-note.md) |
-| v0.11 迷霧塔 | 1F、6F、11F 分區揭露 | [操作說明](v0.11-fog-preview/) · [題庫](../tests/fixtures/fog_handcrafted/) · [觀測契約](../docs/notes/v0.11-observation-contract.md) |
+| v0.12 敲鐘雙塔 | 1F 盲玩與 11F 固定接盤 | [Bell Tower P2](bell-tower-p2/) · [技術筆記](../research/notes/v0.12-tech-note.md) |
+| v0.11 迷霧塔 | 1F、6F、11F 分區揭露 | [操作說明](v0.11-fog-preview/) · [題庫](../tests/fixtures/fog_handcrafted/) · [觀測契約](../research/notes/v0.11-observation-contract.md) |

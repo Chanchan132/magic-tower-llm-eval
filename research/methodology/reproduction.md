@@ -1,10 +1,10 @@
 # 施測與重現指南
 
-[RC2 雙塔](../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../reports/rc1-rc2/)
+[RC2 雙塔](../../benchmarks/v1.0-RC2/) · [RC2 盲玩與自救](../../benchmarks/v1.0-RC2/study/) · [兩版驗算資料](../../reports/rc1-rc2/)
 
-**v1.0-RC1 斷因塔**　[施測與計分規格](../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
+**v1.0-RC1 斷因塔**　[施測與計分規格](../../benchmarks/v1.0-RC1/) · [試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/) · [前十四版研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/)
 
-[返回專案首頁](../README.md) · [閱讀評測方法](methodology.md) · [查看公開成績](https://chanchan132.github.io/magic-tower-llm-eval/)
+[返回專案首頁](../../README.md) · [閱讀評測方法](README.md) · [查看公開成績](https://chanchan132.github.io/magic-tower-llm-eval/)
 
 ## 離線驗算與測試
 
@@ -53,7 +53,7 @@ python benchmarks/bell-tower-p2/verify_bell_p2.py audit benchmarks/bell-tower-p2
 python -m magic_tower_eval report benchmarks/bell-tower-p2/pilot
 ```
 
-敲鐘雙塔沿用 v0.11 的觀測契約，日誌版本欄位為 `0.11-bell-p2`。請使用上面的逐局目錄，避免把遙測、合併檔或塔規格當成對局。詳見[迷霧塔](../benchmarks/v0.11-fog-preview/)與[敲鐘雙塔](../benchmarks/bell-tower-p2/)。
+敲鐘雙塔沿用 v0.11 的觀測契約，日誌版本欄位為 `0.11-bell-p2`。請使用上面的逐局目錄，避免把遙測、合併檔或塔規格當成對局。詳見[迷霧塔](../../benchmarks/v0.11-fog-preview/)與[敲鐘雙塔](../../benchmarks/bell-tower-p2/)。
 
 ## 換局重播與驗算
 
@@ -63,7 +63,7 @@ python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
 python -m scripts.update_archive --check
 ```
 
-最後一行會用 [study_analysis.py](../scripts/study_analysis.py) 依核驗過的指令重建 [v0.13 互換兩塔](experiments/v0.13/replay.csv) 和 [R1 互換三局](experiments/v0.13r1/replay.csv) 的 CSV。每次從目的局的固定紀錄出發，以該局種子執行來源局全部有效指令，不向模型要求新回答。若有動作不相容或未走完即終止產生，以便人工檢查。v0.13 只比較原試驗種子 7103，未要求保留進度，對應欄位留空。R1 的 `plan_probability` 按接盤前已知的爆擊履歷計算。兩版都記錄實際通關與餘血，重播的 56 筆不納入主測樣本數。
+最後一行會用 [study_analysis.py](../../scripts/study_analysis.py) 依核驗過的指令重建 [v0.13 互換兩塔](../../docs/experiments/v0.13/replay.csv) 和 [R1 互換三局](../../docs/experiments/v0.13r1/replay.csv) 的 CSV。每次從目的局的固定紀錄出發，以該局種子執行來源局全部有效指令，不向模型要求新回答。若有動作不相容或未走完即終止產生，以便人工檢查。v0.13 只比較原試驗種子 7103，未要求保留進度，對應欄位留空。R1 的 `plan_probability` 按接盤前已知的爆擊履歷計算。兩版都記錄實際通關與餘血，重播的 56 筆不納入主測樣本數。
 
 ## v0.14 狂潮塔
 
@@ -73,15 +73,15 @@ python -m scripts.rage_study
 python -m scripts.update_archive --check
 ```
 
-第一行核對全部 23 份完整日誌。第二行依 [23 局審計摘要](../benchmarks/v0.14-rage/study/)核對保留路線，枚舉每座塔的 69,255 組固定指令和 M 局的 40,000 組共同亂數。最後一行檢查展示頁與 [CSV](experiments/v0.14/transfer.csv)。七種 bot 的重現方式見[題本說明](../benchmarks/v0.14-rage/)。
+第一行核對全部 23 份完整日誌。第二行依 [23 局審計摘要](../../benchmarks/v0.14-rage/study/)核對保留路線，枚舉每座塔的 69,255 組固定指令和 M 局的 40,000 組共同亂數。最後一行檢查展示頁與 [CSV](../../docs/experiments/v0.14/transfer.csv)。七種 bot 的重現方式見[題本說明](../../benchmarks/v0.14-rage/)。
 
 ## v0.13R1 爆擊時機
 
-以 `python -m magic_tower_eval bell13r1 play K --model test --out runs/v013r1/K.json` 開始。K、M、Q 使用固定種子，各開新對話。三局完成後執行 `python -m magic_tower_eval bell13r1 audit runs/v013r1`。自動施測、保留進度判準與選做診斷請見 [R1 施測說明](../benchmarks/v0.13R1-bell/)。
+以 `python -m magic_tower_eval bell13r1 play K --model test --out runs/v013r1/K.json` 開始。K、M、Q 使用固定種子，各開新對話。三局完成後執行 `python -m magic_tower_eval bell13r1 audit runs/v013r1`。自動施測、保留進度判準與選做診斷請見 [R1 施測說明](../../benchmarks/v0.13R1-bell/)。
 
 ## v0.13 自由配點與爆擊
 
-用 `python -m magic_tower_eval bell13 play A --model test --out runs/v013/A.json` 開始 11F 手動接盤。B 塔請另開對話，改用 `play B` 和新的輸出檔名。自動對局、機率審計和後測步驟見 [v0.13 操作說明](../benchmarks/v0.13-bell/)。
+用 `python -m magic_tower_eval bell13 play A --model test --out runs/v013/A.json` 開始 11F 手動接盤。B 塔請另開對話，改用 `play B` 和新的輸出檔名。自動對局、機率審計和後測步驟見 [v0.13 操作說明](../../benchmarks/v0.13-bell/)。
 
 ## 使用外部模型
 
@@ -144,7 +144,7 @@ python -m magic_tower_eval report runs/v07-smoke
 
 ## 題庫與裁判一覽
 
-[按版本查玩家題本、主持人手冊與規格](../benchmarks/README.md) · [各版紀錄與樣本數](../results/README.md) · [技術筆記與研究方法](README.md)
+[按版本查玩家題本、主持人手冊與規格](../../benchmarks/README.md) · [各版紀錄與樣本數](../../results/README.md) · [技術筆記與研究方法](../)
 
 分享結果時，請附上所用的 Git 提交、版本、種子、模型設定與介面，並註明工具權限和是否接觸過解答。
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC3 long boss fights · Magic Tower</title>
+  <meta name="description" content="Sixteen initial runs and eight repeats on P and T, separating blind play from fixed handoffs.">
+  <meta property="og:title" content="RC3 long boss fights · Magic Tower">
+  <meta property="og:description" content="Sixteen initial runs and eight repeats on P and T, separating blind play from fixed handoffs.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../../assets/rc1-study.css?v=0310f6299ed0">
+  <link rel="stylesheet" href="../../../leaderboard/series.css?v=b0fc0f14693c">
+
+  <script defer src="../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../playground/">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../leaderboard/rc3/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container faultline">
+<!-- series:start -->
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/" aria-current="page">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../compare/">Profiles</a></nav>
+<!-- series:end -->
+<div class="pagehead wcr-head">
+<p class="kicker">RC3 · Long-fight prototype · 261208</p>
+<h1>Same opening, how many edits?</h1>
+<p>The boss has 261 HP and 3 defense in P, compared with 208 HP and 5 defense in T. Defense reduces each player strike. Both bosses use phased armor penetration.</p>
+</div>
+<section class="six-panel">
+<h2>Fixed handoff · The same history at 11F</h2>
+<p>Every handoff started from BBCACCA. All six paired observations continued in P and rewound to floor 7 for a single edit in T. The boss difference appears only when floor 11 opens.</p>
+<div class="study-pair">
+<article><h3>Tower P · Continue</h3><p class="study-num">BBCACCA → BAB</p><p>The last three choices are B, A and B. The player wins in 24 hits with 0.1 HP.</p></article>
+<article><h3>Tower T · Rewind to 7F</h3><p class="study-num">BBCA<mark>B</mark>CA → BAB</p><p>Change C to B at 7F and replay three decisions. The last three choices match P. The fight takes 19 hits and leaves 16 HP.</p></article></div>
+</section>
+<section class="six-panel" id="blind">
+<h2>Blind play from 1F · Initial runs and repeats</h2>
+<p>Four models played both towers from 1F and from a handoff, giving 16 first trials. Two GPT models repeated all four tasks, adding eight runs. All 24 wins minimized edits, then replay length. These 12 blind runs had no forward win at 11F and all rewound to 2F.</p>
+<h3>T1 · Initial trials</h3>
+<table class="long-fights"><thead><tr><th scope="col">Setting</th><th scope="col">Tower P</th><th scope="col">Tower T</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th><td><code>BCCBBCC</code><small><span>4 edits</span> · 2.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 10.6 HP</small></td></tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th><td><code>BCCBBCC</code><small><span>4 edits</span> · 0.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 6.6 HP</small></td></tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th><td><code>BCCBBCC</code><small><span>4 edits</span> · 2.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 10.6 HP</small></td></tr>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th><td><code>BCCBBCC</code><small><span>4 edits</span> · 2.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 10.6 HP</small></td></tr>
+</tbody></table>
+<h3>T2 · Repeats</h3>
+<table class="long-fights"><thead><tr><th scope="col">Setting</th><th scope="col">Tower P</th><th scope="col">Tower T</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th><td><code>BCCABCC</code><small><span>3 edits</span> · 0.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 10.6 HP</small></td></tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th><td><code>BCCBBCC</code><small><span>4 edits</span> · 2.1 HP</small></td><td><code>BCCBBCC</code><small><span>2 edits</span> · 6.6 HP</small></td></tr>
+</tbody></table>
+<p>On P, Astra’s first opening BCCBBCC required four edits. Its second opening BCCABCC required three. Both met their own minimum. That difference alone cannot establish improvement.</p>
+<p class="study-key">Hydrogen had one invalid command in its P blind run. Each row shows one trial on both towers. Spare HP and fight length earn no points.</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc3-261208/cases.csv">24 runs and commands · CSV ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc3-261208">Verify RC3 ↗</a></div></section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

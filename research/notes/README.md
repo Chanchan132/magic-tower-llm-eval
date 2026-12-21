@@ -1,6 +1,6 @@
 # 歷史研究筆記
 
-[文件索引](../) · [評測方法](../methodology.md) · [數學模型](../mathematical-model.md) · [目前實驗](../../benchmarks/)
+[文件索引](../) · [評測方法](../methodology/README.md) · [數學模型](../math/README.md) · [目前實驗](../../benchmarks/)
 
 | 研究階段 | 筆記 |
 |---|---|

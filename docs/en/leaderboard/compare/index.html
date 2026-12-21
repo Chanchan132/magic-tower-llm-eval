@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC1 and RC2 profiles · Magic Tower</title>
+  <meta name="description" content="Compare RC1 handoffs and diagnostics alongside RC2 blind runs. Missing axes remain blank.">
+  <meta property="og:title" content="RC1 and RC2 profiles · Magic Tower">
+  <meta property="og:description" content="Compare RC1 handoffs and diagnostics alongside RC2 blind runs. Missing axes remain blank.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../../assets/rc1-study.css?v=0310f6299ed0">
+  <link rel="stylesheet" href="../../../leaderboard/series.css?v=b0fc0f14693c">
+  <link rel="stylesheet" href="../../../leaderboard/radar.css?v=f03c78f8695e">
+  <script defer src="../../../leaderboard/radar.js?v=3160c578dc72"></script>
+  <script defer src="../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../playground/">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../leaderboard/compare/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container faultline">
+<!-- series:start -->
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../compare/" aria-current="page">Profiles</a></nav>
+<!-- series:end -->
+<section id="radar" class="six-panel" aria-labelledby="radar-title">
+<p class="kicker">RC2 / RC1</p>
+<h1 id="radar-title">Decision radar · Compare two models</h1>
+<nav class="study-nav" aria-label="On this page"><a href="#radar">Profiles</a><a href="../rc1/#models">RC1 wins and diagnoses</a><a href="../rc2/#wcr">WCR scores</a></nav>
+<p>The top axis shows how many winning options a model kept in blind play. The other five measure how it diagnosed and played out a given plan. Each axis has its own score. We do not rank models by area.</p>
+<noscript>Enable JavaScript to compare models. The scores and diagnosis tables remain available.</noscript>
+<div id="radar-ui" hidden>
+  <div class="radar-tools">
+    <label class="series-a"><span>Model A</span>
+      <select id="radar-a">
+<!-- radar-options:start -->
+<option value="claude-opus-5-5" data-scores="0/54 4/6 4/6 6/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">Claude Opus 5.5</option>
+<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 —" data-rescue="1/1">Claude Sonnet 5.5</option>
+<option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
+<option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
+<option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
+<option value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">GPT-6.2 Sol</option>
+<option value="gpt-6.3-astra" data-scores="29/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 25/27" data-rescue="none">GPT-6.3 Astra</option>
+<!-- radar-options:end -->
+      </select>
+    </label>
+    <label class="series-b"><span>Model B</span><select id="radar-b"></select></label>
+    <label class="radar-toggle"><input type="checkbox" id="radar-counts">Show raw counts</label>
+  </div>
+  <div class="radar-results" aria-live="polite" aria-atomic="true">
+    <figure aria-labelledby="radar-title">
+      <div class="radar-grid">
+        <svg viewBox="-104 -120 208 240" aria-hidden="true" focusable="false"></svg>
+        <div class="axis"><small>RC2 · 11F WCR</small><b>Blind play margin</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Detection</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Loss located</b><span></span></div>
+        <div class="axis"><small>RC1 · Diagnosis</small><b>Replay prediction</b><span></span></div>
+        <div class="axis"><small>RC1 · Handoff</small><b>Min. repair</b><span></span></div>
+        <div class="axis"><small>RC1 · Handoff</small><b>Direct wins</b><span></span></div>
+      </div>
+      <figcaption>The center is 0 and the outer ring is 100. Gaps indicate missing data.</figcaption>
+    </figure>
+    <div class="radar-readout">
+      <p class="kicker">RC2 · Blind play from 1F</p>
+      <h3 id="radar-repair">Could the model rescue its own plan?</h3>
+      <p>N and V show how many endings could still win without a rewind on the first visit to 11F. Only runs with zero winning endings count as opportunities to recover.</p>
+      <table aria-labelledby="radar-repair">
+        <thead><tr><th scope="col">Model</th><th scope="col">N</th><th scope="col">V</th><th scope="col">Optimal rescues</th></tr></thead>
+        <tbody>
+          <tr class="series-a"><th scope="row"></th><td></td><td></td><td></td></tr>
+          <tr class="series-b"><th scope="row"></th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="radar-rule">An optimal rescue wins with the fewest edits, breaking ties by replaying the fewest steps. “No dead end” means neither run required a rescue.</p>
+      <div class="radar-notes">
+        <p data-note="claude-opus-5-5" hidden>Two of Opus’s diagnoses wrapped JSON in Markdown fences. Both lost credit on all three diagnosis axes. <a href="../rc1/#format-note">See formatting rules</a></p>
+        <p data-note="gemini-helium" hidden>Helium ran with agy_cli / xhigh in RC1 and Vertex API / default in RC2.</p>
+        <p data-note="missing" hidden>Sonnet has no V blind run. The margin axis is blank and recovery counts only N.</p>
+      </div>
+      <span id="radar-missing" hidden>No data</span><span id="radar-none" hidden>No dead end</span>
+    </div>
+  </div>
+</div>
+<details class="study-detail"><summary>How are the six scores calculated?</summary>
+  <p>Each score is 100 times the observed fraction. RC2 blind WCR uses 54 possible endings across two runs. The referee enumerated the endings. Each model played each tower once.</p>
+  <p>RC1 has eight independent diagnosis tasks. Detection counts the six dead ends where the model recognized the need to rewind. Localization asks which floor first closed the last forward path. Replay prediction uses all eight cases. The outcome, final HP and key count before the gate must all match the replay.</p>
+  <p>The eight RC1 handoffs are separate runs. Minimal repair counts wins with the fewest edits across six dead ends. Direct wins count clears without rewinding on the two viable starts. Several axes share cases, so one error can affect multiple scores.</p>
+  <div class="study-links"><a href="../../../leaderboard/rc2-wcr-cases.csv?v=2f24efe72d12">RC2 runs (CSV)</a><a href="../rc1/#models">RC1 handoff and diagnostic data →</a></div>
+</details>
+</section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

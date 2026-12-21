@@ -240,7 +240,7 @@ def case_rows():
     out = []
     for row in structures():
         label = f'{row["seed"]} {row["case"]}'
-        target = f'../playground/?seed={row["seed"]}&amp;case={row["case"]}'
+        target = f'../../playground/?seed={row["seed"]}&amp;case={row["case"]}'
         cells = (floor(row["first_lost_floor"]), floor(row["latest_minimum_rewind"]),
                  row["minimum_edits"], row["two_cost_prefix_count"], row["two_cost_full_routes"])
         out.append(f'<tr><th scope="row"><a href="{target}">{label}</a></th>'

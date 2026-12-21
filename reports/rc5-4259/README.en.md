@@ -1,6 +1,6 @@
 # RC5 Black Tower preview · Would you take the key on floor 8?
 
-[繁體中文](README.md) · **English** · [Interactive replay](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/rc5/#replay) · [20 outcomes](cases.csv) · [Redacted commands](runs.json) · [Counterfactuals](replays.csv)
+[繁體中文](README.md) · **English** · [Interactive replay](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#replay) · [20 outcomes](cases.csv) · [Redacted commands](runs.json) · [Counterfactuals](replays.csv)
 
 On Tower A, all five **final** routes with the baseline hint took a key on floor 8. All five lost. With one more sentence, all five final routes took armor and three won. The distinction between first and final choices matters. On their first visit to floor 8 under Hint+, four models still took a key and Astra healed.
 

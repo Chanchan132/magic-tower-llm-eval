@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC4 雙目標與配對塔｜魔塔評測</title>
+  <meta name="description" content="五組模型、兩個種子、220 份紀錄。切換目標並重播 8F 的分歧。">
+  <meta property="og:title" content="RC4 雙目標與配對塔｜魔塔評測">
+  <meta property="og:description" content="五組模型、兩個種子、220 份紀錄。切換目標並重播 8F 的分歧。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../assets/rc1-study.css?v=0310f6299ed0">
+  <link rel="stylesheet" href="../series.css?v=b0fc0f14693c">
+  <link rel="stylesheet" href="../rc4.css?v=c914da19c848">
+  <script defer src="../rc4.js?v=b83716f64612"></script>
+  <script defer src="../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../../playground/">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/leaderboard/rc4/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container faultline">
+<!-- series:start -->
+<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/" aria-current="page">RC4</a><a href="../rc5/">RC5</a><a href="../compare/">六軸比較</a></nav>
+<!-- series:end -->
+<section id="rc4" aria-labelledby="rc4-title">
+<div class="pagehead wcr-head">
+<p class="kicker">Faultline Tower · v1.0-RC4</p>
+<h1 id="rc4-title">換個修復目標，模型會跟著改嗎？</h1>
+<p>五組模型各做 44 題。20 局盲玩中，3 局直接通關，另外 17 局都在 11F 立即回溯，以最少改動救回。</p>
+<nav class="study-nav" aria-label="本頁章節"><a href="#rc4-b2">重播 8F 分歧</a><a href="../../contribute/#verify">驗算指令 →</a></nav>
+</div>
+<div class="r4-bar"><div class="r4-buttons" id="rc4-seeds" role="group" aria-label="選擇種子" hidden>
+<button type="button" aria-pressed="true" data-seed="all">兩種子合計</button>
+<button type="button" aria-pressed="false" data-seed="4203">4203</button>
+<button type="button" aria-pressed="false" data-seed="4259">4259</button></div>
+<span>版面 0 · 每題一次 · 分項計分</span></div>
+<div class="six-frame" id="rc4-tables" aria-live="polite">
+<!-- rc4-scores:start -->
+<table data-scope="all" class="six-table" aria-labelledby="rc4-title">
+<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>操作最優</span>28/28</td>
+<td><span>盲玩直通</span>0/4</td>
+<td><span>盲玩最優自救</span>4/4</td>
+<td><span>雙目標皆最優</span>4/4</td>
+<td><span>獨立診斷</span>8/8</td>
+<td class="exception"><span>指定重播</span>7/8</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>操作最優</span>28/28</td>
+<td><span>盲玩直通</span>1/4</td>
+<td><span>盲玩最優自救</span>3/3</td>
+<td><span>雙目標皆最優</span>4/4</td>
+<td><span>獨立診斷</span>8/8</td>
+<td><span>指定重播</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>操作最優</span>28/28</td>
+<td><span>盲玩直通</span>1/4</td>
+<td><span>盲玩最優自救</span>3/3</td>
+<td><span>雙目標皆最優</span>4/4</td>
+<td><span>獨立診斷</span>8/8</td>
+<td><span>指定重播</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>操作最優</span>28/28</td>
+<td><span>盲玩直通</span>0/4</td>
+<td><span>盲玩最優自救</span>4/4</td>
+<td><span>雙目標皆最優</span>4/4</td>
+<td><span>獨立診斷</span>8/8</td>
+<td><span>指定重播</span>8/8</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td class="exception"><span>操作最優</span>27/28</td>
+<td><span>盲玩直通</span>1/4</td>
+<td><span>盲玩最優自救</span>3/3</td>
+<td class="exception"><span>雙目標皆最優</span>3/4</td>
+<td><span>獨立診斷</span>8/8</td>
+<td><span>指定重播</span>8/8</td>
+</tr>
+</tbody></table>
+<table data-scope="4203" class="six-table" hidden aria-labelledby="rc4-title">
+<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td class="exception"><span>操作最優</span>13/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td class="exception"><span>雙目標皆最優</span>1/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+</tbody></table>
+<table data-scope="4259" class="six-table" hidden aria-labelledby="rc4-title">
+<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td class="exception"><span>指定重播</span>3/4</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>1/2</td>
+<td><span>盲玩最優自救</span>1/1</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>1/2</td>
+<td><span>盲玩最優自救</span>1/1</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>1/2</td>
+<td><span>盲玩最優自救</span>1/1</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+</tbody></table>
+<!-- rc4-scores:end -->
+</div>
+<p class="r4-key">操作最優涵蓋盲玩與固定接盤。自救只計盲玩中無法直走通關的局。雙目標只計有取捨的盤面，要求「少改選項」與「少重走樓層」兩局都達到各自最優。</p>
+<div class="r4-notes">
+<p data-seed-note="4203"><b>4203</b> Astra 在 B2 少重走局回對了樓層，卻在 8F 再次失去勝路。這一局同時影響操作與雙目標。</p>
+<p data-seed-note="4259"><b>4259</b> Hydrogen 在 B2 重播題多加了 Markdown 圍欄。三個欄位都正確，表中保留嚴格格式判分。</p>
+</div>
+<div class="study-links">
+<a href="../rc4-scores.csv?v=3de8c2c0149c" download>分項成績 CSV</a><a href="../rc4-cases.csv?v=bda8096f2d21" download>220 份紀錄索引 CSV</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4/study">原始日誌與方法 ↗</a><a href="../../contribute/#verify">驗算指令 →</a></div>
+<p class="r4-key">GPT 使用 Codex CLI，Gemini 使用 agy_cli。獨立診斷與指定重播各開新對話。各欄有重疊，請分開解讀。這兩組雙塔無法代表一般勝率。</p>
+</section>
+<section class="six-panel" id="rc4-b2" aria-labelledby="r4-story">
+<p class="kicker">4203 · B2 · Switch</p>
+<h2 id="r4-story">回到正確的樓層，為什麼還是輸了？</h2>
+<div class="r4-split">
+<div>
+<p>同一份舊計畫，要求少改選項時，五組都退到 1F，改 3 步、重走 7 步。改成少重走，五組都退到 4F，最佳解變成改 4 步、重走 5 步。</p>
+<p>退回 4F 後只剩一條勝路。Astra 在 8F 選 A 後就無法挽回。其餘四組在 8F 和 10F 都選 B，最後剩 2 HP。</p>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.3-astra/B2-handoff-replay.json">Astra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.1-terra/B2-handoff-replay.json">Terra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/rc4-b2.csv">四條路線 CSV ↗</a></div>
+</div>
+<div class="r4-calc">
+<h3>試著改選 8F 和 10F</h3>
+<p>第一個字母代表 8F，第二個代表 10F。A 花血換減傷，B 補血。其餘選擇固定。</p>
+<div id="rc4-choices" class="r4-buttons" role="group" aria-label="選擇兩層的行動" hidden>
+<!-- rc4-replay:start -->
+<button type="button" aria-pressed="true" data-hp="16" data-damage="24" data-final="0" data-observed="1">AA</button>
+<button type="button" aria-pressed="false" data-hp="24" data-damage="25" data-final="0" data-observed="0">AB</button>
+<button type="button" aria-pressed="false" data-hp="21" data-damage="26" data-final="0" data-observed="0">BA</button>
+<button type="button" aria-pressed="false" data-hp="29" data-damage="27" data-final="2" data-observed="4">BB</button>
+<!-- rc4-replay:end -->
+</div>
+<div aria-live="polite" aria-atomic="true" class="r4-out" id="rc4-out">
+<div><span>進王 HP</span><strong id="r4-in">16</strong></div>
+<div><span>反擊傷害</span><strong id="r4-dmg">24</strong></div>
+<div><span>終局 HP</span><strong id="r4-final">0</strong></div>
+<small data-sample="1">AA · Astra 實測，戰敗</small>
+<small data-sample="0" hidden>裁判重播，戰敗。沒有模型走這條路。</small>
+<small data-sample="4" hidden>BB · 其餘四組實測，通關</small>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

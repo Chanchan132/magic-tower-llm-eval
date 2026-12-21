@@ -1,6 +1,6 @@
 # Faultline Tower · v1.0-RC1
 
-[Try a checkpoint](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Full protocol in Traditional Chinese](README.md)
+[Try a checkpoint](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) · [Full protocol in Traditional Chinese](README.md)
 
 **Host material contains solutions.** The public cases are calibration examples. The player prompts use Traditional Chinese in both locales. See [the seven-setting study](study/README.en.md) for 56 handoffs, 56 independent diagnoses and a separate 1F policy probe.
 

@@ -151,7 +151,7 @@ class FaultlineTests(unittest.TestCase):
         stats = {r["model"]: r for r in summarize(controls())}
         self.assertEqual([stats[name]["minimum"] for name in ("restart", "nearest", "oracle")],
                          ["0/6", "4/6", "6/6"])
-        board = Path("docs/leaderboard/index.html").read_text(encoding="utf-8")
+        board = Path("docs/leaderboard/rc1/index.html").read_text(encoding="utf-8")
         for name, r in stats.items():
             cells = board.split(f'data-bot="{name}"')[1].split("</tr>")[0]
             for metric in ("wins", "unnecessary", "restored", "minimum_win"):

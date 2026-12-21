@@ -53,7 +53,7 @@ class Preview(unittest.TestCase):
                 counts.append([ns[i] for i in (0, 1, 2, 6)])
         self.assertEqual(len(counts), 4)
         for lang in ("", "en"):
-            page = ROOT / "docs" / lang / "experiments/rc5/index.html"
+            page = ROOT / "docs" / lang / "leaderboard/rc5/index.html"
             html = page.read_text(encoding="utf-8")
             cases = re.findall(r"<ol>(.*?)</ol>", html, re.S)
             self.assertEqual([re.findall(r"<b>(\d+)</b>", case) for case in cases], counts)

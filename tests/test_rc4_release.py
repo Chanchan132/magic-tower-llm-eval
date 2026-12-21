@@ -55,7 +55,7 @@ class PublishedRC4(unittest.TestCase):
         for path, data in self.files.items():
             self.assertEqual(data, path.read_text(encoding="utf-8"), str(path))
         for lang in ("", "en"):
-            html = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
+            html = (ROOT / "docs" / lang / "leaderboard/rc4/index.html").read_text(encoding="utf-8")
             self.assertIn("\n".join(publication.replay_buttons(self.b2)), html)
             for seed in ("all", "4203", "4259"):
                 self.assertEqual(html.count(f'data-scope="{seed}"'), 1)

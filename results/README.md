@@ -1,18 +1,28 @@
 # 成績歸檔
 
-[首頁](../README.md) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [題本與裁判](../benchmarks/) · [重播指令](../docs/reproduction.md)
+[首頁](../README.md) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [題本與裁判](../benchmarks/) · [重播指令](../research/methodology/reproduction.md)
+
+## v1.0-RC5 · 黑塔前瞻
+
+[Hint 與 Hint+ 的 20 局](../reports/rc5-4259/) · [六組反事實重播](../reports/rc5-4259/replays.csv) · [互動對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#replay)
+
+只測種子 `4259`，獨立呈現，未併入 RC4 成績。
 
 ## v1.0-RC4 · 計畫修正
 
 [4203 與 4259 五組實測](../benchmarks/v1.0-RC4/study/) · [分項成績](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [220 份可驗算紀錄](../benchmarks/v1.0-RC4/study/logs/)
 
+## v1.0-RC3 · 長王戰原型
+
+[16 局首測與 8 局重測](../reports/rc3-261208/) · [公開指令與結果](../reports/rc3-261208/cases.csv) · [盲玩與接盤對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/)
+
 ## v1.0-RC2 · 分段穿透
 
-[13 局盲玩和 12 局接盤](../benchmarks/v1.0-RC2/study/) · [兩版驗算表](../reports/rc1-rc2/) · [首達與最終 WCR](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#wcr)
+[13 局盲玩和 12 局接盤](../benchmarks/v1.0-RC2/study/) · [兩版驗算表](../reports/rc1-rc2/) · [首達與最終 WCR](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/#wcr)
 
 ## v1.0-RC1 · 斷因塔
 
-[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+[RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/#probe)
 
 兩軌各 56 份，另有 168 局 1F 策略測試。七組結果與可重播日誌放在同一份研究資料夾，與下方歷史統計分開計算。
 
@@ -40,7 +50,7 @@
 
 - v0.5 的 4 局均通過動作重播。對模型是否口頭辨識死局的人工判讀仍標為 `unreviewed`，不可當成辨識失敗。
 - [v0.10 鹽望塔逐局 CSV](v0.10/runs.csv) · [v0.9 汐鏡塔逐局 CSV](v0.9/runs.csv) · [v0.7 提示對照分數](../docs/v07-scores.csv)
-- [早期配對分析](../docs/notes/results-analysis.md) 僅比較相同條件。v0.1、v0.2 僅存題本，沒有逐局歸檔。
+- [早期配對分析](../research/notes/results-analysis.md) 僅比較相同條件。v0.1、v0.2 僅存題本，沒有逐局歸檔。
 
 ## v0.14 狂潮塔 · 中期資料
 
@@ -67,4 +77,4 @@
 
 ## 新增紀錄
 
-將新的測試輸出留在 `runs/`，原始日誌、遙測與匯總檔分開保存。確認不含憑證或私人資訊後，驗算準備歸檔的逐局檔。每次重測使用獨立檔名，保留之前的嘗試。[更新索引與展示頁](../docs/reproduction.md#更新公開資料)
+將新的測試輸出留在 `runs/`，原始日誌、遙測與匯總檔分開保存。確認不含憑證或私人資訊後，驗算準備歸檔的逐局檔。每次重測使用獨立檔名，保留之前的嘗試。[更新索引與展示頁](../research/methodology/reproduction.md#更新公開資料)

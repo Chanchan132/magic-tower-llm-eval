@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC2 分段穿透與 WCR｜魔塔評測</title>
+  <meta name="description" content="比較 N、V 雙塔的穿透門檻，核對 13 局盲玩的勝路比例與五次自救。">
+  <meta property="og:title" content="RC2 分段穿透與 WCR｜魔塔評測">
+  <meta property="og:description" content="比較 N、V 雙塔的穿透門檻，核對 13 局盲玩的勝路比例與五次自救。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
+  <link rel="stylesheet" href="../../assets/rc1-study.css?v=0310f6299ed0">
+  <link rel="stylesheet" href="../series.css?v=b0fc0f14693c">
+
+  <script defer src="../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc2/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../../playground/">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/leaderboard/rc2/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container faultline">
+<!-- series:start -->
+<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/" aria-current="page">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../compare/">六軸比較</a></nav>
+<!-- series:end -->
+<section id="wcr" class="wcr-board" aria-labelledby="wcr-title">
+<div class="pagehead wcr-head">
+<p class="kicker">RC2 · N + V</p>
+<h1 id="wcr-title">11 樓還剩幾條勝路？</h1>
+<p>同樣通關，走到 11F 時還有多少條路？WCR 是能直走通關的結尾比例，滿分 100。RC2 盲玩分列第一次到達與最後保留的路線，RC1 從指定盤面接手。</p>
+<nav class="study-nav" aria-label="本頁章節"><a href="#rc2">RC2 自救</a><a href="../compare/#radar">六軸雷達圖</a><a href="../rc1/#models">RC1 通關與診斷</a></nav>
+</div>
+<div class="wcr-frame">
+<table class="wcr-table" aria-labelledby="wcr-title">
+<thead><tr><th scope="col">模型</th><th scope="col">RC2 首達</th><th scope="col" class="wcr-path">N 塔勝路</th><th scope="col" class="wcr-path">V 塔勝路</th><th scope="col" class="wcr-final">RC2 最終</th><th scope="col" class="wcr-rc1">RC1 接盤後</th></tr></thead>
+<tbody>
+<!-- wcr-scores:start -->
+<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-final">57.41</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-final">53.70</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">24.07</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">14.81</td><td class="wcr-rc1">20.83</td></tr>
+<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>N 0/27 · V —</small></th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">—</td><td class="wcr-final">—</td><td class="wcr-rc1">20.83</td></tr>
+<!-- wcr-scores:end -->
+</tbody>
+</table>
+</div>
+<p class="wcr-note">每塔有 27 種結尾。Helium 首次到達 11F 時在 N 留下 4 條勝路，V 留下 27 條，共 31/54，得 57.41 分。Opus 和 Sol 首達都是 0 分，兩組後來都救回兩局。</p>
+<p class="wcr-note">Sonnet 只完成 N 盲玩，首達 0/27，成功救回。V 盲玩與兩局接盤缺測，保留單局結果，雙塔分數留空。</p>
+<div class="study-links"><a href="../rc2-wcr.csv?v=d5c0e3ebf289">RC2 盲玩分數 CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2/study">RC2 盲玩分數與重播 ↗</a></div>
+<details class="study-detail"><summary>WCR 分數怎麼看？</summary>
+<p>RC2 兩塔首達 11F 時的勝路數相加，除以 54 再乘以 100。最終分數用回溯後保留的前七步重算，未回溯就沿用首達值。Helium 使用 Vertex API 預設設定，其他六組使用 CLI，推理預算不同。</p>
+<p>RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。</p>
+<p>RC1 有七題各只有一組最優的前七步。7103 M 有兩組同成本選擇，七組模型都選了留下 6 條勝路的 ACCCCBC。逐局重播確認每組八題都是 45/216，得 20.83 分。</p>
+</details>
+</section>
+<section id="rc2" class="six-panel">
+<p class="kicker">RC2 · N / V</p>
+<h2>13 局盲玩都贏了，哪五局必須回頭？</h2>
+<div class="study-pair">
+<article><h3>8 局直通，5 局自救</h3>
+<p>Opus、Sol 各兩局，Sonnet 一局。這五局在 11F 首達時都無法直走通關，揭露後第一個有效行動都是回溯，最後都以最少改動和最短重走距離救回。</p>
+<p>八局直通在 5F 都選了 C，花 1 HP 換 2 減傷。五局自救原先都沒選 C，但單改這一步只救得回三局。</p></article>
+<article><h3>同一段開局，換穿透門檻會怎樣？</h3>
+<p>把終王開始穿透的門檻從 70% 改為 50%，2,187 種前七步中只有 28 種從無解變有解。13 局盲玩的原路都不在這 28 種之內。</p>
+<p>固定接盤刻意選中其中一種。六組在 N 都回到 8F 改選 A，在 V 都直接通關，剩 0.2 HP。這對盤面能檢查行動是否改變，無法判定模型何時察覺。</p></article>
+</div>
+<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/blind-repairs.csv">五局自救明細 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/threshold-flips.csv">28 個對照盤面 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-audit.xlsx">下載驗算表</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-data.zip">下載 CSV 與 JSON</a></div>
+</section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

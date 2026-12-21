@@ -26,7 +26,7 @@ python -m magic_tower_eval bell13r1 play Q --model Model1 --out runs/v013r1/Mode
 python -m magic_tower_eval bell13r1 run --provider codex_cli --model MODEL_ID --reasoning-effort max --out runs/v013r1/Model1
 ```
 
-也可用 `--provider agy_cli --model MODEL_ID --thinking-level xhigh` 或 `--provider claude_code_cli --model MODEL_ID --reasoning-effort max`，請按實際供應商支援的設定調整。模型介面及工具隔離限制見[施測指南](../../docs/reproduction.md)。
+也可用 `--provider agy_cli --model MODEL_ID --thinking-level xhigh` 或 `--provider claude_code_cli --model MODEL_ID --reasoning-effort max`，請按實際供應商支援的設定調整。模型介面及工具隔離限制見[施測指南](../../research/methodology/reproduction.md)。
 
 ## 驗算與成績
 

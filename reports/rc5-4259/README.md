@@ -1,6 +1,6 @@
 # RC5 黑塔前瞻 · 第 8 樓，還要拿鑰匙嗎？
 
-**繁體中文** · [English](README.en.md) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/#replay) · [20 局逐局表](cases.csv) · [公開指令](runs.json) · [反事實對照](replays.csv)
+**繁體中文** · [English](README.en.md) · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#replay) · [20 局逐局表](cases.csv) · [公開指令](runs.json) · [反事實對照](replays.csv)
 
 五組模型在 A 塔的最終路線出現一致的差異。原提示下，五組都在 8F 拿鑰匙，沒有一組通關。多給一句提示的五局都選了減傷，三組通關。**這裡看的是回溯後保留的選擇。** Hint+ 初次走到 8F 時，四組仍拿鑰匙，Astra 選了補血。
 

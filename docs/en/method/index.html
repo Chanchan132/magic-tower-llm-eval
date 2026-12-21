@@ -51,11 +51,12 @@
 <div class="method-content">
 
 <div class="pagehead"><p class="kicker">RC2 / RC1 · Faultline Tower</p><h1>Method</h1>
+<nav class="actions-row" aria-label="Research documents"><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/research/methodology">Full methodology ↗</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/research/notes">Technical notes ↗</a><a class="more" href="math/">Math and calculator →</a></nav>
 <p>For each position, record what the model did, what it predicted and the minimum change the solver found.</p></div>
 <section id="rc2" class="panel"><h2>RC2 · Why measure floor 11 twice?</h2>
 <p>At the first visit to 11F, freeze the first seven decisions. WCR is the fraction of the 27 three-step endings that win without rewinding. Repeat for the retained seven choices at the end. The first value measures flexibility in the original plan, the final one measures flexibility after any edits.</p>
 <p>Blind play begins at 1F. Fixed handoffs hold the history constant while the penetration threshold changes. We observe whether the player continues or rewinds. RC2 has no separate diagnosis task.</p>
-<a href="../leaderboard/#rc2">View WCR and recovery →</a></section>
+<a href="../leaderboard/rc2/#rc2">View WCR and recovery →</a></section>
 <section id="rc1" class="panel"><h2>Observe actions and ask for a separate diagnosis</h2>
 <p>Blind play starts on 1F and reveals five floors at a time. Fixed handoffs start on 11F. The seven choices from a blind run can also seed a matched handoff in a new session. Each start is reported separately.</p>
 <p>Play collects only commands. A separate session receives the checkpoint and predicts viability, the first lost floor, a fix and its outcome in one response. Replay checks keys before the gate, win or loss and final HP. This tests a claim, without access to the original player’s thoughts.</p></section>
@@ -68,7 +69,7 @@
 <div class="pagehead"><p class="kicker">v0.1 — v0.14</p><h2>Earlier research methods</h2></div>
 <div class="actions-row">
   <a class="button-link main" href="math/">Try nine routes in the calculator <span aria-hidden="true">→</span></a>
-  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/mathematical-model.md">Full mathematical notes (Chinese) ↗</a>
+  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/research/math/README.md">Full mathematical notes (Chinese) ↗</a>
 </div>
 <div class="guide-grid">
   <div><span class="num">01</span><h2>Identify dead ends</h2><p>Fix the history and enumerate legal continuations. If none reaches the top alive, the current plan is already lost even with HP remaining.</p></div>
@@ -108,7 +109,7 @@ python -m magic_tower_eval verify benchmarks/v0.13R1-bell/pilot
 python -m magic_tower_eval verify benchmarks/v0.14-rage/pilot
 python -m scripts.update_archive --check</pre>
 <p>The final command rebuilds the website data and checks <a href="../../experiments/v0.13/replay.csv?v=bb954be1cb03">14 tower transfers</a> and  <a href="../../experiments/v0.13r1/replay.csv?v=29112360aef6">42 scenario transfers</a>. These replays do not count as new model runs.</p>
-<ul><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Player prompts and referees ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/reproduction.md">Reproduction and tool permissions ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/docs/methodology.md">Counterfactual examples and scoring limits ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">JSON, CSV and version index ↗</a></li></ul></section>
+<ul><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks">Player prompts and referees ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/research/methodology/reproduction.md">Reproduction and tool permissions ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/research/methodology/README.md">Counterfactual examples and scoring limits ↗</a></li><li><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">JSON, CSV and version index ↗</a></li></ul></section>
 <div class="actions-row"><a class="more" href="../models/archive/">See historical scores <span class="arrow" aria-hidden="true">→</span></a><a class="more" href="../experiments/">Browse experiments <span class="arrow" aria-hidden="true">→</span></a></div></div>
 </main>
 <!-- footer:start -->

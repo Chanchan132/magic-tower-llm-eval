@@ -8,7 +8,11 @@
 
 Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。斷因塔有 15 層，每五層揭露一段地圖，只能回溯一次。玩家每回合交一條指令。離線裁判能窮舉剩餘走法，核對何時失去勝路、何時採取補救，以及有沒有更省改動的方案。
 
-**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/)
+**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/)
+
+**依版本查成績**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/)
+
+[技術筆記](research/notes/) · [方法論](research/methodology/) · [數學推導](research/math/)
 
 > 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
@@ -20,21 +24,25 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 兩塔合計，Hint 通關 **4/10**，Hint+ 通關 **8/10**。只跑種子 `4259`，每個條件各一次。額外提示在觀察基準後才設計，結果獨立呈現，不計入 RC4 榜單。
 
-[試改 Hydrogen 的敲鐘決定](https://chanchan132.github.io/magic-tower-llm-eval/experiments/rc5/#replay) · [20 局與驗算方法](reports/rc5-4259/) · [六組反事實重播與原路對照](reports/rc5-4259/replays.csv)
+[試改 Hydrogen 的敲鐘決定](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#replay) · [20 局與驗算方法](reports/rc5-4259/) · [六組反事實重播與原路對照](reports/rc5-4259/replays.csv)
 
 ## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
 
-[互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4) · [220 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
+[互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4) · [220 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
 
 種子 `4203` 與 `4259` 各有五組模型、每組各跑 22 題。**139/140 局最優通關，獨立診斷 40/40，指定重播 39/40**。在 20 局從頭盲玩的紀錄中，3 局直通，17 局都在 11F 揭露後立即回溯並完成最優修復。
 
-唯一的戰敗發生在固定接盤。五組都回到 4F，前三個指令完全相同。Astra 在 8F 選了減傷，最後的勝路就此消失。其他四組選了補血，最後剩 2 HP。[試著只改 8F 或 10F](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4-b2)。
+唯一的戰敗發生在固定接盤。五組都回到 4F，前三個指令完全相同。Astra 在 8F 選了減傷，最後的勝路就此消失。其他四組選了補血，最後剩 2 HP。[試著只改 8F 或 10F](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4-b2)。
 
 每題僅一次試測。Hydrogen 有一份重播答案的內容正確，因 Markdown 圍欄而未通過嚴格 JSON 格式檢查。不同測項分開呈現。
 
 ~~~sh
 python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
 ~~~
+
+## RC3 原型 · 同一段歷史，兩場長王戰
+
+同一個 11F 接盤，在 P 塔直走只剩 0.1 HP，在 T 塔得回到 7F 改一步。四組模型共 16 局首測，兩組 GPT 另有 8 局重測。[比較首測與重測](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [24 局驗算結果](reports/rc3-261208/)
 
 ## RC2 · 13 局盲玩都通關，其中 5 局必須回頭
 
@@ -64,7 +72,7 @@ python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
 
 診斷 **54/56 嚴格通過**。Opus 有兩份 JSON 外加 Markdown 圍欄，單獨去掉圍欄重評後都答對，原分保留。行動和診斷分開施測，光靠一次回溯無法判定模型何時意識到問題。
 
-[RC1 分析與 112 份日誌](benchmarks/v1.0-RC1/study/) · [固定接盤與獨立診斷](benchmarks/v1.0-RC1/) · [1F 策略 Bot 對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#probe)
+[RC1 分析與 112 份日誌](benchmarks/v1.0-RC1/study/) · [固定接盤與獨立診斷](benchmarks/v1.0-RC1/) · [1F 策略 Bot 對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/#probe)
 
 ## 本機驗算
 
@@ -76,17 +84,17 @@ python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
 python -m scripts.rc2_wcr --check
 ~~~
 
-[施測與重現指南](docs/reproduction.md) · [評測方法](docs/methodology.md) · [數學模型](docs/mathematical-model.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
+[施測與重現指南](research/methodology/reproduction.md) · [評測方法](research/methodology/README.md) · [數學模型](research/math/README.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 
 ## 專案導覽
 
 | 想找的內容 | 位置 |
 |---|---|
-| 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 各 RC 的 `study/logs/` 保存原始日誌 |
+| 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 收錄 RC1、RC2、RC4 的原始日誌，RC3 與 RC5 去識別資料見 [reports/](reports/) |
 | 試算表與跨版本資料下載 | [reports/rc1-rc2/](reports/rc1-rc2/) 包含 Excel、CSV 和 JSON |
 | 裁判、題目規格、回歸測試 | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
 | 網頁與報表生成 | [docs/](docs/) · [scripts/](scripts/) |
 | v0.1–v0.10 | [歷史題本與裁判](benchmarks/archive/) · [v0.3 起的成績](results/) · [鹽望塔同步重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
-| v0.11–v0.14 | [分區揭露與風險實驗](benchmarks/) · [技術筆記](docs/notes/) · [完整研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) |
+| v0.11–v0.14 | [分區揭露與風險實驗](benchmarks/) · [技術筆記](research/notes/) · [完整研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) |
 
 引用請註明實驗版本、模型設定與使用的紀錄。[引用資訊](CITATION.cff) · [Apache 2.0](LICENSE)

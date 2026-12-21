@@ -1,6 +1,6 @@
 # RC4 雙塔實測 · 回對樓層以後呢？
 
-[English](README.en.md) · [互動榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/#rc4) · [分項成績](rc4-scores.csv) · [逐題索引](rc4-cases.csv) · [完整報表](rc4-report.json) · [原始日誌](logs/)
+[English](README.en.md) · [互動榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4) · [分項成績](rc4-scores.csv) · [逐題索引](rc4-cases.csv) · [完整報表](rc4-report.json) · [原始日誌](logs/)
 
 五組模型各自在種子 4203、4259 完成 22 題。總計 140 局操作、40 題獨立診斷與 40 題指定重播。所有關卡使用版面 0，每個測項只有一次觀察（T1）。模型名稱、推理設定與介面沿用施測紀錄。
 

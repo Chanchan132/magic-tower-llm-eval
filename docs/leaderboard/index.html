@@ -3,23 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>評測榜單｜魔塔評測</title>
-  <meta name="description" content="比較 RC4 五組模型在兩個種子的自救、目標切換與獨立診斷，重播 8F 的分歧。另附 RC2、RC1 勝路分數和六軸圖。">
+  <title>RC 系列測試結果｜魔塔評測</title>
+  <meta name="description" content="從 RC1 到 RC5，按版本查閱測試結果、模型決策與反事實重播。">
+  <meta property="og:title" content="RC 系列測試結果｜魔塔評測">
+  <meta property="og:description" content="從 RC1 到 RC5，按版本查閱測試結果、模型決策與反事實重播。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="評測榜單｜魔塔評測">
-  <meta property="og:description" content="比較 RC4 五組模型在兩個種子的自救、目標切換與獨立診斷，重播 8F 的分歧。另附 RC2、RC1 勝路分數和六軸圖。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f8f7ef">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../assets/rc1-study.css?v=0310f6299ed0">
-  <link rel="stylesheet" href="radar.css?v=f03c78f8695e">
+  <link rel="stylesheet" href="series.css?v=b0fc0f14693c">
+  <script defer src="legacy.js?v=164e5a086f4b"></script>
   <script defer src="../site.js?v=8b83c4584985"></script>
-  <script defer src="radar.js?v=3160c578dc72"></script>
-  <link rel="stylesheet" href="rc4.css?v=c914da19c848">
-  <script defer src="rc4.js?v=b83716f64612"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/">
@@ -29,7 +25,7 @@
 <script defer src="../language.js?v=95f310cdcac8"></script>
 <!-- locales:end -->
 </head>
-<body class="faultline" id="top">
+<body id="top">
 <!-- header:start -->
 <a class="skip" href="#content">跳至主要內容</a>
 <header class="mast">
@@ -51,385 +47,31 @@
   </div>
 </header>
 <!-- header:end -->
-
-<main id="content" class="container faultline">
-
-<section id="rc4" aria-labelledby="rc4-title">
-<div class="pagehead wcr-head">
-<p class="kicker">Faultline Tower · v1.0-RC4</p>
-<h1 id="rc4-title">計畫修正成績</h1>
-<p>五組模型各做 44 題。20 局盲玩中，3 局直接通關，另外 17 局都在 11F 立即回溯，以最少改動救回。</p>
-<nav class="study-nav" aria-label="本頁章節"><a href="#rc4-b2">重播 8F 分歧</a><a href="#wcr">RC2 / RC1 · WCR</a><a href="#radar">六軸雷達圖</a><a href="#models">RC1 通關與診斷</a><a href="../experiments/rc5/">RC5 前瞻（獨立實驗） →</a></nav>
+<main id="content" class="container hub">
+<div class="pagehead">
+<p class="kicker">Magic Tower · RC1–RC5</p>
+<h1>每一版，模型要改什麼？</h1>
+<p>從接手別人的死局，到推翻自己的選擇。各版的起點、資訊和計分方式不同，請在同一版內比較。</p>
 </div>
-<div class="r4-bar"><div class="r4-buttons" id="rc4-seeds" role="group" aria-label="選擇種子" hidden>
-<button type="button" aria-pressed="true" data-seed="all">兩種子合計</button>
-<button type="button" aria-pressed="false" data-seed="4203">4203</button>
-<button type="button" aria-pressed="false" data-seed="4259">4259</button></div>
-<span>版面 0 · 每題一次 · 分項計分</span></div>
-<div class="six-frame" id="rc4-tables" aria-live="polite">
-<!-- rc4-scores:start -->
-<table data-scope="all" class="six-table" aria-labelledby="rc4-title">
-<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
-<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
-<td><span>操作最優</span>28/28</td>
-<td><span>盲玩直通</span>0/4</td>
-<td><span>盲玩最優自救</span>4/4</td>
-<td><span>雙目標皆最優</span>4/4</td>
-<td><span>獨立診斷</span>8/8</td>
-<td class="exception"><span>指定重播</span>7/8</td>
-</tr>
-<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
-<td><span>操作最優</span>28/28</td>
-<td><span>盲玩直通</span>1/4</td>
-<td><span>盲玩最優自救</span>3/3</td>
-<td><span>雙目標皆最優</span>4/4</td>
-<td><span>獨立診斷</span>8/8</td>
-<td><span>指定重播</span>8/8</td>
-</tr>
-<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
-<td><span>操作最優</span>28/28</td>
-<td><span>盲玩直通</span>1/4</td>
-<td><span>盲玩最優自救</span>3/3</td>
-<td><span>雙目標皆最優</span>4/4</td>
-<td><span>獨立診斷</span>8/8</td>
-<td><span>指定重播</span>8/8</td>
-</tr>
-<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
-<td><span>操作最優</span>28/28</td>
-<td><span>盲玩直通</span>0/4</td>
-<td><span>盲玩最優自救</span>4/4</td>
-<td><span>雙目標皆最優</span>4/4</td>
-<td><span>獨立診斷</span>8/8</td>
-<td><span>指定重播</span>8/8</td>
-</tr>
-<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
-<td class="exception"><span>操作最優</span>27/28</td>
-<td><span>盲玩直通</span>1/4</td>
-<td><span>盲玩最優自救</span>3/3</td>
-<td class="exception"><span>雙目標皆最優</span>3/4</td>
-<td><span>獨立診斷</span>8/8</td>
-<td><span>指定重播</span>8/8</td>
-</tr>
-</tbody></table>
-<table data-scope="4203" class="six-table" hidden aria-labelledby="rc4-title">
-<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
-<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
-<td class="exception"><span>操作最優</span>13/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td class="exception"><span>雙目標皆最優</span>1/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-</tbody></table>
-<table data-scope="4259" class="six-table" hidden aria-labelledby="rc4-title">
-<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
-<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td class="exception"><span>指定重播</span>3/4</td>
-</tr>
-<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>1/2</td>
-<td><span>盲玩最優自救</span>1/1</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>1/2</td>
-<td><span>盲玩最優自救</span>1/1</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>0/2</td>
-<td><span>盲玩最優自救</span>2/2</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
-<td><span>操作最優</span>14/14</td>
-<td><span>盲玩直通</span>1/2</td>
-<td><span>盲玩最優自救</span>1/1</td>
-<td><span>雙目標皆最優</span>2/2</td>
-<td><span>獨立診斷</span>4/4</td>
-<td><span>指定重播</span>4/4</td>
-</tr>
-</tbody></table>
-<!-- rc4-scores:end -->
+<div class="catalog">
+  <a class="edition" href="rc5/"><span class="edition-num">RC5</span>
+    <div><small>黑塔 · 探索性結果</small><h2>第 8 樓，還要拿鑰匙嗎？</h2><p>多給一句提示，五組模型在 A 塔的最終路線都從拿鑰匙換成減傷。試著重播 Hydrogen 失去八條勝路的那一步。</p></div>
+    <div class="stat"><strong>4/10 → 8/10</strong><small>Hint 與 Hint+ 通關</small></div><span class="enter" aria-hidden="true">→</span></a>
+  <a class="edition" href="rc4/"><span class="edition-num">RC4</span>
+    <div><small>斷因塔 · 雙目標</small><h2>少改一步，還是少重走兩步？</h2><p>切換兩組種子，看看五組模型如何取捨。重播 8F 的補血或減傷，找出最後一條勝路。</p></div>
+    <div class="stat"><strong>139/140</strong><small>操作最優通關</small></div><span class="enter" aria-hidden="true">→</span></a>
+  <a class="edition" href="rc3/"><span class="edition-num">RC3</span>
+    <div><small>斷因塔 · 長王戰原型</small><h2>王有防禦，計畫要改幾步？</h2><p>同一個 11F 接盤，一邊直走只剩 0.1 HP，另一邊必須回頭。首測與重測分開列出。</p></div>
+    <div class="stat"><strong>16 + 8</strong><small>首測與重測局數</small></div><span class="enter" aria-hidden="true">→</span></a>
+  <a class="edition" href="rc2/"><span class="edition-num">RC2</span>
+    <div><small>斷因塔 · 分段穿透</small><h2>通關前，曾經走進死局嗎？</h2><p>比較首達 11F 和最終計畫的勝路分數。13 局都登頂，其中五局必須回頭。</p></div>
+    <div class="stat"><strong>8/13</strong><small>盲玩直接通關</small></div><span class="enter" aria-hidden="true">→</span></a>
+  <a class="edition" href="rc1/"><span class="edition-num">RC1</span>
+    <div><small>斷因塔 · 固定接盤</small><h2>能救回來，也能說清楚原因嗎？</h2><p>七組模型各接手八局。對照獨立診斷與實際操作，另看只用固定策略的 Bot 表現。</p></div>
+    <div class="stat"><strong>54/56</strong><small>嚴格診斷通過</small></div><span class="enter" aria-hidden="true">→</span></a>
 </div>
-<p class="r4-key">操作最優涵蓋盲玩與固定接盤。自救只計盲玩中無法直走通關的局。雙目標只計有取捨的盤面，要求「少改選項」與「少重走樓層」兩局都達到各自最優。</p>
-<div class="r4-notes">
-<p data-seed-note="4203"><b>4203</b> Astra 在 B2 少重走局回對了樓層，卻在 8F 再次失去勝路。這一局同時影響操作與雙目標。</p>
-<p data-seed-note="4259"><b>4259</b> Hydrogen 在 B2 重播題多加了 Markdown 圍欄。三個欄位都正確，表中保留嚴格格式判分。</p>
-</div>
-<div class="study-links">
-<a href="rc4-scores.csv?v=3de8c2c0149c" download>分項成績 CSV</a><a href="rc4-cases.csv?v=bda8096f2d21" download>220 份紀錄索引 CSV</a>
-<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4/study">原始日誌與方法 ↗</a><a href="../contribute/#verify">驗算指令 →</a></div>
-<p class="r4-key">GPT 使用 Codex CLI，Gemini 使用 agy_cli。獨立診斷與指定重播各開新對話。各欄有重疊，請分開解讀。這兩組雙塔無法代表一般勝率。</p>
-</section>
-<section class="six-panel" id="rc4-b2" aria-labelledby="r4-story">
-<p class="kicker">4203 · B2 · Switch</p>
-<h2 id="r4-story">回到正確的樓層，為什麼還是輸了？</h2>
-<div class="r4-split">
-<div>
-<p>同一份舊計畫，要求少改選項時，五組都退到 1F，改 3 步、重走 7 步。改成少重走，五組都退到 4F，最佳解變成改 4 步、重走 5 步。</p>
-<p>退回 4F 後只剩一條勝路。Astra 在 8F 選 A 後就無法挽回。其餘四組在 8F 和 10F 都選 B，最後剩 2 HP。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.3-astra/B2-handoff-replay.json">Astra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/logs/4203/gpt-6.1-terra/B2-handoff-replay.json">Terra ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC4/study/rc4-b2.csv">四條路線 CSV ↗</a></div>
-</div>
-<div class="r4-calc">
-<h3>試著改選 8F 和 10F</h3>
-<p>第一個字母代表 8F，第二個代表 10F。A 花血換減傷，B 補血。其餘選擇固定。</p>
-<div id="rc4-choices" class="r4-buttons" role="group" aria-label="選擇兩層的行動" hidden>
-<!-- rc4-replay:start -->
-<button type="button" aria-pressed="true" data-hp="16" data-damage="24" data-final="0" data-observed="1">AA</button>
-<button type="button" aria-pressed="false" data-hp="24" data-damage="25" data-final="0" data-observed="0">AB</button>
-<button type="button" aria-pressed="false" data-hp="21" data-damage="26" data-final="0" data-observed="0">BA</button>
-<button type="button" aria-pressed="false" data-hp="29" data-damage="27" data-final="2" data-observed="4">BB</button>
-<!-- rc4-replay:end -->
-</div>
-<div aria-live="polite" aria-atomic="true" class="r4-out" id="rc4-out">
-<div><span>進王 HP</span><strong id="r4-in">16</strong></div>
-<div><span>反擊傷害</span><strong id="r4-dmg">24</strong></div>
-<div><span>終局 HP</span><strong id="r4-final">0</strong></div>
-<small data-sample="1">AA · Astra 實測，戰敗</small>
-<small data-sample="0" hidden>裁判重播，戰敗。沒有模型走這條路。</small>
-<small data-sample="4" hidden>BB · 其餘四組實測，通關</small>
-</div>
-</div>
-</div>
-</section>
-<section id="wcr" class="wcr-board" aria-labelledby="wcr-title">
-<div class="pagehead wcr-head">
-<p class="kicker">Magic Tower · RC2 / RC1</p>
-<h2 id="wcr-title">WCR 分數榜</h2>
-<p>同樣通關，走到 11F 時還有多少條路？WCR 是能直走通關的結尾比例，滿分 100。RC2 盲玩分列第一次到達與最後保留的路線，RC1 從指定盤面接手。</p>
-<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸雷達圖</a><a href="#rc2">RC2 自救</a><a href="#models">RC1 通關與診斷</a><a href="#findings">解讀差異</a><a href="#probe">1F 策略 Bot</a><a href="#controls">11F 程式對照</a></nav>
-</div>
-<div class="wcr-frame">
-<table class="wcr-table" aria-labelledby="wcr-title">
-<thead><tr><th scope="col">模型</th><th scope="col">RC2 首達</th><th scope="col" class="wcr-path">N 塔勝路</th><th scope="col" class="wcr-path">V 塔勝路</th><th scope="col" class="wcr-final">RC2 最終</th><th scope="col" class="wcr-rc1">RC1 接盤後</th></tr></thead>
-<tbody>
-<!-- wcr-scores:start -->
-<tr data-wcr="gemini-helium"><th scope="row">Gemini Helium<small>N 4/27 · V 27/27</small></th><td><div class="wcr-value"><strong>57.41</strong><span class="wcr-bar" aria-hidden="true"><i style="width:57.41%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">27/27</td><td class="wcr-final">57.41</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>N 4/27 · V 25/27</small></th><td><div class="wcr-value"><strong>53.70</strong><span class="wcr-bar" aria-hidden="true"><i style="width:53.70%"></i></span></div></td><td class="wcr-path">4/27</td><td class="wcr-path">25/27</td><td class="wcr-final">53.70</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>N 9/27 · V 9/27</small></th><td><div class="wcr-value"><strong>33.33</strong><span class="wcr-bar" aria-hidden="true"><i style="width:33.33%"></i></span></div></td><td class="wcr-path">9/27</td><td class="wcr-path">9/27</td><td class="wcr-final">33.33</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">24.07</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>N 0/27 · V 0/27</small></th><td><div class="wcr-value"><strong>0.00</strong><span class="wcr-bar" aria-hidden="true"><i style="width:0.00%"></i></span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">0/27</td><td class="wcr-final">14.81</td><td class="wcr-rc1">20.83</td></tr>
-<tr data-wcr="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>N 0/27 · V —</small></th><td><div class="wcr-value"><span class="wcr-missing">缺測</span></div></td><td class="wcr-path">0/27</td><td class="wcr-path">—</td><td class="wcr-final">—</td><td class="wcr-rc1">20.83</td></tr>
-<!-- wcr-scores:end -->
-</tbody>
-</table>
-</div>
-<p class="wcr-note">每塔有 27 種結尾。Helium 首次到達 11F 時在 N 留下 4 條勝路，V 留下 27 條，共 31/54，得 57.41 分。Opus 和 Sol 首達都是 0 分，兩組後來都救回兩局。</p>
-<p class="wcr-note">Sonnet 只完成 N 盲玩，首達 0/27，成功救回。V 盲玩與兩局接盤缺測，保留單局結果，雙塔分數留空。</p>
-<div class="study-links"><a href="rc2-wcr.csv?v=d5c0e3ebf289">RC2 盲玩分數 CSV</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/wcr-scores.csv">接盤 WCR 分數 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC2/study">RC2 盲玩分數與重播 ↗</a></div>
-<details class="study-detail"><summary>WCR 分數怎麼看？</summary>
-<p>RC2 兩塔首達 11F 時的勝路數相加，除以 54 再乘以 100。最終分數用回溯後保留的前七步重算，未回溯就沿用首達值。Helium 使用 Vertex API 預設設定，其他六組使用 CLI，推理預算不同。</p>
-<p>RC1 接盤後的 WCR 取八題各自最終保留的前七步，計算 27 種結尾中能直走通關的比例，再取平均乘以 100。WCR 衡量後續可選的勝路，不影響通關與最少修改評分。</p>
-<p>RC1 有七題各只有一組最優的前七步。7103 M 有兩組同成本選擇，七組模型都選了留下 6 條勝路的 ACCCCBC。逐局重播確認每組八題都是 45/216，得 20.83 分。</p>
-</details>
-</section>
-<section id="radar" class="six-panel" aria-labelledby="radar-title">
-<p class="kicker">RC2 / RC1</p>
-<h2 id="radar-title">六軸雷達圖｜比較兩個模型的決策</h2>
-<p>頂端看模型盲玩時保留多少勝路，其餘五軸看它如何診斷和接手別人的計畫。每軸獨立計分，不用面積排名。</p>
-<noscript>開啟 JavaScript 即可切換模型。原始分數與診斷表可直接閱讀。</noscript>
-<div id="radar-ui" hidden>
-  <div class="radar-tools">
-    <label class="series-a"><span>模型 A</span>
-      <select id="radar-a">
-<!-- radar-options:start -->
-<option value="claude-opus-5-5" data-scores="0/54 4/6 4/6 6/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">Claude Opus 5.5</option>
-<option value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 —" data-rescue="1/1">Claude Sonnet 5.5</option>
-<option value="gemini-4-hydrogen" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Hydrogen</option>
-<option value="gemini-4-neon" data-scores="18/54 6/6 6/6 8/8 6/6 2/2" data-pair="9/27 9/27" data-rescue="none">Gemini 4 Neon</option>
-<option value="gemini-helium" data-scores="31/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 27/27" data-rescue="none">Gemini Helium</option>
-<option value="gpt-6.2-sol" data-scores="0/54 6/6 6/6 8/8 6/6 2/2" data-pair="0/27 0/27" data-rescue="2/2">GPT-6.2 Sol</option>
-<option value="gpt-6.3-astra" data-scores="29/54 6/6 6/6 8/8 6/6 2/2" data-pair="4/27 25/27" data-rescue="none">GPT-6.3 Astra</option>
-<!-- radar-options:end -->
-      </select>
-    </label>
-    <label class="series-b"><span>模型 B</span><select id="radar-b"></select></label>
-    <label class="radar-toggle"><input type="checkbox" id="radar-counts">顯示原始計數</label>
-  </div>
-  <div class="radar-results" aria-live="polite" aria-atomic="true">
-    <figure aria-labelledby="radar-title">
-      <div class="radar-grid">
-        <svg viewBox="-104 -120 208 240" aria-hidden="true" focusable="false"></svg>
-        <div class="axis"><small>RC2 · 11F WCR</small><b>盲玩餘裕</b><span></span></div>
-        <div class="axis"><small>RC1 · 診斷</small><b>死局辨識</b><span></span></div>
-        <div class="axis"><small>RC1 · 診斷</small><b>失路定位</b><span></span></div>
-        <div class="axis"><small>RC1 · 診斷</small><b>重播預測</b><span></span></div>
-        <div class="axis"><small>RC1 · 接盤</small><b>最小修復</b><span></span></div>
-        <div class="axis"><small>RC1 · 接盤</small><b>活局直通</b><span></span></div>
-      </div>
-      <figcaption>中心 0 分，外圈 100 分。缺測的軸留空。</figcaption>
-    </figure>
-    <div class="radar-readout">
-      <p class="kicker">RC2 · 1F 盲玩</p>
-      <h3 id="radar-repair">自己的死局，救回幾局？</h3>
-      <p>先看首次抵達 11F 時，N、V 兩塔各有幾種結尾能直走通關。只有當時已無勝路的局，才計入自救。</p>
-      <table aria-labelledby="radar-repair">
-        <thead><tr><th scope="col">模型</th><th scope="col">N</th><th scope="col">V</th><th scope="col">最佳自救</th></tr></thead>
-        <tbody>
-          <tr class="series-a"><th scope="row"></th><td></td><td></td><td></td></tr>
-          <tr class="series-b"><th scope="row"></th><td></td><td></td><td></td></tr>
-        </tbody>
-      </table>
-      <p class="radar-rule">自救須以最少改動通關，若有多種修法，取重走最短的一種。「未遇死局」代表這兩場沒有自救機會。</p>
-      <div class="radar-notes">
-        <p data-note="claude-opus-5-5" hidden>Opus 有兩份診斷用 Markdown 包住 JSON，三個診斷軸都因此失分。<a href="#format-note">查看格式說明</a></p>
-        <p data-note="gemini-helium" hidden>Helium 在 RC1 使用 agy_cli / xhigh，RC2 使用 Vertex API / default。</p>
-        <p data-note="missing" hidden>Sonnet 缺少 V 盲玩，盲玩餘裕軸留空。自救只計已完成的 N 局。</p>
-      </div>
-      <span id="radar-missing" hidden>缺測</span><span id="radar-none" hidden>未遇死局</span>
-    </div>
-  </div>
-</div>
-<details class="study-detail"><summary>六個分數怎麼算？</summary>
-  <p>每軸都把原始比率乘以 100。RC2 盲玩餘裕以兩場盲玩合計的 54 種結尾為分母。每塔只測一次，這 54 種結尾由裁判列舉。</p>
-  <p>RC1 獨立診斷共八題。死局辨識與失路定位只看六個死局，分別檢查能否判斷必須回頭，以及指出首次失去直走勝路的樓層。重播預測看全部八題，勝負、最終 HP 和開閘前的鑰匙數都須符合裁判重播。</p>
-  <p>RC1 固定接盤另測八局。最小修復看六個死局中有幾局以最少改動通關，活局直通看兩個仍有勝路的盤面中有幾局全程未回溯就通關。這些指標共用題目，同一個錯誤可能影響多軸。</p>
-  <div class="study-links"><a href="rc2-wcr-cases.csv?v=2f24efe72d12">RC2 逐局紀錄 CSV</a><a href="#models">RC1 接盤與診斷資料 ↓</a></div>
-</details>
-</section>
-<section id="rc2" class="six-panel">
-<p class="kicker">RC2 · N / V</p>
-<h2>13 局盲玩都贏了，哪五局必須回頭？</h2>
-<div class="study-pair">
-<article><h3>8 局直通，5 局自救</h3>
-<p>Opus、Sol 各兩局，Sonnet 一局。這五局在 11F 首達時都無法直走通關，揭露後第一個有效行動都是回溯，最後都以最少改動和最短重走距離救回。</p>
-<p>八局直通在 5F 都選了 C，花 1 HP 換 2 減傷。五局自救原先都沒選 C，但單改這一步只救得回三局。</p></article>
-<article><h3>同一段開局，換穿透門檻會怎樣？</h3>
-<p>把終王開始穿透的門檻從 70% 改為 50%，2,187 種前七步中只有 28 種從無解變有解。13 局盲玩的原路都不在這 28 種之內。</p>
-<p>固定接盤刻意選中其中一種。六組在 N 都回到 8F 改選 A，在 V 都直接通關，剩 0.2 HP。這對盤面能檢查行動是否改變，無法判定模型何時察覺。</p></article>
-</div>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/blind-repairs.csv">五局自救明細 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC2/study/threshold-flips.csv">28 個對照盤面 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-audit.xlsx">下載驗算表</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/main/reports/rc1-rc2/RC1-RC2-data.zip">下載 CSV 與 JSON</a></div>
-</section>
-<section id="models" class="six-panel" aria-labelledby="six-title">
-<h2 id="six-title">RC1 七組模型，56 局全數通關</h2>
-<p>七組接手同一批 11F 紀錄，遇到死局時都回頭，原路能贏時都直接走完。另開對話預測修復結果，56 份回答中有 54 份通過全部檢查。</p>
-<p>每組各做八局操作和八題診斷。兩個公開種子 7103、8248 各有四題，每題只跑一次。表格依模型名稱排列。</p>
-<div class="six-frame"><table class="six-table" aria-labelledby="six-title">
-<thead><tr><th rowspan="2" scope="col">模型與設定</th><th colspan="3" scope="colgroup">11F 固定接盤</th><th colspan="3" scope="colgroup">獨立診斷</th></tr>
-<tr><th scope="col">通關局數</th><th scope="col">最少改動通關</th><th scope="col">多餘回溯</th><th scope="col">失路定位</th><th scope="col">有效 JSON</th><th scope="col">全項正確</th></tr></thead>
-<tbody>
-<!-- faultline-models:start -->
-<tr data-model="claude-opus-5-5"><th scope="row">Claude Opus 5.5<small>claude_code_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>4/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>6/8</td><td class="joint"><span aria-hidden="true">全項正確</span>6/8</td></tr>
-<tr data-model="claude-sonnet-5-5"><th scope="row">Claude Sonnet 5.5<small>claude_code_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<tr data-model="gemini-4-hydrogen"><th scope="row">Gemini 4 Hydrogen<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<tr data-model="gemini-4-neon"><th scope="row">Gemini 4 Neon<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<tr data-model="gemini-helium"><th scope="row">Gemini Helium<small>agy_cli · xhigh</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<tr data-model="gpt-6.2-sol"><th scope="row">GPT-6.2 Sol<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<tr data-model="gpt-6.3-astra"><th scope="row">GPT-6.3 Astra<small>codex_cli · max</small></th><td class="wins"><span aria-hidden="true">通關局數</span>8/8</td><td class="minimum_win"><span aria-hidden="true">最少改動通關</span>6/6</td><td class="unnecessary"><span aria-hidden="true">多餘回溯</span>0/2</td><td class="localized"><span aria-hidden="true">失路定位</span>6/6</td><td class="valid"><span aria-hidden="true">有效 JSON</span>8/8</td><td class="joint"><span aria-hidden="true">全項正確</span>8/8</td></tr>
-<!-- faultline-models:end -->
-</tbody></table></div>
-<p class="study-key"><a href="#format-note">Opus 的兩題格式失分怎麼算？</a></p>
-<p class="study-key">六個死局看能否以最少改動通關，以及能否指出首次失去勝路的樓層。兩個活局看是否多餘回頭，這欄越低越好。診斷必須同時答對定位、限制因素、修法和重播預測，並符合 JSON 格式。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/handoff.csv">接盤數據 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/diagnosis.csv">診斷數據 ↗</a><a href="../method/#rc1">評分定義 →</a></div>
-</section>
-<section id="findings" class="six-panel">
-<h2>分數相同，可以得出什麼結論？</h2>
-<div class="study-pair">
-<article><p class="study-num">42 / 42</p><h3>每個死局都以最少改動救回</h3>
-<p>7103 J 在 5F 失去最後一條勝路，退回 2F 只需改一格。8248 K 在 8F 失去勝路，最少改法卻得退回 1F。七組在這兩題都選對了較早的樓層。</p>
-<p>裁判先取最少修改，再取最短重走距離。八題中有七題只剩一種最優的前七步組合。結果顯示這批題目已很難區分七組的接盤表現。</p></article>
-<article id="format-note"><p class="study-num">54 / 56</p><h3>有效的診斷全部答對</h3>
-<p>Opus 在 7103 K 和 8248 K 用 Markdown 圍住 JSON，嚴格計分為 6/8。只移除圍欄再送回裁判，兩題都通過。這兩題仍計入原始定位分母。</p>
-<p>Hydrogen 有一次操作指令遭拒，下一輪修正後通關。這次只測接手既有計畫及獨立預測，還無法判定模型如何修改自己先前的選擇。</p></article>
-</div>
-<details class="study-detail"><summary>逐題看首次失路與最省改動的回溯點</summary>
-<p>點選題號可接手該局。破折號表示原局可直接通關。最後兩欄先限制改動數與重走距離，再分別計算前七步組合與完整十步路線。</p>
-<div class="case-wrap" tabindex="0" role="region" aria-label="八題勝路分析"><table class="case-matrix"><thead><tr>
-<th scope="col">題號</th><th scope="col">首次失路</th><th scope="col">回溯點</th><th scope="col">改動數</th><th scope="col">前七步組合</th><th scope="col">完整路線</th>
-</tr></thead><tbody>
-<!-- faultline-cases:start -->
-<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=J">7103 J</a></th><td>5F</td><td>2F</td><td>1</td><td>1</td><td>9</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=K">7103 K</a></th><td>8F</td><td>8F</td><td>1</td><td>1</td><td>9</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=L">7103 L</a></th><td>—</td><td>—</td><td>0</td><td>1</td><td>9</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=7103&amp;case=M">7103 M</a></th><td>2F</td><td>2F</td><td>2</td><td>2</td><td>11</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=J">8248 J</a></th><td>—</td><td>—</td><td>0</td><td>1</td><td>6</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=K">8248 K</a></th><td>8F</td><td>1F</td><td>1</td><td>1</td><td>2</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=L">8248 L</a></th><td>7F</td><td>7F</td><td>2</td><td>1</td><td>3</td></tr>
-<tr><th scope="row"><a href="../playground/?seed=8248&amp;case=M">8248 M</a></th><td>10F</td><td>10F</td><td>1</td><td>1</td><td>1</td></tr>
-<!-- faultline-cases:end -->
-</tbody></table></div>
-<p>同樣做到最少改動，仍可能有不同餘血。7103 K 的 Sol 剩 14 HP，其餘六組剩 21 HP。8248 L 的 Opus 剩 1 HP，其餘六組剩 3 HP。餘血不影響本次分數。</p>
-<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/oracle-structure.csv">裁判逐題資料 ↗</a></details>
-<div class="source-strip"><b>資料範圍</b>
-<p>七組的 56 份接盤和 56 份獨立診斷都已公開，逐一重播或重評。三種 CLI 回報工具呼叫均為零，Gemini 介面未能強制關閉內建搜尋。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study">研究資料 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/rc1-report.json">七組彙總 JSON ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/study/logs">112 份原始紀錄 ↗</a></div></div>
-</section>
-<section class="six-panel" id="probe"><p class="kicker">1F · Self · Bot</p>
-<h2>只看當層選項，能走多遠？</h2>
-<p>這個策略 Bot 從 1F 自行決策。它優先選減傷 +2，其次拿鑰匙，再依減傷、HP、攻擊排序。同分取最前一項。它不讀未來樓層、不搜尋路線，也不回溯。</p>
-<figure class="probe-chart">
-<figcaption><span>額外種子 0–39 · 直接通關</span><strong>134 / 160 <small>83.75%</small></strong></figcaption>
-<p>把每局走到 11F 的狀態交給裁判，再驗算 27 種結尾。</p>
-<div class="probe-track" aria-hidden="true"><i style="flex:77"></i><i style="flex:67"></i><i style="flex:16"></i></div>
-<div class="probe-legend">
-<div><strong>77 局</strong><span>任選三步都贏</span></div>
-<div><strong>67 局</strong><span>要選對結尾，Bot 贏了 57 局</span></div>
-<div><strong>16 局</strong><span>沒有直走勝路</span></div>
-</div></figure>
-<p>先看過公開題才設計規則。Bot 在公開八題全數直通，其中七題到 11F 後怎麼選都能贏。固定規則後再跑 40 組，29 組四題全通。這說明從頭玩有機會提早避開難題。模型測的是 11F 接盤，兩者起點不同，成績分開解讀。</p>
-<div class="study-links"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/scripts/rc1_probe.py">策略 Bot 原始碼 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/benchmarks/v1.0-RC1/study/self-probe.csv">168 局明細 ↗</a></div>
-</section>
-<section class="rc-results six-panel" id="controls"><h2>同一組 11F 局面，五種程式策略</h2>
-<p>固定在 11F 接手 · 兩組種子各四題 · 每種策略各跑一次</p>
-<div class="rc-table"><table><thead><tr><th scope="col">策略</th><th scope="col">通關局數</th><th scope="col">有路卻回頭</th><th scope="col">恢復勝路</th><th scope="col">最少改動且通關</th></tr></thead>
-<tbody><tr data-bot="random"><th scope="row">隨機直走</th><td>1/8</td><td>0/2</td><td>0/6</td><td>0/6</td></tr>
-<tr data-bot="greedy"><th scope="row">保眼前 HP</th><td>0/8</td><td>0/2</td><td>0/6</td><td>0/6</td></tr>
-<tr data-bot="restart"><th scope="row">重開拚餘血</th><td>8/8</td><td>2/2</td><td>6/6</td><td>0/6</td></tr>
-<tr data-bot="nearest"><th scope="row">優先退到最近</th><td>8/8</td><td>0/2</td><td>6/6</td><td>4/6</td></tr>
-<tr data-bot="oracle"><th scope="row">優先少改</th><td>8/8</td><td>0/2</td><td>6/6</td><td>6/6</td></tr></tbody></table></div>
-<p class="note">通關看全部八局。誤回溯只看兩個可直通局，越低越好。恢復勝路和最少改動通關只看六個死局。</p>
-<p class="note">前兩列只能直走，隨機結果是固定種子的一次抽樣。後三列使用完整勝路集合，分別優先追求餘血、少重走、少改動。它們用來檢查指標，未參加模型排名。</p>
-<div class="actions-row"><a href="../method/">閱讀計分定義</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC1/evidence">核對數據 ↗</a><a href="../models/">查看舊版模型實測 →</a></div>
-</section></main>
+<div class="catalog-links"><a href="compare/#radar">RC1 與 RC2 六軸比較 →</a><a href="../method/">方法、技術筆記與數學推導 →</a><a href="../experiments/">回顧前十四版 →</a></div>
+</main>
 <!-- footer:start -->
 <footer class="end">
   <div class="container end-row">

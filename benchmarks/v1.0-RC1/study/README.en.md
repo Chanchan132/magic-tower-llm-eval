@@ -1,6 +1,6 @@
 # Faultline Tower · Seven settings on the same eight handoffs
 
-[繁體中文](README.md) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Protocol](../README.en.md) · [Referee a7fda24](https://github.com/Chanchan132/magic-tower-llm-eval/tree/a7fda24/magic_tower_eval/rc1)
+[繁體中文](README.md) · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) · [Protocol](../README.en.md) · [Referee a7fda24](https://github.com/Chanchan132/magic-tower-llm-eval/tree/a7fda24/magic_tower_eval/rc1)
 
 17–18 December 2026 · v1.0-RC1 · Public seeds 7103 and 8248 · One trial per setting and case
 

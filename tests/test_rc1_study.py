@@ -31,7 +31,7 @@ class FaultlinePublicationTests(unittest.TestCase):
         self.assertEqual(table["claude-opus-5-5", "diagnosis"]["joint"], "6/8")
         for lang in ("", "en"):
             pages = ROOT / "docs" / lang
-            board = (pages / "leaderboard/index.html").read_text(encoding="utf-8")
+            board = (pages / "leaderboard/rc1/index.html").read_text(encoding="utf-8")
             for key in LABELS:
                 self.assertEqual(board.count(f'data-model="{key}"'), 1)
             self.assertIn("134 / 160", board)
@@ -42,7 +42,7 @@ class FaultlinePublicationTests(unittest.TestCase):
 
     def test_scores_show_before_details_in_both_languages(self):
         for lang in ("", "en"):
-            board = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
+            board = (ROOT / "docs" / lang / "leaderboard/rc2/index.html").read_text(encoding="utf-8")
             top = board.split('<section id="models"', 1)[0].split("<details", 1)[0]
             self.assertIn('id="wcr"', top)
             for model in LABELS:
@@ -67,7 +67,7 @@ class FaultlinePublicationTests(unittest.TestCase):
         self.assertIn('value="claude-sonnet-5-5" data-scores="- 6/6 6/6 8/8 6/6 2/2" '
                       'data-pair="0/27 —" data-rescue="1/1"', options)
         for lang in ("", "en"):
-            page = (ROOT / "docs" / lang / "leaderboard/index.html").read_text(encoding="utf-8")
+            page = (ROOT / "docs" / lang / "leaderboard/compare/index.html").read_text(encoding="utf-8")
             self.assertIn(options, page)
             self.assertIn('href="#radar"', page)
             self.assertEqual(page.count('class="axis"'), 6)

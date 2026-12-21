@@ -1,6 +1,6 @@
 # RC4 · What happens after a correct rewind?
 
-[繁體中文](README.md) · [Interactive results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/#rc4) · [Scores](rc4-scores.csv) · [Case index](rc4-cases.csv) · [Full report](rc4-report.json) · [Logs](logs/)
+[繁體中文](README.md) · [Interactive results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/#rc4) · [Scores](rc4-scores.csv) · [Case index](rc4-cases.csv) · [Full report](rc4-report.json) · [Logs](logs/)
 
 Five settings each completed 22 tasks per seed on 4203 and 4259. The 220 records cover 140 interactive episodes, 40 independent diagnoses and 40 fixed replays. All use layout 0 with one trial per task. Model labels and effort levels come from the submitted logs.
 

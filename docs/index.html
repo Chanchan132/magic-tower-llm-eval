@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜AI 能找出該改的那一步嗎？</title>
-  <meta name="description" content="五組模型在兩組雙塔留下 220 份紀錄。比較模型如何修改計畫，親手重播一次救援。">
+  <meta name="description" content="從 RC1 到 RC5，追蹤模型何時失去勝路、如何回頭，以及哪一步能救回來。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔塔評測｜AI 能找出該改的那一步嗎？">
-  <meta property="og:description" content="五組模型在兩組雙塔留下 220 份紀錄。比較模型如何修改計畫，親手重播一次救援。">
+  <meta property="og:description" content="從 RC1 到 RC5，追蹤模型何時失去勝路、如何回頭，以及哪一步能救回來。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -51,12 +51,12 @@
 <main id="content" class="landing">
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
-    <p class="kicker">Magic Tower · v1.0-RC4</p>
+    <p class="kicker">Magic Tower · RC1–RC5</p>
     <h1 id="main-title">計畫走不通了，<br>AI 該改哪一步<span>?</span></h1>
     <p class="thesis">11 樓才看見終王的能力。AI 能找出哪一步讓勝路消失，又能保留多少原本的決定？</p>
     <div class="actions-row">
       <a class="button-link main" href="./playground/">試玩斷因塔 <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="./leaderboard/#rc4">看 RC4 成績</a>
+      <a class="button-link" href="./leaderboard/">查看 RC1–RC5 結果</a>
     </div>
   </div>
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
@@ -68,20 +68,20 @@
 <div><strong>40/40</strong><span>獨立診斷</span></div>
 <div><strong>39/40</strong><span>指定重播</span></div>
 </div>
-<div class="round-links"><a href="./leaderboard/#rc4">分種子比較 →</a><a href="./contribute/#verify">用 Python 驗算 →</a></div>
+<div class="round-links"><a href="./leaderboard/rc4/#rc4">分種子比較 →</a><a href="./contribute/#verify">用 Python 驗算 →</a></div>
 </section>
 <section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
 <div><p class="kicker">RC5 前瞻 · 單一種子 4259</p>
 <h2 id="rc5-link">A 塔 8 樓，五組模型都換了選擇</h2></div>
 <div class="round-stats"><div><strong>4/10</strong><span>Hint 通關</span></div><div><strong>8/10</strong><span>Hint+ 通關</span></div></div>
-<div class="round-links"><a href="./experiments/rc5/">看多給了哪一句提示 →</a><a href="./experiments/rc5/#replay">重播消失的八條勝路 →</a></div>
+<div class="round-links"><a href="./leaderboard/rc5/">看多給了哪一句提示 →</a><a href="./leaderboard/rc5/#replay">重播消失的八條勝路 →</a></div>
 </section>
 <section class="container home-block" id="latest">
-  <div class="row-heading"><h2>都選擇回到 4 樓，為什麼只有一組輸了？</h2><a class="more" href="./leaderboard/#rc4-b2">自己換兩步試試 →</a></div>
+  <div class="row-heading"><h2>都選擇回到 4 樓，為什麼只有一組輸了？</h2><a class="more" href="./leaderboard/rc4/#rc4-b2">自己換兩步試試 →</a></div>
   <div class="rc-split">
     <div><span class="tag-version">RC4 · 4203 · B2</span><h3>8 樓，補血還是加減傷？</h3>
     <p>五組模型接手相同的死局，前三個指令完全一致。Astra 接著兩次選減傷，其他四組都選補血。終王只反擊一次，補血組剩 2 HP，Astra 戰敗。</p>
-    <a class="more" href="./leaderboard/#rc4-b2">只改其中一步，還能救回來嗎？ →</a></div>
+    <a class="more" href="./leaderboard/rc4/#rc4-b2">只改其中一步，還能救回來嗎？ →</a></div>
     <figure class="rc-comparison"><figcaption>回溯後的七步 · 橘框標出分歧</figcaption>
     <div class="rc-line"><strong>樓層</strong><i>1</i><i>2</i><i>4</i><i>5</i><i>7</i><i>8</i><i>10</i></div>
     <div class="rc-line"><strong>Astra</strong><b>C</b><b>B</b><b>B</b><b>B</b><b>A</b><b class="edit">A</b><b class="edit">A</b></div>
@@ -98,8 +98,8 @@
 </div></section>
 <section class="container rc-foot"><h2>從小塔到斷因塔</h2>
 <p>前十四版留下了反事實重播、分段開圖和機率風險的實驗紀錄。RC1 先用確定的戰鬥規則，單獨研究計畫修正。</p>
-<p><a href="./leaderboard/#models">RC1 固定接盤</a> · 通關 <strong>56/56</strong> · 死局最少改動 <strong>42/42</strong> · 嚴格診斷 <strong>54/56</strong></p>
-<div class="actions-row"><a href="./leaderboard/#wcr">RC2 勝路分數 →</a><a href="./experiments/">六個研究階段 →</a><a href="./models/">歷代模型紀錄 →</a><a href="./contribute/#verify">驗算公開資料 →</a></div></section>
+<p><a href="./leaderboard/rc1/#models">RC1 固定接盤</a> · 通關 <strong>56/56</strong> · 死局最少改動 <strong>42/42</strong> · 嚴格診斷 <strong>54/56</strong></p>
+<div class="actions-row"><a href="./leaderboard/rc2/#wcr">RC2 勝路分數 →</a><a href="./experiments/">六個研究階段 →</a><a href="./models/">歷代模型紀錄 →</a><a href="./contribute/#verify">驗算公開資料 →</a></div></section>
 </main>
 <!-- footer:start -->
 <footer class="end">

@@ -31,7 +31,7 @@ python -m magic_tower_eval bell13 run --provider codex --model MODEL_ID --reason
 python -m magic_tower_eval bell13 run --provider gemini --model MODEL_ID --seed 7103 --out runs/v013/model2
 ```
 
-預設每塔開獨立對話。用 `--towers B A` 可改順序，`--towers B` 可只跑單塔。`--seed` 是隱藏戰鬥種子，省略時自動產生。`--model-seed` 是選用的供應商抽樣種子。供應商環境設定請參考[施測指南](../../docs/reproduction.md)。自動模式會另存 `.telemetry`，保留介面回報的耗時、用量和工具呼叫。重播不驗證模型身分、工具隔離或執行環境，請另行稽核。只對照相同施測條件。
+預設每塔開獨立對話。用 `--towers B A` 可改順序，`--towers B` 可只跑單塔。`--seed` 是隱藏戰鬥種子，省略時自動產生。`--model-seed` 是選用的供應商抽樣種子。供應商環境設定請參考[施測指南](../../research/methodology/reproduction.md)。自動模式會另存 `.telemetry`，保留介面回報的耗時、用量和工具呼叫。重播不驗證模型身分、工具隔離或執行環境，請另行稽核。只對照相同施測條件。
 
 ## 驗算與分析
 

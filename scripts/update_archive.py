@@ -143,11 +143,17 @@ def changes():
         if not path.exists() or path.read_text(encoding="utf-8") != data:
             yield path, data
     targets = {
-        "docs/leaderboard/index.html": {
+        "docs/leaderboard/rc4/index.html": {
             "rc4-scores": "\n".join(rc4_study.score_tables(scores)),
             "rc4-replay": "\n".join(rc4_study.replay_buttons(b2)),
+        },
+        "docs/leaderboard/rc2/index.html": {
             "wcr-scores": rc1_study.wcr_rows(ROOT, generated, blind),
+        },
+        "docs/leaderboard/compare/index.html": {
             "radar-options": rc1_study.radar_options(ROOT, rc1, blind, generated),
+        },
+        "docs/leaderboard/rc1/index.html": {
             "faultline-models": rc1_study.model_rows(rc1),
             "faultline-cases": rc1_study.case_rows(),
         },
