@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RC series results · Magic Tower</title>
-  <meta name="description" content="Browse RC1 through RC5 results, model decisions and counterfactual replays.">
+  <meta name="description" content="Review model runs and counterfactual replays from RC1 to RC5, plus RC6 bot trials and EX balance.">
   <meta property="og:title" content="RC series results · Magic Tower">
-  <meta property="og:description" content="Browse RC1 through RC5 results, model decisions and counterfactual replays.">
+  <meta property="og:description" content="Review model runs and counterfactual replays from RC1 to RC5, plus RC6 bot trials and EX balance.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../../assets/rc1-study.css?v=0310f6299ed0">
-  <link rel="stylesheet" href="../../leaderboard/series.css?v=b0fc0f14693c">
+  <link rel="stylesheet" href="../../leaderboard/series.css?v=bde08a68827d">
   <script defer src="../../leaderboard/legacy.js?v=164e5a086f4b"></script>
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
@@ -49,11 +49,14 @@
 <!-- header:end -->
 <main id="content" class="container hub">
 <div class="pagehead">
-<p class="kicker">Magic Tower · RC1–RC5</p>
+<p class="kicker">Magic Tower · RC1–RC6</p>
 <h1>What did each version ask models to change?</h1>
 <p>From taking over a failed plan to revising an original choice. Compare results within each version because starting points, information and scoring differ.</p>
 </div>
 <div class="catalog">
+  <a class="edition" href="rc6/"><span class="edition-num">RC6</span>
+    <div><small>Black Tower · Bot prototype and referee analysis</small><h2>Are special abilities optional?</h2><p>Across 320 towers, where is an EX required? Move one stat point and see when the same offer changes from essential to fatal.</p></div>
+    <div class="stat"><strong>264 / 320</strong><small>Towers requiring an EX</small></div><span class="enter" aria-hidden="true">→</span></a>
   <a class="edition" href="rc5/"><span class="edition-num">RC5</span>
     <div><small>Black Tower · Preview</small><h2>Same tower. When do you turn back?</h2><p>Explore 30 blind runs across three prompts. With event rules visible, all ten runs rewound on 11F and nine won at minimum cost.</p></div>
     <div class="stat"><strong>4 → 8 → 10</strong><small>Wins per 10 runs</small></div><span class="enter" aria-hidden="true">→</span></a>
@@ -70,7 +73,7 @@
     <div><small>Faultline · Fixed handoffs</small><h2>Can a model explain a successful repair?</h2><p>Seven models each took over eight games. Compare their diagnoses with their moves, then check the fixed-policy bots.</p></div>
     <div class="stat"><strong>54/56</strong><small>Strict diagnosis passes</small></div><span class="enter" aria-hidden="true">→</span></a>
 </div>
-<div class="catalog-links"><a href="rc5/#sensitivity">Information sensitivity →</a><a href="compare/#radar">RC5 and earlier six-axis charts →</a><a href="../method/">Methods, notes and math →</a><a href="../experiments/">Explore the first 14 versions →</a></div>
+<div class="catalog-links"><a href="rc5/#ex-balance">RC5 · Weaker EX replays →</a><a href="rc5/#sensitivity">Information sensitivity →</a><a href="compare/#radar">RC5 and earlier six-axis charts →</a><a href="../method/">Methods, notes and math →</a><a href="../experiments/">Explore the first 14 versions →</a></div>
 </main>
 <!-- footer:start -->
 <footer class="end">

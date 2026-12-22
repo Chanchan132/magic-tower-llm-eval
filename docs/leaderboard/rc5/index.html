@@ -9,10 +9,11 @@
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="../series.css?v=b0fc0f14693c">
-  <link rel="stylesheet" href="preview.css?v=8efed2b383fa">
-  <script defer src="data.js?v=4753525c0e1e"></script>
-  <script defer src="sensitivity.js?v=4873f1c911b3"></script>
+  <link rel="stylesheet" href="../series.css?v=bde08a68827d">
+  <link rel="stylesheet" href="preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="../balance.css?v=c6630755931a">
+  <script defer src="data.js?v=998749201049"></script>
+  <script defer src="sensitivity.js?v=606b8e83248b"></script>
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/">
@@ -47,7 +48,7 @@
 <!-- header:end -->
 <main id="content" class="container preview">
 <!-- series:start -->
-<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/" aria-current="page">RC5</a><a href="../compare/">六軸比較</a></nav>
+<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/" aria-current="page">RC5</a><a href="../rc6/">RC6</a><a href="../compare/">六軸比較</a></nav>
 <!-- series:end -->
 <div class="intro" id="sensitivity">
   <div>
@@ -55,7 +56,7 @@
     <h1>同一座塔，何時該回頭？</h1>
     <p>30 局初抵 11F 看見終王時，都已無法直走通關。只要活著，還有一次機會回去改計畫。</p>
     <p>只給線索的兩組，19 次回溯都等到 14F。開局就公開特殊事件規則的 Full 組，10 局全在 11F 立即回頭，最後 9 局以最小代價通關。</p>
-    <nav class="jumpto"><a href="#results">逐局查看 ↓</a><a href="../compare/#radar">六軸比較 →</a><a href="#replay">試改一局 ↓</a></nav>
+    <nav class="jumpto"><a href="#results">逐局查看 ↓</a><a href="../compare/#radar">六軸比較 →</a><a href="#replay">試改一局 ↓</a><a href="#ex-balance">EX 少 1 點 ↓</a></nav>
   </div>
   <figure class="sensitivity">
     <figcaption>資訊敏感度曲線</figcaption>
@@ -163,6 +164,37 @@
     <article><h3>Sol 在 8F 回頭，已經太晚</h3><p>Sol 改選減傷、觸發並接受 Prayer，仍然戰敗。裁判把回溯點提前到 5F，把三攻五防改為零攻八防，保留最終路線其餘選擇，結果剩 29 HP。</p></article>
     <article><h3>回到有解的局面之後</h3><p>原提示組有 9 局回溯，7 局重獲勝路，其中 2 局再次失去勝路，另 1 局因無效指令中止。Hint+ 有 10 局回溯，9 局重獲勝路，其中 1 局再度失路。</p></article>
   </div>
+</section>
+<section id="ex-balance" aria-labelledby="ex-heading">
+  <p class="kicker">4259 · 反事實重播</p>
+  <h2 id="ex-heading">少 1 點，為什麼 22 局全輸？</h2>
+  <p>30 局中有 22 局通關，合計 11 條不同的最終路線。裁判把每個特殊能力（EX）的正面效果各減 1 點，保留觸發條件和代價。每局最多取得一種能力。切換下方數值，比較 Sol 在 Full 的兩場王戰。</p>
+  <fieldset class="ex-toggle">
+    <legend>調整 EX 增益</legend>
+    <input type="radio" id="ex-base" name="power" checked><label for="ex-base">原版增益</label>
+    <input type="radio" id="ex-cut" name="power"><label for="ex-cut">增益減 1 點</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state">
+        <article><h3>A 塔 · Prayer 加 4 減傷</h3><strong>剩 29 HP</strong><p>終王有 147 HP，每擊打 3，要打 49 次。19 點減傷剛好抵銷 19 點反擊，挨 48 次也沒掉血。</p></article>
+        <article><h3>B 塔 · Drug 加 8 攻擊</h3><strong>剩 2 HP</strong><p>終王有 46 HP，兩刀各打 23，剛好擊倒。Drug 使減傷後的傷害增加 20%，向上取整。49 HP 挨一次反擊就掉了 47。</p></article>
+      </div>
+      <div class="ex-state">
+        <article><h3>A 塔 · Prayer 加 3 減傷</h3><strong>第 29 次反擊倒下</strong><p>減傷降到 18，每次反擊會扣 1 HP。要贏仍須扛過 48 次反擊，進場的 29 HP 撐不到最後。</p></article>
+        <article><h3>B 塔 · Drug 加 7 攻擊</h3><strong>第 2 次反擊倒下</strong><p>攻擊降到 22，兩刀後終王還有 2 HP。第二次反擊先到，剩下的 2 HP 扛不住 47 點傷害。</p></article>
+      </div>
+    </div>
+  </fieldset>
+  <div class="ex-links"><a href="?run=5#case-detail">Sol · A 塔指令 ↑</a><a href="?run=20#case-detail">Sol · B 塔指令 ↑</a></div>
+  <div class="duo">
+    <article><h3>照原路走，0／22 能贏</h3><p>Prayer 的減傷從 4 降到 3，Drug 的攻擊從 8 降到 7，Barrier 的攻擊從 9 降到 8。逐步重播 22 條通關紀錄，全部在終王戰倒下。</p></article>
+    <article><h3>保留回溯，18／22 仍有解</h3><p>保留各局的原始開局，在 11F 立即執行原回溯指令，包含同一個替代選項。裁判窮舉後續，A 塔 8／8、B 塔 10／14 仍有勝路。模型沒有重測。</p></article>
+  </div>
+  <details><summary>剩下的 4 局，是回錯樓層，還是改錯選項？</summary>
+    <p>Terra 和 Sol 在 B 塔的 Hint+ 都回到 5F。減弱 EX 後，只換配點並重選後續，分別還有 12 和 16 條勝路。Hydrogen 和 Terra 在 B 塔的 Full 則不同，留在原回溯點，怎麼改都贏不了。原版四局都通關。</p>
+    <div class="ex-links"><a href="?run=22#case-detail">Terra · Hint+ ↑</a><a href="?run=19#case-detail">Sol · Hint+ ↑</a><a href="?run=26#case-detail">Hydrogen · Full ↑</a><a href="?run=23#case-detail">Terra · Full ↑</a></div>
+  </details>
+  <p class="legend">若從 1F 自由重選，A 塔的勝路由 100 條降至 20 條，B 塔從 103 條降至 32 條。原版的兩座塔都需要 EX。這是單一種子的結果。</p>
+  <nav class="jumpto"><a href="../rc6/">換 320 座塔，EX 還是必要嗎？ →</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259/ex">驗算方法與四份資料表 ↗</a></nav>
 </section>
 <footer class="refs">
   <h2>這 30 局能說明什麼？</h2>

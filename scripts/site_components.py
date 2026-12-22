@@ -70,7 +70,7 @@ def shell(path: Path):
 </footer>'''
     sections = {"header": header, "footer": footer}
     if active == "leaderboard" and len(parts) == 2:
-        versions = [("", "總覽"), *((f"rc{i}", f"RC{i}") for i in range(1, 6)),
+        versions = [("", "總覽"), *((f"rc{i}", f"RC{i}") for i in range(1, 7)),
                     ("compare", "六軸比較")]
         items = []
         for slug, label in versions:

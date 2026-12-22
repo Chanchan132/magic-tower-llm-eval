@@ -1,6 +1,8 @@
 # 實驗報告與下載
 
-**RC5 黑塔前瞻 · 4259**　[中文分析](rc5-4259/) · [English](rc5-4259/README.en.md) · [30 局指令](rc5-4259/runs.json) · [逐局結果](rc5-4259/cases.csv) · [540 次提交](rc5-4259/traces.csv) · [回溯時點](rc5-4259/timing-counterfactuals.csv) · [Full 替代路線](rc5-4259/helium-counterfactuals.csv) · [Hint+ 反事實重播](rc5-4259/replays.csv) · [驗算程式](rc5-4259/replay.py)
+**RC6 黑塔原型**　[320 座塔 EX 平衡分析](rc6-ex/) · [種子與勝路](rc6-ex/routes.csv) · [Bot 對照](https://github.com/Chanchan132/magic-tower-llm-eval/blob/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6/RESULTS.md)
+
+**RC5 黑塔前瞻 · 4259**　[EX 增益試算](rc5-4259/ex/) · [中文分析](rc5-4259/) · [English](rc5-4259/README.en.md) · [30 局指令](rc5-4259/runs.json) · [逐局結果](rc5-4259/cases.csv) · [540 次提交](rc5-4259/traces.csv) · [回溯時點](rc5-4259/timing-counterfactuals.csv) · [Full 替代路線](rc5-4259/helium-counterfactuals.csv) · [Hint+ 反事實重播](rc5-4259/replays.csv) · [驗算程式](rc5-4259/replay.py)
 
 **RC4 · 4203 + 4259**　[中文分析](../benchmarks/v1.0-RC4/study/) · [English](../benchmarks/v1.0-RC4/study/README.en.md) · [Scores CSV](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [220 records CSV](../benchmarks/v1.0-RC4/study/rc4-cases.csv) · [Report JSON](../benchmarks/v1.0-RC4/study/rc4-report.json)
 

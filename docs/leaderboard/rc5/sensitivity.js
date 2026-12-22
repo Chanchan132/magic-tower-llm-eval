@@ -102,6 +102,12 @@
     const cost = field => (run['actual_'+field] || '—')+' / '+run['min_'+field];
     metric(t('改動／最少','Edits / minimum'),cost('edits'));
     metric(t('重走／最優修法','Replay / optimum'),cost('replay'));
+    metric(t('最終持有 EX','Final EX'), run.ability || '—');
+    metric(t('最優修法的 EX','EX in optimal repairs'), run.optimal_ex.replace('/', ' / '));
+    metric(t('減弱後可走的勝路','Routes with weaker EX'), run.weak_routes ?? '—');
+    const note = add('p','');
+    add('a',t('EX 少 1 點的試算','How the −1 EX test works'),note).href = '#ex-balance';
+    note.append(' · ', t('只計原勝局。在 11F 下同一回溯指令，重新計算後續勝路。破折號代表未試算。','Only recorded wins are simulated. Count all winning continuations after issuing the same rewind at 11F. A dash means untested.'));
     const d = add('details','');
     add('summary',t('查看原計畫、全部指令與回溯後勝路','Show original plan, commands and route counts'),d);
     for (const [name, value] of [

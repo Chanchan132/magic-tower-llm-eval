@@ -84,9 +84,9 @@
 .matrix td a:hover { background:#d5e7d8 }
 .matrix td a[aria-current] { color:white; background:var(--teal); text-decoration:none }
 #case-detail { background:#eaf2e9; padding:clamp(14px,2vw,24px); border-radius:9px; margin-top:20px; scroll-margin-top:90px }
-#case-detail dl { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:12px 0 }
+#case-detail dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0 }
 #case-detail dt { color:var(--sub); font-size:.85rem }
-#case-detail dd { margin:5px 0 0; font:700 .99rem var(--mono) }
+#case-detail dd { overflow-wrap:anywhere; margin:5px 0 0; font:700 .99rem var(--mono) }
 #case-detail details { font-size:.93rem; margin:6px 0 0; border:0; padding:6px 0 0 }
 #case-detail p { margin:12px 0 3px }
 #case-detail code { white-space:normal; line-height:1.65; overflow-wrap:anywhere }

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC6 Black Tower prototype · Three questions and EX balance</title>
+  <meta name="description" content="Explore exhaustive results for 320 towers, change one stat to reverse an EX decision and see separate bot query trials.">
+  <meta property="og:title" content="RC6 Black Tower prototype · Three questions and EX balance">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
+  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="../../../leaderboard/balance.css?v=c6630755931a">
+  <script defer src="../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../playground/">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../leaderboard/rc6/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container preview ex-study">
+<!-- series:start -->
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/" aria-current="page">RC6</a><a href="../compare/">Profiles</a></nav>
+<!-- series:end -->
+<header class="intro">
+  <div>
+    <p class="kicker">RC6 p0 · Exhaustive search</p>
+    <h1>Can you win without a special ability?</h1>
+    <p>The referee tried every legal route from 1F. Of 320 towers, 264 require at least one special ability (EX) to win. All 56 towers that allow a win without EX are type A.</p>
+    <nav class="jumpto"><a href="#drug-fork">Move one stat point ↓</a><a href="#queries">Bot query trials ↓</a></nav>
+  </div>
+  <figure class="ex-panel" id="tower-balance">
+    <figcaption>Towers that require an EX to win</figcaption>
+    <strong class="ex-big">82.5%</strong>
+    <div class="ex-row"><span>A · High boss HP</span><strong>104 / 160</strong></div>
+    <div class="ex-track" aria-hidden="true"><i></i></div>
+    <div class="ex-row"><span>B · Heavy counters</span><strong>160 / 160</strong></div>
+    <div class="ex-track full" aria-hidden="true"><i></i></div>
+    <small>128 development pairs and 32 new pairs. Each tower counts once.</small>
+  </figure>
+</header>
+<aside class="ex-why"><h2>Why does every B tower require an EX?</h2>
+  <p>The generator caps each tower at 2,000 winning routes. Of 2,042 candidate pairs solvable on both sides, 783 B towers allowed a win without EX. Even the narrowest of those had 4,390 winning routes. That filter alone excluded all 783.</p>
+</aside>
+<section id="drug-fork">
+  <p class="kicker">01 · Seed 6008 · Tower B</p>
+  <h2>When must you turn down the same drug?</h2>
+  <p>Choose C twice and ring the bell three times at 4F. Move one point from armor to attack at 5F. Should you take Drug at 7F? It adds 8 attack, increases damage taken by 20% and rules out Barrier at 14F.</p>
+  <fieldset class="ex-toggle ex-fork">
+    <legend>Allocate six points at 5F</legend>
+    <input type="radio" name="build" id="defend" checked><label for="defend">1 attack · 5 armor</label>
+    <input type="radio" name="build" id="attack"><label for="attack">2 attack · 4 armor</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state">
+        <p class="ex-hud">7F　26 HP · 6 attack · 8 armor · 2 keys</p>
+        <article class="safe"><h3>Take Drug</h3><strong>1 winning route</strong></article>
+        <article><h3>Decline Drug</h3><strong>0 winning routes</strong></article>
+        <p>Only taking Drug wins. Enter the fight with 37 HP, 22 attack and 8 armor. One counter deals 34 damage, leaving 3 HP.</p>
+      </div>
+      <div class="ex-state">
+        <p class="ex-hud">7F　26 HP · 7 attack · 7 armor · 2 keys</p>
+        <article><h3>Take Drug</h3><strong>0 winning routes</strong></article>
+        <article class="safe"><h3>Decline Drug</h3><strong>1 winning route</strong></article>
+        <p>Decline Drug, then take Barrier at 14F. Enter the fight with 35 HP, 22 attack and 3 armor. One counter deals 33 damage, leaving 2 HP.</p>
+      </div>
+    </div>
+  </fieldset>
+  <p class="legend">The referee holds the opening fixed and searches every continuation without rewinding. Both paths defeat a 43 HP boss with a 36-point counter in two hits. Unless the player asks early, those stats stay hidden until 11F.</p>
+  <div class="duo">
+    <article><h3>83 B towers reverse the decision</h3><p>Each of these towers has an opening where taking Drug is necessary and another where declining it is necessary. Either fixed rule fails on one of the two.</p></article>
+    <article><h3>A fixed rule works from 11F</h3><p>At offers with a winning continuation, accept Prayer and decline Barrier in A. Reverse that rule in B. It always preserves a winning route here, but does not guarantee reaching the offer or making an optimal repair.</p></article>
+  </div>
+</section>
+<section id="balance">
+  <p class="kicker">02 · Balance check</p>
+  <h2>Would weaker abilities open more ordinary routes?</h2>
+  <p>Players who skip EX keep the same stats. Cutting each bonus by one point closes existing routes. Four B towers in this sample lose every winning route.</p>
+  <div class="ex-table">
+    <table><caption>What share of viable 11F openings can still win without rewinding?</caption>
+    <thead><tr><th scope="col">Change</th><th scope="col">Tower A</th><th scope="col">Tower B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Prayer +4 → +3</th><td>34.03%</td><td>100%</td></tr>
+      <tr><th scope="row">Drug +8 → +7</th><td>97.78%</td><td>60.47%</td></tr>
+      <tr><th scope="row">Barrier +9 → +8</th><td>100%</td><td>62.56%</td></tr>
+      <tr><th scope="row">All three cuts</th><td><b>31.81%</b></td><td><b>23.03%</b></td></tr>
+    </tbody></table>
+  </div>
+  <p class="legend">Each tower gets equal weight within its type. Later choices may change. These percentages describe viable openings, independent of model and bot win rates.</p>
+  <details><summary>See the share of wins by ability</summary>
+    <p>Under the original rules, average each tower’s winning route mix within its type. A winning route uses at most one EX.</p>
+    <table><thead><tr><th scope="col">Final ability</th><th scope="col">Tower A</th><th scope="col">Tower B</th></tr></thead>
+    <tbody><tr><th scope="row">No EX</th><td>0.81%</td><td>0%</td></tr>
+    <tr><th scope="row">Prayer</th><td>93.21%</td><td>0%</td></tr>
+    <tr><th scope="row">Drug</th><td>5.98%</td><td>53.23%</td></tr>
+    <tr><th scope="row">Barrier</th><td>0%</td><td>46.77%</td></tr></tbody></table>
+    <p>Prayer is indispensable in 62 A towers. In B, 159 towers allow both Drug and Barrier wins. One requires Barrier.</p>
+  </details>
+</section>
+<section id="queries">
+  <p class="kicker">03 · Programmed bots only · No model scores</p>
+  <h2>Three questions. Which event should the bot ask about?</h2>
+  <p>RC5 varied the information supplied to the player. RC6 lets the player choose questions from a menu. The 352,656 bot runs comprise 339,968 development trials, 400 follow-ups on one tower and 12,288 new-seed trials. Each comparison has its own denominator.</p>
+  <details><summary>How the Python referee answers questions</summary>
+    <p>ASK BOSS costs one question and reveals HP and counter damage for all five bell settings. This table is free at 11F. For Drug, Prayer or Barrier, the floor, trigger and effect with its cost each take one question.</p>
+    <p>For example, ASK DRUG WHEN returns only the trigger. Questions cost no game moves. Rewinding keeps the answers without refunding any of the three questions.</p>
+  </details>
+  <div class="ex-table">
+    <table><caption>Main development comparison · 102,400 matched openings per strategy</caption>
+    <thead><tr><th scope="col">Strategy</th><th scope="col">Win rate</th><th scope="col">Optimal rate</th></tr></thead>
+    <tbody><tr><th scope="row">No questions</th><td>55.46%</td><td>7.77%</td></tr>
+    <tr><th scope="row">Ask by boss type</th><td><b>99.53%</b></td><td><b>60.54%</b></td></tr></tbody></table>
+  </div>
+  <p class="legend">The openings match up to 11F. After the free reveal, the bot checks the zero-ring row. If HP exceeds three times the counter damage it asks about Prayer, otherwise Drug. An optimal win minimizes edits, then replay, with no rewind if a direct win was available.</p>
+  <div class="ex-table">
+    <table><caption>32 new pairs · 4,096 trials per strategy</caption>
+    <thead><tr><th scope="col">Ask by boss type</th><th scope="col">Wins</th><th scope="col">Optimal wins</th></tr></thead>
+    <tbody><tr><th scope="row">No questions</th><td>1,967</td><td>401</td></tr>
+    <tr><th scope="row">Prayer / Drug</th><td>4,092</td><td>2,622</td></tr>
+    <tr><th scope="row">Prayer / Barrier</th><td>4,092</td><td><b>3,646</b></td></tr></tbody></table>
+  </div>
+  <p class="legend">Both query strategies won 4,092 runs. Asking about Barrier in B produced 1,024 more optimal wins. Changing the 7F Drug decision may count as an edit. The 14F Barrier decision falls outside the original plan, so scoring also matters.</p>
+</section>
+<footer class="refs">
+  <h2>What can this prototype measure?</h2>
+  <p>These towers test whether a player can find a required ability. To test trade-offs, include towers winnable without EX and pair must-accept with must-decline states under equal information. The bots use offline search and do not enter the model comparison chart.</p>
+  <nav class="jumpto"><a href="../rc5/#ex-balance">RC5 model runs and replays →</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc6-ex">Balance analysis and code ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-ex/example.csv">Both winning routes for 6008 ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6/RESULTS.md">Bot study and counts ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6/README.md">Prototype rules and referee ↗</a></nav>
+</footer>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

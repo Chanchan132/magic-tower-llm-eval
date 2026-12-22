@@ -33,7 +33,7 @@ main.preview:has(.series) { padding-top:0 }
  .edition .enter { grid-column:3; grid-row:1 }
  .edition small { font-size:.81rem }
  .edition p { font-size:.9rem }
- .series { display:grid; width:100%; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; margin:15px 0 22px }
+ .series { display:grid; width:100%; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; margin:15px 0 22px }
  .series a { padding:9px 3px; font-size:.86rem }
  .series a:first-child { grid-column:1/3 }
  .series a:last-child { grid-column:3/-1; grid-row:1 }

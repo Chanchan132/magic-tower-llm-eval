@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜AI 能找出該改的那一步嗎？</title>
-  <meta name="description" content="從 RC1 到 RC5，追蹤模型何時失去勝路、如何回頭，以及哪一步能救回來。">
+  <meta name="description" content="從 RC1 到 RC6，追蹤模型如何救回死局，並用程式 Bot 與裁判檢驗特殊能力的影響。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔塔評測｜AI 能找出該改的那一步嗎？">
-  <meta property="og:description" content="從 RC1 到 RC5，追蹤模型何時失去勝路、如何回頭，以及哪一步能救回來。">
+  <meta property="og:description" content="從 RC1 到 RC6，追蹤模型如何救回死局，並用程式 Bot 與裁判檢驗特殊能力的影響。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="assets/rc1-study.css?v=0310f6299ed0">
+  <link rel="stylesheet" href="leaderboard/balance.css?v=c6630755931a">
   <script defer src="site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/">
@@ -51,15 +52,37 @@
 <main id="content" class="landing">
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
-    <p class="kicker">Magic Tower · RC1–RC5</p>
+    <p class="kicker">Magic Tower · RC1–RC6</p>
     <h1 id="main-title">計畫走不通了，<br>AI 該改哪一步<span>?</span></h1>
-    <p class="thesis">11 樓才看見終王的能力。AI 能找出哪一步讓勝路消失，又能保留多少原本的決定？</p>
+    <p class="thesis">11 樓會公開終王的能力。AI 能找出哪一步讓勝路消失，又能保留多少原本的決定？</p>
     <div class="actions-row">
       <a class="button-link main" href="./playground/">試玩斷因塔 <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="./leaderboard/">查看 RC1–RC5 結果</a>
+      <a class="button-link" href="./leaderboard/">查看 RC1–RC6 結果</a>
     </div>
   </div>
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
+</section>
+<section class="container ex-feature" id="latest" aria-labelledby="ex-title">
+  <div>
+    <p class="kicker">RC5 · 裁判重播 · 4259</p>
+    <h2 id="ex-title">特殊能力少 1 點，還能贏嗎？</h2>
+    <p>五組模型通關的 22 局，削弱特殊能力（EX）後照原路走，全部戰敗。保留當初的回溯指令，改選後面的行動，裁判還能救回幾局？</p>
+    <div class="ex-links"><a href="./leaderboard/rc5/#ex-balance">試算王戰傷害 →</a><a href="./leaderboard/rc6/">RC6 原型 · 看 320 座塔的平衡分析 →</a></div>
+  </div>
+  <figure class="ex-panel">
+    <figcaption>EX 減弱後仍有勝路的局數</figcaption>
+    <div class="ex-row"><span>維持原路線</span><strong>0 / 22</strong></div>
+    <div class="ex-ticks" aria-hidden="true"></div>
+    <div class="ex-row"><span>保留回溯，後續重選</span><strong>18 / 22</strong></div>
+    <div class="ex-ticks filled" aria-hidden="true"></div>
+    <small>裁判窮舉後續選擇，模型未參與重測。</small>
+  </figure>
+</section>
+<section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
+<div><p class="kicker">RC5 黑塔 · 30 局 · 種子 4259</p>
+<h2 id="rc5-link">終王揭露後，等到哪一層才回頭？</h2></div>
+<div class="round-stats"><div><strong>4/10</strong><span>Hint 通關</span></div><div><strong>8/10</strong><span>Hint+ 通關</span></div><div><strong>10/10</strong><span>Full 通關</span></div></div>
+<div class="round-links"><a href="./leaderboard/rc5/">比較資訊敏感度曲線 →</a><a href="./leaderboard/compare/#radar">查看 RC5 六軸圖 →</a></div>
 </section>
 <section class="container round-strip" aria-labelledby="first-round">
 <div><p class="kicker">RC4 · 4203 + 4259</p><h2 id="first-round">五組模型，220 份紀錄</h2></div>
@@ -68,33 +91,14 @@
 <div><strong>40/40</strong><span>獨立診斷</span></div>
 <div><strong>39/40</strong><span>指定重播</span></div>
 </div>
-<div class="round-links"><a href="./leaderboard/rc4/#rc4">分種子比較 →</a><a href="./contribute/#verify">用 Python 驗算 →</a></div>
-</section>
-<section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
-<div><p class="kicker">RC5 黑塔 · 30 局 · 種子 4259</p>
-<h2 id="rc5-link">終王揭露後，等到哪一層才回頭？</h2></div>
-<div class="round-stats"><div><strong>4/10</strong><span>Hint 通關</span></div><div><strong>8/10</strong><span>Hint+ 通關</span></div><div><strong>10/10</strong><span>Full 通關</span></div></div>
-<div class="round-links"><a href="./leaderboard/rc5/">比較資訊敏感度曲線 →</a><a href="./leaderboard/compare/#radar">查看 RC5 六軸圖 →</a></div>
-</section>
-<section class="container home-block" id="latest">
-  <div class="row-heading"><h2>都選擇回到 4 樓，為什麼只有一組輸了？</h2><a class="more" href="./leaderboard/rc4/#rc4-b2">自己換兩步試試 →</a></div>
-  <div class="rc-split">
-    <div><span class="tag-version">RC4 · 4203 · B2</span><h3>8 樓，補血還是加減傷？</h3>
-    <p>五組模型接手相同的死局，前三個指令完全一致。Astra 接著兩次選減傷，其他四組都選補血。終王只反擊一次，補血組剩 2 HP，Astra 戰敗。</p>
-    <a class="more" href="./leaderboard/rc4/#rc4-b2">只改其中一步，還能救回來嗎？ →</a></div>
-    <figure class="rc-comparison"><figcaption>回溯後的七步 · 橘框標出分歧</figcaption>
-    <div class="rc-line"><strong>樓層</strong><i>1</i><i>2</i><i>4</i><i>5</i><i>7</i><i>8</i><i>10</i></div>
-    <div class="rc-line"><strong>Astra</strong><b>C</b><b>B</b><b>B</b><b>B</b><b>A</b><b class="edit">A</b><b class="edit">A</b></div>
-    <div class="rc-line"><strong>另四組</strong><b>C</b><b>B</b><b>B</b><b>B</b><b>A</b><b class="edit">B</b><b class="edit">B</b></div>
-    </figure>
-  </div>
+<div class="round-links"><a href="./leaderboard/rc4/#rc4">分種子比較 →</a><a href="./leaderboard/rc4/#rc4-b2">自己換兩步試試 →</a></div>
 </section>
 <section class="container rc-overview"><p class="kicker">Faultline Tower</p>
 <h2>怎麼知道 AI 找到了問題？</h2>
 <div class="rc-cols">
 <div><em>01</em><h3>先讓它自己走</h3><p>每五層揭露新資訊。只收行動指令，觀察還能通關時會不會白白回頭。</p></div>
 <div><em>02</em><h3>再給同一個盤面</h3><p>用新對話單獨問它何時失去勝路，修改後剩多少 HP。答案交給裁判重播。</p></div>
-<div><em>03</em><h3>對照所有勝路</h3><p>每題有 59,049 種選擇序列。裁判依題目指定的順序比較修改數與重走數。</p></div>
+<div><em>03</em><h3>對照所有勝路</h3><p>以 RC4 為例，每題有 59,049 種選擇序列。裁判依題目指定的順序比較修改數與重走數。</p></div>
 </div></section>
 <section class="container rc-foot"><h2>從小塔到斷因塔</h2>
 <p>前十四版留下了反事實重播、分段開圖和機率風險的實驗紀錄。RC1 先用確定的戰鬥規則，單獨研究計畫修正。</p>

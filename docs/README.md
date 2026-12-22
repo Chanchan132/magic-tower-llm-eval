@@ -6,7 +6,7 @@
 
 | 路徑 | 內容 |
 |---|---|
-| [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC5 獨立頁、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |
+| [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC6 獨立頁、RC6 Bot 與 EX 平衡試算、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |
 | [experiments/](experiments/) · [models/](models/) | v0.1 至 v0.14 研究歷程與模型紀錄 |
 | [playground/](playground/) · [play/](play/) | 互動試玩 |
 | [method/](method/) · [method/math/](method/math/) | 讀者版計分說明與互動試算 |

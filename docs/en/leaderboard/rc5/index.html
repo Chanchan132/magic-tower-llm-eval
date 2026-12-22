@@ -9,10 +9,11 @@
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
-  <link rel="stylesheet" href="../../../leaderboard/series.css?v=b0fc0f14693c">
-  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8efed2b383fa">
-  <script defer src="../../../leaderboard/rc5/data.js?v=4753525c0e1e"></script>
-  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=4873f1c911b3"></script>
+  <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
+  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="../../../leaderboard/balance.css?v=c6630755931a">
+  <script defer src="../../../leaderboard/rc5/data.js?v=998749201049"></script>
+  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=606b8e83248b"></script>
   <script defer src="../../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/">
@@ -47,7 +48,7 @@
 <!-- header:end -->
 <main id="content" class="container preview">
 <!-- series:start -->
-<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/" aria-current="page">RC5</a><a href="../compare/">Profiles</a></nav>
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/" aria-current="page">RC5</a><a href="../rc6/">RC6</a><a href="../compare/">Profiles</a></nav>
 <!-- series:end -->
 <div class="intro" id="sensitivity">
   <div>
@@ -55,7 +56,7 @@
     <h1>Same tower. When do you turn back?</h1>
     <p>At the 11F boss reveal, all 30 runs had lost every forward path to victory. Each player still had one rewind to use while alive.</p>
     <p>All 19 rewinds under Hint and Hint+ came on 14F. With event rules visible from the start, all 10 Full runs rewound immediately on 11F. Nine won at minimum cost.</p>
-    <nav class="jumpto"><a href="#results">Inspect runs ↓</a><a href="../compare/#radar">Six-axis comparison →</a><a href="#replay">Try a repair ↓</a></nav>
+    <nav class="jumpto"><a href="#results">Inspect runs ↓</a><a href="../compare/#radar">Six-axis comparison →</a><a href="#replay">Try a repair ↓</a><a href="#ex-balance">Weaker EX ↓</a></nav>
   </div>
   <figure class="sensitivity">
     <figcaption>Information sensitivity</figcaption>
@@ -163,6 +164,37 @@
     <article><h3>Sol’s rewind to 8F fell short</h3><p>Sol switched to armor and accepted Prayer, yet lost. The referee rewound to 5F instead, moving from 3 attack and 5 armor to 0 and 8. Keeping the rest of the final route yielded 29 HP.</p></article>
     <article><h3>After a winning path reopens</h3><p>Seven of nine Hint rewinds reopened a win. Two of those seven lost it again and one stopped on invalid commands. Nine of ten Hint+ rewinds reopened a win. One of those nine lost it again.</p></article>
   </div>
+</section>
+<section id="ex-balance" aria-labelledby="ex-heading">
+  <p class="kicker">4259 · Counterfactual replay</p>
+  <h2 id="ex-heading">Why did a one-point cut wipe out all 22 wins?</h2>
+  <p>The 22 wins in 30 runs followed 11 distinct final routes. The referee reduced each special ability (EX) by one point, keeping its trigger and cost. A run can use at most one ability. Toggle the bonus to compare Sol’s two Full boss fights.</p>
+  <fieldset class="ex-toggle">
+    <legend>Change the EX bonus</legend>
+    <input type="radio" id="ex-base" name="power" checked><label for="ex-base">Original bonus</label>
+    <input type="radio" id="ex-cut" name="power"><label for="ex-cut">One point less</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state">
+        <article><h3>Tower A · Prayer adds 4 armor</h3><strong>29 HP left</strong><p>At 3 damage per hit, the 147 HP boss takes 49 hits. Armor of 19 cancels every 19-point counter. All 48 counters deal zero damage.</p></article>
+        <article><h3>Tower B · Drug adds 8 attack</h3><strong>2 HP left</strong><p>Two hits of 23 exactly defeat the 46 HP boss. Drug increases incoming damage after armor by 20%, rounded up. A single counter takes 47 of Sol’s 49 HP.</p></article>
+      </div>
+      <div class="ex-state">
+        <article><h3>Tower A · Prayer adds 3 armor</h3><strong>Defeated on counter 29</strong><p>Armor drops to 18, so every counter costs 1 HP. Sol still needs to survive 48 counters and enters the fight with only 29 HP.</p></article>
+        <article><h3>Tower B · Drug adds 7 attack</h3><strong>Defeated on counter 2</strong><p>At 22 attack, two hits leave the boss with 2 HP. Sol has 2 HP left too. The second 47-point counter lands before the third hit.</p></article>
+      </div>
+    </div>
+  </fieldset>
+  <div class="ex-links"><a href="?run=5#case-detail">Sol · Tower A commands ↑</a><a href="?run=20#case-detail">Sol · Tower B commands ↑</a></div>
+  <div class="duo">
+    <article><h3>Keep the route · 0/22 wins</h3><p>Prayer’s armor bonus falls from 4 to 3, Drug’s attack bonus from 8 to 7 and Barrier’s from 9 to 8. All 22 recorded wins now end in defeat at the boss.</p></article>
+    <article><h3>Keep the rewind · 18/22 still solvable</h3><p>Keep each opening and issue its original rewind at 11F, including the replacement move. Exhaustive search finds a continuation in 8/8 A runs and 10/14 B runs. No models were rerun.</p></article>
+  </div>
+  <details><summary>The other four runs · Wrong floor or wrong move?</summary>
+    <p>In the recorded Hint+ runs on B, Terra and Sol both rewound to 5F. With weaker EX, changing their allocations and replanning from there leaves 12 and 16 winning routes respectively. For Hydrogen and Terra in Full, no move at the original rewind point can win. All four won under the original rules.</p>
+    <div class="ex-links"><a href="?run=22#case-detail">Terra · Hint+ ↑</a><a href="?run=19#case-detail">Sol · Hint+ ↑</a><a href="?run=26#case-detail">Hydrogen · Full ↑</a><a href="?run=23#case-detail">Terra · Full ↑</a></div>
+  </details>
+  <p class="legend">Starting fresh at 1F, winning routes fall from 100 to 20 in A and 103 to 32 in B. Both towers already required an EX under the original rules. This test covers one seed.</p>
+  <nav class="jumpto"><a href="../rc6/">Do 320 other towers also require EX? →</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259/ex">Replay code and four data tables ↗</a></nav>
 </section>
 <footer class="refs">
   <h2>What can we learn from 30 runs?</h2>

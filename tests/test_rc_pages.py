@@ -10,11 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleasePages(unittest.TestCase):
     def test_series_navigation_and_data_ownership(self):
         markers = {"rc1": 'id="models"', "rc2": 'id="wcr"', "rc3": 'class="long-fights"',
-                   "rc4": 'id="rc4-tables"', "rc5": 'id="plan-3"', "compare": 'id="radar-ui"'}
+                   "rc4": 'id="rc4-tables"', "rc5": 'id="plan-3"', "rc6": 'id="drug-fork"',
+                   "compare": 'id="radar-ui"'}
         for lang in ("", "en"):
             board = ROOT / "docs" / lang / "leaderboard"
             hub = (board / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(hub.count('class="edition"'), 5)
+            self.assertEqual(hub.count('class="edition"'), 6)
             self.assertNotIn("<table", hub)
             for slug, marker in markers.items():
                 self.assertIn(f'href="{slug}/', hub)

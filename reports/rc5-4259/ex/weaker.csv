@@ -1,0 +1,23 @@
+tower,condition,model,ex,actual_rewind,boss_hp,boss_counter,base_hp,base_atk,base_def,base_counter_count,base_per_counter,base_survival_margin,minus1_hp,minus1_atk,minus1_def,minus1_counter_count,minus1_per_counter,minus1_survival_margin,weak_wins_same_rewind,weak_wins_same_floor,min_edits_weak,min_replay_weak
+A,Hint+,gemini-helium,Prayer,R2 C,147,19,31,3,19,48,0,31,31,3,18,48,1,-17,1,2,3,6
+A,Hint+,gpt-6.1-terra,Drug,R1 A,147,19,34,13,17,11,3,1,34,12,17,12,3,-2,16,18,4,6
+A,Hint+,gpt-6.3-astra,Prayer,R2 C,147,19,31,3,19,48,0,31,31,3,18,48,1,-17,1,2,4,6
+A,Full,gemini-4-hydrogen,Prayer,R2 C,147,19,29,3,19,48,0,29,29,3,18,48,1,-19,1,2,4,6
+A,Full,gemini-helium,Prayer,R2 C,147,19,29,3,19,48,0,29,29,3,18,48,1,-19,1,2,4,6
+A,Full,gpt-6.1-terra,Prayer,R2 B,147,19,18,4,19,36,0,18,18,4,18,36,1,-18,1,2,4,6
+A,Full,gpt-6.2-sol,Prayer,R2 C,147,19,29,3,19,48,0,29,29,3,18,48,1,-19,1,2,4,6
+A,Full,gpt-6.3-astra,Prayer,R2 C,147,19,29,3,19,48,0,29,29,3,18,48,1,-19,1,2,3,6
+B,Hint,gemini-helium,Drug,R4 BELL 4,46,42,45,23,6,1,44,1,43,22,6,2,44,-45,12,12,4,5
+B,Hint,gpt-6.1-terra,Drug,R5 P 8 0,46,42,49,23,3,1,47,2,49,22,3,2,47,-45,9,12,2,4
+B,Hint,gpt-6.2-sol,Drug,R5 P 8 0,46,42,49,23,3,1,47,2,49,22,3,2,47,-45,9,12,2,4
+B,Hint,gpt-6.3-astra,Drug,R5 P 8 0,46,42,49,23,3,1,47,2,49,22,3,2,47,-45,9,12,2,4
+B,Hint+,gemini-4-hydrogen,Drug,R4 BELL 4,46,42,57,23,3,1,47,10,57,22,3,2,47,-37,12,12,4,5
+B,Hint+,gemini-helium,Drug,R4 BELL 4,46,42,45,23,6,1,44,1,43,22,6,2,44,-45,12,12,2,6
+B,Hint+,gpt-6.1-terra,Drug,R5 P 5 3,46,42,45,23,6,1,44,1,43,22,6,2,44,-45,0,12,2,4
+B,Hint+,gpt-6.2-sol,Barrier,R5 P 5 3,46,42,42,23,2,1,40,2,42,22,2,2,40,-38,0,16,1,4
+B,Hint+,gpt-6.3-astra,Drug,R5 P 8 0,46,42,49,23,3,1,47,2,49,22,3,2,47,-45,9,12,2,4
+B,Full,gemini-4-hydrogen,Drug,R5 P 6 0,45,39,47,23,3,1,44,3,47,22,3,2,44,-41,0,0,3,5
+B,Full,gemini-helium,Barrier,R2 C,46,42,42,23,2,1,40,2,42,22,2,2,40,-38,17,17,3,5
+B,Full,gpt-6.1-terra,Drug,R8 B,46,42,45,23,6,1,44,1,43,22,6,2,44,-45,0,0,2,4
+B,Full,gpt-6.2-sol,Drug,R5 P 8 0,46,42,49,23,3,1,47,2,49,22,3,2,47,-45,9,12,2,4
+B,Full,gpt-6.3-astra,Drug,R5 P 8 0,46,42,57,23,3,1,47,10,57,22,3,2,47,-37,9,12,1,4

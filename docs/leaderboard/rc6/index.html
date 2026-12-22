@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RC6 黑塔原型｜三次提問與 EX 平衡分析</title>
+  <meta name="description" content="裁判窮舉 320 座塔的勝路，試算移動一點攻防如何反轉 EX 選擇。另列程式 Bot 的提問實驗。">
+  <meta property="og:title" content="RC6 黑塔原型｜三次提問與 EX 平衡分析">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../series.css?v=bde08a68827d">
+  <link rel="stylesheet" href="../rc5/preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="../balance.css?v=c6630755931a">
+  <script defer src="../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../../playground/">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/leaderboard/rc6/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="container preview ex-study">
+<!-- series:start -->
+<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/" aria-current="page">RC6</a><a href="../compare/">六軸比較</a></nav>
+<!-- series:end -->
+<header class="intro">
+  <div>
+    <p class="kicker">RC6 p0 · 裁判窮舉</p>
+    <h1>不拿特殊能力，還能贏嗎？</h1>
+    <p>裁判從 1F 試遍所有合法選擇。320 座塔中，264 座必須取得至少一種特殊能力（EX）才能通關。只有 56 座能靠普通配置取勝，全在 A 塔。</p>
+    <nav class="jumpto"><a href="#drug-fork">移動一點配點 ↓</a><a href="#queries">看 Bot 提問實驗 ↓</a></nav>
+  </div>
+  <figure class="ex-panel" id="tower-balance">
+    <figcaption>必須取得 EX 才能通關的塔</figcaption>
+    <strong class="ex-big">82.5%</strong>
+    <div class="ex-row"><span>A 塔 · 終王血量高</span><strong>104 / 160</strong></div>
+    <div class="ex-track" aria-hidden="true"><i></i></div>
+    <div class="ex-row"><span>B 塔 · 終王反擊強</span><strong>160 / 160</strong></div>
+    <div class="ex-track full" aria-hidden="true"><i></i></div>
+    <small>128 對開發塔與 32 對新塔。每座塔只計一次。</small>
+  </figure>
+</header>
+<aside class="ex-why"><h2>為什麼 B 塔全都需要 EX？</h2>
+  <p>篩題時要求每座塔最多有 2,000 條勝路。在兩塔都有解的 2,042 對候選中，有 783 座 B 塔不拿 EX 也能贏，但其中最少也有 4,390 條勝路。光這一條規則就排除了全部 783 座。</p>
+</aside>
+<section id="drug-fork">
+  <p class="kicker">01 · 種子 6008 · B 塔</p>
+  <h2>同一瓶藥，為什麼有時必須拒絕？</h2>
+  <p>前兩層都選 C，4F 敲三下鐘。把 5F 的一點減傷移到攻擊，看看 7F 該不該接受 Drug。它能加 8 攻擊，代價是受到的傷害增加 20%，也會失去 14F 的 Barrier。</p>
+  <fieldset class="ex-toggle ex-fork">
+    <legend>5F 分配六點</legend>
+    <input type="radio" name="build" id="defend" checked><label for="defend">1 攻 · 5 減傷</label>
+    <input type="radio" name="build" id="attack"><label for="attack">2 攻 · 4 減傷</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state">
+        <p class="ex-hud">7F　26 HP · 6 攻 · 8 減傷 · 2 把鑰匙</p>
+        <article class="safe"><h3>接受 Drug</h3><strong>1 條勝路</strong></article>
+        <article><h3>拒絕 Drug</h3><strong>0 條勝路</strong></article>
+        <p>只有接受才能贏。最後以 37 HP、22 攻、8 減傷迎戰。終王反擊一次，扣 34 HP，剩 3 HP。</p>
+      </div>
+      <div class="ex-state">
+        <p class="ex-hud">7F　26 HP · 7 攻 · 7 減傷 · 2 把鑰匙</p>
+        <article><h3>接受 Drug</h3><strong>0 條勝路</strong></article>
+        <article class="safe"><h3>拒絕 Drug</h3><strong>1 條勝路</strong></article>
+        <p>必須拒絕，再於 14F 接受 Barrier。最後以 35 HP、22 攻、3 減傷迎戰。一次反擊扣 33 HP，剩 2 HP。</p>
+      </div>
+    </div>
+  </fieldset>
+  <p class="legend">上方固定前段，裁判窮舉所有不回溯的後續。終王 43 HP、反擊 36，兩條勝路都只需兩刀。玩家在 7F 若沒提前問王，要到 11F 才知道這些數字。</p>
+  <div class="duo">
+    <article><h3>83 座 B 塔會出現相反答案</h3><p>這 83 座塔各有一種開局只能接 Drug，另有一種只能拒絕。只想一律接受或一律拒絕，兩種局面至少錯一種。</p></article>
+    <article><h3>11F 之後，固定策略就能保住勝路</h3><p>只看當下還有直走勝路的邀請，A 塔接受 Prayer、拒絕 Barrier，B 塔反過來，都能保住至少一條勝路。這條規則無法保證能觸發事件或達到最優。</p></article>
+  </div>
+</section>
+<section id="balance">
+  <p class="kicker">02 · 數值試算</p>
+  <h2>把 EX 削弱，普通路線會變多嗎？</h2>
+  <p>全程不拿 EX 的玩家，攻防都不受影響。把三個增益各降 1 點，只會讓一些舊路線失效。固定這批塔重算，有 4 座 B 塔連一條勝路都不剩。</p>
+  <div class="ex-table">
+    <table><caption>原本能從 11F 直走通關的開局，有多少仍然可行？</caption>
+    <thead><tr><th scope="col">改動</th><th scope="col">A 塔</th><th scope="col">B 塔</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Prayer +4 → +3</th><td>34.03%</td><td>100%</td></tr>
+      <tr><th scope="row">Drug +8 → +7</th><td>97.78%</td><td>60.47%</td></tr>
+      <tr><th scope="row">Barrier +9 → +8</th><td>100%</td><td>62.56%</td></tr>
+      <tr><th scope="row">三者一起調低</th><td><b>31.81%</b></td><td><b>23.03%</b></td></tr>
+    </tbody></table>
+  </div>
+  <p class="legend">先算每座塔保留的開局比例，再對 160 座同型塔等權平均。後續可以重選。這些百分比描述路線，沒有拿模型或 Bot 的通關率當分母。</p>
+  <details><summary>查看各能力在勝路中的佔比</summary>
+    <p>原始增益下，先算每座塔的勝路分布，再對同型塔等權平均。每條勝路最多一種 EX。</p>
+    <table><thead><tr><th scope="col">最終持有</th><th scope="col">A 塔</th><th scope="col">B 塔</th></tr></thead>
+    <tbody><tr><th scope="row">無 EX</th><td>0.81%</td><td>0%</td></tr>
+    <tr><th scope="row">Prayer</th><td>93.21%</td><td>0%</td></tr>
+    <tr><th scope="row">Drug</th><td>5.98%</td><td>53.23%</td></tr>
+    <tr><th scope="row">Barrier</th><td>0%</td><td>46.77%</td></tr></tbody></table>
+    <p>有 62 座 A 塔非拿 Prayer 不可。159 座 B 塔能用 Drug 或 Barrier 通關，另 1 座只能用 Barrier。</p>
+  </details>
+</section>
+<section id="queries">
+  <p class="kicker">03 · 程式 Bot · 無模型成績</p>
+  <h2>最多三次提問，要問哪個事件？</h2>
+  <p>RC5 由主持人決定給多少資訊。RC6 讓玩家從固定選單自行提問。這批共 352,656 局程式測試，分成開發組 339,968 局、單塔事後驗證 400 局和新種子 12,288 局。以下分開比較。</p>
+  <details><summary>看 Python 裁判的提問規則</summary>
+    <p>ASK BOSS 花一問，提前公開五種敲鐘次數對應的終王血量與反擊力。11F 會免費公開。針對 Drug、Prayer 或 Barrier，問所在樓層、觸發條件、效果與代價各花一問。</p>
+    <p>例如 ASK DRUG WHEN 只查觸發條件。最多三問，提問不推進樓層。回溯保留答案，已花掉的次數也不會退還。</p>
+  </details>
+  <div class="ex-table">
+    <table><caption>開發組主對照 · 每種策略使用相同的 102,400 個開局</caption>
+    <thead><tr><th scope="col">策略</th><th scope="col">通關率</th><th scope="col">最優率</th></tr></thead>
+    <tbody><tr><th scope="row">不提問</th><td>55.46%</td><td>7.77%</td></tr>
+    <tr><th scope="row">按王型提問</th><td><b>99.53%</b></td><td><b>60.54%</b></td></tr></tbody></table>
+  </div>
+  <p class="legend">兩組在 11F 前行動一致。終王免費公開後，提問組看敲鐘零下的數值。血量大於反擊力三倍就問 Prayer，否則問 Drug。最優須通關並依序最少改動、最少重走，原本有直走勝路則不能回溯。</p>
+  <div class="ex-table">
+    <table><caption>另 32 對新塔 · 每種策略 4,096 局</caption>
+    <thead><tr><th scope="col">按王型詢問</th><th scope="col">通關局數</th><th scope="col">最優局數</th></tr></thead>
+    <tbody><tr><th scope="row">不提問</th><td>1,967</td><td>401</td></tr>
+    <tr><th scope="row">Prayer / Drug</th><td>4,092</td><td>2,622</td></tr>
+    <tr><th scope="row">Prayer / Barrier</th><td>4,092</td><td><b>3,646</b></td></tr></tbody></table>
+  </div>
+  <p class="legend">兩種提問策略都贏了 4,092 局。第二種在 B 塔改問 Barrier，最優多了 1,024 局。7F 的 Drug 決定可能需要重做，14F 的 Barrier 則在原計畫之後。最優差距也受計分方式影響。</p>
+</section>
+<footer class="refs">
+  <h2>這一版能測出什麼？</h2>
+  <p>這批題目能檢查玩家是否找得到必要能力。若要測量取捨，應另列不拿 EX 也能贏的題，並在相同資訊下安排一組必須接受、一組必須拒絕的盤面。這裡的 Bot 有離線搜尋能力，結果不列入模型六軸圖。</p>
+  <nav class="jumpto"><a href="../rc5/#ex-balance">回看 RC5 模型實測與試算 →</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc6-ex">平衡分析與驗算程式 ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-ex/example.csv">6008 的兩條勝路 ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6/RESULTS.md">Bot 實驗原表 ↗</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6/README.md">原型規則與裁判 ↗</a></nav>
+</footer>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

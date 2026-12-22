@@ -1,0 +1,60 @@
+/* EX evidence, shared by the landing page and the two studies. */
+.ex-feature { display:grid; grid-template-columns:1.06fr 1fr; align-items:center; gap:5%; padding-block:clamp(28px,4vw,52px); border-bottom:1px solid var(--thin) }
+.ex-feature h2 { margin:10px 0 14px; font-size:clamp(1.48rem,2.55vw,2.15rem); letter-spacing:-.025em }
+.ex-feature p:not(.kicker) { color:var(--sub); line-height:1.8; text-wrap:pretty }
+.ex-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:17px; font-size:.94rem; font-weight:650 }
+.ex-panel,.preview .ex-panel { min-width:0; margin:0; padding:clamp(20px,2.5vw,31px); border-radius:12px; background:var(--deep); color:var(--base); font-variant-numeric:tabular-nums }
+.ex-panel figcaption,.preview .ex-panel figcaption { color:#cee6da; margin:0; font-size:.93rem; font-weight:650 }
+.ex-big { display:block; margin-top:7px; font:700 clamp(2.9rem,5vw,4.5rem)/1.04 var(--mono); color:#fdd59d; letter-spacing:-.07em }
+.ex-row { display:flex; align-items:baseline; justify-content:space-between; gap:6px 14px; margin:18px 0 6px; line-height:1.4; font-size:.97rem }
+.ex-row strong { font:700 1.15rem var(--mono); white-space:nowrap; color:#fff5df }
+.ex-track,.ex-ticks { height:14px; background:#42665f; border-radius:2px; overflow:hidden }
+.ex-track i { display:block; width:65%; height:100%; background:#ffc077 }
+.ex-track.full i { width:100% }
+.ex-ticks { height:19px; mask:repeating-linear-gradient(90deg,#000 0 calc(100% / 22 - 3px),transparent 0 calc(100% / 22)) }
+.ex-ticks.filled { background:linear-gradient(to right,#ffca83 calc(100% * 18 / 22),#42665f 0) }
+.ex-panel small { display:block; color:#cee6da; font-size:.86rem; margin-top:19px; line-height:1.5 }
+.ex-why { border-left:4px solid #cc5b2c; padding:5px 0 5px 21px; margin-top:36px }
+.preview .ex-why h2 { font-size:1.24rem; margin:0 0 7px }
+.ex-toggle { margin:25px 0 16px; padding:clamp(14px,2.25vw,24px); background:var(--soft); border:0; min-width:0; display:grid; grid-template-columns:1fr 1fr; border-radius:12px; gap:10px }
+.ex-toggle legend,.ex-toggle input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.ex-toggle label { display:grid; place-items:center; text-align:center; font-weight:680; background:white; border:1px solid #bdcec0; color:var(--teal); border-radius:6px; padding:12px 6px; line-height:1.35; cursor:pointer }
+.ex-toggle label:hover { border-color:var(--teal) }
+.ex-toggle input:focus-visible + label { outline:3px solid var(--rust); outline-offset:2px }
+.ex-toggle input:checked + label { background:var(--teal); color:white; border-color:var(--teal) }
+.ex-output,.ex-fork .ex-state p { grid-column:1/-1 }
+.ex-state { display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.ex-toggle input:first-of-type:checked ~ .ex-output .ex-state:first-child,
+.ex-toggle input:last-of-type:checked ~ .ex-output .ex-state:last-child { display:grid }
+.ex-state article { background:var(--base); padding:clamp(14px,2vw,22px); border-radius:8px }
+.preview .ex-state h3 { color:var(--sub); font-size:.98rem; font-weight:630; margin-bottom:8px }
+.ex-state strong { display:block; font-size:clamp(1.03rem,1.87vw,1.45rem); line-height:1.35; color:var(--teal) }
+#ex-cut:checked ~ .ex-output strong { color:#a33918 }
+.preview .ex-state p { margin-top:9px; font-size:.97rem }
+.ex-fork article { text-align:center }
+.ex-fork article:not(.safe) strong { color:#924324 }
+.ex-fork article.safe { background:var(--deep) }
+.preview .ex-fork .safe h3 { color:#d6eade }
+.ex-fork .safe strong { color:#ffcf89 }
+.ex-fork .ex-state p.ex-hud { color:var(--deep); font-weight:660; margin:8px 0; font-variant-numeric:tabular-nums; text-align:center }
+.ex-table { margin:23px 0 14px }
+.ex-table caption { text-align:left; font-weight:680; line-height:1.5; margin-bottom:12px }
+.ex-study details p { margin-top:12px }
+.ex-study th:first-child { width:48% }
+@media(max-width:850px) {
+  .ex-feature { grid-template-columns:1fr; gap:23px }
+  .preview.ex-study .intro { grid-template-columns:1fr; gap:23px }
+  .ex-study .intro p:not(.kicker) { max-width:none }
+}
+@media(max-width:600px) {
+  .ex-toggle { font-size:.91rem; gap:7px; padding:12px }
+  .ex-state { gap:7px }
+  .ex-toggle:not(.ex-fork) .ex-state { grid-template-columns:1fr }
+  .ex-fork article { padding:14px 4px }
+  .preview .ex-state h3,.preview .ex-state p { font-size:.9rem }
+  .ex-row { font-size:.88rem }
+  .ex-row strong { font-size:.98rem }
+  .ex-study table { font-size:.85rem }
+  .ex-study th,.ex-study td { padding:9px 5px }
+  .ex-study th:first-child { width:42% }
+}
