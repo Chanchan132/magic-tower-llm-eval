@@ -16,13 +16,13 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
 
-## RC5 Black Tower preview · Would you take the key on floor 8?
+## RC5 Black Tower · When to rewind and which decision to change
 
-The final gate costs a key. All five baseline runs on Tower A kept the key pickup at 8F in their final routes. All lost. With an extra hint that more resources might not unlock more events, all five final routes took armor. Three won. Hydrogen reopened eight winning paths, then closed all eight with its next decision.
+All 30 runs had lost every forward win at the 11F reveal. All 19 rewinds under Hint and Hint+ came on 14F. With event rules visible from the start, all ten Full runs rewound immediately on 11F. Out of ten runs per condition, **wins went from 4 to 8 to 10 and optimal wins from 3 to 4 to 9**.
 
-Across both towers, Hint won **4/10** and Hint+ won **8/10**. We ran one trial per condition on seed `4259` and designed the extra hint after seeing the baseline. This exploratory study is separate from the RC4 leaderboard.
+Moving those 19 rewinds earlier with later commands fixed saved 42 moves and added no wins. We report the simulations separately. Each condition ran once on seed `4259`. Hint+ was designed after seeing the baseline. RC4 standings are unchanged.
 
-[Try a different bell choice](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#replay) · [20 runs and verification](reports/rc5-4259/README.en.md) · [Six counterfactuals alongside observed routes](reports/rc5-4259/replays.csv)
+[Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [30 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
 
 ## RC4 · All five rewound to the right floor. Why did one lose?
 

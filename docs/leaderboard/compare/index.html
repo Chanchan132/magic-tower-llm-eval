@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RC1 與 RC2 六軸比較｜魔塔評測</title>
-  <meta name="description" content="分開閱讀 RC1 固定接盤與獨立診斷、RC2 盲玩餘裕。缺測的軸保持空白。">
-  <meta property="og:title" content="RC1 與 RC2 六軸比較｜魔塔評測">
-  <meta property="og:description" content="分開閱讀 RC1 固定接盤與獨立診斷、RC2 盲玩餘裕。缺測的軸保持空白。">
+  <title>模型決策六軸圖｜RC5 與 RC1、RC2｜魔塔評測</title>
+  <meta name="description" content="逐種提示比較 RC5 的回溯、救回勝路與最優修復。另可切換 RC1 與 RC2 原圖。">
+  <meta property="og:title" content="模型決策六軸圖｜RC5 與 RC1、RC2｜魔塔評測">
+  <meta property="og:description" content="逐種提示比較 RC5 的回溯、救回勝路與最優修復。另可切換 RC1 與 RC2 原圖。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -14,8 +14,9 @@
   <link rel="stylesheet" href="../../assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="../series.css?v=b0fc0f14693c">
-  <link rel="stylesheet" href="../radar.css?v=f03c78f8695e">
-  <script defer src="../radar.js?v=3160c578dc72"></script>
+  <link rel="stylesheet" href="../radar.css?v=cfc6a9f1c46e">
+  <script defer src="../rc5/data.js?v=4753525c0e1e"></script>
+  <script defer src="../radar.js?v=cf2d91c03ff6"></script>
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/">
@@ -53,12 +54,17 @@
 <nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../compare/" aria-current="page">六軸比較</a></nav>
 <!-- series:end -->
 <section id="radar" class="six-panel" aria-labelledby="radar-title">
-<p class="kicker">RC2 / RC1</p>
-<h1 id="radar-title">六軸雷達圖｜比較兩個模型的決策</h1>
-<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸比較</a><a href="../rc1/#models">RC1 通關與診斷</a><a href="../rc2/#wcr">WCR 分數榜</a></nav>
-<p>頂端看模型盲玩時保留多少勝路，其餘五軸看它如何診斷和接手別人的計畫。每軸獨立計分，不用面積排名。</p>
+<p class="kicker">模型比較 · 六軸圖</p>
+<h1 id="radar-title">回對了那一步，最後救回來了嗎？</h1>
+<nav class="study-nav" aria-label="本頁章節"><a href="#radar">六軸比較</a><a href="../rc5/#sensitivity">資訊敏感度曲線 →</a><a href="../rc5/#results">30 局逐局紀錄 →</a></nav>
+<p data-board="rc5">RC5 的 30 局在 11F 都已沒有直走勝路。選兩個模型，在同一種提示下比較它們何時回頭、改選後能否維持勝路，以及最後付出的代價。</p>
+<p data-board="legacy" hidden>頂端看模型盲玩時保留多少勝路，其餘五軸看它如何診斷和接手別人的計畫。每軸獨立計分，不用面積排名。</p>
 <noscript>開啟 JavaScript 即可切換模型。原始分數與診斷表可直接閱讀。</noscript>
 <div id="radar-ui" hidden>
+  <div class="radar-pickers">
+    <label>資料組 <select id="radar-study"><option value="rc5">RC5 · 黑塔</option><option value="legacy">RC1 + RC2 · 原圖</option></select></label>
+    <label data-board="rc5">提示 <select id="radar-condition"><option value="All">三組合計</option><option>Hint</option><option>Hint+</option><option>Full</option></select></label>
+  </div>
   <div class="radar-tools">
     <label class="series-a"><span>模型 A</span>
       <select id="radar-a">
@@ -89,7 +95,23 @@
       </div>
       <figcaption>中心 0 分，外圈 100 分。缺測的軸留空。</figcaption>
     </figure>
-    <div class="radar-readout">
+    <div class="radar-readout rc5-readout" data-board="rc5">
+      <p class="kicker" id="rc5-scope"></p>
+      <h3 id="rc5-count-title">每一軸有幾次機會？</h3>
+      <table aria-labelledby="rc5-count-title">
+        <thead><tr><th scope="col">觀察項目</th><th scope="col" class="series-a"></th><th scope="col" class="series-b"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">11F 立即回溯</th><td></td><td></td></tr>
+          <tr><th scope="row">回到首次失路點</th><td></td><td></td></tr>
+          <tr><th scope="row">改選恢復勝路</th><td></td><td></td></tr>
+          <tr><th scope="row">救回後守住勝路</th><td></td><td></td></tr>
+          <tr><th scope="row">通關</th><td></td><td></td></tr>
+          <tr><th scope="row">最優通關</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="radar-rule">每組提示各兩局。分母隨回溯與救回機會而變，沒有機會的軸留空。六軸有重疊，請逐項對照，面積不計分。</p>
+    </div>
+    <div class="radar-readout" data-board="legacy" hidden>
       <p class="kicker">RC2 · 1F 盲玩</p>
       <h3 id="radar-repair">自己的死局，救回幾局？</h3>
       <p>先看首次抵達 11F 時，N、V 兩塔各有幾種結尾能直走通關。只有當時已無勝路的局，才計入自救。</p>
@@ -110,12 +132,19 @@
     </div>
   </div>
 </div>
-<details class="study-detail"><summary>六個分數怎麼算？</summary>
+<details class="study-detail" data-board="rc5"><summary>RC5 六軸的分母與限制</summary>
+  <p>立即回溯、通關、最優通關以所選的全部局數為分母。立即指 11F 揭露到回溯間沒有其他有效動作。最優要求通關後先比最少改動，再比最短重走。</p>
+  <p>失路點吻合與恢復勝路只看有回溯的局。前者檢查回溯目標是否剛好等於原路第一次失去全部勝路的決策點，後者檢查改選當下是否至少還有一條勝路。從更早的樓層也可能救回，吻合率只描述行動。</p>
+  <p>守住勝路只看改選已救回且能判定結局的局。Hydrogen 的 B 塔 Hint 仍有勝路就因指令中止，只從這一軸剔除。無可用分母時以破折號顯示。</p>
+  <p>這批沒有可直走對照局，也沒有獨立診斷題。回溯時間與失路點吻合都無法證明模型何時發現錯誤。</p>
+</details>
+<details class="study-detail" data-board="legacy" hidden><summary>六個分數怎麼算？</summary>
   <p>每軸都把原始比率乘以 100。RC2 盲玩餘裕以兩場盲玩合計的 54 種結尾為分母。每塔只測一次，這 54 種結尾由裁判列舉。</p>
   <p>RC1 獨立診斷共八題。死局辨識與失路定位只看六個死局，分別檢查能否判斷必須回頭，以及指出首次失去直走勝路的樓層。重播預測看全部八題，勝負、最終 HP 和開閘前的鑰匙數都須符合裁判重播。</p>
   <p>RC1 固定接盤另測八局。最小修復看六個死局中有幾局以最少改動通關，活局直通看兩個仍有勝路的盤面中有幾局全程未回溯就通關。這些指標共用題目，同一個錯誤可能影響多軸。</p>
   <div class="study-links"><a href="../rc2-wcr-cases.csv?v=2f24efe72d12">RC2 逐局紀錄 CSV</a><a href="../rc1/#models">RC1 接盤與診斷資料 →</a></div>
 </details>
+<div class="study-links"><a href="../rc1/#models">RC1 通關與診斷</a><a href="../rc2/#wcr">WCR 分數榜</a><a href="../rc3/#blind">RC3 開局與重測</a><a href="../rc4/#rc4-tables">RC4 雙目標修復</a></div>
 </section>
 </main>
 <!-- footer:start -->

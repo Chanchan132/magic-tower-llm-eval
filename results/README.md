@@ -4,7 +4,7 @@
 
 ## v1.0-RC5 · 黑塔前瞻
 
-[Hint 與 Hint+ 的 20 局](../reports/rc5-4259/) · [六組反事實重播](../reports/rc5-4259/replays.csv) · [互動對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#replay)
+[Hint、Hint+、Full 共 30 局](../reports/rc5-4259/) · [19 局提前回溯](../reports/rc5-4259/timing-counterfactuals.csv) · [Full 兩條替代路線](../reports/rc5-4259/helium-counterfactuals.csv) · [Hint+ 六組反事實重播](../reports/rc5-4259/replays.csv) · [互動對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity)
 
 只測種子 `4259`，獨立呈現，未併入 RC4 成績。
 

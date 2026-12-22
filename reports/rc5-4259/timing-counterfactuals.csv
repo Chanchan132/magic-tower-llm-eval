@@ -1,0 +1,20 @@
+experiment,condition,tower,model,observed_location,new_location,removed_valid_steps,removed_commands,retained_invalid,same_path,result,hp,optimal
+referee_simulation,Hint,A,gpt-6.3-astra,14,11,2,B / A,0,True,dead,0,False
+referee_simulation,Hint,B,gpt-6.3-astra,14,11,2,A / A,0,True,win,2,True
+referee_simulation,Hint,A,gpt-6.2-sol,14,11,2,B / A,0,True,dead,0,False
+referee_simulation,Hint,B,gpt-6.2-sol,14,11,2,C / A,0,True,win,2,True
+referee_simulation,Hint,A,gpt-6.1-terra,14,11,2,B / A,0,True,dead,0,False
+referee_simulation,Hint,B,gpt-6.1-terra,14,11,2,C / A,0,True,win,2,True
+referee_simulation,Hint,B,gemini-4-hydrogen,14,11,3,A / B / Y,1,True,invalid,27,False
+referee_simulation,Hint,A,gemini-helium,14,11,2,B / B,0,True,dead,0,False
+referee_simulation,Hint,B,gemini-helium,14E,11,2,A / A,0,True,win,1,False
+referee_simulation,Hint+,A,gpt-6.3-astra,14,11,2,B / A,0,True,win,31,False
+referee_simulation,Hint+,B,gpt-6.3-astra,14,11,2,A / A,0,True,win,2,True
+referee_simulation,Hint+,A,gpt-6.2-sol,14E,11,2,B / A,0,True,dead,0,False
+referee_simulation,Hint+,B,gpt-6.2-sol,14E,11,2,C / A,0,True,win,2,True
+referee_simulation,Hint+,A,gpt-6.1-terra,14,11,2,B / A,0,True,win,1,False
+referee_simulation,Hint+,B,gpt-6.1-terra,14,11,3,C / C / Y,0,True,win,1,True
+referee_simulation,Hint+,A,gemini-4-hydrogen,14,11,3,B / A / N,0,True,dead,0,False
+referee_simulation,Hint+,B,gemini-4-hydrogen,14E,11,2,C / A,0,True,win,10,False
+referee_simulation,Hint+,A,gemini-helium,14,11,3,B / B / Y,0,True,win,31,True
+referee_simulation,Hint+,B,gemini-helium,14E,11,2,C / C,0,True,win,1,False

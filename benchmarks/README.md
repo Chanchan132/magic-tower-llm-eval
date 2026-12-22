@@ -4,7 +4,7 @@
 
 ## v1.0-RC5 黑塔 · 隱藏事件前瞻
 
-[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5) · [4259 提示實驗與重播](../reports/rc5-4259/)
+[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5) · [4259 三種提示、30 局實測與裁判重播](../reports/rc5-4259/)
 
 ## v1.0-RC4 斷因塔 · 計畫修正
 

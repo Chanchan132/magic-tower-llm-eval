@@ -18,13 +18,13 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 <a name="目前結果"></a>
 
-## RC5 黑塔前瞻 · 第 8 樓，還要拿鑰匙嗎？
+## RC5 黑塔 · 何時回頭，回去改哪一步？
 
-終門需要鑰匙。原提示下，五組模型在 A 塔的最終路線都在 8F 拿了鑰匙，全部戰敗。多給一句「持有更多資源未必能解鎖更多事件」後，五組最終都選了減傷，三組通關。Hydrogen 一度救回八條勝路，下一個決定又讓它們全部消失。
+30 局首次抵達 11F 時，都已沒有直走勝路。Hint 與 Hint+ 的 19 次回溯全等到 14F。從開局就能看見特殊事件規則的 Full 組，10 局全在 11F 立即回頭。三組各跑十局，**通關 4 → 8 → 10 局，最優通關 3 → 4 → 9 局**。
 
-兩塔合計，Hint 通關 **4/10**，Hint+ 通關 **8/10**。只跑種子 `4259`，每個條件各一次。額外提示在觀察基準後才設計，結果獨立呈現，不計入 RC4 榜單。
+裁判把 19 次回溯提前，保留後續指令。合計少走 42 步，沒有多贏一局。這些模擬與實測分列。只測種子 `4259`，每個條件一次，Hint+ 在看過基準後才設計。結果獨立於 RC4 榜單。
 
-[試改 Hydrogen 的敲鐘決定](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#replay) · [20 局與驗算方法](reports/rc5-4259/) · [六組反事實重播與原路對照](reports/rc5-4259/replays.csv)
+[資訊敏感度曲線](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity) · [六軸圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [30 局與重播分析](reports/rc5-4259/) · [逐步軌跡](reports/rc5-4259/traces.csv)
 
 ## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
 

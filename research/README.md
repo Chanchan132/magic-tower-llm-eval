@@ -16,7 +16,7 @@
 | [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) | 首次開圖時還能保留幾條勝路？ | [盲玩、自救與分段穿透](../benchmarks/v1.0-RC2/study/) |
 | [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) | 長王戰與防禦如何影響最小修復？ | [首測與重測](../reports/rc3-261208/) |
 | [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) | 改動最少與重走最短會導向不同決定嗎？ | [雙目標與鏡像配對](../benchmarks/v1.0-RC4/study/) |
-| [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) | 隱藏事件和資源提示如何影響選擇？ | [單一種子前瞻](../reports/rc5-4259/) |
+| [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) | 提示改變時，回溯時機與修復成本如何變化？ | [30 局與 27 組反事實重播](../reports/rc5-4259/) |
 
 ## 依研究問題查閱
 

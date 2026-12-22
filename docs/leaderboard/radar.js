@@ -8,17 +8,44 @@
   const counts = document.getElementById('radar-counts');
   const svg = ui.querySelector('svg');
   const labels = ui.querySelectorAll('.axis span');
-  const rows = ui.querySelectorAll('tbody tr');
+  const rows = ui.querySelectorAll('.radar-readout[data-board=legacy] tbody tr');
   const missing = document.getElementById('radar-missing').textContent;
   const none = document.getElementById('radar-none').textContent;
   const params = new URLSearchParams(location.search);
-  const models = Array.from(a.options, o => o.value);
-  if (models.length < 2) return;
-  for (const option of a.options) b.add(option.cloneNode(true));
-  a.value = models.includes(params.get('a')) ? params.get('a') : 'gemini-helium';
-  b.value = models.includes(params.get('b')) ? params.get('b') : 'gpt-6.2-sol';
-  if (a.value === b.value) b.value = models.find(id => id !== a.value);
-  counts.checked = params.get('counts') === '1';
+  const study = document.getElementById('radar-study');
+  const condition = document.getElementById('radar-condition');
+  const rc5 = window.RC5;
+  const legacy = Array.from(a.options);
+  const en = document.documentElement.lang === 'en';
+  const axesText = Array.from(ui.querySelectorAll('.axis'), el => [el.children[0].textContent, el.children[1].textContent]);
+  const actionText = en
+    ? [['11F', 'Immediate'], ['Target', 'Matched'], ['Rewind', 'Restored'], ['Recovery', 'Held'], ['Outcome', 'Won'], ['Cost', 'Optimal']]
+    : [['11F', '立即回溯'], ['目標', '失路點吻合'], ['改選', '恢復勝路'], ['修復後', '守住勝路'], ['結果', '通關'], ['成本', '最優通關']];
+  // Old links with model parameters must retain the original study.
+  if (params.get('study') === 'legacy' || (!params.has('study') &&
+      (['a', 'b', 'counts'].some(k => params.has(k)) || location.hash === '#radar-repair'))) {
+    study.value = 'legacy';
+  }
+  if (rc5.conditions.includes(params.get('condition'))) condition.value = params.get('condition');
+  counts.checked = params.has('counts') ? params.get('counts') === '1' : study.value === 'rc5';
+
+  function loadOptions(first, second) {
+    const recent = study.value === 'rc5';
+    for (const el of document.querySelectorAll('[data-board]')) el.hidden = el.dataset.board !== study.value;
+    const options = recent ? Object.entries(rc5.models).map(([id,name]) => new Option(name,id)) : legacy;
+    const ids = options.map(o => o.value);
+    a.replaceChildren(...options);
+    b.replaceChildren(...options.map(o => o.cloneNode(true)));
+    a.value = ids.includes(first) ? first : recent ? 'gpt-6.3-astra' : 'gemini-helium';
+    b.value = ids.includes(second) ? second : recent ? 'gemini-4-hydrogen' : 'gpt-6.2-sol';
+    if (a.value === b.value) b.value = ids.find(id => id !== a.value);
+    labels.forEach((label, i) => {
+      const [group, name] = (recent ? actionText : axesText)[i];
+      label.parentNode.children[0].textContent = group;
+      label.parentNode.children[1].textContent = name;
+    });
+  }
+  loadOptions(params.get('a'), params.get('b'));
 
   function shape(parent, tag, attrs) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -41,11 +68,17 @@
 
   function draw(values, series) {
     const points = values.map((n, i) => n === null ? null : point(n, i));
-    // Only the first axis (RC2) can be absent. Leave both edges open.
-    const open = points[0] === null;
+    // No line crosses a missing opportunity.
     const line = shape(traces, 'g', {class: series});
     const dots = shape(markers, 'g', {class: series});
-    shape(line, open ? 'polyline' : 'polygon', {points: coords(points.filter(Boolean))});
+    if (points.every(Boolean)) {
+      shape(line, 'polygon', {points:coords(points)});
+    } else {
+      points.forEach((p,i) => {
+        const q = points[(i+1) % points.length];
+        if (p && q) shape(line, 'polyline', {points:coords([p,q])});
+      });
+    }
     for (const [x, y] of points.filter(Boolean)) {
       if (series === 'series-a') {
         shape(dots, 'circle', {cx: x, cy: y, r: 5.2});
@@ -62,7 +95,19 @@
     labels.forEach(label => label.replaceChildren());
     selected.forEach((option, k) => {
       const series = k === 0 ? 'series-a' : 'series-b';
-      const {scores, pair, rescue} = option.dataset;
+      let {scores, pair, rescue} = option.dataset;
+      if (study.value === 'rc5') {
+        const pairs = rc5.profiles[option.value][condition.value];
+        const table = ui.querySelector('.rc5-readout table');
+        table.rows[0].cells[k+1].textContent = (k ? '◆ ' : '● ') + option.text;
+        scores = pairs.map(([n,d], i) => {
+          const frac = d ? n + '/' + d : '-';
+          table.rows[i+1].cells[k+1].textContent = d ? frac : '—';
+          return frac;
+        }).join(' ');
+        document.getElementById('rc5-scope').textContent = 'RC5 · ' +
+          condition.selectedOptions[0].text + ' · ' + pairs[0][1] + (en ? ' runs each' : ' 局／模型');
+      }
       const values = scores.split(' ').map((raw, i) => {
         const [n, total] = raw.split('/').map(Number);
         const score = raw === '-' ? null : 100 * n / total;
@@ -78,11 +123,13 @@
         return score;
       });
       draw(values, series);
+      if (study.value === 'rc5') return;
       const cells = rows[k].cells;
       cells[0].textContent = option.text;
       [cells[1].textContent, cells[2].textContent] = pair ? pair.split(' ') : ['—', '—'];
       cells[3].textContent = rescue === 'none' ? none : rescue || missing;
     });
+    if (study.value === 'rc5') return;
     for (const note of ui.querySelectorAll('[data-note]')) {
       note.hidden = !selected.some(o => note.dataset.note === 'missing'
         ? o.dataset.scores.startsWith('-') : o.value === note.dataset.note);
@@ -90,8 +137,9 @@
   }
 
   let previous = [a.value, b.value];
-  for (const input of [a, b, counts]) {
+  for (const input of [a, b, counts, study, condition]) {
     input.addEventListener('change', () => {
+      if (input === study) loadOptions(a.value, b.value);
       if (a.value === b.value) {
         if (input === a) b.value = previous[0];
         else a.value = previous[1];
@@ -102,8 +150,10 @@
       const url = new URL(location.href);
       url.searchParams.set('a', a.value);
       url.searchParams.set('b', b.value);
-      if (counts.checked) url.searchParams.set('counts', '1');
-      else url.searchParams.delete('counts');
+      url.searchParams.set('study', study.value);
+      if (study.value === 'rc5') url.searchParams.set('condition', condition.value);
+      else url.searchParams.delete('condition');
+      url.searchParams.set('counts', counts.checked ? '1' : '0');
       url.hash = 'radar';
       history.replaceState(history.state, '', url);
       window.dispatchEvent(new Event('tower:filters'));

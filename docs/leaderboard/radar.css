@@ -113,3 +113,18 @@
   .radar-grid .axis small { font-size:.7rem }
   .radar-grid .axis > span { font-size:.75rem; gap:3px }
 }
+#radar [hidden] { display:none }
+.radar-pickers { display:flex; flex-wrap:wrap; gap:10px 26px; padding-block:12px; margin-top:14px; border-top:1px solid var(--thin) }
+.radar-pickers label { display:flex; align-items:center; gap:10px; color:var(--sub); font-weight:600; font-size:.92rem }
+.radar-pickers select { background:var(--base); border:1px solid #a5b9ad; padding:8px; border-radius:6px; min-height:42px; font:inherit; color:var(--deep) }
+.rc5-readout thead .series-a,.rc5-readout thead .series-b { color:var(--series) }
+.rc5-readout tbody th::before { display:none }
+.rc5-readout :is(th,td) { padding-block:9px }
+.rc5-readout tbody td { font-family:var(--mono); font-weight:650 }
+.rc5-readout tr > :nth-child(2) { color:var(--teal) }
+.rc5-readout tr > :nth-child(3) { color:var(--rust) }
+@media (max-width:540px) {
+  .radar-pickers { display:grid }
+  .radar-pickers label { display:grid; grid-template-columns:4.5em 1fr }
+  .radar-pickers select { width:100%; min-width:0 }
+}

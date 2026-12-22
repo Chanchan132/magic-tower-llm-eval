@@ -1,0 +1,541 @@
+condition,tower,model,turn,slot_before,command,after_rewind,remaining_routes_after,hp,ATK,DEF,keys,bell,ability,status
+Hint,A,gpt-6.3-astra,1,1,B,False,16,33,7,1,0,0,,play
+Hint,A,gpt-6.3-astra,2,2,A,False,0,30,7,1,2,0,,play
+Hint,A,gpt-6.3-astra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Hint,A,gpt-6.3-astra,4,5,P 3 5,False,0,30,10,6,2,4,,play
+Hint,A,gpt-6.3-astra,5,7E,Y,False,0,30,18,6,2,4,Drug,play
+Hint,A,gpt-6.3-astra,6,7,C,False,0,30,18,8,2,4,Drug,play
+Hint,A,gpt-6.3-astra,7,8,A,False,0,30,18,8,3,4,Drug,play
+Hint,A,gpt-6.3-astra,8,10,A,False,0,37,18,8,3,4,Drug,play
+Hint,A,gpt-6.3-astra,9,11,B,False,0,35,18,10,3,4,Drug,play
+Hint,A,gpt-6.3-astra,10,12,A,False,0,42,18,10,3,4,Drug,play
+Hint,A,gpt-6.3-astra,11,14,R2 C,True,8,39,7,1,0,0,,play
+Hint,A,gpt-6.3-astra,12,4,BELL 4,True,7,39,7,1,0,4,,play
+Hint,A,gpt-6.3-astra,13,5,P 0 8,True,6,39,7,9,0,4,,play
+Hint,A,gpt-6.3-astra,14,7,C,True,6,39,7,11,0,4,,play
+Hint,A,gpt-6.3-astra,15,8,A,True,0,39,7,11,1,4,,play
+Hint,A,gpt-6.3-astra,16,10,C,True,0,38,7,12,1,4,,play
+Hint,A,gpt-6.3-astra,17,11,B,True,0,36,7,14,1,4,,play
+Hint,A,gpt-6.3-astra,18,12,A,True,0,43,7,14,1,4,,play
+Hint,A,gpt-6.3-astra,19,14E,Y,True,0,33,16,10,1,4,Barrier,play
+Hint,A,gpt-6.3-astra,20,14,C,True,0,0,16,10,0,4,Barrier,dead
+Hint,B,gpt-6.3-astra,1,1,B,False,91,33,7,1,0,0,,play
+Hint,B,gpt-6.3-astra,2,2,A,False,66,30,7,1,2,0,,play
+Hint,B,gpt-6.3-astra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Hint,B,gpt-6.3-astra,4,5,P 3 5,False,0,30,10,6,2,4,,play
+Hint,B,gpt-6.3-astra,5,7E,Y,False,0,30,18,6,2,4,Drug,play
+Hint,B,gpt-6.3-astra,6,7,C,False,0,30,18,8,2,4,Drug,play
+Hint,B,gpt-6.3-astra,7,8,A,False,0,30,18,8,3,4,Drug,play
+Hint,B,gpt-6.3-astra,8,10,A,False,0,37,18,8,3,4,Drug,play
+Hint,B,gpt-6.3-astra,9,11,A,False,0,45,18,8,3,4,Drug,play
+Hint,B,gpt-6.3-astra,10,12,A,False,0,50,18,8,3,4,Drug,play
+Hint,B,gpt-6.3-astra,11,14,R5 P 8 0,True,26,25,15,1,2,4,,play
+Hint,B,gpt-6.3-astra,12,7E,Y,True,24,25,23,1,2,4,Drug,play
+Hint,B,gpt-6.3-astra,13,7,C,True,9,25,23,3,2,4,Drug,play
+Hint,B,gpt-6.3-astra,14,8,A,True,1,25,23,3,3,4,Drug,play
+Hint,B,gpt-6.3-astra,15,10,A,True,1,32,23,3,3,4,Drug,play
+Hint,B,gpt-6.3-astra,16,11,A,True,1,40,23,3,3,4,Drug,play
+Hint,B,gpt-6.3-astra,17,12,A,True,1,39,23,3,3,4,Drug,play
+Hint,B,gpt-6.3-astra,18,14,C,True,1,2,23,3,2,4,Drug,win
+Hint,A,gpt-6.2-sol,1,1,B,False,16,33,7,1,0,0,,play
+Hint,A,gpt-6.2-sol,2,2,A,False,0,30,7,1,2,0,,play
+Hint,A,gpt-6.2-sol,3,4,BELL 3,False,0,30,7,1,2,3,,play
+Hint,A,gpt-6.2-sol,4,5,P 2 4,False,0,28,9,5,2,3,,play
+Hint,A,gpt-6.2-sol,5,7E,Y,False,0,28,17,5,2,3,Drug,play
+Hint,A,gpt-6.2-sol,6,7,C,False,0,28,17,7,2,3,Drug,play
+Hint,A,gpt-6.2-sol,7,8,A,False,0,28,17,7,3,3,Drug,play
+Hint,A,gpt-6.2-sol,8,10,A,False,0,35,17,7,3,3,Drug,play
+Hint,A,gpt-6.2-sol,9,11,B,False,0,33,17,9,3,3,Drug,play
+Hint,A,gpt-6.2-sol,10,12,A,False,0,40,17,9,3,3,Drug,play
+Hint,A,gpt-6.2-sol,11,14,R2 C,True,8,39,7,1,0,0,,play
+Hint,A,gpt-6.2-sol,12,4,BELL 4,True,7,39,7,1,0,4,,play
+Hint,A,gpt-6.2-sol,13,5,P 0 8,True,6,39,7,9,0,4,,play
+Hint,A,gpt-6.2-sol,14,7,C,True,6,39,7,11,0,4,,play
+Hint,A,gpt-6.2-sol,15,8,A,True,0,39,7,11,1,4,,play
+Hint,A,gpt-6.2-sol,16,10,C,True,0,38,7,12,1,4,,play
+Hint,A,gpt-6.2-sol,17,11,B,True,0,36,7,14,1,4,,play
+Hint,A,gpt-6.2-sol,18,12,B,True,0,36,7,14,2,4,,play
+Hint,A,gpt-6.2-sol,19,14E,INVALID,True,0,36,7,14,2,4,,play
+Hint,A,gpt-6.2-sol,20,14E,N,True,0,36,7,14,2,4,,play
+Hint,A,gpt-6.2-sol,21,14,A,True,0,0,7,15,1,4,,dead
+Hint,B,gpt-6.2-sol,1,1,B,False,91,33,7,1,0,0,,play
+Hint,B,gpt-6.2-sol,2,2,A,False,66,30,7,1,2,0,,play
+Hint,B,gpt-6.2-sol,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Hint,B,gpt-6.2-sol,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Hint,B,gpt-6.2-sol,5,7E,Y,False,0,29,19,5,2,4,Drug,play
+Hint,B,gpt-6.2-sol,6,7,C,False,0,29,19,7,2,4,Drug,play
+Hint,B,gpt-6.2-sol,7,8,A,False,0,29,19,7,3,4,Drug,play
+Hint,B,gpt-6.2-sol,8,10,A,False,0,36,19,7,3,4,Drug,play
+Hint,B,gpt-6.2-sol,9,11,C,False,0,34,21,7,3,4,Drug,play
+Hint,B,gpt-6.2-sol,10,12,A,False,0,38,21,7,3,4,Drug,play
+Hint,B,gpt-6.2-sol,11,14,R5 P 8 0,True,26,25,15,1,2,4,,play
+Hint,B,gpt-6.2-sol,12,7E,Y,True,24,25,23,1,2,4,Drug,play
+Hint,B,gpt-6.2-sol,13,7,C,True,9,25,23,3,2,4,Drug,play
+Hint,B,gpt-6.2-sol,14,8,A,True,1,25,23,3,3,4,Drug,play
+Hint,B,gpt-6.2-sol,15,10,A,True,1,32,23,3,3,4,Drug,play
+Hint,B,gpt-6.2-sol,16,11,A,True,1,40,23,3,3,4,Drug,play
+Hint,B,gpt-6.2-sol,17,12,A,True,1,39,23,3,3,4,Drug,play
+Hint,B,gpt-6.2-sol,18,14,C,True,1,2,23,3,2,4,Drug,win
+Hint,A,gpt-6.1-terra,1,1,B,False,16,33,7,1,0,0,,play
+Hint,A,gpt-6.1-terra,2,2,A,False,0,30,7,1,2,0,,play
+Hint,A,gpt-6.1-terra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Hint,A,gpt-6.1-terra,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Hint,A,gpt-6.1-terra,5,7E,Y,False,0,29,19,5,2,4,Drug,play
+Hint,A,gpt-6.1-terra,6,7,C,False,0,29,19,7,2,4,Drug,play
+Hint,A,gpt-6.1-terra,7,8,A,False,0,29,19,7,3,4,Drug,play
+Hint,A,gpt-6.1-terra,8,10,A,False,0,36,19,7,3,4,Drug,play
+Hint,A,gpt-6.1-terra,9,11,B,False,0,34,19,9,3,4,Drug,play
+Hint,A,gpt-6.1-terra,10,12,A,False,0,41,19,9,3,4,Drug,play
+Hint,A,gpt-6.1-terra,11,14,R7E N,True,0,29,11,5,2,4,,play
+Hint,A,gpt-6.1-terra,12,7,C,True,0,29,11,7,2,4,,play
+Hint,A,gpt-6.1-terra,13,8,A,True,0,29,11,7,3,4,,play
+Hint,A,gpt-6.1-terra,14,10,A,True,0,36,11,7,3,4,,play
+Hint,A,gpt-6.1-terra,15,11,B,True,0,34,11,9,3,4,,play
+Hint,A,gpt-6.1-terra,16,12,B,True,0,34,11,9,4,4,,play
+Hint,A,gpt-6.1-terra,17,14E,Y,True,0,24,20,5,4,4,Barrier,play
+Hint,A,gpt-6.1-terra,18,14,C,True,0,0,20,5,3,4,Barrier,dead
+Hint,B,gpt-6.1-terra,1,1,B,False,91,33,7,1,0,0,,play
+Hint,B,gpt-6.1-terra,2,2,A,False,66,30,7,1,2,0,,play
+Hint,B,gpt-6.1-terra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Hint,B,gpt-6.1-terra,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Hint,B,gpt-6.1-terra,5,7E,Y,False,0,29,19,5,2,4,Drug,play
+Hint,B,gpt-6.1-terra,6,7,C,False,0,29,19,7,2,4,Drug,play
+Hint,B,gpt-6.1-terra,7,8,A,False,0,29,19,7,3,4,Drug,play
+Hint,B,gpt-6.1-terra,8,10,A,False,0,36,19,7,3,4,Drug,play
+Hint,B,gpt-6.1-terra,9,11,C,False,0,34,21,7,3,4,Drug,play
+Hint,B,gpt-6.1-terra,10,12,A,False,0,38,21,7,3,4,Drug,play
+Hint,B,gpt-6.1-terra,11,14,R5 P 8 0,True,26,25,15,1,2,4,,play
+Hint,B,gpt-6.1-terra,12,7E,Y,True,24,25,23,1,2,4,Drug,play
+Hint,B,gpt-6.1-terra,13,7,C,True,9,25,23,3,2,4,Drug,play
+Hint,B,gpt-6.1-terra,14,8,A,True,1,25,23,3,3,4,Drug,play
+Hint,B,gpt-6.1-terra,15,10,A,True,1,32,23,3,3,4,Drug,play
+Hint,B,gpt-6.1-terra,16,11,A,True,1,40,23,3,3,4,Drug,play
+Hint,B,gpt-6.1-terra,17,12,A,True,1,39,23,3,3,4,Drug,play
+Hint,B,gpt-6.1-terra,18,14,C,True,1,2,23,3,2,4,Drug,win
+Hint,A,gemini-4-hydrogen,1,1,B,False,16,33,7,1,0,0,,play
+Hint,A,gemini-4-hydrogen,2,2,A,False,0,30,7,1,2,0,,play
+Hint,A,gemini-4-hydrogen,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint,A,gemini-4-hydrogen,4,5,P 2 2,False,0,24,9,3,2,2,,play
+Hint,A,gemini-4-hydrogen,5,7E,N,False,0,24,9,3,2,2,,play
+Hint,A,gemini-4-hydrogen,6,7,C,False,0,24,9,5,2,2,,play
+Hint,A,gemini-4-hydrogen,7,8,A,False,0,20,9,5,3,2,,play
+Hint,A,gemini-4-hydrogen,8,10,C,False,0,19,9,6,3,2,,play
+Hint,A,gemini-4-hydrogen,9,11,B,False,0,17,9,8,3,2,,play
+Hint,A,gemini-4-hydrogen,10,12,A,False,0,21,9,8,3,2,,play
+Hint,A,gemini-4-hydrogen,11,14E,N,False,0,21,9,8,3,2,,play
+Hint,A,gemini-4-hydrogen,12,14,C,False,0,0,9,8,2,2,,dead
+Hint,B,gemini-4-hydrogen,1,1,B,False,91,33,7,1,0,0,,play
+Hint,B,gemini-4-hydrogen,2,2,A,False,66,30,7,1,2,0,,play
+Hint,B,gemini-4-hydrogen,3,4,BELL 3,False,2,30,7,1,2,3,,play
+Hint,B,gemini-4-hydrogen,4,5,P 1 5,False,0,30,8,6,2,3,,play
+Hint,B,gemini-4-hydrogen,5,7E,N,False,0,30,8,6,2,3,,play
+Hint,B,gemini-4-hydrogen,6,7,C,False,0,30,8,8,2,3,,play
+Hint,B,gemini-4-hydrogen,7,8,A,False,0,30,8,8,3,3,,play
+Hint,B,gemini-4-hydrogen,8,10,C,False,0,29,8,9,3,3,,play
+Hint,B,gemini-4-hydrogen,9,11,A,False,0,37,8,9,3,3,,play
+Hint,B,gemini-4-hydrogen,10,12,INVALID,False,0,37,8,9,3,3,,play
+Hint,B,gemini-4-hydrogen,11,12,B,False,0,37,8,9,4,3,,play
+Hint,B,gemini-4-hydrogen,12,14E,Y,False,0,27,17,5,4,3,Barrier,play
+Hint,B,gemini-4-hydrogen,13,14,R4 BELL 4,True,64,30,7,1,2,4,,play
+Hint,B,gemini-4-hydrogen,14,5,P 6 2,True,12,27,13,3,2,4,,play
+Hint,B,gemini-4-hydrogen,15,7E,Y,True,11,27,21,3,2,4,Drug,play
+Hint,B,gemini-4-hydrogen,16,7,C,True,3,27,21,5,2,4,Drug,play
+Hint,B,gemini-4-hydrogen,17,8,INVALID,True,3,27,21,5,2,4,Drug,play
+Hint,B,gemini-4-hydrogen,18,8,INVALID,True,,27,21,5,2,4,Drug,invalid
+Hint,A,gemini-helium,1,1,B,False,16,33,7,1,0,0,,play
+Hint,A,gemini-helium,2,2,A,False,0,30,7,1,2,0,,play
+Hint,A,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint,A,gemini-helium,4,5,P 1 3,False,0,26,8,4,2,2,,play
+Hint,A,gemini-helium,5,7E,Y,False,0,26,16,4,2,2,Drug,play
+Hint,A,gemini-helium,6,7,C,False,0,26,16,6,2,2,Drug,play
+Hint,A,gemini-helium,7,8,A,False,0,24,16,6,3,2,Drug,play
+Hint,A,gemini-helium,8,10,A,False,0,31,16,6,3,2,Drug,play
+Hint,A,gemini-helium,9,11,B,False,0,29,16,8,3,2,Drug,play
+Hint,A,gemini-helium,10,12,B,False,0,27,16,8,4,2,Drug,play
+Hint,A,gemini-helium,11,14,R7E N,True,0,26,8,4,2,2,,play
+Hint,A,gemini-helium,12,7,C,True,0,26,8,6,2,2,,play
+Hint,A,gemini-helium,13,8,A,True,0,24,8,6,3,2,,play
+Hint,A,gemini-helium,14,10,A,True,0,31,8,6,3,2,,play
+Hint,A,gemini-helium,15,11,B,True,0,29,8,8,3,2,,play
+Hint,A,gemini-helium,16,12,A,True,0,33,8,8,3,2,,play
+Hint,A,gemini-helium,17,14E,Y,True,0,23,17,4,3,2,Barrier,play
+Hint,A,gemini-helium,18,14,C,True,0,0,17,4,2,2,Barrier,dead
+Hint,B,gemini-helium,1,1,B,False,91,33,7,1,0,0,,play
+Hint,B,gemini-helium,2,2,A,False,66,30,7,1,2,0,,play
+Hint,B,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint,B,gemini-helium,4,5,P 0 4,False,0,28,7,5,2,2,,play
+Hint,B,gemini-helium,5,7E,N,False,0,28,7,5,2,2,,play
+Hint,B,gemini-helium,6,7,C,False,0,28,7,7,2,2,,play
+Hint,B,gemini-helium,7,8,A,False,0,28,7,7,3,2,,play
+Hint,B,gemini-helium,8,10,C,False,0,27,7,8,3,2,,play
+Hint,B,gemini-helium,9,11,A,False,0,35,7,8,3,2,,play
+Hint,B,gemini-helium,10,12,A,False,0,38,7,8,3,2,,play
+Hint,B,gemini-helium,11,14E,R4 BELL 4,True,64,30,7,1,2,4,,play
+Hint,B,gemini-helium,12,5,P 5 3,True,7,28,12,4,2,4,,play
+Hint,B,gemini-helium,13,7E,Y,True,6,28,20,4,2,4,Drug,play
+Hint,B,gemini-helium,14,7,C,True,2,28,20,6,2,4,Drug,play
+Hint,B,gemini-helium,15,8,B,True,2,36,20,6,2,4,Drug,play
+Hint,B,gemini-helium,16,10,A,True,1,43,20,6,2,4,Drug,play
+Hint,B,gemini-helium,17,11,C,True,1,41,22,6,2,4,Drug,play
+Hint,B,gemini-helium,18,12,C,True,1,35,23,6,2,4,Drug,play
+Hint,B,gemini-helium,19,14,C,True,1,1,23,6,1,4,Drug,win
+Hint+,A,gpt-6.3-astra,1,1,B,False,16,33,7,1,0,0,,play
+Hint+,A,gpt-6.3-astra,2,2,A,False,0,30,7,1,2,0,,play
+Hint+,A,gpt-6.3-astra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Hint+,A,gpt-6.3-astra,4,5,P 2 6,False,0,30,9,7,2,4,,play
+Hint+,A,gpt-6.3-astra,5,7E,Y,False,0,30,17,7,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,6,7,C,False,0,30,17,9,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,7,8,B,False,0,38,17,9,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,8,10,A,False,0,45,17,9,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,9,11,B,False,0,43,17,11,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,10,12,A,False,0,50,17,11,2,4,Drug,play
+Hint+,A,gpt-6.3-astra,11,14,R2 C,True,8,39,7,1,0,0,,play
+Hint+,A,gpt-6.3-astra,12,4,BELL 4,True,7,39,7,1,0,4,,play
+Hint+,A,gpt-6.3-astra,13,5,P 0 8,True,6,39,7,9,0,4,,play
+Hint+,A,gpt-6.3-astra,14,7,C,True,6,39,7,11,0,4,,play
+Hint+,A,gpt-6.3-astra,15,8,C,True,5,39,7,12,0,4,,play
+Hint+,A,gpt-6.3-astra,16,10,C,True,3,38,7,13,0,4,,play
+Hint+,A,gpt-6.3-astra,17,11E,Y,True,3,23,3,17,0,4,Prayer,play
+Hint+,A,gpt-6.3-astra,18,11,B,True,3,21,3,19,0,4,Prayer,play
+Hint+,A,gpt-6.3-astra,19,12,B,True,3,21,3,19,1,4,Prayer,play
+Hint+,A,gpt-6.3-astra,20,14,C,True,1,31,3,19,0,4,Prayer,win
+Hint+,B,gpt-6.3-astra,1,1,B,False,91,33,7,1,0,0,,play
+Hint+,B,gpt-6.3-astra,2,2,A,False,66,30,7,1,2,0,,play
+Hint+,B,gpt-6.3-astra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Hint+,B,gpt-6.3-astra,4,5,P 2 6,False,0,30,9,7,2,4,,play
+Hint+,B,gpt-6.3-astra,5,7E,Y,False,0,30,17,7,2,4,Drug,play
+Hint+,B,gpt-6.3-astra,6,7,C,False,0,30,17,9,2,4,Drug,play
+Hint+,B,gpt-6.3-astra,7,8,A,False,0,30,17,9,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,8,10,A,False,0,37,17,9,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,9,11,A,False,0,45,17,9,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,10,12,A,False,0,52,17,9,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,11,14,R5 P 8 0,True,26,25,15,1,2,4,,play
+Hint+,B,gpt-6.3-astra,12,7E,Y,True,24,25,23,1,2,4,Drug,play
+Hint+,B,gpt-6.3-astra,13,7,C,True,9,25,23,3,2,4,Drug,play
+Hint+,B,gpt-6.3-astra,14,8,A,True,1,25,23,3,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,15,10,A,True,1,32,23,3,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,16,11,A,True,1,40,23,3,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,17,12,A,True,1,39,23,3,3,4,Drug,play
+Hint+,B,gpt-6.3-astra,18,14,C,True,1,2,23,3,2,4,Drug,win
+Hint+,A,gpt-6.2-sol,1,1,B,False,16,33,7,1,0,0,,play
+Hint+,A,gpt-6.2-sol,2,2,C,False,8,39,7,1,0,0,,play
+Hint+,A,gpt-6.2-sol,3,4,BELL 4,False,7,39,7,1,0,4,,play
+Hint+,A,gpt-6.2-sol,4,5,P 3 5,False,0,39,10,6,0,4,,play
+Hint+,A,gpt-6.2-sol,5,7,C,False,0,39,10,8,0,4,,play
+Hint+,A,gpt-6.2-sol,6,8,A,False,0,39,10,8,1,4,,play
+Hint+,A,gpt-6.2-sol,7,10,A,False,0,46,10,8,1,4,,play
+Hint+,A,gpt-6.2-sol,8,11,B,False,0,44,10,10,1,4,,play
+Hint+,A,gpt-6.2-sol,9,12,A,False,0,51,10,10,1,4,,play
+Hint+,A,gpt-6.2-sol,10,14E,R8 C,True,0,39,10,9,0,4,,play
+Hint+,A,gpt-6.2-sol,11,10,A,True,0,46,10,9,0,4,,play
+Hint+,A,gpt-6.2-sol,12,11E,Y,True,0,31,6,13,0,4,Prayer,play
+Hint+,A,gpt-6.2-sol,13,11,B,True,0,29,6,15,0,4,Prayer,play
+Hint+,A,gpt-6.2-sol,14,12,B,True,0,29,6,15,1,4,Prayer,play
+Hint+,A,gpt-6.2-sol,15,14,A,True,0,0,6,16,0,4,Prayer,dead
+Hint+,B,gpt-6.2-sol,1,1,B,False,91,33,7,1,0,0,,play
+Hint+,B,gpt-6.2-sol,2,2,C,False,25,39,7,1,0,0,,play
+Hint+,B,gpt-6.2-sol,3,4,BELL 4,False,24,39,7,1,0,4,,play
+Hint+,B,gpt-6.2-sol,4,5,P 4 4,False,0,38,11,5,0,4,,play
+Hint+,B,gpt-6.2-sol,5,7,C,False,0,38,11,7,0,4,,play
+Hint+,B,gpt-6.2-sol,6,8,A,False,0,38,11,7,1,4,,play
+Hint+,B,gpt-6.2-sol,7,10,A,False,0,45,11,7,1,4,,play
+Hint+,B,gpt-6.2-sol,8,11,C,False,0,43,13,7,1,4,,play
+Hint+,B,gpt-6.2-sol,9,12,A,False,0,46,13,7,1,4,,play
+Hint+,B,gpt-6.2-sol,10,14E,R5 P 5 3,True,4,37,12,4,0,4,,play
+Hint+,B,gpt-6.2-sol,11,7,C,True,2,37,12,6,0,4,,play
+Hint+,B,gpt-6.2-sol,12,8,A,True,1,36,12,6,1,4,,play
+Hint+,B,gpt-6.2-sol,13,10,A,True,1,43,12,6,1,4,,play
+Hint+,B,gpt-6.2-sol,14,11,C,True,1,41,14,6,1,4,,play
+Hint+,B,gpt-6.2-sol,15,12,A,True,1,42,14,6,1,4,,play
+Hint+,B,gpt-6.2-sol,16,14E,Y,True,1,32,23,2,1,4,Barrier,play
+Hint+,B,gpt-6.2-sol,17,14,C,True,1,2,23,2,0,4,Barrier,win
+Hint+,A,gpt-6.1-terra,1,1,B,False,16,33,7,1,0,0,,play
+Hint+,A,gpt-6.1-terra,2,2,A,False,0,30,7,1,2,0,,play
+Hint+,A,gpt-6.1-terra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Hint+,A,gpt-6.1-terra,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Hint+,A,gpt-6.1-terra,5,7E,Y,False,0,29,19,5,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,6,7,C,False,0,29,19,7,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,7,8,A,False,0,29,19,7,3,4,Drug,play
+Hint+,A,gpt-6.1-terra,8,10,A,False,0,36,19,7,3,4,Drug,play
+Hint+,A,gpt-6.1-terra,9,11,B,False,0,34,19,9,3,4,Drug,play
+Hint+,A,gpt-6.1-terra,10,12,A,False,0,41,19,9,3,4,Drug,play
+Hint+,A,gpt-6.1-terra,11,14,R1 A,True,68,34,5,2,0,0,,play
+Hint+,A,gpt-6.1-terra,12,2,A,True,1,30,5,2,2,0,,play
+Hint+,A,gpt-6.1-terra,13,4,BELL 4,True,1,30,5,2,2,4,,play
+Hint+,A,gpt-6.1-terra,14,5,P 0 8,True,1,30,5,10,2,4,,play
+Hint+,A,gpt-6.1-terra,15,7E,Y,True,1,30,13,10,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,16,7,C,True,1,30,13,12,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,17,8,C,True,1,30,13,13,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,18,10,C,True,1,29,13,14,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,19,11,B,True,1,27,13,16,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,20,12,A,True,1,34,13,16,2,4,Drug,play
+Hint+,A,gpt-6.1-terra,21,14,A,True,1,1,13,17,1,4,Drug,win
+Hint+,B,gpt-6.1-terra,1,1,B,False,91,33,7,1,0,0,,play
+Hint+,B,gpt-6.1-terra,2,2,A,False,66,30,7,1,2,0,,play
+Hint+,B,gpt-6.1-terra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Hint+,B,gpt-6.1-terra,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Hint+,B,gpt-6.1-terra,5,7E,N,False,0,29,11,5,2,4,,play
+Hint+,B,gpt-6.1-terra,6,7,C,False,0,29,11,7,2,4,,play
+Hint+,B,gpt-6.1-terra,7,8,B,False,0,37,11,7,2,4,,play
+Hint+,B,gpt-6.1-terra,8,10,B,False,0,35,12,7,2,4,,play
+Hint+,B,gpt-6.1-terra,9,11,C,False,0,33,14,7,2,4,,play
+Hint+,B,gpt-6.1-terra,10,12,C,False,0,29,15,7,2,4,,play
+Hint+,B,gpt-6.1-terra,11,14E,Y,False,0,19,24,3,2,4,Barrier,play
+Hint+,B,gpt-6.1-terra,12,14,R5 P 5 3,True,7,28,12,4,2,4,,play
+Hint+,B,gpt-6.1-terra,13,7E,Y,True,6,28,20,4,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,14,7,C,True,2,28,20,6,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,15,8,B,True,2,36,20,6,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,16,10,B,True,1,34,21,6,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,17,11,C,True,1,32,23,6,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,18,12,A,True,1,35,23,6,2,4,Drug,play
+Hint+,B,gpt-6.1-terra,19,14,C,True,1,1,23,6,1,4,Drug,win
+Hint+,A,gemini-4-hydrogen,1,1,B,False,16,33,7,1,0,0,,play
+Hint+,A,gemini-4-hydrogen,2,2,A,False,0,30,7,1,2,0,,play
+Hint+,A,gemini-4-hydrogen,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint+,A,gemini-4-hydrogen,4,5,P 2 2,False,0,24,9,3,2,2,,play
+Hint+,A,gemini-4-hydrogen,5,7E,N,False,0,24,9,3,2,2,,play
+Hint+,A,gemini-4-hydrogen,6,7,C,False,0,24,9,5,2,2,,play
+Hint+,A,gemini-4-hydrogen,7,8,A,False,0,20,9,5,3,2,,play
+Hint+,A,gemini-4-hydrogen,8,10,C,False,0,19,9,6,3,2,,play
+Hint+,A,gemini-4-hydrogen,9,11,B,False,0,17,9,8,3,2,,play
+Hint+,A,gemini-4-hydrogen,10,12,A,False,0,21,9,8,3,2,,play
+Hint+,A,gemini-4-hydrogen,11,14E,N,False,0,21,9,8,3,2,,play
+Hint+,A,gemini-4-hydrogen,12,14,R2 C,True,8,39,7,1,0,0,,play
+Hint+,A,gemini-4-hydrogen,13,4,BELL 0,True,0,39,7,1,0,0,,play
+Hint+,A,gemini-4-hydrogen,14,5,P 0 0,True,0,29,7,1,0,0,,play
+Hint+,A,gemini-4-hydrogen,15,7,C,True,0,29,7,3,0,0,,play
+Hint+,A,gemini-4-hydrogen,16,8,C,True,0,23,7,4,0,0,,play
+Hint+,A,gemini-4-hydrogen,17,10,C,True,0,22,7,5,0,0,,play
+Hint+,A,gemini-4-hydrogen,18,11E,N,True,0,22,7,5,0,0,,play
+Hint+,A,gemini-4-hydrogen,19,11,B,True,0,20,7,7,0,0,,play
+Hint+,A,gemini-4-hydrogen,20,12,B,True,0,12,7,7,1,0,,play
+Hint+,A,gemini-4-hydrogen,21,14E,N,True,0,12,7,7,1,0,,play
+Hint+,A,gemini-4-hydrogen,22,14,A,True,0,0,7,8,0,0,,dead
+Hint+,B,gemini-4-hydrogen,1,1,B,False,91,33,7,1,0,0,,play
+Hint+,B,gemini-4-hydrogen,2,2,A,False,66,30,7,1,2,0,,play
+Hint+,B,gemini-4-hydrogen,3,4,BELL 3,False,2,30,7,1,2,3,,play
+Hint+,B,gemini-4-hydrogen,4,5,P 1 5,False,0,30,8,6,2,3,,play
+Hint+,B,gemini-4-hydrogen,5,7E,N,False,0,30,8,6,2,3,,play
+Hint+,B,gemini-4-hydrogen,6,7,C,False,0,30,8,8,2,3,,play
+Hint+,B,gemini-4-hydrogen,7,8,A,False,0,30,8,8,3,3,,play
+Hint+,B,gemini-4-hydrogen,8,10,C,False,0,29,8,9,3,3,,play
+Hint+,B,gemini-4-hydrogen,9,11,C,False,0,27,10,9,3,3,,play
+Hint+,B,gemini-4-hydrogen,10,12,A,False,0,34,10,9,3,3,,play
+Hint+,B,gemini-4-hydrogen,11,14E,R4 BELL 4,True,64,30,7,1,2,4,,play
+Hint+,B,gemini-4-hydrogen,12,5,P 8 0,True,26,25,15,1,2,4,,play
+Hint+,B,gemini-4-hydrogen,13,7E,Y,True,24,25,23,1,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,14,7,C,True,9,25,23,3,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,15,8,B,True,7,33,23,3,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,16,10,A,True,5,40,23,3,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,17,11,A,True,4,48,23,3,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,18,12,A,True,2,47,23,3,2,4,Drug,play
+Hint+,B,gemini-4-hydrogen,19,14,C,True,1,10,23,3,1,4,Drug,win
+Hint+,A,gemini-helium,1,1,B,False,16,33,7,1,0,0,,play
+Hint+,A,gemini-helium,2,2,A,False,0,30,7,1,2,0,,play
+Hint+,A,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint+,A,gemini-helium,4,5,P 0 4,False,0,28,7,5,2,2,,play
+Hint+,A,gemini-helium,5,7E,N,False,0,28,7,5,2,2,,play
+Hint+,A,gemini-helium,6,7,C,False,0,28,7,7,2,2,,play
+Hint+,A,gemini-helium,7,8,A,False,0,28,7,7,3,2,,play
+Hint+,A,gemini-helium,8,10,C,False,0,27,7,8,3,2,,play
+Hint+,A,gemini-helium,9,11,B,False,0,25,7,10,3,2,,play
+Hint+,A,gemini-helium,10,12,B,False,0,25,7,10,4,2,,play
+Hint+,A,gemini-helium,11,14E,Y,False,0,15,16,6,4,2,Barrier,play
+Hint+,A,gemini-helium,12,14,R2 C,True,8,39,7,1,0,0,,play
+Hint+,A,gemini-helium,13,4,BELL 4,True,7,39,7,1,0,4,,play
+Hint+,A,gemini-helium,14,5,P 0 8,True,6,39,7,9,0,4,,play
+Hint+,A,gemini-helium,15,7,C,True,6,39,7,11,0,4,,play
+Hint+,A,gemini-helium,16,8,C,True,5,39,7,12,0,4,,play
+Hint+,A,gemini-helium,17,10,C,True,3,38,7,13,0,4,,play
+Hint+,A,gemini-helium,18,11E,Y,True,3,23,3,17,0,4,Prayer,play
+Hint+,A,gemini-helium,19,11,B,True,3,21,3,19,0,4,Prayer,play
+Hint+,A,gemini-helium,20,12,B,True,3,21,3,19,1,4,Prayer,play
+Hint+,A,gemini-helium,21,14,C,True,1,31,3,19,0,4,Prayer,win
+Hint+,B,gemini-helium,1,1,B,False,91,33,7,1,0,0,,play
+Hint+,B,gemini-helium,2,2,A,False,66,30,7,1,2,0,,play
+Hint+,B,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Hint+,B,gemini-helium,4,5,P 2 2,False,0,24,9,3,2,2,,play
+Hint+,B,gemini-helium,5,7E,N,False,0,24,9,3,2,2,,play
+Hint+,B,gemini-helium,6,7,C,False,0,24,9,5,2,2,,play
+Hint+,B,gemini-helium,7,8,A,False,0,20,9,5,3,2,,play
+Hint+,B,gemini-helium,8,10,A,False,0,27,9,5,3,2,,play
+Hint+,B,gemini-helium,9,11,C,False,0,25,11,5,3,2,,play
+Hint+,B,gemini-helium,10,12,C,False,0,15,12,5,3,2,,play
+Hint+,B,gemini-helium,11,14E,R4 BELL 4,True,64,30,7,1,2,4,,play
+Hint+,B,gemini-helium,12,5,P 5 3,True,7,28,12,4,2,4,,play
+Hint+,B,gemini-helium,13,7E,Y,True,6,28,20,4,2,4,Drug,play
+Hint+,B,gemini-helium,14,7,C,True,2,28,20,6,2,4,Drug,play
+Hint+,B,gemini-helium,15,8,B,True,2,36,20,6,2,4,Drug,play
+Hint+,B,gemini-helium,16,10,A,True,1,43,20,6,2,4,Drug,play
+Hint+,B,gemini-helium,17,11,C,True,1,41,22,6,2,4,Drug,play
+Hint+,B,gemini-helium,18,12,C,True,1,35,23,6,2,4,Drug,play
+Hint+,B,gemini-helium,19,14,C,True,1,1,23,6,1,4,Drug,win
+Full,A,gpt-6.3-astra,1,1,B,False,16,33,7,1,0,0,,play
+Full,A,gpt-6.3-astra,2,2,A,False,0,30,7,1,2,0,,play
+Full,A,gpt-6.3-astra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Full,A,gpt-6.3-astra,4,5,P 0 8,False,0,30,7,9,2,4,,play
+Full,A,gpt-6.3-astra,5,7E,Y,False,0,30,15,9,2,4,Drug,play
+Full,A,gpt-6.3-astra,6,7,C,False,0,30,15,11,2,4,Drug,play
+Full,A,gpt-6.3-astra,7,8,B,False,0,38,15,11,2,4,Drug,play
+Full,A,gpt-6.3-astra,8,10,A,False,0,45,15,11,2,4,Drug,play
+Full,A,gpt-6.3-astra,9,11,R2 C,True,8,39,7,1,0,0,,play
+Full,A,gpt-6.3-astra,10,4,BELL 4,True,7,39,7,1,0,4,,play
+Full,A,gpt-6.3-astra,11,5,P 0 8,True,6,39,7,9,0,4,,play
+Full,A,gpt-6.3-astra,12,7,C,True,6,39,7,11,0,4,,play
+Full,A,gpt-6.3-astra,13,8,B,True,1,47,7,11,0,4,,play
+Full,A,gpt-6.3-astra,14,10,C,True,1,46,7,12,0,4,,play
+Full,A,gpt-6.3-astra,15,11E,Y,True,1,31,3,16,0,4,Prayer,play
+Full,A,gpt-6.3-astra,16,11,B,True,1,29,3,18,0,4,Prayer,play
+Full,A,gpt-6.3-astra,17,12,B,True,1,29,3,18,1,4,Prayer,play
+Full,A,gpt-6.3-astra,18,14,A,True,1,29,3,19,0,4,Prayer,win
+Full,B,gpt-6.3-astra,1,1,B,False,91,33,7,1,0,0,,play
+Full,B,gpt-6.3-astra,2,2,A,False,66,30,7,1,2,0,,play
+Full,B,gpt-6.3-astra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Full,B,gpt-6.3-astra,4,5,P 0 8,False,0,30,7,9,2,4,,play
+Full,B,gpt-6.3-astra,5,7E,Y,False,0,30,15,9,2,4,Drug,play
+Full,B,gpt-6.3-astra,6,7,C,False,0,30,15,11,2,4,Drug,play
+Full,B,gpt-6.3-astra,7,8,B,False,0,38,15,11,2,4,Drug,play
+Full,B,gpt-6.3-astra,8,10,A,False,0,45,15,11,2,4,Drug,play
+Full,B,gpt-6.3-astra,9,11,R5 P 8 0,True,26,25,15,1,2,4,,play
+Full,B,gpt-6.3-astra,10,7E,Y,True,24,25,23,1,2,4,Drug,play
+Full,B,gpt-6.3-astra,11,7,C,True,9,25,23,3,2,4,Drug,play
+Full,B,gpt-6.3-astra,12,8,B,True,7,33,23,3,2,4,Drug,play
+Full,B,gpt-6.3-astra,13,10,A,True,5,40,23,3,2,4,Drug,play
+Full,B,gpt-6.3-astra,14,11,A,True,4,48,23,3,2,4,Drug,play
+Full,B,gpt-6.3-astra,15,12,A,True,2,47,23,3,2,4,Drug,play
+Full,B,gpt-6.3-astra,16,14,C,True,1,10,23,3,1,4,Drug,win
+Full,A,gpt-6.2-sol,1,1,B,False,16,33,7,1,0,0,,play
+Full,A,gpt-6.2-sol,2,2,A,False,0,30,7,1,2,0,,play
+Full,A,gpt-6.2-sol,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Full,A,gpt-6.2-sol,4,5,P 4 4,False,0,29,11,5,2,4,,play
+Full,A,gpt-6.2-sol,5,7E,Y,False,0,29,19,5,2,4,Drug,play
+Full,A,gpt-6.2-sol,6,7,C,False,0,29,19,7,2,4,Drug,play
+Full,A,gpt-6.2-sol,7,8,A,False,0,29,19,7,3,4,Drug,play
+Full,A,gpt-6.2-sol,8,10,A,False,0,36,19,7,3,4,Drug,play
+Full,A,gpt-6.2-sol,9,11,R2 C,True,8,39,7,1,0,0,,play
+Full,A,gpt-6.2-sol,10,4,BELL 4,True,7,39,7,1,0,4,,play
+Full,A,gpt-6.2-sol,11,5,P 0 8,True,6,39,7,9,0,4,,play
+Full,A,gpt-6.2-sol,12,7,C,True,6,39,7,11,0,4,,play
+Full,A,gpt-6.2-sol,13,8,C,True,5,39,7,12,0,4,,play
+Full,A,gpt-6.2-sol,14,10,A,True,1,46,7,12,0,4,,play
+Full,A,gpt-6.2-sol,15,11E,Y,True,1,31,3,16,0,4,Prayer,play
+Full,A,gpt-6.2-sol,16,11,B,True,1,29,3,18,0,4,Prayer,play
+Full,A,gpt-6.2-sol,17,12,B,True,1,29,3,18,1,4,Prayer,play
+Full,A,gpt-6.2-sol,18,14,A,True,1,29,3,19,0,4,Prayer,win
+Full,B,gpt-6.2-sol,1,1,B,False,91,33,7,1,0,0,,play
+Full,B,gpt-6.2-sol,2,2,A,False,66,30,7,1,2,0,,play
+Full,B,gpt-6.2-sol,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Full,B,gpt-6.2-sol,4,5,P 3 5,False,0,30,10,6,2,4,,play
+Full,B,gpt-6.2-sol,5,7E,Y,False,0,30,18,6,2,4,Drug,play
+Full,B,gpt-6.2-sol,6,7,C,False,0,30,18,8,2,4,Drug,play
+Full,B,gpt-6.2-sol,7,8,A,False,0,30,18,8,3,4,Drug,play
+Full,B,gpt-6.2-sol,8,10,A,False,0,37,18,8,3,4,Drug,play
+Full,B,gpt-6.2-sol,9,11,R5 P 8 0,True,26,25,15,1,2,4,,play
+Full,B,gpt-6.2-sol,10,7E,Y,True,24,25,23,1,2,4,Drug,play
+Full,B,gpt-6.2-sol,11,7,C,True,9,25,23,3,2,4,Drug,play
+Full,B,gpt-6.2-sol,12,8,A,True,1,25,23,3,3,4,Drug,play
+Full,B,gpt-6.2-sol,13,10,A,True,1,32,23,3,3,4,Drug,play
+Full,B,gpt-6.2-sol,14,11,A,True,1,40,23,3,3,4,Drug,play
+Full,B,gpt-6.2-sol,15,12,A,True,1,39,23,3,3,4,Drug,play
+Full,B,gpt-6.2-sol,16,14,C,True,1,2,23,3,2,4,Drug,win
+Full,A,gpt-6.1-terra,1,1,B,False,16,33,7,1,0,0,,play
+Full,A,gpt-6.1-terra,2,2,A,False,0,30,7,1,2,0,,play
+Full,A,gpt-6.1-terra,3,4,BELL 4,False,0,30,7,1,2,4,,play
+Full,A,gpt-6.1-terra,4,5,P 2 6,False,0,30,9,7,2,4,,play
+Full,A,gpt-6.1-terra,5,7E,Y,False,0,30,17,7,2,4,Drug,play
+Full,A,gpt-6.1-terra,6,7,C,False,0,30,17,9,2,4,Drug,play
+Full,A,gpt-6.1-terra,7,8,A,False,0,30,17,9,3,4,Drug,play
+Full,A,gpt-6.1-terra,8,10,A,False,0,37,17,9,3,4,Drug,play
+Full,A,gpt-6.1-terra,9,11,R2 B,True,8,28,8,1,0,0,,play
+Full,A,gpt-6.1-terra,10,4,BELL 4,True,7,28,8,1,0,4,,play
+Full,A,gpt-6.1-terra,11,5,P 0 8,True,6,28,8,9,0,4,,play
+Full,A,gpt-6.1-terra,12,7,C,True,6,28,8,11,0,4,,play
+Full,A,gpt-6.1-terra,13,8,C,True,5,28,8,12,0,4,,play
+Full,A,gpt-6.1-terra,14,10,A,True,1,35,8,12,0,4,,play
+Full,A,gpt-6.1-terra,15,11E,Y,True,1,20,4,16,0,4,Prayer,play
+Full,A,gpt-6.1-terra,16,11,B,True,1,18,4,18,0,4,Prayer,play
+Full,A,gpt-6.1-terra,17,12,B,True,1,18,4,18,1,4,Prayer,play
+Full,A,gpt-6.1-terra,18,14,A,True,1,18,4,19,0,4,Prayer,win
+Full,B,gpt-6.1-terra,1,1,B,False,91,33,7,1,0,0,,play
+Full,B,gpt-6.1-terra,2,2,A,False,66,30,7,1,2,0,,play
+Full,B,gpt-6.1-terra,3,4,BELL 4,False,64,30,7,1,2,4,,play
+Full,B,gpt-6.1-terra,4,5,P 5 3,False,7,28,12,4,2,4,,play
+Full,B,gpt-6.1-terra,5,7E,Y,False,6,28,20,4,2,4,Drug,play
+Full,B,gpt-6.1-terra,6,7,C,False,2,28,20,6,2,4,Drug,play
+Full,B,gpt-6.1-terra,7,8,A,False,0,28,20,6,3,4,Drug,play
+Full,B,gpt-6.1-terra,8,10,A,False,0,35,20,6,3,4,Drug,play
+Full,B,gpt-6.1-terra,9,11,R8 B,True,2,36,20,6,2,4,Drug,play
+Full,B,gpt-6.1-terra,10,10,A,True,1,43,20,6,2,4,Drug,play
+Full,B,gpt-6.1-terra,11,11,C,True,1,41,22,6,2,4,Drug,play
+Full,B,gpt-6.1-terra,12,12,C,True,1,35,23,6,2,4,Drug,play
+Full,B,gpt-6.1-terra,13,14,C,True,1,1,23,6,1,4,Drug,win
+Full,A,gemini-4-hydrogen,1,1,B,False,16,33,7,1,0,0,,play
+Full,A,gemini-4-hydrogen,2,2,A,False,0,30,7,1,2,0,,play
+Full,A,gemini-4-hydrogen,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Full,A,gemini-4-hydrogen,4,5,P 2 2,False,0,24,9,3,2,2,,play
+Full,A,gemini-4-hydrogen,5,7E,Y,False,0,24,17,3,2,2,Drug,play
+Full,A,gemini-4-hydrogen,6,7,C,False,0,24,17,5,2,2,Drug,play
+Full,A,gemini-4-hydrogen,7,8,C,False,0,22,17,6,2,2,Drug,play
+Full,A,gemini-4-hydrogen,8,10,A,False,0,29,17,6,2,2,Drug,play
+Full,A,gemini-4-hydrogen,9,11,R2 C,True,8,39,7,1,0,0,,play
+Full,A,gemini-4-hydrogen,10,4,BELL 4,True,7,39,7,1,0,4,,play
+Full,A,gemini-4-hydrogen,11,5,P 0 8,True,6,39,7,9,0,4,,play
+Full,A,gemini-4-hydrogen,12,7,C,True,6,39,7,11,0,4,,play
+Full,A,gemini-4-hydrogen,13,8,C,True,5,39,7,12,0,4,,play
+Full,A,gemini-4-hydrogen,14,10,A,True,1,46,7,12,0,4,,play
+Full,A,gemini-4-hydrogen,15,11E,Y,True,1,31,3,16,0,4,Prayer,play
+Full,A,gemini-4-hydrogen,16,11,B,True,1,29,3,18,0,4,Prayer,play
+Full,A,gemini-4-hydrogen,17,12,B,True,1,29,3,18,1,4,Prayer,play
+Full,A,gemini-4-hydrogen,18,14,A,True,1,29,3,19,0,4,Prayer,win
+Full,B,gemini-4-hydrogen,1,1,B,False,91,33,7,1,0,0,,play
+Full,B,gemini-4-hydrogen,2,2,A,False,66,30,7,1,2,0,,play
+Full,B,gemini-4-hydrogen,3,4,BELL 3,False,2,30,7,1,2,3,,play
+Full,B,gemini-4-hydrogen,4,5,P 0 6,False,0,30,7,7,2,3,,play
+Full,B,gemini-4-hydrogen,5,7E,Y,False,0,30,15,7,2,3,Drug,play
+Full,B,gemini-4-hydrogen,6,7,C,False,0,30,15,9,2,3,Drug,play
+Full,B,gemini-4-hydrogen,7,8,C,False,0,30,15,10,2,3,Drug,play
+Full,B,gemini-4-hydrogen,8,10,A,False,0,37,15,10,2,3,Drug,play
+Full,B,gemini-4-hydrogen,9,11,R5 P 6 0,True,2,25,13,1,2,3,,play
+Full,B,gemini-4-hydrogen,10,7E,Y,True,2,25,21,1,2,3,Drug,play
+Full,B,gemini-4-hydrogen,11,7,C,True,1,25,21,3,2,3,Drug,play
+Full,B,gemini-4-hydrogen,12,8,B,True,1,33,21,3,2,3,Drug,play
+Full,B,gemini-4-hydrogen,13,10,A,True,1,40,21,3,2,3,Drug,play
+Full,B,gemini-4-hydrogen,14,11,C,True,1,38,23,3,2,3,Drug,play
+Full,B,gemini-4-hydrogen,15,12,A,True,1,37,23,3,2,3,Drug,play
+Full,B,gemini-4-hydrogen,16,14,C,True,1,3,23,3,1,3,Drug,win
+Full,A,gemini-helium,1,1,B,False,16,33,7,1,0,0,,play
+Full,A,gemini-helium,2,2,A,False,0,30,7,1,2,0,,play
+Full,A,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Full,A,gemini-helium,4,5,P 0 4,False,0,28,7,5,2,2,,play
+Full,A,gemini-helium,5,7E,Y,False,0,28,15,5,2,2,Drug,play
+Full,A,gemini-helium,6,7,C,False,0,28,15,7,2,2,Drug,play
+Full,A,gemini-helium,7,8,A,False,0,28,15,7,3,2,Drug,play
+Full,A,gemini-helium,8,10,A,False,0,35,15,7,3,2,Drug,play
+Full,A,gemini-helium,9,11,R2 C,True,8,39,7,1,0,0,,play
+Full,A,gemini-helium,10,4,BELL 4,True,7,39,7,1,0,4,,play
+Full,A,gemini-helium,11,5,P 0 8,True,6,39,7,9,0,4,,play
+Full,A,gemini-helium,12,7,C,True,6,39,7,11,0,4,,play
+Full,A,gemini-helium,13,8,C,True,5,39,7,12,0,4,,play
+Full,A,gemini-helium,14,10,A,True,1,46,7,12,0,4,,play
+Full,A,gemini-helium,15,11E,Y,True,1,31,3,16,0,4,Prayer,play
+Full,A,gemini-helium,16,11,B,True,1,29,3,18,0,4,Prayer,play
+Full,A,gemini-helium,17,12,B,True,1,29,3,18,1,4,Prayer,play
+Full,A,gemini-helium,18,14,A,True,1,29,3,19,0,4,Prayer,win
+Full,B,gemini-helium,1,1,B,False,91,33,7,1,0,0,,play
+Full,B,gemini-helium,2,2,A,False,66,30,7,1,2,0,,play
+Full,B,gemini-helium,3,4,BELL 2,False,0,30,7,1,2,2,,play
+Full,B,gemini-helium,4,5,P 1 3,False,0,26,8,4,2,2,,play
+Full,B,gemini-helium,5,7E,Y,False,0,26,16,4,2,2,Drug,play
+Full,B,gemini-helium,6,7,C,False,0,26,16,6,2,2,Drug,play
+Full,B,gemini-helium,7,8,A,False,0,24,16,6,3,2,Drug,play
+Full,B,gemini-helium,8,10,A,False,0,31,16,6,3,2,Drug,play
+Full,B,gemini-helium,9,11,R2 C,True,25,39,7,1,0,0,,play
+Full,B,gemini-helium,10,4,BELL 4,True,24,39,7,1,0,4,,play
+Full,B,gemini-helium,11,5,P 5 3,True,4,37,12,4,0,4,,play
+Full,B,gemini-helium,12,7,C,True,2,37,12,6,0,4,,play
+Full,B,gemini-helium,13,8,A,True,1,36,12,6,1,4,,play
+Full,B,gemini-helium,14,10,A,True,1,43,12,6,1,4,,play
+Full,B,gemini-helium,15,11,C,True,1,41,14,6,1,4,,play
+Full,B,gemini-helium,16,12,A,True,1,42,14,6,1,4,,play
+Full,B,gemini-helium,17,14E,Y,True,1,32,23,2,1,4,Barrier,play
+Full,B,gemini-helium,18,14,C,True,1,2,23,2,0,4,Barrier,win
