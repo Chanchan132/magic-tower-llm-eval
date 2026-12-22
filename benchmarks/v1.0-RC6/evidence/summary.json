@@ -1,0 +1,16 @@
+{
+  "seed_count": 128,
+  "first_seed": 6008,
+  "last_seed": 7765,
+  "runs": 339968,
+  "self": 335872,
+  "commands": 6050132,
+  "primary": 204800,
+  "placebo_checks": 16896,
+  "handoff": 4096,
+  "unique_game_traces": 222894,
+  "bootstrap_unit": "seed",
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 61222,
+  "panel_is_subset": true
+}

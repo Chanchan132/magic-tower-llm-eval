@@ -1,5 +1,7 @@
 # Magic Tower LLM Eval · When should an AI turn back?
 
+**RC6 p0 development branch** · [Bounded questions and usage](benchmarks/v1.0-RC6/) · [Paired Bot study](benchmarks/v1.0-RC6/RESULTS.md) · Offline controls only. No LLM results.
+
 [繁體中文](README.md) · **English** · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
 <a name="what-the-benchmark-measures"></a>

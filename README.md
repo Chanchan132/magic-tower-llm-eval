@@ -1,5 +1,7 @@
 # 魔塔評測 · AI 知道什麼時候該回頭嗎？
 
+**原型分支 · RC6 p0**　[主動提問與操作說明](benchmarks/v1.0-RC6/) · [Bot 配對測試與限制](benchmarks/v1.0-RC6/RESULTS.md)　這批為離線程式對照，未施測 LLM。
+
 **繁體中文** · [English](README.en.md) · [![Replay checks](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Chanchan132/magic-tower-llm-eval/actions/workflows/verify.yml)
 
 <a name="這個評測在測什麼"></a>

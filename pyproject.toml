@@ -13,6 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+rc6 = ["numpy>=1.26,<3"]
 gemini = ["google-genai>=3.5.0"]
 
 [project.scripts]
