@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c101e">
+<title>Black Tower · Magic Tower LLM Eval</title>
+<link rel="stylesheet" href="player.css?v=091e21cdfe01">
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/replay/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/replay/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/replay/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/replay/">
+<link rel="stylesheet" href="../language.css?v=aeec3dcdedc4">
+<script defer src="../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body>
+<header><div class="wrap topbar">
+  <div class="brand">
+    <svg viewBox="0 0 30 32" width="30" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffce73" d="M14 1h2v11h-2zM16 1h9v2h3v5h-9V6h-3zM3 10h4v5h6v-4h5v4h5v-5h4v9H3zM6 19h18v9h3v3H3v-3h3z"/><path fill="#bb7747" d="M6 19h18v2H6zM3 30h24v1H3z"/><path fill="#161629" d="M11 31v-7h2v-2h4v2h2v7z"/></svg>
+    <h1 id="brand"></h1><span class="subbrand">MAGIC TOWER</span>
+  </div>
+  <div class="tools">
+    <button id="guide" type="button"></button>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../en/replay/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" hidden>GitHub</a>
+    <button id="expand" type="button"></button>
+  </div>
+</div></header>
+<main class="wrap" id="content">
+  <div class="headline">
+    <button id="stories" type="button"></button>
+    <div class="modes"><button id="solo" type="button"></button><button id="duo" type="button"></button></div>
+  </div>
+  <section class="console">
+    <div id="players" class="split"></div>
+    <div class="stage"><canvas id="scene" aria-hidden="true"></canvas></div>
+    <div id="decisions" class="split" aria-live="polite" aria-atomic="true"></div>
+    <div class="transport">
+      <div class="moves">
+        <button id="start" type="button"></button>
+        <button id="prev" type="button"></button>
+        <button id="play" type="button"></button>
+        <button id="next" type="button"></button>
+        <button id="end" type="button"></button>
+      </div>
+      <div class="seek"><div class="track" id="track"></div><input id="scrub" type="range" min="0" max="16" value="10" step="1"></div>
+      <div class="time"><span id="pos"></span><select id="speed" dir="ltr"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+    </div>
+    <div class="jumps" id="jumps"></div>
+  </section>
+  <section class="analysis">
+    <div class="loghead"><h2 id="logtitle"></h2><div class="tabs"><button id="history" type="button"></button><button id="score" type="button"></button></div></div>
+    <div id="record"></div>
+  </section>
+  <footer><span id="foot"></span><nav><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/2428042cc775d7c463d35dc92f66a3fe7ad33eed/reports/rc5-4259">RC5 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/2428042cc775d7c463d35dc92f66a3fe7ad33eed/reports/rc6-4259">RC6 ↗</a></nav></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head"><h2 id="sheet-title"></h2><button id="close" type="button"></button></div>
+  <div id="sheet-body"></div>
+</dialog>
+<script src="tapes.js?v=529b3003d163"></script>
+<script src="pixel.js?v=2b515f51be10"></script>
+<script src="player.js?v=0454072de17f"></script>
+</body>
+</html>

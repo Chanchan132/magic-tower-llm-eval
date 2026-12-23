@@ -191,6 +191,7 @@ def changes():
             targets.setdefault(target, {}).update(shell(page.relative_to(ROOT / "docs")))
     targets["docs/play/index.html"] = {}
     targets["docs/v0.10-replay/index.html"] = {}
+    targets["docs/replay/index.html"] = {}
     for target, blocks in targets.items():
         path = ROOT / target
         original = text = path.read_text(encoding="utf-8")

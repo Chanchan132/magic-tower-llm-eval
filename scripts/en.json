@@ -1837,5 +1837,7 @@
   "實測分析與重播程式 ↗": "Model study and replay code ↗",
   "20 局結果 ↗": "20 run records ↗",
   "裁判試算與替代指令 ↗": "Simulated repairs ↗",
-  "首次失路點": "First loss of viability"
+  "首次失路點": "First loss of viability",
+  "雙塔重播 →": "Compare replays →",
+  "黑塔重播室 · 並排看 RC5、RC6 的 50 局，試改一步 →": "Black Tower Replay · Compare 50 RC5 and RC6 runs and try an alternative move →"
 }
