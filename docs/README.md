@@ -8,6 +8,7 @@
 |---|---|
 | [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC6 獨立頁、[RC6 兩組各 10 局比較](leaderboard/rc6/#pairs)、Bot 與 EX 平衡試算、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |
 | [experiments/](experiments/) · [models/](models/) | v0.1 至 v0.14 研究歷程與模型紀錄 |
+| [replay/](replay/) · [en/replay/](en/replay/) | 黑塔重播室，從 RC5、RC6 成績頁開啟單局或雙塔對照，逐步查看提問、回溯和試改結果。詳見[重建與驗證](replay/README.md) |
 | [playground/](playground/) · [play/](play/) | 互動試玩 |
 | [method/](method/) · [method/math/](method/math/) | 讀者版計分說明與互動試算 |
 | [contribute/](contribute/) | 參與評測與公開驗算 |

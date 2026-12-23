@@ -278,6 +278,7 @@ function updateURL(){
    const url=new URL(location.href);
    for(const [key,val] of Object.entries({left:ids[0],right:ids[1],step,solo:+single}))url.searchParams.set(key,val);
    history.replaceState(null,'',url);
+   document.dispatchEvent(new Event('replay:seek'));
    const other=new URL($('language-link').href);other.search=url.search;$('language-link').href=other.href;
  }catch(e){/* Local previews may disallow URL mutation. */}
 }

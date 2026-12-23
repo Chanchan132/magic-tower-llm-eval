@@ -88,6 +88,22 @@
     }
     const state = {win:run.hp+' HP'+(run.optimal === 'True'?' ★':''), dead:t('戰敗','Loss'), invalid:t('中止','Stopped')};
     add('h3', [models[run.model], t(run.tower+' 塔','Tower '+run.tower), run.condition, state[run.result]].join(' · '));
+    const actions = add('div','');
+    actions.className = 'replay-links';
+    function watch(label, other) {
+      const a = add('a', label, actions);
+      a.className = 'replay-action';
+      a.dataset.replay = '';
+      const query = new URLSearchParams({left:run.replay_id, step:0});
+      if (other) query.set('right', other.replay_id);
+      else query.set('solo', '1');
+      a.href = '../../replay/?' + query;
+    }
+    watch(t('從開局重播','Replay from start'));
+    for (const other of runs) {
+      if (other !== run && other.model === run.model && other.tower === run.tower)
+        watch(t('與 '+other.condition+' 並排重播','Compare with '+other.condition), other);
+    }
     const dl = add('dl','');
     function metric(name, val) {
       const d = add('div','',dl);

@@ -4,6 +4,12 @@
 
 這是種子 4259 的逐步重播器。五組模型各玩 A、B 兩塔，在 RC5 的 Hint、Hint+、Full 與 RC6 的 Menu-3、Effect 各留下一次實測。共 50 局、915 次提交。資料固定在原倉庫的 `2428042cc775d7c463d35dc92f66a3fe7ad33eed`，保留無效指令與未通關紀錄。每個組合只跑過一次，不能從個案推算一般勝率。
 
+## 從實驗頁進入
+
+[RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) 選取任一成績格，即可從開局播放，或對照同一模型與塔別的另兩種提示。[RC6](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/) 展開模型列，可單看一局或並排播放 Menu-3 與 Effect。兩頁的精選片段會直接停在關鍵選擇。關閉視窗回到原表格，按右上角的 ↗ 可在新分頁開啟目前進度並分享網址。
+
+The [RC5 matrix](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/) links each result to its opening and to the other two information settings. The [RC6 pairs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/) offer individual runs and a synchronized comparison. Use ↗ to share the current step, or close the viewer to return to the same table.
+
 ## 從 8F 開始看
 
 預設左右為 RC6 Effect 的 A 塔，先停在第 10 次提交。Astra 拿減傷，Sol 拿鑰匙。兩人有同樣的 30 HP，並且都能無傷通過 9F。Sol 此時的直走勝路已歸零，於 11F 輸入 `R8 C`。

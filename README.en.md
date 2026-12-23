@@ -20,7 +20,7 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 On seed 4259 the five models won **7/10** runs with Menu-3 and **10/10** with all three special effects disclosed up front. All five Effect runs on A ended on the same route with 1 HP. Astra went straight through, Sol rewound to 8F and the other three restarted at 1F. Only the first two matched the lowest repair cost for their own openings.
 
-[Compare the 20 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
+[Replay Astra and Sol on 8F](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=31&right=33&step=10) · [Compare the 20 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
 
 ## RC5 Black Tower · When to rewind and which decision to change
 
@@ -28,7 +28,7 @@ All 30 runs had lost every forward win at the 11F reveal. All 19 rewinds under H
 
 Moving those 19 rewinds earlier with later commands fixed saved 42 moves and added no wins. We report the simulations separately. Each condition ran once on seed `4259`. Hint+ was designed after seeing the baseline. RC4 standings are unchanged.
 
-[Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [30 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
+[Replay Astra’s two rewinds](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=0&right=10&step=11) · [Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [30 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
 
 ## RC4 · All five rewound to the right floor. Why did one lose?
 

@@ -15,6 +15,19 @@ MODELS = {
 CONDITIONS = ("Hint", "Hint+", "Full")
 
 
+def replay_ids(root):
+    """Join the report tables to the player by identity, never by table position."""
+    ids = {}
+    for version in (5, 6):
+        path = root / f"reports/rc{version}-4259/runs.json"
+        for run in json.loads(path.read_text(encoding="utf-8")):
+            key = run["model"], run["tower"], run["condition"]
+            if key in ids:
+                raise ValueError(f"Ambiguous replay {key}")
+            ids[key] = len(ids)
+    return ids
+
+
 def profile(rows):
     """Each pair is a numerator and its actual denominator, including 0/0."""
     used = [r for r in rows if r["rewind"]]
@@ -69,7 +82,9 @@ def outputs(root: Path):
     original, weakened = read_ex("cases.csv"), read_ex("weaker.csv")
     if set(original) != set(keys) or set(weakened) != {k for k in keys if cases[k]["result"] == "win"}:
         raise ValueError("Unexpected EX replay coverage")
+    ids = replay_ids(root)
     for key, run in zip(keys, runs):
+        run["replay_id"] = ids[key]
         if any(original[key][col] != run[col] for col in ("hp", "result", "rewind")):
             raise ValueError(f"EX replay differs from published run {key}")
         run["commands"] = commands[key]

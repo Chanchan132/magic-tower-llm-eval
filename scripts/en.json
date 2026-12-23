@@ -1838,6 +1838,12 @@
   "20 局結果 ↗": "20 run records ↗",
   "裁判試算與替代指令 ↗": "Simulated repairs ↗",
   "首次失路點": "First loss of viability",
-  "雙塔重播 →": "Compare replays →",
-  "黑塔重播室 · 並排看 RC5、RC6 的 50 局，試改一步 →": "Black Tower Replay · Compare 50 RC5 and RC6 runs and try an alternative move →"
+  "黑塔重播室 · 並排看 RC5、RC6 的 50 局，試改一步 →": "Black Tower Replay · Compare 50 RC5 and RC6 runs and try an alternative move →",
+  "從開局重播": "Replay from start",
+  "並排重播 Menu-3 與 Effect": "Compare Menu-3 and Effect side by side",
+  "播放雙塔": "Watch replays",
+  "A 塔 · GPT-6.3 Astra · Hint × Hint+": "Tower A · GPT-6.3 Astra · Hint × Hint+",
+  "同樣回到 2F，為什麼只有一局贏了？": "Both rewind to 2F. Why does only one run end in a win?",
+  "A 塔 · Effect · Astra × Sol": "Tower A · Effect · Astra × Sol",
+  "8F 多拿一把鑰匙，為什麼勝路歸零？": "Why does an extra key on 8F close the last path to victory?"
 }

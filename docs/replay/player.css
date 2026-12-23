@@ -250,3 +250,19 @@ td:last-child .health{background:linear-gradient(to right,#7e3f59 var(--remainin
  .hud{overflow-wrap:anywhere}
  .single .hud{overflow-wrap:normal}
 }
+/* Keep report controls accessible while scrolling through the log. */
+.in-report header { position:sticky; top:0; z-index:3; background:#0d1120 }
+.in-report .topbar { padding-right:102px }
+.in-report #expand { display:none }
+@media (max-width:740px) {
+ .in-report .topbar { padding-right:78px }
+ .in-report .tools { gap:7px }
+}
+@media (max-width:450px) {
+ .in-report .brand svg { display:none }
+ .in-report .brand h1 { font-size:15px }
+}
+@media (max-width:370px) {
+ .in-report .language span { display:none }
+ .in-report .tools .language a { min-width:24px; padding-inline:3px }
+}

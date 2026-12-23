@@ -22,7 +22,7 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 種子 4259 的五組模型在 Menu-3 通關 **7/10** 局，開局公開三種特殊能力的效果後，Effect 組通關 **10/10** 局。A 塔五組都走到同一條勝路，剩下 1 HP。Astra 直通，Sol 退到 8F，另三組回到 1F。對照各自的開局，只有前兩組用最低成本救回或保留勝路。
 
-[比較 20 局](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#pairs) · [終王反擊加 1 試算](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#plus-one) · [分析與驗算資料](reports/rc6-4259/)
+[重播 Astra 與 Sol 的 8F 分歧](https://chanchan132.github.io/magic-tower-llm-eval/replay/?left=31&right=33&step=10) · [比較 20 局](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#pairs) · [終王反擊加 1 試算](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#plus-one) · [分析與驗算資料](reports/rc6-4259/)
 
 ## RC5 黑塔 · 何時回頭，回去改哪一步？
 
@@ -30,7 +30,7 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 裁判把 19 次回溯提前，保留後續指令。合計少走 42 步，沒有多贏一局。這些模擬與實測分列。只測種子 `4259`，每個條件一次，Hint+ 在看過基準後才設計。結果獨立於 RC4 榜單。
 
-[資訊敏感度曲線](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity) · [六軸圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [30 局與重播分析](reports/rc5-4259/) · [逐步軌跡](reports/rc5-4259/traces.csv)
+[重播 Astra 的兩次回溯](https://chanchan132.github.io/magic-tower-llm-eval/replay/?left=0&right=10&step=11) · [資訊敏感度曲線](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity) · [六軸圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [30 局與重播分析](reports/rc5-4259/) · [逐步軌跡](reports/rc5-4259/traces.csv)
 
 ## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
 

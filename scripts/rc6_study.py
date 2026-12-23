@@ -4,7 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from scripts.rc5_study import MODELS
+from scripts.rc5_study import MODELS, replay_ids
 
 CONDITIONS = ("Menu-3", "Effect")
 
@@ -22,7 +22,7 @@ def outcome(row):
     return f'<span><b>{how}</b> <small>{hp} HP{star}</small></span>'
 
 
-def panel(row, commands):
+def panel(row, commands, replay_id):
     questions = []
     for query in row["questions"].split("|"):
         floor, text = query.split(" ", 1)
@@ -40,7 +40,9 @@ def panel(row, commands):
     ]
     lines = "".join(f"<div><dt>{name}</dt><dd>{escape(value)}</dd></div>" for name, value in fields)
     return (f'<article><h3>{escape(row["condition"])}</h3><ul>{"".join(questions)}</ul>'
-            f'<dl>{lines}</dl><h4>依序提交的指令</h4><code>{escape(" / ".join(commands))}</code></article>')
+            f'<dl>{lines}</dl><h4>依序提交的指令</h4><code>{escape(" / ".join(commands))}</code>'
+            f'<a class="replay-action" data-replay href="../../replay/?left={replay_id}&amp;solo=1&amp;step=0">'
+            '從開局重播</a></article>')
 
 
 def pairs(root: Path):
@@ -57,6 +59,7 @@ def pairs(root: Path):
         return index
 
     cases, logs = indexed(rows), indexed(runs)
+    ids = replay_ids(root)
     groups = []
     for side in "AB":
         groups.append(f'<div class="p-group p-{side}"><div class="p-grid p-label">'
@@ -70,7 +73,10 @@ def pairs(root: Path):
                 ] or moves.count("INVALID") != int(row["invalid"]):
                     raise ValueError("RC6 commands and case table disagree")
             cells = "".join(map(outcome, pair))
-            content = "".join(panel(r, m) for r, m in zip(pair, commands))
+            pair_ids = [ids[model, side, condition] for condition in CONDITIONS]
+            content = "".join(panel(r, m, i) for r, m, i in zip(pair, commands, pair_ids))
+            content += (f'<a class="replay-action" data-replay href="../../replay/?left={pair_ids[0]}'
+                        f'&amp;right={pair_ids[1]}&amp;step=0">並排重播 Menu-3 與 Effect</a>')
             groups.append(f'<details class="p-case"><summary class="p-grid"><span>{escape(name)}</span>'
                           f'{cells}</summary><div class="p-body">{content}</div></details>')
         groups.append("</div>")

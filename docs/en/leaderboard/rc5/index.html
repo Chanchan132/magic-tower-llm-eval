@@ -12,8 +12,10 @@
   <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
   <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8f8e15411c2c">
   <link rel="stylesheet" href="../../../leaderboard/balance.css?v=c6630755931a">
-  <script defer src="../../../leaderboard/rc5/data.js?v=998749201049"></script>
-  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=606b8e83248b"></script>
+  <script defer src="../../../leaderboard/rc5/data.js?v=2d4aad1edb5d"></script>
+  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=a7762dd93295"></script>
+  <link rel="stylesheet" href="../../../replay/embed.css?v=fd9f3ba144b8">
+  <script defer src="../../../replay/embed.js?v=9358c685c115"></script>
   <script defer src="../../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/">
@@ -56,7 +58,7 @@
     <h1>Same tower. When do you turn back?</h1>
     <p>At the 11F boss reveal, all 30 runs had lost every forward path to victory. Each player still had one rewind to use while alive.</p>
     <p>All 19 rewinds under Hint and Hint+ came on 14F. With event rules visible from the start, all 10 Full runs rewound immediately on 11F. Nine won at minimum cost.</p>
-    <nav class="jumpto"><a href="../../replay/?left=0&amp;right=10&amp;step=11">Compare replays →</a><a href="#results">Inspect runs ↓</a><a href="../compare/#radar">Six-axis comparison →</a><a href="#replay">Try a repair ↓</a><a href="#ex-balance">Weaker EX ↓</a></nav>
+    <nav class="jumpto"><a href="#results">Inspect runs ↓</a><a href="../compare/#radar">Six-axis comparison →</a><a href="#replay">Try a repair ↓</a><a href="#ex-balance">Weaker EX ↓</a></nav>
   </div>
   <figure class="sensitivity">
     <figcaption>Information sensitivity</figcaption>
@@ -73,6 +75,11 @@
     <small>Lines connect three prompt conditions. Each model played each tower once per condition.</small>
   </figure>
 </div>
+<a class="replay-strip" data-replay href="../../replay/?left=0&amp;right=10&amp;step=11">
+  <img src="../../../replay/rc5.png" width="360" height="152" alt="">
+  <span><small>Tower A · GPT-6.3 Astra · Hint × Hint+</small><b>Both rewind to 2F. Why does only one run end in a win?</b></span>
+  <strong>Watch replays</strong>
+</a>
 <div class="conditions">
   <div><h3>Hint</h3><p>Players know special events (EX) exist. Effects appear when triggered.</p></div>
   <div><h3>Hint+</h3><p>Each turn adds “Some events may depend on how many resources you hold. Holding more may not unlock more events.”</p></div>
