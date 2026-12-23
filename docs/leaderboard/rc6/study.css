@@ -1,0 +1,60 @@
+/* Paired RC6 runs. Keep the score grid readable without script. */
+.p-board { display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px 12px; align-items:center; font-variant-numeric:tabular-nums }
+.p-board :is(b,strong) { text-align:center }
+.p-board strong { font:700 clamp(1.2rem,2.15vw,1.78rem) var(--mono); letter-spacing:-.05em }
+.p-board span { font-weight:600; line-height:1.35 }
+.p-board .p-gold { color:#ffcf89 }
+.p-board i { display:block; width:100%; height:8px; border-radius:1px; margin-top:6px; background:linear-gradient(to right,currentColor var(--wins),#42665f var(--wins)); mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),transparent 0 10%) }
+.p-board .p-ten { --wins:100% }
+.p-board .p-seven { --wins:70% }
+.p-board .p-five { --wins:50% }
+.p-board .p-three { --wins:30% }
+.p-board .p-two { --wins:20% }
+.p-study .p-panel figcaption,.ex-feature .p-panel figcaption { margin-bottom:20px }
+.p-pairs { margin:20px 0; min-width:0; border:0; padding:0 }
+.p-pairs > input,.p-pairs legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.p-pairs label { display:inline-block; padding:9px 23px; text-align:center; border-radius:6px; background:var(--soft); cursor:pointer; font-weight:700 }
+.p-pairs input:checked + label { background:var(--teal); color:white }
+.p-pairs input:focus-visible + label { outline:3px solid var(--rust); outline-offset:2px }
+.p-group { display:none; margin-top:17px }
+#pairs-a:checked ~ .p-A,#pairs-b:checked ~ .p-B { display:block }
+.p-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr 24px; gap:6px; align-items:center; padding:14px 16px; line-height:1.45; font-variant-numeric:tabular-nums }
+.p-label { background:var(--deep); color:white; font-weight:650; border-radius:6px 6px 0 0 }
+.p-grid > span:not(:first-child) { text-align:center }
+.p-pairs .p-case { margin:0; padding:0 }
+.p-case .p-grid { width:100%; list-style:none; font-size:1rem; color:var(--deep); font-weight:680 }
+.p-case .p-grid::-webkit-details-marker { display:none }
+.p-case .p-grid::after { content:"+"; color:var(--teal); font:700 1.3rem var(--mono); text-align:right }
+.p-case[open] .p-grid::after { content:"−" }
+.p-case .p-grid:hover,.p-case[open] { background:var(--soft) }
+.p-grid .p-fail { color:#a13919 }
+.p-grid b { color:var(--teal) }
+.p-grid small { color:var(--sub); font-weight:600; margin-left:5px; white-space:nowrap }
+.p-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:0 14px 14px }
+.p-body article { min-width:0; border-radius:7px; background:var(--base); padding:18px }
+.p-body ul { padding:0; margin:4px 0; list-style:none }
+.p-body li b { display:inline-block; width:40px; color:var(--teal) }
+.p-body dl { margin:14px 0; padding:12px 0; border-block:1px solid var(--thin) }
+.p-body dl div { display:flex; gap:10px; justify-content:space-between; line-height:1.7; font-size:.92rem }
+.p-body dd { font-weight:680; margin:0; text-align:right }
+.p-body h4 { margin:0 0 4px; font-size:.88rem }
+.p-body code { line-height:1.6; font:.88rem/1.63 var(--mono); overflow-wrap:anywhere }
+.p-body article > code { color:var(--sub) }
+.p-path { padding:16px 18px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; border:1px solid var(--thin); border-radius:8px; margin-top:17px }
+.p-path span { flex:1; text-align:center; font:700 1rem var(--mono); white-space:nowrap }
+.p-path small { display:block; font:550 .77rem/2 var(--mono); color:var(--sub) }
+.p-path .p-drug { background:#ffe5c4; padding:0 9px 8px; color:#893a15; border-radius:5px }
+.p-study .p-probe .ex-state { grid-template-columns:1fr }
+.p-study .p-probe article { display:grid; grid-template-columns:1fr 2.2fr; align-items:center; gap:16px }
+.p-study .p-probe article p { margin:0 }
+.p-study .p-probe .p-loss strong { color:#9b3b1e }
+@media (max-width:700px) {
+ .p-case .p-grid,.p-grid { font-size:.87rem; grid-template-columns:1.2fr 1fr 1fr 14px; padding:11px 7px; gap:3px }
+ .p-grid small { display:block; margin:0 }
+ .p-body,.p-study .p-probe article { grid-template-columns:1fr; gap:9px }
+ .p-body { padding:0 7px 8px }
+ .p-body article { padding:14px }
+ .p-board { font-size:.87rem; gap:14px 7px }
+ .p-path { display:grid; grid-template-columns:repeat(4,1fr); padding:12px 6px; row-gap:15px; column-gap:0 }
+ .p-path .p-drug { padding:4px 1px }
+}

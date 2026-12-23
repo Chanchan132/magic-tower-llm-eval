@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magic Tower LLM Eval · Can an AI find the smallest repair?</title>
-  <meta name="description" content="Explore how models revise failing plans in RC1–RC5 and how RC6 tests special abilities with bots and exhaustive search.">
+  <meta name="description" content="Follow plan revisions from RC1 to RC6 and see five models play with a three-question budget.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Magic Tower LLM Eval · Can an AI find the smallest repair?">
-  <meta property="og:description" content="Explore how models revise failing plans in RC1–RC5 and how RC6 tests special abilities with bots and exhaustive search.">
+  <meta property="og:description" content="Follow plan revisions from RC1 to RC6 and see five models play with a three-question budget.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="../leaderboard/balance.css?v=c6630755931a">
+  <link rel="stylesheet" href="../leaderboard/rc6/study.css?v=2b897fb51008">
   <script defer src="../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/">
@@ -64,25 +65,27 @@
 </section>
 <section class="container ex-feature" id="latest" aria-labelledby="ex-title">
   <div>
-    <p class="kicker">RC5 · Referee replay · 4259</p>
-    <h2 id="ex-title">Can a winning plan survive a one-point cut?</h2>
-    <p>Five models won 22 runs. With each special ability (EX) one point weaker, every winning route failed. How many could the referee save by keeping the rewind and changing what followed?</p>
-    <div class="ex-links"><a href="./leaderboard/rc5/#ex-balance">Replay the boss fights →</a><a href="./leaderboard/rc6/">RC6 prototype · Explore 320 towers →</a></div>
+    <p class="kicker">RC6 Black Tower · 20 model runs · 4259</p>
+    <h2 id="ex-title">One winning route, five ways to get there</h2>
+    <p>Each player could ask three questions. With ability effects visible, all five models finished Tower A on the same route with 1 HP. Only one did it without a rewind.</p>
+    <div class="ex-links"><a href="./leaderboard/rc6/#pairs">Compare questions and rewinds →</a><a href="./leaderboard/rc6/#plus-one">One more point of counter damage →</a></div>
   </div>
-  <figure class="ex-panel">
-    <figcaption>Runs with a winning route after the cut</figcaption>
-    <div class="ex-row"><span>Keep every move</span><strong>0 / 22</strong></div>
-    <div class="ex-ticks" aria-hidden="true"></div>
-    <div class="ex-row"><span>Keep the rewind, replan the rest</span><strong>18 / 22</strong></div>
-    <div class="ex-ticks filled" aria-hidden="true"></div>
-    <small>The referee searched all continuations. No models were rerun.</small>
+  <figure class="ex-panel p-panel">
+    <figcaption>RC6 · Same seed, two information conditions</figcaption>
+    <div class="p-board">
+      <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
+      <span>Wins</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
+      <span>Optimal wins</span><strong>5/10<i class="p-five" aria-hidden="true"></i></strong><strong class="p-gold">7/10<i class="p-seven" aria-hidden="true"></i></strong>
+      <span>No rewind</span><strong>2/10<i class="p-two" aria-hidden="true"></i></strong><strong class="p-gold">3/10<i class="p-three" aria-hidden="true"></i></strong>
+    </div>
+    <small>Ten runs per condition. Wins include optimal and no-rewind wins.</small>
   </figure>
 </section>
 <section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
 <div><p class="kicker">RC5 Black Tower · 30 runs · Seed 4259</p>
 <h2 id="rc5-link">How soon did models rewind after the boss reveal?</h2></div>
 <div class="round-stats"><div><strong>4/10</strong><span>Hint wins</span></div><div><strong>8/10</strong><span>Hint+ wins</span></div><div><strong>10/10</strong><span>Full wins</span></div></div>
-<div class="round-links"><a href="./leaderboard/rc5/">Compare information sensitivity →</a><a href="./leaderboard/compare/#radar">See the RC5 six-axis chart →</a></div>
+<div class="round-links"><a href="./leaderboard/rc5/">Compare information sensitivity →</a><a href="./leaderboard/compare/#radar">See the RC5 six-axis chart →</a><a href="./leaderboard/rc5/#ex-balance">Weaker EX · 18 / 22 still solvable →</a></div>
 </section>
 <section class="container round-strip" aria-labelledby="first-round">
 <div><p class="kicker">RC4 · 4203 + 4259</p><h2 id="first-round">Five settings, 220 records</h2></div>

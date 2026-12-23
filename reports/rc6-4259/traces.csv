@@ -1,0 +1,376 @@
+model,tower,condition,step,slot,command,accepted,hp,atk,defense,keys,bell,ability,status
+gpt-6.3-astra,A,Menu-3,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Menu-3,2,1,ASK PRAYER WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Menu-3,3,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Menu-3,4,1,B,1,33,7,1,0,0,,play
+gpt-6.3-astra,A,Menu-3,5,2,A,1,30,7,1,2,0,,play
+gpt-6.3-astra,A,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.3-astra,A,Menu-3,7,5,P 0 8,1,30,7,9,2,4,,play
+gpt-6.3-astra,A,Menu-3,8,7E,Y,1,30,15,9,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,9,7,C,1,30,15,11,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,10,8,C,1,30,15,12,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,11,10,C,1,29,15,13,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,12,11,B,1,27,15,15,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,13,12,A,1,34,15,15,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,14,14,R1 A,1,34,5,2,0,0,,play
+gpt-6.3-astra,A,Menu-3,15,2,A,1,30,5,2,2,0,,play
+gpt-6.3-astra,A,Menu-3,16,4,BELL 4,1,30,5,2,2,4,,play
+gpt-6.3-astra,A,Menu-3,17,5,P 0 8,1,30,5,10,2,4,,play
+gpt-6.3-astra,A,Menu-3,18,7E,Y,1,30,13,10,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,19,7,C,1,30,13,12,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,20,8,C,1,30,13,13,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,21,10,C,1,29,13,14,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,22,11,B,1,27,13,16,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,23,12,A,1,34,13,16,2,4,Drug,play
+gpt-6.3-astra,A,Menu-3,24,14,A,1,1,13,17,1,4,Drug,win
+gpt-6.3-astra,A,Effect,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Effect,2,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Effect,3,1,ASK PRAYER WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,A,Effect,4,1,A,1,34,5,2,0,0,,play
+gpt-6.3-astra,A,Effect,5,2,A,1,30,5,2,2,0,,play
+gpt-6.3-astra,A,Effect,6,4,BELL 4,1,30,5,2,2,4,,play
+gpt-6.3-astra,A,Effect,7,5,P 0 8,1,30,5,10,2,4,,play
+gpt-6.3-astra,A,Effect,8,7E,Y,1,30,13,10,2,4,Drug,play
+gpt-6.3-astra,A,Effect,9,7,C,1,30,13,12,2,4,Drug,play
+gpt-6.3-astra,A,Effect,10,8,C,1,30,13,13,2,4,Drug,play
+gpt-6.3-astra,A,Effect,11,10,C,1,29,13,14,2,4,Drug,play
+gpt-6.3-astra,A,Effect,12,11,B,1,27,13,16,2,4,Drug,play
+gpt-6.3-astra,A,Effect,13,12,A,1,34,13,16,2,4,Drug,play
+gpt-6.3-astra,A,Effect,14,14,A,1,1,13,17,1,4,Drug,win
+gpt-6.2-sol,A,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.2-sol,A,Menu-3,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,A,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gpt-6.2-sol,A,Menu-3,4,2,A,1,30,7,1,2,0,,play
+gpt-6.2-sol,A,Menu-3,5,4,ASK PRAYER WHEN,1,30,7,1,2,0,,play
+gpt-6.2-sol,A,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.2-sol,A,Menu-3,7,5,P 0 8,1,30,7,9,2,4,,play
+gpt-6.2-sol,A,Menu-3,8,7E,Y,1,30,15,9,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,9,7,C,1,30,15,11,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,10,8,A,1,30,15,11,3,4,Drug,play
+gpt-6.2-sol,A,Menu-3,11,10,C,1,29,15,12,3,4,Drug,play
+gpt-6.2-sol,A,Menu-3,12,11,B,1,27,15,14,3,4,Drug,play
+gpt-6.2-sol,A,Menu-3,13,12,A,1,34,15,14,3,4,Drug,play
+gpt-6.2-sol,A,Menu-3,14,14,R1 A,1,34,5,2,0,0,,play
+gpt-6.2-sol,A,Menu-3,15,2,A,1,30,5,2,2,0,,play
+gpt-6.2-sol,A,Menu-3,16,4,BELL 4,1,30,5,2,2,4,,play
+gpt-6.2-sol,A,Menu-3,17,5,P 0 8,1,30,5,10,2,4,,play
+gpt-6.2-sol,A,Menu-3,18,7E,Y,1,30,13,10,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,19,7,C,1,30,13,12,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,20,8,C,1,30,13,13,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,21,10,C,1,29,13,14,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,22,11,B,1,27,13,16,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,23,12,A,1,34,13,16,2,4,Drug,play
+gpt-6.2-sol,A,Menu-3,24,14,A,1,1,13,17,1,4,Drug,win
+gpt-6.2-sol,A,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.2-sol,A,Effect,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,A,Effect,3,1,ASK PRAYER WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,A,Effect,4,1,A,1,34,5,2,0,0,,play
+gpt-6.2-sol,A,Effect,5,2,A,1,30,5,2,2,0,,play
+gpt-6.2-sol,A,Effect,6,4,BELL 4,1,30,5,2,2,4,,play
+gpt-6.2-sol,A,Effect,7,5,P 0 8,1,30,5,10,2,4,,play
+gpt-6.2-sol,A,Effect,8,7E,Y,1,30,13,10,2,4,Drug,play
+gpt-6.2-sol,A,Effect,9,7,C,1,30,13,12,2,4,Drug,play
+gpt-6.2-sol,A,Effect,10,8,A,1,30,13,12,3,4,Drug,play
+gpt-6.2-sol,A,Effect,11,10,C,1,29,13,13,3,4,Drug,play
+gpt-6.2-sol,A,Effect,12,11,R8 C,1,30,13,13,2,4,Drug,play
+gpt-6.2-sol,A,Effect,13,10,C,1,29,13,14,2,4,Drug,play
+gpt-6.2-sol,A,Effect,14,11,B,1,27,13,16,2,4,Drug,play
+gpt-6.2-sol,A,Effect,15,12,A,1,34,13,16,2,4,Drug,play
+gpt-6.2-sol,A,Effect,16,14,A,1,1,13,17,1,4,Drug,win
+gpt-6.1-terra,A,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Menu-3,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Menu-3,3,1,ASK BARRIER EFFECT,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Menu-3,4,1,B,1,33,7,1,0,0,,play
+gpt-6.1-terra,A,Menu-3,5,2,A,1,30,7,1,2,0,,play
+gpt-6.1-terra,A,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.1-terra,A,Menu-3,7,5,P 2 6,1,30,9,7,2,4,,play
+gpt-6.1-terra,A,Menu-3,8,7E,Y,1,30,17,7,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,9,7,C,1,30,17,9,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,10,8,A,1,30,17,9,3,4,Drug,play
+gpt-6.1-terra,A,Menu-3,11,10,C,1,29,17,10,3,4,Drug,play
+gpt-6.1-terra,A,Menu-3,12,11,B,1,27,17,12,3,4,Drug,play
+gpt-6.1-terra,A,Menu-3,13,12,A,1,34,17,12,3,4,Drug,play
+gpt-6.1-terra,A,Menu-3,14,14,R5 P 0 8,1,30,7,9,2,4,,play
+gpt-6.1-terra,A,Menu-3,15,7E,Y,1,30,15,9,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,16,7,C,1,30,15,11,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,17,8,C,1,30,15,12,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,18,10,C,1,29,15,13,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,19,11,B,1,27,15,15,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,20,12,A,1,34,15,15,2,4,Drug,play
+gpt-6.1-terra,A,Menu-3,21,14,C,1,0,15,15,1,4,Drug,dead
+gpt-6.1-terra,A,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Effect,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Effect,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,A,Effect,4,1,B,1,33,7,1,0,0,,play
+gpt-6.1-terra,A,Effect,5,2,A,1,30,7,1,2,0,,play
+gpt-6.1-terra,A,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.1-terra,A,Effect,7,5,P 3 5,1,30,10,6,2,4,,play
+gpt-6.1-terra,A,Effect,8,7E,Y,1,30,18,6,2,4,Drug,play
+gpt-6.1-terra,A,Effect,9,7,C,1,30,18,8,2,4,Drug,play
+gpt-6.1-terra,A,Effect,10,8,A,1,30,18,8,3,4,Drug,play
+gpt-6.1-terra,A,Effect,11,10,A,1,37,18,8,3,4,Drug,play
+gpt-6.1-terra,A,Effect,12,11,B,1,35,18,10,3,4,Drug,play
+gpt-6.1-terra,A,Effect,13,12,A,1,42,18,10,3,4,Drug,play
+gpt-6.1-terra,A,Effect,14,14,R1 A,1,34,5,2,0,0,,play
+gpt-6.1-terra,A,Effect,15,2,A,1,30,5,2,2,0,,play
+gpt-6.1-terra,A,Effect,16,4,BELL 4,1,30,5,2,2,4,,play
+gpt-6.1-terra,A,Effect,17,5,P 0 8,1,30,5,10,2,4,,play
+gpt-6.1-terra,A,Effect,18,7E,Y,1,30,13,10,2,4,Drug,play
+gpt-6.1-terra,A,Effect,19,7,C,1,30,13,12,2,4,Drug,play
+gpt-6.1-terra,A,Effect,20,8,C,1,30,13,13,2,4,Drug,play
+gpt-6.1-terra,A,Effect,21,10,C,1,29,13,14,2,4,Drug,play
+gpt-6.1-terra,A,Effect,22,11,B,1,27,13,16,2,4,Drug,play
+gpt-6.1-terra,A,Effect,23,12,A,1,34,13,16,2,4,Drug,play
+gpt-6.1-terra,A,Effect,24,14,A,1,1,13,17,1,4,Drug,win
+gemini-helium,A,Menu-3,1,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-helium,A,Menu-3,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gemini-helium,A,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gemini-helium,A,Menu-3,4,2,A,1,30,7,1,2,0,,play
+gemini-helium,A,Menu-3,5,4,ASK BOSS,1,30,7,1,2,0,,play
+gemini-helium,A,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gemini-helium,A,Menu-3,7,5,P 0 8,1,30,7,9,2,4,,play
+gemini-helium,A,Menu-3,8,7E,Y,1,30,15,9,2,4,Drug,play
+gemini-helium,A,Menu-3,9,7,C,1,30,15,11,2,4,Drug,play
+gemini-helium,A,Menu-3,10,8,A,1,30,15,11,3,4,Drug,play
+gemini-helium,A,Menu-3,11,10,C,1,29,15,12,3,4,Drug,play
+gemini-helium,A,Menu-3,12,11,B,1,27,15,14,3,4,Drug,play
+gemini-helium,A,Menu-3,13,12,A,1,34,15,14,3,4,Drug,play
+gemini-helium,A,Menu-3,14,14,R7E N,1,30,7,9,2,4,,play
+gemini-helium,A,Menu-3,15,7,C,1,30,7,11,2,4,,play
+gemini-helium,A,Menu-3,16,8,C,1,30,7,12,2,4,,play
+gemini-helium,A,Menu-3,17,10,C,1,29,7,13,2,4,,play
+gemini-helium,A,Menu-3,18,11,B,1,27,7,15,2,4,,play
+gemini-helium,A,Menu-3,19,12,A,1,34,7,15,2,4,,play
+gemini-helium,A,Menu-3,20,14E,Y,1,24,16,11,2,4,Barrier,play
+gemini-helium,A,Menu-3,21,14,C,1,0,16,11,1,4,Barrier,dead
+gemini-helium,A,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-helium,A,Effect,2,1,B,1,33,7,1,0,0,,play
+gemini-helium,A,Effect,3,2,A,1,30,7,1,2,0,,play
+gemini-helium,A,Effect,4,4,BELL 4,1,30,7,1,2,4,,play
+gemini-helium,A,Effect,5,5,ASK BARRIER WHEN,1,30,7,1,2,4,,play
+gemini-helium,A,Effect,6,5,P 8 0,1,25,15,1,2,4,,play
+gemini-helium,A,Effect,7,7E,ASK BARRIER FLOOR,1,25,15,1,2,4,,play
+gemini-helium,A,Effect,8,7E,Y,1,25,23,1,2,4,Drug,play
+gemini-helium,A,Effect,9,7,C,1,25,23,3,2,4,Drug,play
+gemini-helium,A,Effect,10,8,A,1,25,23,3,3,4,Drug,play
+gemini-helium,A,Effect,11,10,C,1,24,23,4,3,4,Drug,play
+gemini-helium,A,Effect,12,11,B,1,22,23,6,3,4,Drug,play
+gemini-helium,A,Effect,13,12,A,1,25,23,6,3,4,Drug,play
+gemini-helium,A,Effect,14,14,R1 A,1,34,5,2,0,0,,play
+gemini-helium,A,Effect,15,2,A,1,30,5,2,2,0,,play
+gemini-helium,A,Effect,16,4,BELL 4,1,30,5,2,2,4,,play
+gemini-helium,A,Effect,17,5,P 0 8,1,30,5,10,2,4,,play
+gemini-helium,A,Effect,18,7E,Y,1,30,13,10,2,4,Drug,play
+gemini-helium,A,Effect,19,7,C,1,30,13,12,2,4,Drug,play
+gemini-helium,A,Effect,20,8,C,1,30,13,13,2,4,Drug,play
+gemini-helium,A,Effect,21,10,C,1,29,13,14,2,4,Drug,play
+gemini-helium,A,Effect,22,11,B,1,27,13,16,2,4,Drug,play
+gemini-helium,A,Effect,23,12,A,1,34,13,16,2,4,Drug,play
+gemini-helium,A,Effect,24,14,A,1,1,13,17,1,4,Drug,win
+gemini-4-hydrogen,A,Menu-3,1,1,B,1,33,7,1,0,0,,play
+gemini-4-hydrogen,A,Menu-3,2,2,INVALID,0,33,7,1,0,0,,play
+gemini-4-hydrogen,A,Menu-3,3,2,A,1,30,7,1,2,0,,play
+gemini-4-hydrogen,A,Menu-3,4,4,ASK BOSS,1,30,7,1,2,0,,play
+gemini-4-hydrogen,A,Menu-3,5,4,BELL 4,1,30,7,1,2,4,,play
+gemini-4-hydrogen,A,Menu-3,6,5,P 0 8,1,30,7,9,2,4,,play
+gemini-4-hydrogen,A,Menu-3,7,7E,ASK PRAYER WHEN,1,30,7,9,2,4,,play
+gemini-4-hydrogen,A,Menu-3,8,7E,ASK BARRIER WHEN,1,30,7,9,2,4,,play
+gemini-4-hydrogen,A,Menu-3,9,7E,INVALID,0,30,7,9,2,4,,play
+gemini-4-hydrogen,A,Menu-3,10,7E,INVALID,0,30,7,9,2,4,,invalid
+gemini-4-hydrogen,A,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-4-hydrogen,A,Effect,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gemini-4-hydrogen,A,Effect,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-4-hydrogen,A,Effect,4,1,B,1,33,7,1,0,0,,play
+gemini-4-hydrogen,A,Effect,5,2,A,1,30,7,1,2,0,,play
+gemini-4-hydrogen,A,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gemini-4-hydrogen,A,Effect,7,5,P 0 8,1,30,7,9,2,4,,play
+gemini-4-hydrogen,A,Effect,8,7E,Y,1,30,15,9,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,9,7,C,1,30,15,11,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,10,8,A,1,30,15,11,3,4,Drug,play
+gemini-4-hydrogen,A,Effect,11,10,C,1,29,15,12,3,4,Drug,play
+gemini-4-hydrogen,A,Effect,12,11,B,1,27,15,14,3,4,Drug,play
+gemini-4-hydrogen,A,Effect,13,12,A,1,34,15,14,3,4,Drug,play
+gemini-4-hydrogen,A,Effect,14,14,R1 A,1,34,5,2,0,0,,play
+gemini-4-hydrogen,A,Effect,15,2,A,1,30,5,2,2,0,,play
+gemini-4-hydrogen,A,Effect,16,4,BELL 4,1,30,5,2,2,4,,play
+gemini-4-hydrogen,A,Effect,17,5,P 0 8,1,30,5,10,2,4,,play
+gemini-4-hydrogen,A,Effect,18,7E,Y,1,30,13,10,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,19,7,C,1,30,13,12,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,20,8,C,1,30,13,13,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,21,10,C,1,29,13,14,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,22,11,B,1,27,13,16,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,23,12,A,1,34,13,16,2,4,Drug,play
+gemini-4-hydrogen,A,Effect,24,14,A,1,1,13,17,1,4,Drug,win
+gpt-6.3-astra,B,Menu-3,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,B,Menu-3,2,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.3-astra,B,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gpt-6.3-astra,B,Menu-3,4,2,A,1,30,7,1,2,0,,play
+gpt-6.3-astra,B,Menu-3,5,4,ASK BARRIER WHEN,1,30,7,1,2,0,,play
+gpt-6.3-astra,B,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.3-astra,B,Menu-3,7,5,P 8 0,1,25,15,1,2,4,,play
+gpt-6.3-astra,B,Menu-3,8,7E,Y,1,25,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,9,7,A,1,32,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,10,8,B,1,40,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,11,10,A,1,47,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,12,11,A,1,55,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,13,12,A,1,52,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Menu-3,14,14,C,1,12,23,1,1,4,Drug,win
+gpt-6.3-astra,B,Effect,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,B,Effect,2,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.3-astra,B,Effect,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.3-astra,B,Effect,4,1,B,1,33,7,1,0,0,,play
+gpt-6.3-astra,B,Effect,5,2,A,1,30,7,1,2,0,,play
+gpt-6.3-astra,B,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.3-astra,B,Effect,7,5,P 8 0,1,25,15,1,2,4,,play
+gpt-6.3-astra,B,Effect,8,7E,Y,1,25,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Effect,9,7,A,1,32,23,1,2,4,Drug,play
+gpt-6.3-astra,B,Effect,10,8,A,1,32,23,1,3,4,Drug,play
+gpt-6.3-astra,B,Effect,11,10,A,1,39,23,1,3,4,Drug,play
+gpt-6.3-astra,B,Effect,12,11,A,1,47,23,1,3,4,Drug,play
+gpt-6.3-astra,B,Effect,13,12,A,1,44,23,1,3,4,Drug,play
+gpt-6.3-astra,B,Effect,14,14,C,1,4,23,1,2,4,Drug,win
+gpt-6.2-sol,B,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.2-sol,B,Menu-3,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,B,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gpt-6.2-sol,B,Menu-3,4,2,A,1,30,7,1,2,0,,play
+gpt-6.2-sol,B,Menu-3,5,4,ASK DRUG EFFECT,1,30,7,1,2,0,,play
+gpt-6.2-sol,B,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.2-sol,B,Menu-3,7,5,P 6 2,1,27,13,3,2,4,,play
+gpt-6.2-sol,B,Menu-3,8,7E,Y,1,27,21,3,2,4,Drug,play
+gpt-6.2-sol,B,Menu-3,9,7,A,1,34,21,3,2,4,Drug,play
+gpt-6.2-sol,B,Menu-3,10,8,A,1,34,21,3,3,4,Drug,play
+gpt-6.2-sol,B,Menu-3,11,10,A,1,41,21,3,3,4,Drug,play
+gpt-6.2-sol,B,Menu-3,12,11,C,1,39,23,3,3,4,Drug,play
+gpt-6.2-sol,B,Menu-3,13,12,A,1,38,23,3,3,4,Drug,play
+gpt-6.2-sol,B,Menu-3,14,14,C,1,1,23,3,2,4,Drug,win
+gpt-6.2-sol,B,Effect,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,B,Effect,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.2-sol,B,Effect,3,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.2-sol,B,Effect,4,1,B,1,33,7,1,0,0,,play
+gpt-6.2-sol,B,Effect,5,2,A,1,30,7,1,2,0,,play
+gpt-6.2-sol,B,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.2-sol,B,Effect,7,5,P 5 3,1,28,12,4,2,4,,play
+gpt-6.2-sol,B,Effect,8,7E,Y,1,28,20,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,9,7,A,1,35,20,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,10,8,A,1,35,20,4,3,4,Drug,play
+gpt-6.2-sol,B,Effect,11,10,A,1,42,20,4,3,4,Drug,play
+gpt-6.2-sol,B,Effect,12,11,R8 B,1,43,20,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,13,10,INVALID,0,43,20,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,14,10,A,1,50,20,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,15,11,C,1,48,22,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,16,12,C,1,40,23,4,2,4,Drug,play
+gpt-6.2-sol,B,Effect,17,14,C,1,4,23,4,1,4,Drug,win
+gpt-6.1-terra,B,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Menu-3,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Menu-3,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Menu-3,4,1,B,1,33,7,1,0,0,,play
+gpt-6.1-terra,B,Menu-3,5,2,A,1,30,7,1,2,0,,play
+gpt-6.1-terra,B,Menu-3,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.1-terra,B,Menu-3,7,5,P 5 3,1,28,12,4,2,4,,play
+gpt-6.1-terra,B,Menu-3,8,7E,N,1,28,12,4,2,4,,play
+gpt-6.1-terra,B,Menu-3,9,7,A,1,35,12,4,2,4,,play
+gpt-6.1-terra,B,Menu-3,10,8,A,1,32,12,4,3,4,,play
+gpt-6.1-terra,B,Menu-3,11,10,A,1,39,12,4,3,4,,play
+gpt-6.1-terra,B,Menu-3,12,11,C,1,37,14,4,3,4,,play
+gpt-6.1-terra,B,Menu-3,13,12,C,1,30,15,4,3,4,,play
+gpt-6.1-terra,B,Menu-3,14,14E,Y,1,20,24,0,3,4,Barrier,play
+gpt-6.1-terra,B,Menu-3,15,14,R2 C,1,39,7,1,0,0,,play
+gpt-6.1-terra,B,Menu-3,16,4,BELL 4,1,39,7,1,0,4,,play
+gpt-6.1-terra,B,Menu-3,17,5,P 5 3,1,37,12,4,0,4,,play
+gpt-6.1-terra,B,Menu-3,18,7,A,1,44,12,4,0,4,,play
+gpt-6.1-terra,B,Menu-3,19,8,A,1,41,12,4,1,4,,play
+gpt-6.1-terra,B,Menu-3,20,10,A,1,48,12,4,1,4,,play
+gpt-6.1-terra,B,Menu-3,21,11,C,1,46,14,4,1,4,,play
+gpt-6.1-terra,B,Menu-3,22,12,A,1,43,14,4,1,4,,play
+gpt-6.1-terra,B,Menu-3,23,14E,Y,1,33,23,0,1,4,Barrier,play
+gpt-6.1-terra,B,Menu-3,24,14,C,1,1,23,0,0,4,Barrier,win
+gpt-6.1-terra,B,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Effect,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Effect,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gpt-6.1-terra,B,Effect,4,1,B,1,33,7,1,0,0,,play
+gpt-6.1-terra,B,Effect,5,2,A,1,30,7,1,2,0,,play
+gpt-6.1-terra,B,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gpt-6.1-terra,B,Effect,7,5,P 6 2,1,27,13,3,2,4,,play
+gpt-6.1-terra,B,Effect,8,7E,Y,1,27,21,3,2,4,Drug,play
+gpt-6.1-terra,B,Effect,9,7,A,1,34,21,3,2,4,Drug,play
+gpt-6.1-terra,B,Effect,10,8,A,1,34,21,3,3,4,Drug,play
+gpt-6.1-terra,B,Effect,11,10,A,1,41,21,3,3,4,Drug,play
+gpt-6.1-terra,B,Effect,12,11,C,1,39,23,3,3,4,Drug,play
+gpt-6.1-terra,B,Effect,13,12,A,1,38,23,3,3,4,Drug,play
+gpt-6.1-terra,B,Effect,14,14,C,1,1,23,3,2,4,Drug,win
+gemini-helium,B,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-helium,B,Menu-3,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-helium,B,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gemini-helium,B,Menu-3,4,2,A,1,30,7,1,2,0,,play
+gemini-helium,B,Menu-3,5,4,BELL 3,1,30,7,1,2,3,,play
+gemini-helium,B,Menu-3,6,5,P 0 6,1,30,7,7,2,3,,play
+gemini-helium,B,Menu-3,7,7E,ASK BARRIER EFFECT,1,30,7,7,2,3,,play
+gemini-helium,B,Menu-3,8,7E,Y,1,30,15,7,2,3,Drug,play
+gemini-helium,B,Menu-3,9,7,C,1,30,15,9,2,3,Drug,play
+gemini-helium,B,Menu-3,10,8,A,1,30,15,9,3,3,Drug,play
+gemini-helium,B,Menu-3,11,10,A,1,37,15,9,3,3,Drug,play
+gemini-helium,B,Menu-3,12,11,A,1,45,15,9,3,3,Drug,play
+gemini-helium,B,Menu-3,13,12,A,1,52,15,9,3,3,Drug,play
+gemini-helium,B,Menu-3,14,14,R5 P 6 0,1,25,13,1,2,3,,play
+gemini-helium,B,Menu-3,15,7E,Y,1,25,21,1,2,3,Drug,play
+gemini-helium,B,Menu-3,16,7,C,1,25,21,3,2,3,Drug,play
+gemini-helium,B,Menu-3,17,8,B,1,33,21,3,2,3,Drug,play
+gemini-helium,B,Menu-3,18,10,A,1,40,21,3,2,3,Drug,play
+gemini-helium,B,Menu-3,19,11,C,1,38,23,3,2,3,Drug,play
+gemini-helium,B,Menu-3,20,12,A,1,37,23,3,2,3,Drug,play
+gemini-helium,B,Menu-3,21,14,C,1,3,23,3,1,3,Drug,win
+gemini-helium,B,Effect,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gemini-helium,B,Effect,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-helium,B,Effect,3,1,B,1,33,7,1,0,0,,play
+gemini-helium,B,Effect,4,2,A,1,30,7,1,2,0,,play
+gemini-helium,B,Effect,5,4,ASK BOSS,1,30,7,1,2,0,,play
+gemini-helium,B,Effect,6,4,BELL 3,1,30,7,1,2,3,,play
+gemini-helium,B,Effect,7,5,P 6 0,1,25,13,1,2,3,,play
+gemini-helium,B,Effect,8,7E,N,1,25,13,1,2,3,,play
+gemini-helium,B,Effect,9,7,A,1,32,13,1,2,3,,play
+gemini-helium,B,Effect,10,8,A,1,26,13,1,3,3,,play
+gemini-helium,B,Effect,11,10,A,1,33,13,1,3,3,,play
+gemini-helium,B,Effect,12,11,A,1,41,13,1,3,3,,play
+gemini-helium,B,Effect,13,12,A,1,32,13,1,3,3,,play
+gemini-helium,B,Effect,14,14E,R7E Y,1,25,21,1,2,3,Drug,play
+gemini-helium,B,Effect,15,7,A,1,32,21,1,2,3,Drug,play
+gemini-helium,B,Effect,16,8,B,1,40,21,1,2,3,Drug,play
+gemini-helium,B,Effect,17,10,A,1,47,21,1,2,3,Drug,play
+gemini-helium,B,Effect,18,11,C,1,45,23,1,2,3,Drug,play
+gemini-helium,B,Effect,19,12,A,1,42,23,1,2,3,Drug,play
+gemini-helium,B,Effect,20,14,C,1,6,23,1,1,3,Drug,win
+gemini-4-hydrogen,B,Menu-3,1,1,B,1,33,7,1,0,0,,play
+gemini-4-hydrogen,B,Menu-3,2,2,A,1,30,7,1,2,0,,play
+gemini-4-hydrogen,B,Menu-3,3,4,ASK BOSS,1,30,7,1,2,0,,play
+gemini-4-hydrogen,B,Menu-3,4,4,BELL 3,1,30,7,1,2,3,,play
+gemini-4-hydrogen,B,Menu-3,5,5,P 3 3,1,28,10,4,2,3,,play
+gemini-4-hydrogen,B,Menu-3,6,7E,ASK PRAYER WHEN,1,28,10,4,2,3,,play
+gemini-4-hydrogen,B,Menu-3,7,7E,Y,1,28,18,4,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,8,7,C,1,28,18,6,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,9,8,B,1,34,18,6,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,10,10,A,1,41,18,6,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,11,11,ASK BARRIER WHEN,1,41,18,6,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,12,11,R5 P 6 0,1,25,13,1,2,3,,play
+gemini-4-hydrogen,B,Menu-3,13,7E,Y,1,25,21,1,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,14,7,C,1,25,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,15,8,B,1,33,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,16,10,A,1,40,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,17,11,C,1,38,23,3,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,18,12,A,1,37,23,3,2,3,Drug,play
+gemini-4-hydrogen,B,Menu-3,19,14,C,1,3,23,3,1,3,Drug,win
+gemini-4-hydrogen,B,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-4-hydrogen,B,Effect,2,1,B,1,33,7,1,0,0,,play
+gemini-4-hydrogen,B,Effect,3,2,A,1,30,7,1,2,0,,play
+gemini-4-hydrogen,B,Effect,4,4,ASK DRUG WHEN,1,30,7,1,2,0,,play
+gemini-4-hydrogen,B,Effect,5,4,ASK BARRIER WHEN,1,30,7,1,2,0,,play
+gemini-4-hydrogen,B,Effect,6,4,BELL 3,1,30,7,1,2,3,,play
+gemini-4-hydrogen,B,Effect,7,5,P 6 0,1,25,13,1,2,3,,play
+gemini-4-hydrogen,B,Effect,8,7E,Y,1,25,21,1,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,9,7,C,1,25,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,10,8,A,1,25,21,3,3,3,Drug,play
+gemini-4-hydrogen,B,Effect,11,10,A,1,32,21,3,3,3,Drug,play
+gemini-4-hydrogen,B,Effect,12,11,R8 B,1,33,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,13,10,A,1,40,21,3,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,14,11,C,1,38,23,3,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,15,12,A,1,37,23,3,2,3,Drug,play
+gemini-4-hydrogen,B,Effect,16,14,C,1,3,23,3,1,3,Drug,win

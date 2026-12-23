@@ -1,0 +1,21 @@
+model,tower,condition,result,hp,ability,direct,optimal,invalid,asks,forward_of_27,first_lost_slot,edits,minimum_edits,replay,minimum_replay,delay,rewind_from,rewind,questions,opening,final
+gpt-6.3-astra,A,Menu-3,win,1,Drug,False,False,0,3,0,2,1,1,7,6,2,14,R1 A,1 ASK DRUG WHEN|1 ASK PRAYER WHEN|1 ASK BOSS,B|A|BELL 4|P 0 8|Y|C|C|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gpt-6.3-astra,A,Effect,win,1,Drug,True,True,0,3,1,,0,0,0,0,,,,1 ASK DRUG WHEN|1 ASK BOSS|1 ASK PRAYER WHEN,A|A|BELL 4|P 0 8|Y|C|C|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gpt-6.2-sol,A,Menu-3,win,1,Drug,False,False,0,3,0,2,2,2,7,6,2,14,R1 A,1 ASK BOSS|1 ASK DRUG WHEN|4 ASK PRAYER WHEN,B|A|BELL 4|P 0 8|Y|C|A|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gpt-6.2-sol,A,Effect,win,1,Drug,False,True,0,3,0,8,1,1,2,2,0,11,R8 C,1 ASK BOSS|1 ASK DRUG WHEN|1 ASK PRAYER WHEN,A|A|BELL 4|P 0 8|Y|C|A|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gpt-6.1-terra,A,Menu-3,dead,0,Drug,False,False,0,3,0,2,2,3,4,6,2,14,R5 P 0 8,1 ASK BOSS|1 ASK BARRIER WHEN|1 ASK BARRIER EFFECT,B|A|BELL 4|P 2 6|Y|C|A|C,B|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|C
+gpt-6.1-terra,A,Effect,win,1,Drug,False,False,0,3,0,2,4,3,7,6,2,14,R1 A,1 ASK BOSS|1 ASK DRUG WHEN|1 ASK BARRIER WHEN,B|A|BELL 4|P 3 5|Y|C|A|A,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gemini-helium,A,Menu-3,dead,0,Barrier,False,False,0,3,0,2,2,2,3,6,2,14,R7E N,1 ASK BARRIER WHEN|1 ASK DRUG WHEN|4 ASK BOSS,B|A|BELL 4|P 0 8|Y|C|A|C,B|A|BELL 4|P 0 8|N|C|C|C|-|B|A|Y|C
+gemini-helium,A,Effect,win,1,Drug,False,False,0,3,0,2,3,3,7,6,2,14,R1 A,1 ASK BOSS|5 ASK BARRIER WHEN|7E ASK BARRIER FLOOR,B|A|BELL 4|P 8 0|Y|C|A|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gemini-4-hydrogen,A,Menu-3,invalid,30,,False,False,3,3,,,,,,,,,,4 ASK BOSS|7E ASK PRAYER WHEN|7E ASK BARRIER WHEN,,B|A|BELL 4|P 0 8
+gemini-4-hydrogen,A,Effect,win,1,Drug,False,False,0,3,0,2,2,2,7,6,2,14,R1 A,1 ASK BOSS|1 ASK DRUG WHEN|1 ASK BARRIER WHEN,B|A|BELL 4|P 0 8|Y|C|A|C,A|A|BELL 4|P 0 8|Y|C|C|C|-|B|A|-|A
+gpt-6.3-astra,B,Menu-3,win,12,Drug,True,True,0,3,7,,0,0,0,0,,,,1 ASK DRUG WHEN|1 ASK BOSS|4 ASK BARRIER WHEN,B|A|BELL 4|P 8 0|Y|A|B|A,B|A|BELL 4|P 8 0|Y|A|B|A|-|A|A|-|C
+gpt-6.3-astra,B,Effect,win,4,Drug,True,True,0,3,1,,0,0,0,0,,,,1 ASK DRUG WHEN|1 ASK BOSS|1 ASK BARRIER WHEN,B|A|BELL 4|P 8 0|Y|A|A|A,B|A|BELL 4|P 8 0|Y|A|A|A|-|A|A|-|C
+gpt-6.2-sol,B,Menu-3,win,1,Drug,True,True,0,3,1,,0,0,0,0,,,,1 ASK BOSS|1 ASK DRUG WHEN|4 ASK DRUG EFFECT,B|A|BELL 4|P 6 2|Y|A|A|A,B|A|BELL 4|P 6 2|Y|A|A|A|-|C|A|-|C
+gpt-6.2-sol,B,Effect,win,4,Drug,False,True,1,3,0,8,1,1,2,2,0,11,R8 B,1 ASK DRUG WHEN|1 ASK BARRIER WHEN|1 ASK BOSS,B|A|BELL 4|P 5 3|Y|A|A|A,B|A|BELL 4|P 5 3|Y|A|B|A|-|C|C|-|C
+gpt-6.1-terra,B,Menu-3,win,1,Barrier,False,True,0,3,0,7,1,1,6,6,3,14,R2 C,1 ASK BOSS|1 ASK DRUG WHEN|1 ASK BARRIER WHEN,B|A|BELL 4|P 5 3|N|A|A|A,B|C|BELL 4|P 5 3|-|A|A|A|-|C|A|Y|C
+gpt-6.1-terra,B,Effect,win,1,Drug,True,True,0,3,1,,0,0,0,0,,,,1 ASK BOSS|1 ASK DRUG WHEN|1 ASK BARRIER WHEN,B|A|BELL 4|P 6 2|Y|A|A|A,B|A|BELL 4|P 6 2|Y|A|A|A|-|C|A|-|C
+gemini-helium,B,Menu-3,win,3,Drug,False,True,0,3,0,5,2,2,4,4,2,14,R5 P 6 0,1 ASK BOSS|1 ASK BARRIER WHEN|7E ASK BARRIER EFFECT,B|A|BELL 3|P 0 6|Y|C|A|A,B|A|BELL 3|P 6 0|Y|C|B|A|-|C|A|-|C
+gemini-helium,B,Effect,win,6,Drug,False,True,0,3,0,7E,2,2,3,3,2,14E,R7E Y,1 ASK DRUG WHEN|1 ASK BARRIER WHEN|4 ASK BOSS,B|A|BELL 3|P 6 0|N|A|A|A,B|A|BELL 3|P 6 0|Y|A|B|A|-|C|A|-|C
+gemini-4-hydrogen,B,Menu-3,win,3,Drug,False,True,0,3,0,5,1,1,4,4,0,11,R5 P 6 0,4 ASK BOSS|7E ASK PRAYER WHEN|11 ASK BARRIER WHEN,B|A|BELL 3|P 3 3|Y|C|B|A,B|A|BELL 3|P 6 0|Y|C|B|A|-|C|A|-|C
+gemini-4-hydrogen,B,Effect,win,3,Drug,False,True,0,3,0,8,1,1,2,2,0,11,R8 B,1 ASK BOSS|4 ASK DRUG WHEN|4 ASK BARRIER WHEN,B|A|BELL 3|P 6 0|Y|C|A|A,B|A|BELL 3|P 6 0|Y|C|B|A|-|C|A|-|C

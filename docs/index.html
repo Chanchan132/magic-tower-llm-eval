@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜AI 能找出該改的那一步嗎？</title>
-  <meta name="description" content="從 RC1 到 RC6，追蹤模型如何救回死局，並用程式 Bot 與裁判檢驗特殊能力的影響。">
+  <meta name="description" content="從 RC1 到 RC6，追蹤模型如何救回死局。看五組模型在三問限制下如何改變計畫。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔塔評測｜AI 能找出該改的那一步嗎？">
-  <meta property="og:description" content="從 RC1 到 RC6，追蹤模型如何救回死局，並用程式 Bot 與裁判檢驗特殊能力的影響。">
+  <meta property="og:description" content="從 RC1 到 RC6，追蹤模型如何救回死局。看五組模型在三問限制下如何改變計畫。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="assets/rc1.css?v=9c974635d4c9">
   <link rel="stylesheet" href="assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="leaderboard/balance.css?v=c6630755931a">
+  <link rel="stylesheet" href="leaderboard/rc6/study.css?v=2b897fb51008">
   <script defer src="site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/">
@@ -64,25 +65,27 @@
 </section>
 <section class="container ex-feature" id="latest" aria-labelledby="ex-title">
   <div>
-    <p class="kicker">RC5 · 裁判重播 · 4259</p>
-    <h2 id="ex-title">特殊能力少 1 點，還能贏嗎？</h2>
-    <p>五組模型通關的 22 局，削弱特殊能力（EX）後照原路走，全部戰敗。保留當初的回溯指令，改選後面的行動，裁判還能救回幾局？</p>
-    <div class="ex-links"><a href="./leaderboard/rc5/#ex-balance">試算王戰傷害 →</a><a href="./leaderboard/rc6/">RC6 原型 · 看 320 座塔的平衡分析 →</a></div>
+    <p class="kicker">RC6 黑塔 · 20 局模型實測 · 4259</p>
+    <h2 id="ex-title">同一條勝路，五種走法</h2>
+    <p>每局最多問三次。預先公開特殊能力的效果後，五組模型在 A 塔都剩 1 HP，走完完全相同的路線。只有一組從頭到尾沒有回頭。</p>
+    <div class="ex-links"><a href="./leaderboard/rc6/#pairs">比較五組模型的提問與回溯 →</a><a href="./leaderboard/rc6/#plus-one">終王反擊加 1 會怎樣？ →</a></div>
   </div>
-  <figure class="ex-panel">
-    <figcaption>EX 減弱後仍有勝路的局數</figcaption>
-    <div class="ex-row"><span>維持原路線</span><strong>0 / 22</strong></div>
-    <div class="ex-ticks" aria-hidden="true"></div>
-    <div class="ex-row"><span>保留回溯，後續重選</span><strong>18 / 22</strong></div>
-    <div class="ex-ticks filled" aria-hidden="true"></div>
-    <small>裁判窮舉後續選擇，模型未參與重測。</small>
+  <figure class="ex-panel p-panel">
+    <figcaption>RC6 · 同一種子，兩種資訊條件</figcaption>
+    <div class="p-board">
+      <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
+      <span>通關局數</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
+      <span>最優通關</span><strong>5/10<i class="p-five" aria-hidden="true"></i></strong><strong class="p-gold">7/10<i class="p-seven" aria-hidden="true"></i></strong>
+      <span>零回溯直通</span><strong>2/10<i class="p-two" aria-hidden="true"></i></strong><strong class="p-gold">3/10<i class="p-three" aria-hidden="true"></i></strong>
+    </div>
+    <small>每組各 10 局。直通和最優通關都計入通關數。</small>
   </figure>
 </section>
 <section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
 <div><p class="kicker">RC5 黑塔 · 30 局 · 種子 4259</p>
 <h2 id="rc5-link">終王揭露後，等到哪一層才回頭？</h2></div>
 <div class="round-stats"><div><strong>4/10</strong><span>Hint 通關</span></div><div><strong>8/10</strong><span>Hint+ 通關</span></div><div><strong>10/10</strong><span>Full 通關</span></div></div>
-<div class="round-links"><a href="./leaderboard/rc5/">比較資訊敏感度曲線 →</a><a href="./leaderboard/compare/#radar">查看 RC5 六軸圖 →</a></div>
+<div class="round-links"><a href="./leaderboard/rc5/">比較資訊敏感度曲線 →</a><a href="./leaderboard/compare/#radar">查看 RC5 六軸圖 →</a><a href="./leaderboard/rc5/#ex-balance">EX 少 1 點仍有勝路 · 18 / 22 →</a></div>
 </section>
 <section class="container round-strip" aria-labelledby="first-round">
 <div><p class="kicker">RC4 · 4203 + 4259</p><h2 id="first-round">五組模型，220 份紀錄</h2></div>

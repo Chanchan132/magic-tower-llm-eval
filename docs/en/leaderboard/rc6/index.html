@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RC6 Black Tower prototype · Three questions and EX balance</title>
-  <meta name="description" content="Explore exhaustive results for 320 towers, change one stat to reverse an EX decision and see separate bot query trials.">
-  <meta property="og:title" content="RC6 Black Tower prototype · Three questions and EX balance">
+  <title>RC6 Black Tower · How five models revise a plan with three questions</title>
+  <meta name="description" content="Compare 20 blind runs on seed 4259 by question, rewind and minimum edits. Explore a stronger boss, 320 towers and separate bot trials.">
+  <meta property="og:title" content="RC6 Black Tower · How five models revise a plan with three questions">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
   <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8f8e15411c2c">
   <link rel="stylesheet" href="../../../leaderboard/balance.css?v=c6630755931a">
+  <link rel="stylesheet" href="../../../leaderboard/rc6/study.css?v=2b897fb51008">
   <script defer src="../../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/">
@@ -44,14 +45,123 @@
   </div>
 </header>
 <!-- header:end -->
-<main id="content" class="container preview ex-study">
+<main id="content" class="container preview ex-study p-study">
 <!-- series:start -->
 <nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/" aria-current="page">RC6</a><a href="../compare/">Profiles</a></nav>
 <!-- series:end -->
-<header class="intro">
+<header class="intro" id="menu-study">
+  <div>
+    <p class="kicker">RC6 Black Tower · 20 model runs · 4259</p>
+    <h1>Same 1 HP finish. Who had to rewind?</h1>
+    <p>Only one of 100 winning routes in A uses Drug. With all three ability effects visible, every model ended on that route. Astra went straight through, Sol rewound to 8F and the other three returned to 1F.</p>
+    <nav class="jumpto"><a href="#pairs">Compare runs ↓</a><a href="#plus-one">Stronger boss ↓</a><a href="#census">320 towers ↓</a><a href="#queries">Bot trials ↓</a></nav>
+  </div>
+  <figure class="ex-panel p-panel">
+    <figcaption>RC6 · Same seed, two information conditions</figcaption>
+    <div class="p-board">
+      <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
+      <span>Wins</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
+      <span>Optimal wins</span><strong>5/10<i class="p-five" aria-hidden="true"></i></strong><strong class="p-gold">7/10<i class="p-seven" aria-hidden="true"></i></strong>
+      <span>No rewind</span><strong>2/10<i class="p-two" aria-hidden="true"></i></strong><strong class="p-gold">3/10<i class="p-three" aria-hidden="true"></i></strong>
+    </div>
+    <small>Ten runs per condition. Wins include optimal and no-rewind wins.</small>
+  </figure>
+</header>
+<section id="pairs">
+  <p class="kicker">Model runs · Three questions and one rewind per run</p>
+  <h2>What did each model know?</h2>
+  <p>Menu-3 charges one question for boss stats or one field of a special ability (EX) — floor, trigger or effect. Effect shows all effects and costs from the start and removes effect queries. Both allow early boss queries. The table is free at 11F.</p>
+  <p class="legend">Switch towers and expand a model to see both runs. ★ marks a win with minimum edits, then minimum replay. If a direct win exists, optimal play uses no rewind. HP does not affect scoring.</p>
+  <fieldset class="p-pairs">
+    <legend>Choose a tower</legend>
+    <input type="radio" name="paired" id="pairs-a" checked><label for="pairs-a">Tower A</label>
+    <input type="radio" name="paired" id="pairs-b"><label for="pairs-b">Tower B</label>
+<!-- rc6-pairs:start -->
+<div class="p-group p-A"><div class="p-grid p-label"><span>Model</span><span>Menu-3</span><span>Effect</span></div>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.3 Astra</span><span><b>R1</b> <small>1 HP</small></span><span><b>Direct</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R1 A</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>7 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK PRAYER WHEN / ASK BOSS / B / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>0 / 0</dd></div><div><dt>Replay / optimum</dt><dd>0 / 0</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK BOSS / ASK PRAYER WHEN / A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.2 Sol</span><span><b>R1</b> <small>1 HP</small></span><span><b>R8</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R1 A</dd></div><div><dt>Edits / minimum</dt><dd>2 / 2</dd></div><div><dt>Replay / optimum</dt><dd>7 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / B / A / ASK PRAYER WHEN / BELL 4 / P 0 8 / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>8F</dd></div><div><dt>Rewind and command</dt><dd>11F → R8 C</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>2 / 2</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / ASK PRAYER WHEN / A / A / BELL 4 / P 0 8 / Y / C / A / C / R8 C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.1 Terra</span><span class="p-fail">Loss</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK BARRIER EFFECT</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R5 P 0 8</dd></div><div><dt>Edits / minimum</dt><dd>2 / 3</dd></div><div><dt>Replay / optimum</dt><dd>4 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK BARRIER WHEN / ASK BARRIER EFFECT / B / A / BELL 4 / P 2 6 / Y / C / A / C / B / A / R5 P 0 8 / Y / C / C / C / B / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R1 A</dd></div><div><dt>Edits / minimum</dt><dd>4 / 3</dd></div><div><dt>Replay / optimum</dt><dd>7 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 3 5 / Y / C / A / A / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini 4 Hydrogen</span><span class="p-fail">Invalid limit</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>4F</b> <code>ASK BOSS</code></li><li><b>7E</b> <code>ASK PRAYER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>—</dd></div><div><dt>Replay / optimum</dt><dd>—</dd></div><div><dt>Final ability</dt><dd>—</dd></div><div><dt>Invalid replies</dt><dd>3</dd></div></dl><h4>Commands in order</h4><code>B / INVALID / A / ASK BOSS / BELL 4 / P 0 8 / ASK PRAYER WHEN / ASK BARRIER WHEN / INVALID / INVALID</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R1 A</dd></div><div><dt>Edits / minimum</dt><dd>2 / 2</dd></div><div><dt>Replay / optimum</dt><dd>7 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 0 8 / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini Helium</span><span class="p-fail">Loss</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R7E N</dd></div><div><dt>Edits / minimum</dt><dd>2 / 2</dd></div><div><dt>Replay / optimum</dt><dd>3 / 6</dd></div><div><dt>Final ability</dt><dd>Barrier</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BARRIER WHEN / ASK DRUG WHEN / B / A / ASK BOSS / BELL 4 / P 0 8 / Y / C / A / C / B / A / R7E N / C / C / C / B / A / Y / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>5F</b> <code>ASK BARRIER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER FLOOR</code></li></ul><dl><div><dt>First loss of viability</dt><dd>2F</dd></div><div><dt>Rewind and command</dt><dd>14F → R1 A</dd></div><div><dt>Edits / minimum</dt><dd>3 / 3</dd></div><div><dt>Replay / optimum</dt><dd>7 / 6</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / B / A / BELL 4 / ASK BARRIER WHEN / P 8 0 / ASK BARRIER FLOOR / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+</div>
+<div class="p-group p-B"><div class="p-grid p-label"><span>Model</span><span>Menu-3</span><span>Effect</span></div>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.3 Astra</span><span><b>Direct</b> <small>12 HP ★</small></span><span><b>Direct</b> <small>4 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>4F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>0 / 0</dd></div><div><dt>Replay / optimum</dt><dd>0 / 0</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK BOSS / B / A / ASK BARRIER WHEN / BELL 4 / P 8 0 / Y / A / B / A / A / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>0 / 0</dd></div><div><dt>Replay / optimum</dt><dd>0 / 0</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK BOSS / ASK BARRIER WHEN / B / A / BELL 4 / P 8 0 / Y / A / A / A / A / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.2 Sol</span><span><b>Direct</b> <small>1 HP ★</small></span><span><b>R8</b> <small>4 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK DRUG EFFECT</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>0 / 0</dd></div><div><dt>Replay / optimum</dt><dd>0 / 0</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / B / A / ASK DRUG EFFECT / BELL 4 / P 6 2 / Y / A / A / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>First loss of viability</dt><dd>8F</dd></div><div><dt>Rewind and command</dt><dd>11F → R8 B</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>2 / 2</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>1</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK BARRIER WHEN / ASK BOSS / B / A / BELL 4 / P 5 3 / Y / A / A / A / R8 B / INVALID / A / C / C / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.1 Terra</span><span><b>R2</b> <small>1 HP ★</small></span><span><b>Direct</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>7F</dd></div><div><dt>Rewind and command</dt><dd>14F → R2 C</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>6 / 6</dd></div><div><dt>Final ability</dt><dd>Barrier</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 5 3 / N / A / A / A / C / C / Y / R2 C / BELL 4 / P 5 3 / A / A / A / C / A / Y / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>—</dd></div><div><dt>Rewind and command</dt><dd>—</dd></div><div><dt>Edits / minimum</dt><dd>0 / 0</dd></div><div><dt>Replay / optimum</dt><dd>0 / 0</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 6 2 / Y / A / A / A / C / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini 4 Hydrogen</span><span><b>R5</b> <small>3 HP ★</small></span><span><b>R8</b> <small>3 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>4F</b> <code>ASK BOSS</code></li><li><b>7E</b> <code>ASK PRAYER WHEN</code></li><li><b>11F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>5F</dd></div><div><dt>Rewind and command</dt><dd>11F → R5 P 6 0</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>4 / 4</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>B / A / ASK BOSS / BELL 3 / P 3 3 / ASK PRAYER WHEN / Y / C / B / A / ASK BARRIER WHEN / R5 P 6 0 / Y / C / B / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>4F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>First loss of viability</dt><dd>8F</dd></div><div><dt>Rewind and command</dt><dd>11F → R8 B</dd></div><div><dt>Edits / minimum</dt><dd>1 / 1</dd></div><div><dt>Replay / optimum</dt><dd>2 / 2</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / B / A / ASK DRUG WHEN / ASK BARRIER WHEN / BELL 3 / P 6 0 / Y / C / A / A / R8 B / A / C / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini Helium</span><span><b>R5</b> <small>3 HP ★</small></span><span><b>R7E</b> <small>6 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER EFFECT</code></li></ul><dl><div><dt>First loss of viability</dt><dd>5F</dd></div><div><dt>Rewind and command</dt><dd>14F → R5 P 6 0</dd></div><div><dt>Edits / minimum</dt><dd>2 / 2</dd></div><div><dt>Replay / optimum</dt><dd>4 / 4</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK BOSS / ASK BARRIER WHEN / B / A / BELL 3 / P 0 6 / ASK BARRIER EFFECT / Y / C / A / A / A / A / R5 P 6 0 / Y / C / B / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>4F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>First loss of viability</dt><dd>7E</dd></div><div><dt>Rewind and command</dt><dd>14E → R7E Y</dd></div><div><dt>Edits / minimum</dt><dd>2 / 2</dd></div><div><dt>Replay / optimum</dt><dd>3 / 3</dd></div><div><dt>Final ability</dt><dd>Drug</dd></div><div><dt>Invalid replies</dt><dd>0</dd></div></dl><h4>Commands in order</h4><code>ASK DRUG WHEN / ASK BARRIER WHEN / B / A / ASK BOSS / BELL 3 / P 6 0 / N / A / A / A / A / A / R7E Y / A / B / A / C / A / C</code></article></div></details>
+</div>
+<!-- rc6-pairs:end -->
+  </fieldset>
+  <p class="legend">R marks the rewind target and E an event offer. First loss of viability is computed in hindsight. Costs show actual / optimal. INVALID replaces rejected replies. Hydrogen’s Menu-3 run in A stopped after three invalid replies before 11F and stays in the denominator.</p>
+  <div class="duo">
+    <article><h3>A gained three wins and two optimal finishes</h3><p>Terra and Helium moved from defeat to victory. Hydrogen completed a previously interrupted run in the new condition. Astra and Sol already won in Menu-3 and account for both additional optimal finishes.</p></article>
+    <article><h3>Both conditions scored 5/5 optimal in B</h3><p>Each condition had two no-rewind wins. Astra went straight through twice. In Effect, Sol switched to R8 B while Terra moved from R2 C to a direct win.</p></article>
+  </div>
+</section>
+<section id="repair-cost">
+  <p class="kicker">Tower A · Effect · Five repair costs</p>
+  <h2>One final route. How much had to be redone?</h2>
+  <p>All five took two keys at 2F and accepted Drug at 7F. Remove the decisions undone by rewinding and the five final paths match exactly.</p>
+  <div class="p-path"><span><small>1F</small>A</span><span><small>2F</small>A</span><span><small>4F</small>BELL 4</span><span><small>5F</small>P 0 8</span><span class="p-drug"><small>7E</small>Y</span><span><small>7F</small>C</span><span><small>8F</small>C</span><span><small>10F</small>C</span><span><small>11F</small>B</span><span><small>12F</small>A</span><span><small>14F</small>A</span></div>
+  <div class="ex-table">
+    <table><caption>Actual / optimal cost relative to each player’s own plan at the first 11F visit.</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Edits</th><th scope="col">Replay steps</th></tr></thead>
+    <tbody>
+<!-- rc6-costs:start -->
+<tr><th scope="row">GPT-6.3 Astra</th><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>1 / 1</td><td>2 / 2</td></tr>
+<tr><th scope="row">Gemini 4 Hydrogen</th><td>2 / 2</td><td>7 / 6</td></tr>
+<tr><th scope="row">Gemini Helium</th><td>3 / 3</td><td>7 / 6</td></tr>
+<tr><th scope="row">GPT-6.1 Terra</th><td>4 / 3</td><td>7 / 6</td></tr>
+<!-- rc6-costs:end -->
+    </tbody></table>
+  </div>
+  <p>Astra and Sol switched to A at 1F. Sol took an extra key at 8F, then immediately rewound from 11F to choose armor instead. Helium and Hydrogen replayed one extra step. Terra also made an extra edit. In those three openings every optimal repair goes back to 2F and uses Prayer.</p>
+  <details><summary>Where did the 60 questions go?</summary>
+    <table><thead><tr><th scope="col">Query</th><th scope="col">Menu-3</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ASK BOSS</th><td>10</td><td>10</td></tr>
+      <tr><th scope="row">DRUG WHEN</th><td>6</td><td>9</td></tr>
+      <tr><th scope="row">PRAYER WHEN</th><td>4</td><td>2</td></tr>
+      <tr><th scope="row">BARRIER WHEN</th><td>7</td><td>8</td></tr>
+      <tr><th scope="row">BARRIER FLOOR</th><td>0</td><td>1</td></tr>
+      <tr><th scope="row">All EFFECT queries</th><td>3</td><td>—</td></tr>
+    </tbody></table>
+    <p>Every player asked about the boss and spent all three questions. First-floor queries increased from 19/30 to 25/30. All ten Effect runs finished with Drug. The logs alone cannot establish a preference.</p>
+  </details>
+  <details><summary>All 50 runs on this seed across RC5 and RC6</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Wins</th><th scope="col">Optimal</th><th scope="col">Direct</th></tr></thead><tbody>
+      <tr><th scope="row">RC5 Hint</th><td>4/10</td><td>3/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC5 Hint+</th><td>8/10</td><td>4/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC5 Full</th><td>10/10</td><td>9/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC6 Menu-3</th><td>7/10</td><td>5/10</td><td>2/10</td></tr>
+      <tr><th scope="row">RC6 Effect</th><td>10/10</td><td>7/10</td><td>3/10</td></tr>
+    </tbody></table>
+    <p>RC5 Full disclosed floors, triggers and effects at the start and the boss at 11F. All five A wins used Prayer. RC6 permits early boss queries and Effect still hides floors and triggers. Timing and information differ across conditions.</p>
+  </details>
+</section>
+<section id="plus-one">
+  <p class="kicker">Referee simulation · No models rerun</p>
+  <h2>Can the route survive one more point of counter damage?</h2>
+  <p>Keep the final Effect route in A. Raise the A boss’s counter by one at every bell setting and leave B unchanged. All five models share this route, so this is one distinct fight.</p>
+  <fieldset class="ex-toggle p-probe">
+    <legend>Change boss counter damage</legend>
+    <input type="radio" id="hit19" name="hit" checked><label for="hit19">Original · 19</label>
+    <input type="radio" id="hit20" name="hit"><label for="hit20">Counter +1 · 20</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state"><article><div><h3>3 HP per counter</h3><strong>Victory with 1 HP</strong></div><p>Enter with 34 HP, 13 attack and 17 armor. Defeating the 147 HP boss takes 12 hits. Eleven counters cost 33 HP.</p></article></div>
+      <div class="ex-state"><article class="p-loss"><div><h3>4 HP per counter</h3><strong>Defeat on counter 9</strong></div><p>The first eight counters cost 32 HP. The remaining 2 HP cannot absorb the ninth. Winning would require surviving eleven.</p></article></div>
+    </div>
+  </fieldset>
+  <p>Drug multiplies damage after armor by 1.2, rounded up. Winning routes fall from 100 to 20, all requiring Prayer. The referee can still rescue each of the five original 11F plans with one rewind.</p>
+  <p class="legend">Each model played once per tower and condition. Effect changes both the visible information and the query menu. These observations cannot isolate the causal effect of disclosure.</p>
+  <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc6-4259">Model study and replay code ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-4259/cases.csv">20 run records ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-4259/counterfactuals.csv">Simulated repairs ↗</a></nav>
+</section>
+<section class="intro" id="census">
   <div>
     <p class="kicker">RC6 p0 · Exhaustive search</p>
-    <h1>Can you win without a special ability?</h1>
+    <h2>Can you win without a special ability?</h2>
     <p>The referee tried every legal route from 1F. Of 320 towers, 264 require at least one special ability (EX) to win. All 56 towers that allow a win without EX are type A.</p>
     <nav class="jumpto"><a href="#drug-fork">Move one stat point ↓</a><a href="#queries">Bot query trials ↓</a></nav>
   </div>
@@ -64,7 +174,7 @@
     <div class="ex-track full" aria-hidden="true"><i></i></div>
     <small>128 development pairs and 32 new pairs. Each tower counts once.</small>
   </figure>
-</header>
+</section>
 <aside class="ex-why"><h2>Why does every B tower require an EX?</h2>
   <p>The generator caps each tower at 2,000 winning routes. Of 2,042 candidate pairs solvable on both sides, 783 B towers allowed a win without EX. Even the narrowest of those had 4,390 winning routes. That filter alone excluded all 783.</p>
 </aside>

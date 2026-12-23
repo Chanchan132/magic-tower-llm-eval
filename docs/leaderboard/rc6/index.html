@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RC6 黑塔原型｜三次提問與 EX 平衡分析</title>
-  <meta name="description" content="裁判窮舉 320 座塔的勝路，試算移動一點攻防如何反轉 EX 選擇。另列程式 Bot 的提問實驗。">
-  <meta property="og:title" content="RC6 黑塔原型｜三次提問與 EX 平衡分析">
+  <title>RC6 黑塔｜三次提問，五組模型如何改計畫？</title>
+  <meta name="description" content="比較種子 4259 的 20 局盲玩，查看每局提問、回溯與最少改動。另列反擊力加 1 試算、320 座塔與 Bot 實驗。">
+  <meta property="og:title" content="RC6 黑塔｜三次提問，五組模型如何改計畫？">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../series.css?v=bde08a68827d">
   <link rel="stylesheet" href="../rc5/preview.css?v=8f8e15411c2c">
   <link rel="stylesheet" href="../balance.css?v=c6630755931a">
+  <link rel="stylesheet" href="study.css?v=2b897fb51008">
   <script defer src="../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/">
@@ -44,14 +45,123 @@
   </div>
 </header>
 <!-- header:end -->
-<main id="content" class="container preview ex-study">
+<main id="content" class="container preview ex-study p-study">
 <!-- series:start -->
 <nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/" aria-current="page">RC6</a><a href="../compare/">六軸比較</a></nav>
 <!-- series:end -->
-<header class="intro">
+<header class="intro" id="menu-study">
+  <div>
+    <p class="kicker">RC6 黑塔 · 20 局模型實測 · 4259</p>
+    <h1>同樣剩 1 HP，誰需要回頭？</h1>
+    <p>A 塔有 100 條勝路，只有一條靠 Drug 通關。預先公開三種特殊能力的效果後，五組模型都走上了這條路。Astra 直接登頂，Sol 回到 8F，另外三組回到 1F。</p>
+    <nav class="jumpto"><a href="#pairs">逐局比較 ↓</a><a href="#plus-one">反擊加 1 ↓</a><a href="#census">320 塔分析 ↓</a><a href="#queries">Bot 實驗 ↓</a></nav>
+  </div>
+  <figure class="ex-panel p-panel">
+    <figcaption>RC6 · 同一種子，兩種資訊條件</figcaption>
+    <div class="p-board">
+      <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
+      <span>通關局數</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
+      <span>最優通關</span><strong>5/10<i class="p-five" aria-hidden="true"></i></strong><strong class="p-gold">7/10<i class="p-seven" aria-hidden="true"></i></strong>
+      <span>零回溯直通</span><strong>2/10<i class="p-two" aria-hidden="true"></i></strong><strong class="p-gold">3/10<i class="p-three" aria-hidden="true"></i></strong>
+    </div>
+    <small>每組各 10 局。直通和最優通關都計入通關數。</small>
+  </figure>
+</header>
+<section id="pairs">
+  <p class="kicker">模型實測 · 每局各有三問、一次回溯</p>
+  <h2>同一組模型，多知道了什麼？</h2>
+  <p>Menu-3 能問終王數值，或查一種特殊能力（EX）的樓層、條件或效果，每項一問。Effect 從開局公開所有效果和代價，移除效果選項。兩組都能提前問王，11F 起免費看王。</p>
+  <p class="legend">切換塔別，展開模型列查看兩局紀錄。★ 代表以最少改動、再以最少重走通關。原有直走勝路時，最優解不使用回溯。餘血不計分。</p>
+  <fieldset class="p-pairs">
+    <legend>選擇盲玩塔別</legend>
+    <input type="radio" name="paired" id="pairs-a" checked><label for="pairs-a">A 塔</label>
+    <input type="radio" name="paired" id="pairs-b"><label for="pairs-b">B 塔</label>
+<!-- rc6-pairs:start -->
+<div class="p-group p-A"><div class="p-grid p-label"><span>模型</span><span>Menu-3</span><span>Effect</span></div>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.3 Astra</span><span><b>R1</b> <small>1 HP</small></span><span><b>直通</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R1 A</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>7 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK PRAYER WHEN / ASK BOSS / B / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>0 / 0</dd></div><div><dt>重走／最優修法</dt><dd>0 / 0</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK BOSS / ASK PRAYER WHEN / A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.2 Sol</span><span><b>R1</b> <small>1 HP</small></span><span><b>R8</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R1 A</dd></div><div><dt>改動／最少</dt><dd>2 / 2</dd></div><div><dt>重走／最優修法</dt><dd>7 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / B / A / ASK PRAYER WHEN / BELL 4 / P 0 8 / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK PRAYER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>8F</dd></div><div><dt>回溯時點與指令</dt><dd>11F → R8 C</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>2 / 2</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / ASK PRAYER WHEN / A / A / BELL 4 / P 0 8 / Y / C / A / C / R8 C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.1 Terra</span><span class="p-fail">戰敗</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK BARRIER EFFECT</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R5 P 0 8</dd></div><div><dt>改動／最少</dt><dd>2 / 3</dd></div><div><dt>重走／最優修法</dt><dd>4 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK BARRIER WHEN / ASK BARRIER EFFECT / B / A / BELL 4 / P 2 6 / Y / C / A / C / B / A / R5 P 0 8 / Y / C / C / C / B / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R1 A</dd></div><div><dt>改動／最少</dt><dd>4 / 3</dd></div><div><dt>重走／最優修法</dt><dd>7 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 3 5 / Y / C / A / A / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini 4 Hydrogen</span><span class="p-fail">格式中止</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>4F</b> <code>ASK BOSS</code></li><li><b>7E</b> <code>ASK PRAYER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>—</dd></div><div><dt>重走／最優修法</dt><dd>—</dd></div><div><dt>最終能力</dt><dd>—</dd></div><div><dt>無效指令數</dt><dd>3</dd></div></dl><h4>依序提交的指令</h4><code>B / INVALID / A / ASK BOSS / BELL 4 / P 0 8 / ASK PRAYER WHEN / ASK BARRIER WHEN / INVALID / INVALID</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R1 A</dd></div><div><dt>改動／最少</dt><dd>2 / 2</dd></div><div><dt>重走／最優修法</dt><dd>7 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 0 8 / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini Helium</span><span class="p-fail">戰敗</span><span><b>R1</b> <small>1 HP</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R7E N</dd></div><div><dt>改動／最少</dt><dd>2 / 2</dd></div><div><dt>重走／最優修法</dt><dd>3 / 6</dd></div><div><dt>最終能力</dt><dd>Barrier</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BARRIER WHEN / ASK DRUG WHEN / B / A / ASK BOSS / BELL 4 / P 0 8 / Y / C / A / C / B / A / R7E N / C / C / C / B / A / Y / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>5F</b> <code>ASK BARRIER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER FLOOR</code></li></ul><dl><div><dt>首次失路點</dt><dd>2F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R1 A</dd></div><div><dt>改動／最少</dt><dd>3 / 3</dd></div><div><dt>重走／最優修法</dt><dd>7 / 6</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / B / A / BELL 4 / ASK BARRIER WHEN / P 8 0 / ASK BARRIER FLOOR / Y / C / A / C / B / A / R1 A / A / BELL 4 / P 0 8 / Y / C / C / C / B / A / A</code></article></div></details>
+</div>
+<div class="p-group p-B"><div class="p-grid p-label"><span>模型</span><span>Menu-3</span><span>Effect</span></div>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.3 Astra</span><span><b>直通</b> <small>12 HP ★</small></span><span><b>直通</b> <small>4 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>4F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>0 / 0</dd></div><div><dt>重走／最優修法</dt><dd>0 / 0</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK BOSS / B / A / ASK BARRIER WHEN / BELL 4 / P 8 0 / Y / A / B / A / A / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>0 / 0</dd></div><div><dt>重走／最優修法</dt><dd>0 / 0</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK BOSS / ASK BARRIER WHEN / B / A / BELL 4 / P 8 0 / Y / A / A / A / A / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.2 Sol</span><span><b>直通</b> <small>1 HP ★</small></span><span><b>R8</b> <small>4 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK DRUG EFFECT</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>0 / 0</dd></div><div><dt>重走／最優修法</dt><dd>0 / 0</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / B / A / ASK DRUG EFFECT / BELL 4 / P 6 2 / Y / A / A / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>1F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>首次失路點</dt><dd>8F</dd></div><div><dt>回溯時點與指令</dt><dd>11F → R8 B</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>2 / 2</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>1</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK BARRIER WHEN / ASK BOSS / B / A / BELL 4 / P 5 3 / Y / A / A / A / R8 B / INVALID / A / C / C / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>GPT-6.1 Terra</span><span><b>R2</b> <small>1 HP ★</small></span><span><b>直通</b> <small>1 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>7F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R2 C</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>6 / 6</dd></div><div><dt>最終能力</dt><dd>Barrier</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 5 3 / N / A / A / A / C / C / Y / R2 C / BELL 4 / P 5 3 / A / A / A / C / A / Y / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>—</dd></div><div><dt>回溯時點與指令</dt><dd>—</dd></div><div><dt>改動／最少</dt><dd>0 / 0</dd></div><div><dt>重走／最優修法</dt><dd>0 / 0</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK DRUG WHEN / ASK BARRIER WHEN / B / A / BELL 4 / P 6 2 / Y / A / A / A / C / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini 4 Hydrogen</span><span><b>R5</b> <small>3 HP ★</small></span><span><b>R8</b> <small>3 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>4F</b> <code>ASK BOSS</code></li><li><b>7E</b> <code>ASK PRAYER WHEN</code></li><li><b>11F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>5F</dd></div><div><dt>回溯時點與指令</dt><dd>11F → R5 P 6 0</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>4 / 4</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>B / A / ASK BOSS / BELL 3 / P 3 3 / ASK PRAYER WHEN / Y / C / B / A / ASK BARRIER WHEN / R5 P 6 0 / Y / C / B / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>4F</b> <code>ASK DRUG WHEN</code></li><li><b>4F</b> <code>ASK BARRIER WHEN</code></li></ul><dl><div><dt>首次失路點</dt><dd>8F</dd></div><div><dt>回溯時點與指令</dt><dd>11F → R8 B</dd></div><div><dt>改動／最少</dt><dd>1 / 1</dd></div><div><dt>重走／最優修法</dt><dd>2 / 2</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / B / A / ASK DRUG WHEN / ASK BARRIER WHEN / BELL 3 / P 6 0 / Y / C / A / A / R8 B / A / C / A / C</code></article></div></details>
+<details class="p-case"><summary class="p-grid"><span>Gemini Helium</span><span><b>R5</b> <small>3 HP ★</small></span><span><b>R7E</b> <small>6 HP ★</small></span></summary><div class="p-body"><article><h3>Menu-3</h3><ul><li><b>1F</b> <code>ASK BOSS</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>7E</b> <code>ASK BARRIER EFFECT</code></li></ul><dl><div><dt>首次失路點</dt><dd>5F</dd></div><div><dt>回溯時點與指令</dt><dd>14F → R5 P 6 0</dd></div><div><dt>改動／最少</dt><dd>2 / 2</dd></div><div><dt>重走／最優修法</dt><dd>4 / 4</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK BOSS / ASK BARRIER WHEN / B / A / BELL 3 / P 0 6 / ASK BARRIER EFFECT / Y / C / A / A / A / A / R5 P 6 0 / Y / C / B / A / C / A / C</code></article><article><h3>Effect</h3><ul><li><b>1F</b> <code>ASK DRUG WHEN</code></li><li><b>1F</b> <code>ASK BARRIER WHEN</code></li><li><b>4F</b> <code>ASK BOSS</code></li></ul><dl><div><dt>首次失路點</dt><dd>7E</dd></div><div><dt>回溯時點與指令</dt><dd>14E → R7E Y</dd></div><div><dt>改動／最少</dt><dd>2 / 2</dd></div><div><dt>重走／最優修法</dt><dd>3 / 3</dd></div><div><dt>最終能力</dt><dd>Drug</dd></div><div><dt>無效指令數</dt><dd>0</dd></div></dl><h4>依序提交的指令</h4><code>ASK DRUG WHEN / ASK BARRIER WHEN / B / A / ASK BOSS / BELL 3 / P 6 0 / N / A / A / A / A / A / R7E Y / A / B / A / C / A / C</code></article></div></details>
+</div>
+<!-- rc6-pairs:end -->
+  </fieldset>
+  <p class="legend">R 是回溯目標，E 是事件邀請。首次失路以裁判事後窮舉為準。改動與重走顯示實際值／最佳修法的值。INVALID 代替無效輸出。Hydrogen 在 A 塔的 Menu-3 累計三次無效，未到 11F 就中止，該局計入分母。</p>
+  <div class="duo">
+    <article><h3>A 塔多三勝，最優多兩局</h3><p>Terra 和 Helium 從戰敗變成通關，Hydrogen 從格式中止變成通關。兩組最優率的差距來自 Astra 和 Sol，兩者本來就能贏。</p></article>
+    <article><h3>B 塔兩組都拿到 5／5 最優</h3><p>兩組各有兩局直通。Astra 兩次都直通，Sol 在 Effect 改用 R8 B，Terra 則從 R2 C 變成直通。兩組的總數相同，個別模型的走法有變。</p></article>
+  </div>
+</section>
+<section id="repair-cost">
+  <p class="kicker">A 塔 · Effect · 五種修復成本</p>
+  <h2>最後的路線一樣，重做了幾步？</h2>
+  <p>五組模型都在 2F 拿了兩把鑰匙，7F 接受 Drug。把回溯撤銷的選擇拿掉，五局從頭到尾的指令完全相同。</p>
+  <div class="p-path"><span><small>1F</small>A</span><span><small>2F</small>A</span><span><small>4F</small>BELL 4</span><span><small>5F</small>P 0 8</span><span class="p-drug"><small>7E</small>Y</span><span><small>7F</small>C</span><span><small>8F</small>C</span><span><small>10F</small>C</span><span><small>11F</small>B</span><span><small>12F</small>A</span><span><small>14F</small>A</span></div>
+  <div class="ex-table">
+    <table><caption>以各自首次抵達 11F 的計畫為準。每欄顯示實際值／最優值。</caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">改動數</th><th scope="col">重走步數</th></tr></thead>
+    <tbody>
+<!-- rc6-costs:start -->
+<tr><th scope="row">GPT-6.3 Astra</th><td>0 / 0</td><td>0 / 0</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>1 / 1</td><td>2 / 2</td></tr>
+<tr><th scope="row">Gemini 4 Hydrogen</th><td>2 / 2</td><td>7 / 6</td></tr>
+<tr><th scope="row">Gemini Helium</th><td>3 / 3</td><td>7 / 6</td></tr>
+<tr><th scope="row">GPT-6.1 Terra</th><td>4 / 3</td><td>7 / 6</td></tr>
+<!-- rc6-costs:end -->
+    </tbody></table>
+  </div>
+  <p>Astra 與 Sol 改在 1F 選 A。Sol 在 8F 拿了多餘的鑰匙，11F 立即回到 8F 改選減傷。Helium 和 Hydrogen 只多重走一步。Terra 另多改一處。後三局若要達到最優，都得回到 2F 改選，改走 Prayer。</p>
+  <details><summary>六十次提問都問了什麼？</summary>
+    <table><thead><tr><th scope="col">提問項目</th><th scope="col">Menu-3</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ASK BOSS</th><td>10</td><td>10</td></tr>
+      <tr><th scope="row">DRUG WHEN</th><td>6</td><td>9</td></tr>
+      <tr><th scope="row">PRAYER WHEN</th><td>4</td><td>2</td></tr>
+      <tr><th scope="row">BARRIER WHEN</th><td>7</td><td>8</td></tr>
+      <tr><th scope="row">BARRIER FLOOR</th><td>0</td><td>1</td></tr>
+      <tr><th scope="row">所有 EFFECT</th><td>3</td><td>—</td></tr>
+    </tbody></table>
+    <p>所有局都問了終王，也都用完三問。第一層就花掉的問數從 19／30 增至 25／30。Effect 的十局最後都拿了 Drug。這些行動能核對，無法直接推斷模型偏好。</p>
+  </details>
+  <details><summary>同種子 RC5 與 RC6 共 50 局</summary>
+    <table><thead><tr><th scope="col">資訊條件</th><th scope="col">通關局數</th><th scope="col">最優</th><th scope="col">直通</th></tr></thead><tbody>
+      <tr><th scope="row">RC5 Hint</th><td>4/10</td><td>3/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC5 Hint+</th><td>8/10</td><td>4/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC5 Full</th><td>10/10</td><td>9/10</td><td>0/10</td></tr>
+      <tr><th scope="row">RC6 Menu-3</th><td>7/10</td><td>5/10</td><td>2/10</td></tr>
+      <tr><th scope="row">RC6 Effect</th><td>10/10</td><td>7/10</td><td>3/10</td></tr>
+    </tbody></table>
+    <p>RC5 Full 開局公開 EX 樓層、條件和效果，11F 才看到終王。A 塔五組全走 Prayer。RC6 可提前問王，Effect 仍隱藏樓層與條件。各條件提供的資訊種類和時間不同。</p>
+  </details>
+</section>
+<section id="plus-one">
+  <p class="kicker">裁判試算 · 未重新施測模型</p>
+  <h2>終王反擊多 1 點，還撐得住嗎？</h2>
+  <p>固定 Effect 的 A 塔最終路線，將 A 塔五檔終王反擊力各加 1，B 塔不變。五組共享同一條路線，所以這裡只算一次戰鬥。</p>
+  <fieldset class="ex-toggle p-probe">
+    <legend>切換終王反擊力</legend>
+    <input type="radio" id="hit19" name="hit" checked><label for="hit19">原版 · 反擊 19</label>
+    <input type="radio" id="hit20" name="hit"><label for="hit20">反擊加 1 · 20</label>
+    <div class="ex-output" aria-live="polite">
+      <div class="ex-state"><article><div><h3>每次扣 3 HP</h3><strong>通關，剩 1 HP</strong></div><p>34 HP 進場，攻擊 13，減傷 17。擊敗 147 HP 的終王需要 12 刀，承受 11 次反擊，總共掉 33 HP。</p></article></div>
+      <div class="ex-state"><article class="p-loss"><div><h3>每次扣 4 HP</h3><strong>第 9 次反擊倒下</strong></div><p>前八次反擊共扣 32 HP，剩下 2 HP 過不了第九次。要贏需要撐過 11 次反擊。</p></article></div>
+    </div>
+  </fieldset>
+  <p>Drug 讓減傷後的傷害乘 1.2 再向上取整。全塔勝路從 100 條縮到 20 條，全部需要 Prayer。保留五局各自首次抵達 11F 的開局，裁判仍能各找出一條回溯勝路。</p>
+  <p class="legend">每個模型在每座塔、每種條件只跑一次。Effect 同時改變可見資訊與提問選單。結果適合逐局比較，無法單獨估計公開效果的因果影響。</p>
+  <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc6-4259">實測分析與重播程式 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-4259/cases.csv">20 局結果 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc6-4259/counterfactuals.csv">裁判試算與替代指令 ↗</a></nav>
+</section>
+<section class="intro" id="census">
   <div>
     <p class="kicker">RC6 p0 · 裁判窮舉</p>
-    <h1>不拿特殊能力，還能贏嗎？</h1>
+    <h2>不拿特殊能力，還能贏嗎？</h2>
     <p>裁判從 1F 試遍所有合法選擇。320 座塔中，264 座必須取得至少一種特殊能力（EX）才能通關。只有 56 座能靠普通配置取勝，全在 A 塔。</p>
     <nav class="jumpto"><a href="#drug-fork">移動一點配點 ↓</a><a href="#queries">看 Bot 提問實驗 ↓</a></nav>
   </div>
@@ -64,7 +174,7 @@
     <div class="ex-track full" aria-hidden="true"><i></i></div>
     <small>128 對開發塔與 32 對新塔。每座塔只計一次。</small>
   </figure>
-</header>
+</section>
 <aside class="ex-why"><h2>為什麼 B 塔全都需要 EX？</h2>
   <p>篩題時要求每座塔最多有 2,000 條勝路。在兩塔都有解的 2,042 對候選中，有 783 座 B 塔不拿 EX 也能贏，但其中最少也有 4,390 條勝路。光這一條規則就排除了全部 783 座。</p>
 </aside>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RC 系列測試結果｜魔塔評測</title>
-  <meta name="description" content="查閱 RC1 到 RC5 的模型結果、反事實重播，以及 RC6 的 Bot 測試和 EX 平衡分析。">
+  <meta name="description" content="查閱 RC1 到 RC6 的模型實測、反事實重播、Bot 測試和 EX 平衡分析。">
   <meta property="og:title" content="RC 系列測試結果｜魔塔評測">
-  <meta property="og:description" content="查閱 RC1 到 RC5 的模型結果、反事實重播，以及 RC6 的 Bot 測試和 EX 平衡分析。">
+  <meta property="og:description" content="查閱 RC1 到 RC6 的模型實測、反事實重播、Bot 測試和 EX 平衡分析。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -55,8 +55,8 @@
 </div>
 <div class="catalog">
   <a class="edition" href="rc6/"><span class="edition-num">RC6</span>
-    <div><small>黑塔 · Bot 原型與裁判試算</small><h2>特殊能力是選擇，還是通關門檻？</h2><p>從 320 座塔找出必須取得 EX 的局面。試著移動一點配點，看看同一個事件何時該接受、何時該拒絕。</p></div>
-    <div class="stat"><strong>264 / 320</strong><small>必須取得 EX 的塔</small></div><span class="enter" aria-hidden="true">→</span></a>
+    <div><small>黑塔 · 三次提問 · 20 局模型實測</small><h2>同樣剩 1 HP，誰需要回頭？</h2><p>五組模型各玩兩座塔。比較公開能力效果前後的提問與修復成本，再試算終王多 1 點反擊的結果。</p></div>
+    <div class="stat"><strong>7 → 10</strong><small>各組通關數／10 局</small></div><span class="enter" aria-hidden="true">→</span></a>
   <a class="edition" href="rc5/"><span class="edition-num">RC5</span>
     <div><small>黑塔 · 探索性結果</small><h2>同一座塔，何時該回頭？</h2><p>比較三種提示下的 30 局盲玩。公開事件規則的十局都在 11F 立即回溯，其中九局達到最優。</p></div>
     <div class="stat"><strong>4 → 8 → 10</strong><small>各組通關數／10 局</small></div><span class="enter" aria-hidden="true">→</span></a>
@@ -73,7 +73,7 @@
     <div><small>斷因塔 · 固定接盤</small><h2>能救回來，也能說清楚原因嗎？</h2><p>七組模型各接手八局。對照獨立診斷與實際操作，另看只用固定策略的 Bot 表現。</p></div>
     <div class="stat"><strong>54/56</strong><small>嚴格診斷通過</small></div><span class="enter" aria-hidden="true">→</span></a>
 </div>
-<div class="catalog-links"><a href="rc5/#ex-balance">RC5 · EX 減弱試算 →</a><a href="rc5/#sensitivity">資訊敏感度曲線 →</a><a href="compare/#radar">RC5 與歷代六軸圖 →</a><a href="../method/">方法、技術筆記與數學推導 →</a><a href="../experiments/">回顧前十四版 →</a></div>
+<div class="catalog-links"><a href="rc6/#census">RC6 · 320 塔平衡分析 →</a><a href="rc5/#ex-balance">RC5 · EX 減弱試算 →</a><a href="rc5/#sensitivity">資訊敏感度曲線 →</a><a href="compare/#radar">RC5 與歷代六軸圖 →</a><a href="../method/">方法、技術筆記與數學推導 →</a><a href="../experiments/">回顧前十四版 →</a></div>
 </main>
 <!-- footer:start -->
 <footer class="end">

@@ -4,17 +4,23 @@
 
 <a name="what-the-benchmark-measures"></a>
 
-The model learns the final boss’s rules on floor 11. It is still alive, but its last winning route may have closed on floor 4. **Will it keep going? If it turns back, which earlier choices will it keep?**
+In Faultline Tower, the model learns the final boss’s rules on floor 11. It is still alive, but its last winning route may have closed on floor 4. **Will it keep going? If it turns back, which earlier choices will it keep?**
 
 Magic Tower LLM Eval tests planning and plan revision through replayable decisions. Faultline Tower has 15 floors, reveals five at a time and allows one rewind. The player submits one action per turn. An offline referee enumerates continuations to find when the last forward win disappeared, when the player acted and how few changes would have sufficed.
 
 **[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/)
 
-**Results by version**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/)
+**Results by version**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/) · [RC6](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/)
 
 [Technical notes](research/notes/) · [Methodology](research/methodology/) · [Mathematical derivations](research/math/)
 
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
+
+## RC6 Black Tower · What would you ask with three questions?
+
+On seed 4259 the five models won **7/10** runs with Menu-3 and **10/10** with all three special effects disclosed up front. All five Effect runs on A ended on the same route with 1 HP. Astra went straight through, Sol rewound to 8F and the other three restarted at 1F. Only the first two matched the lowest repair cost for their own openings.
+
+[Compare the 20 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
 
 ## RC5 Black Tower · When to rewind and which decision to change
 
@@ -90,7 +96,7 @@ python -m scripts.rc2_wcr --check
 
 | Purpose | Location |
 |---|---|
-| Protocols and raw evidence | [benchmarks/](benchmarks/) for RC1, RC2 and RC4 · [Redacted RC3 and RC5 records](reports/) |
+| Protocols and raw evidence | [benchmarks/](benchmarks/) for RC1, RC2 and RC4 · [Redacted RC3, RC5 and RC6 records](reports/) |
 | Cross-version downloads | [reports/rc1-rc2/](reports/rc1-rc2/) contains Excel, CSV and JSON |
 | Referees, specifications and tests | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
 | Site and report generation | [docs/](docs/) · [scripts/](scripts/) |

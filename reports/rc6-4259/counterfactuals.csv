@@ -1,0 +1,11 @@
+model,scenario,fixed_result,fixed_hp,boss_hp,boss_hit,entry_hp,atk,defense,damage,counters_required,counters_taken,tower_wins,drug_wins,prayer_wins,min_edits,min_replay,witness,witness_ex,witness_hp
+gpt-6.3-astra,base,win,1,147,19,34,13,17,3,11,11,100,1,99,0,0,B|A|A,Drug,1
+gpt-6.3-astra,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,1,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,12
+gpt-6.2-sol,base,win,1,147,19,34,13,17,3,11,11,100,1,99,1,2,R8 C|C|B|A|A,Drug,1
+gpt-6.2-sol,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,2,6,R2 B|BELL 4|P 0 8|C|B|C|Y|B|B|A,Prayer,20
+gpt-6.1-terra,base,win,1,147,19,34,13,17,3,11,11,100,1,99,3,6,R2 B|BELL 4|P 0 8|C|C|A|Y|B|B|A,Prayer,18
+gpt-6.1-terra,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,4,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10
+gemini-helium,base,win,1,147,19,34,13,17,3,11,11,100,1,99,3,6,R2 B|BELL 4|P 0 8|C|B|C|Y|B|B|A,Prayer,18
+gemini-helium,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,3,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10
+gemini-4-hydrogen,base,win,1,147,19,34,13,17,3,11,11,100,1,99,2,6,R2 B|BELL 4|P 0 8|C|B|C|Y|B|B|A,Prayer,18
+gemini-4-hydrogen,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,2,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10

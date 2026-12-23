@@ -16,7 +16,7 @@ from scripts.pilot_tables import (
     BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
 )
 from scripts.model_index import model_index
-from scripts import rage_study, rc1_study, rc2_wcr, rc4_study, rc5_study
+from scripts import rage_study, rc1_study, rc2_wcr, rc4_study, rc5_study, rc6_study
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell
 from scripts.site_i18n import bilingual
@@ -145,6 +145,7 @@ def changes():
         if not path.exists() or path.read_text(encoding="utf-8") != data:
             yield path, data
     targets = {
+        "docs/leaderboard/rc6/index.html": {"rc6-pairs": rc6_study.pairs(ROOT), "rc6-costs": rc6_study.costs(ROOT)},
         "docs/leaderboard/rc5/index.html": {"rc5-matrix": matrix},
         "docs/leaderboard/rc4/index.html": {
             "rc4-scores": "\n".join(rc4_study.score_tables(scores)),

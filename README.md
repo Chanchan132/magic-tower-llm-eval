@@ -4,19 +4,25 @@
 
 <a name="這個評測在測什麼"></a>
 
-模型走到 11 樓才看見終王的規則。它還活著，卻可能在 4 樓就用掉了最後一條勝路。**它會繼續走、退到哪一層，又會改掉多少原本可以保留的決定？**
+在斷因塔，模型走到 11 樓才看見終王的規則。它還活著，卻可能在 4 樓就用掉了最後一條勝路。**它會繼續走、退到哪一層，又會改掉多少原本可以保留的決定？**
 
 Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。斷因塔有 15 層，每五層揭露一段地圖，只能回溯一次。玩家每回合交一條指令。離線裁判能窮舉剩餘走法，核對何時失去勝路、何時採取補救，以及有沒有更省改動的方案。
 
 **[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/)
 
-**依版本查成績**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/)
+**依版本查成績**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) · [RC6](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/)
 
 [技術筆記](research/notes/) · [方法論](research/methodology/) · [數學推導](research/math/)
 
 > 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
 <a name="目前結果"></a>
+
+## RC6 黑塔 · 只能問三次，模型會問什麼？
+
+種子 4259 的五組模型在 Menu-3 通關 **7/10** 局，開局公開三種特殊能力的效果後，Effect 組通關 **10/10** 局。A 塔五組都走到同一條勝路，剩下 1 HP。Astra 直通，Sol 退到 8F，另三組回到 1F。對照各自的開局，只有前兩組用最低成本救回或保留勝路。
+
+[比較 20 局](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#pairs) · [終王反擊加 1 試算](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#plus-one) · [分析與驗算資料](reports/rc6-4259/)
 
 ## RC5 黑塔 · 何時回頭，回去改哪一步？
 
@@ -90,7 +96,7 @@ python -m scripts.rc2_wcr --check
 
 | 想找的內容 | 位置 |
 |---|---|
-| 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 收錄 RC1、RC2、RC4 的原始日誌，RC3 與 RC5 去識別資料見 [reports/](reports/) |
+| 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 收錄 RC1、RC2、RC4 的原始日誌，RC3、RC5 與 RC6 去識別資料見 [reports/](reports/) |
 | 試算表與跨版本資料下載 | [reports/rc1-rc2/](reports/rc1-rc2/) 包含 Excel、CSV 和 JSON |
 | 裁判、題目規格、回歸測試 | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
 | 網頁與報表生成 | [docs/](docs/) · [scripts/](scripts/) |
