@@ -70,3 +70,20 @@ class ReplayLinks(unittest.TestCase):
                 self.assertEqual([self.runs[i]['frames'][step - 1][1] for i in pair], commands)
                 self.assertIn('replay/embed.js?v=', text)
                 self.assertIn('replay/embed.css?v=', text)
+
+    def test_home_example_shows_decision_consequence_and_repair(self):
+        for lang in ('', 'en'):
+            text = (DOCS / lang / 'index.html').read_text(encoding='utf-8')
+            examples = re.findall(
+                r'class="moment (\w+)".*?data-replay href="([^"]+)"', text, re.S)
+            self.assertEqual([key for key, _ in examples], ['choice', 'limit', 'repair'])
+            for (_, href), step, hp, wins in zip(
+                    examples, [10, 11, 12], [[30, 30], [29, 29], [27, 30]],
+                    [[1, 0], [1, 0], [1, 1]]):
+                parts = urlsplit(html.unescape(href))
+                self.assertEqual(parts.path, './replay/')
+                q = parse_qs(parts.query)
+                self.assertEqual(q, {'left': ['31'], 'right': ['33'], 'step': [str(step)]})
+                frames = [self.runs[i]['frames'][step - 1] for i in (31, 33)]
+                self.assertEqual([f[2] for f in frames], hp)
+                self.assertEqual([f[9] for f in frames], wins)

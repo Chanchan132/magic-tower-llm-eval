@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magic Tower LLM Eval · Can an AI find the smallest repair?</title>
-  <meta name="description" content="Follow plan revisions from RC1 to RC6 and see five models play with a three-question budget.">
+  <meta name="description" content="A daily sales report now needs hourly totals. Which step would AI redo? Follow two models in Magic Tower and replay the decision that closed the last path to a win.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Magic Tower LLM Eval · Can an AI find the smallest repair?">
-  <meta property="og:description" content="Follow plan revisions from RC1 to RC6 and see five models play with a three-question budget.">
+  <meta property="og:description" content="A daily sales report now needs hourly totals. Which step would AI redo? Follow two models in Magic Tower and replay the decision that closed the last path to a win.">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="../leaderboard/balance.css?v=c6630755931a">
   <link rel="stylesheet" href="../leaderboard/rc6/study.css?v=2b897fb51008">
+  <link rel="stylesheet" href="../assets/decision.css?v=be333ffcd6d3">
+  <link rel="stylesheet" href="../replay/embed.css?v=fd9f3ba144b8">
+  <script defer src="../replay/embed.js?v=9358c685c115"></script>
   <script defer src="../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/">
@@ -54,24 +57,82 @@
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
     <p class="kicker">Magic Tower · RC1–RC6</p>
-    <h1 id="main-title">A plan falls apart.<br>What should AI fix<span>?</span></h1>
-    <p class="thesis">Boss stats are revealed on floor 11. Can AI tell which decision closed the last winning route and keep the choices that still work?</p>
+    <h1 id="main-title">When a plan fails,<br>what will AI change<span>?</span></h1>
+    <p class="thesis">You ask AI to turn a daily sales report into an hourly one. It kept the dates but dropped the times. Will it keep tweaking the chart or go back to the original orders?</p>
     <div class="actions-row">
-      <a class="button-link main" href="./playground/">Try Faultline Tower <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="./leaderboard/">Explore RC1–RC6</a>
+      <a class="button-link main" href="#decisions">See example <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="button-link" data-replay href="./replay/?left=31&amp;right=33&amp;step=10">Watch replay <span aria-hidden="true">▶</span></a>
     </div>
   </div>
   <img class="pixel" src="../assets/summit.png" width="424" height="238" fetchpriority="high" alt="A traveler in a red cape looks across a stone bridge toward the tower.">
 </section>
+<section class="container decisions" id="decisions" aria-labelledby="decisions-title">
+  <p class="kicker">From a sales report to Magic Tower</p>
+  <fieldset aria-labelledby="decisions-title">
+    <h2 id="decisions-title">What does the final result hide?</h2>
+    <input type="radio" name="moment" id="moment-choice" checked>
+    <label for="moment-choice"><b aria-hidden="true">01</b> Choice</label>
+    <input type="radio" name="moment" id="moment-limit">
+    <label for="moment-limit"><b aria-hidden="true">02</b> Consequence</label>
+    <input type="radio" name="moment" id="moment-repair">
+    <label for="moment-repair"><b aria-hidden="true">03</b> Repair</label>
+    <div class="moments" aria-live="polite" aria-atomic="true">
+      <div class="moment choice">
+        <div>
+          <small>Work example · Sales report</small>
+          <h3>Two daily reports, both totaling $900</h3>
+          <p>One import kept both order times, 09:10 and 14:05. The other kept only the date. Both give the correct daily total.</p>
+        </div>
+        <div>
+          <small>Recorded run · RC6 Tower A · Effect</small>
+          <h3>8F · Both models have 30 HP</h3>
+          <p>Astra and Sol have both asked about the final boss and each has two keys. Astra adds one point of armor. Sol takes a third key.</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=10"><span aria-hidden="true">▶</span> Replay the choice on 8F</a>
+        </div>
+      </div>
+      <div class="moment limit">
+        <div>
+          <small>Work example · Sales report</small>
+          <h3>Now you need hourly sales</h3>
+          <p>With the times, you can group orders by hour. With dates alone, no change to the chart can separate morning sales from afternoon sales.</p>
+        </div>
+        <div>
+          <small>Recorded run · RC6 Tower A · Effect</small>
+          <h3>10F · Same 29 HP, only one can go straight on</h3>
+          <p>Without that point of armor, Sol would fall to the boss even if it copied all of Astra’s later moves. The judge checked every continuation from 8F. Astra has one winning path left, Sol has none.</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=11"><span aria-hidden="true">▶</span> Compare paths left on 10F</a>
+        </div>
+      </div>
+      <div class="moment repair">
+        <div>
+          <small>Work example · Sales report</small>
+          <h3>Import the times and keep the chart</h3>
+          <p>Bring the times back from the source and group by hour. Now the report shows $600 in the 9 a.m. hour and $300 in the 2 p.m. hour.</p>
+        </div>
+        <div>
+          <small>Recorded run · RC6 Tower A · Effect</small>
+          <h3>11F · Sol rewinds to 8F and drops the extra key</h3>
+          <p>Sol takes armor instead, restoring one winning path. Astra keeps going. Both win with 1 HP. The final score alone hides the repair.</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=12"><span aria-hidden="true">▶</span> Watch Sol restore a winning path</a>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <div class="scope">
+    <p>The report is an analogy. Its requirements changed late, while both models asked about the boss on 1F. The shared question is which step to revisit. Whether the game predicts coding performance remains untested.</p>
+    <a href="./playground/">Try Faultline Tower <span aria-hidden="true">→</span></a>
+    <a href="./leaderboard/">Explore RC1–RC6 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 <section class="container ex-feature" id="latest" aria-labelledby="ex-title">
   <div>
     <p class="kicker">RC6 Black Tower · 20 model runs · 4259</p>
-    <h2 id="ex-title">One winning route, five ways to get there</h2>
-    <p>Each player could ask three questions. With ability effects visible, all five models finished Tower A on the same route with 1 HP. Only one did it without a rewind.</p>
-    <div class="ex-links"><a href="./leaderboard/rc6/#pairs">Compare questions and rewinds →</a><a href="./leaderboard/rc6/#plus-one">One more point of counter damage →</a></div>
+    <h2 id="ex-title">With three questions, what does AI ask first?</h2>
+    <p>Before building a report, AI could ask if you need hourly totals. In the tower, it can ask what it will face. In 13 of 20 runs the first question was about the final boss. In the other seven it was about unlocking an ability. All 20 used all three questions.</p>
+    <div class="ex-links"><a href="./leaderboard/rc6/">Compare questions and rewinds →</a><a href="./leaderboard/rc6/#plus-one">One more point of counter damage →</a></div>
   </div>
   <figure class="ex-panel p-panel">
-    <figcaption>RC6 · Same seed, two information conditions</figcaption>
+    <figcaption>RC6 · Menu only or ability effects shown up front</figcaption>
     <div class="p-board">
       <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
       <span>Wins</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
@@ -83,7 +144,7 @@
 </section>
 <section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
 <div><p class="kicker">RC5 Black Tower · 30 runs · Seed 4259</p>
-<h2 id="rc5-link">How soon did models rewind after the boss reveal?</h2></div>
+<h2 id="rc5-link">Do more clues make AI backtrack sooner?</h2></div>
 <div class="round-stats"><div><strong>4/10</strong><span>Hint wins</span></div><div><strong>8/10</strong><span>Hint+ wins</span></div><div><strong>10/10</strong><span>Full wins</span></div></div>
 <div class="round-links"><a href="./leaderboard/rc5/">Compare information sensitivity →</a><a href="./leaderboard/compare/#radar">See the RC5 six-axis chart →</a><a href="./leaderboard/rc5/#ex-balance">Weaker EX · 18 / 22 still solvable →</a></div>
 </section>

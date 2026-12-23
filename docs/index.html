@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>魔塔評測｜AI 能找出該改的那一步嗎？</title>
-  <meta name="description" content="從 RC1 到 RC6，追蹤模型如何救回死局。看五組模型在三問限制下如何改變計畫。">
+  <meta name="description" content="一張日報改成按小時統計，AI 得回頭改哪一步？對照魔塔裡兩個模型的真實選擇，重播一次讓勝路歸零的決定。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="魔塔評測｜AI 能找出該改的那一步嗎？">
-  <meta property="og:description" content="從 RC1 到 RC6，追蹤模型如何救回死局。看五組模型在三問限制下如何改變計畫。">
+  <meta property="og:description" content="一張日報改成按小時統計，AI 得回頭改哪一步？對照魔塔裡兩個模型的真實選擇，重播一次讓勝路歸零的決定。">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f8f7ef">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="leaderboard/balance.css?v=c6630755931a">
   <link rel="stylesheet" href="leaderboard/rc6/study.css?v=2b897fb51008">
+  <link rel="stylesheet" href="assets/decision.css?v=be333ffcd6d3">
+  <link rel="stylesheet" href="replay/embed.css?v=fd9f3ba144b8">
+  <script defer src="replay/embed.js?v=9358c685c115"></script>
   <script defer src="site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/">
@@ -54,24 +57,82 @@
 <section class="mountain" aria-labelledby="main-title">
   <div class="container">
     <p class="kicker">Magic Tower · RC1–RC6</p>
-    <h1 id="main-title">計畫走不通了，<br>AI 該改哪一步<span>?</span></h1>
-    <p class="thesis">11 樓會公開終王的能力。AI 能找出哪一步讓勝路消失，又能保留多少原本的決定？</p>
+    <h1 id="main-title">計畫走不通時，<br>AI 會回頭改哪一步<span>?</span></h1>
+    <p class="thesis">你請 AI 把銷售日報改成每小時統計。它匯入訂單時只留了日期，現在會繼續改圖表，還是回頭把交易時間補回來？</p>
     <div class="actions-row">
-      <a class="button-link main" href="./playground/">試玩斷因塔 <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="button-link" href="./leaderboard/">查看 RC1–RC6 結果</a>
+      <a class="button-link main" href="#decisions">對照魔塔實例 <span class="arrow" aria-hidden="true">↓</span></a>
+      <a class="button-link" data-replay href="./replay/?left=31&amp;right=33&amp;step=10">直接看雙塔重播 <span aria-hidden="true">▶</span></a>
     </div>
   </div>
   <img class="pixel" src="assets/summit.png" width="424" height="238" fetchpriority="high" alt="紅披風旅人停在石橋前，望向山頂的魔塔。">
 </section>
+<section class="container decisions" id="decisions" aria-labelledby="decisions-title">
+  <p class="kicker">從工作情境看魔塔</p>
+  <fieldset aria-labelledby="decisions-title">
+    <h2 id="decisions-title">只看結果，會漏掉什麼？</h2>
+    <input type="radio" name="moment" id="moment-choice" checked>
+    <label for="moment-choice"><b aria-hidden="true">01</b> 原先選擇</label>
+    <input type="radio" name="moment" id="moment-limit">
+    <label for="moment-limit"><b aria-hidden="true">02</b> 後果浮現</label>
+    <input type="radio" name="moment" id="moment-repair">
+    <label for="moment-repair"><b aria-hidden="true">03</b> 回頭修正</label>
+    <div class="moments" aria-live="polite" aria-atomic="true">
+      <div class="moment choice">
+        <div>
+          <small>假想情境 · 銷售報表</small>
+          <h3>兩份日報，合計都是 900 元</h3>
+          <p>一份保留了 09:10 和 14:05 兩筆訂單的時間，另一份只留日期。只看每日總額，兩份都正確。</p>
+        </div>
+        <div>
+          <small>實測紀錄 · RC6 A 塔 · Effect</small>
+          <h3>8F，兩個模型都還有 30 HP</h3>
+          <p>Astra 和 Sol 都已問過終王數值，手上各有兩把鑰匙。Astra 加了 1 點減傷，Sol 多拿一把鑰匙。</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=10"><span aria-hidden="true">▶</span> 重播 8F 的分岔</a>
+        </div>
+      </div>
+      <div class="moment limit">
+        <div>
+          <small>假想情境 · 銷售報表</small>
+          <h3>改成按小時看，差別才出現</h3>
+          <p>保留時間的那份可以直接分組。只剩日期的那份，怎麼調整圖表，都分不出上午和下午各賣了多少。</p>
+        </div>
+        <div>
+          <small>實測紀錄 · RC6 A 塔 · Effect</small>
+          <h3>10F，同樣剩 29 HP，只有一方能直通</h3>
+          <p>少了那 1 點減傷，Sol 就算照著 Astra 後面的選擇走，也撐不過終王的反擊。裁判驗算了 8F 之後所有走法，Astra 剩一條勝路，Sol 一條也沒有。</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=11"><span aria-hidden="true">▶</span> 比較 10F 的剩餘勝路</a>
+        </div>
+      </div>
+      <div class="moment repair">
+        <div>
+          <small>假想情境 · 銷售報表</small>
+          <h3>重匯訂單，保留原本的圖表</h3>
+          <p>從原始訂單補回交易時間，再按小時加總，就能分出上午 9 點的 600 元和下午 2 點的 300 元。</p>
+        </div>
+        <div>
+          <small>實測紀錄 · RC6 A 塔 · Effect</small>
+          <h3>11F，Sol 回到 8F 換掉那把鑰匙</h3>
+          <p>Sol 改選減傷，勝路從零變成一條。Astra 繼續前進。兩局最後都剩 1 HP 通關，只看結局會漏掉這次修正。</p>
+          <a data-replay href="./replay/?left=31&amp;right=33&amp;step=12"><span aria-hidden="true">▶</span> 看 Sol 如何救回勝路</a>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <div class="scope">
+    <p>報表是類比。報表的需求後來才改，兩個模型卻早在 1F 就問過終王。共同的問題是要回頭改哪一步。能否用遊戲結果預測寫程式的表現，還要另外驗證。</p>
+    <a href="./playground/">試玩斷因塔 <span aria-hidden="true">→</span></a>
+    <a href="./leaderboard/">查看 RC1–RC6 結果 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 <section class="container ex-feature" id="latest" aria-labelledby="ex-title">
   <div>
     <p class="kicker">RC6 黑塔 · 20 局模型實測 · 4259</p>
-    <h2 id="ex-title">同一條勝路，五種走法</h2>
-    <p>每局最多問三次。預先公開特殊能力的效果後，五組模型在 A 塔都剩 1 HP，走完完全相同的路線。只有一組從頭到尾沒有回頭。</p>
-    <div class="ex-links"><a href="./leaderboard/rc6/#pairs">比較五組模型的提問與回溯 →</a><a href="./leaderboard/rc6/#plus-one">終王反擊加 1 會怎樣？ →</a></div>
+    <h2 id="ex-title">只能問三次，AI 會先問什麼？</h2>
+    <p>就像做報表前先問「要細到每小時嗎？」模型也能先問通關條件。20 局裡，有 13 局先問終王數值，7 局先查特殊能力的觸發條件。兩組都用完了三次提問。</p>
+    <div class="ex-links"><a href="./leaderboard/rc6/">比較五組模型的提問與回溯 →</a><a href="./leaderboard/rc6/#plus-one">終王反擊加 1 會怎樣？ →</a></div>
   </div>
   <figure class="ex-panel p-panel">
-    <figcaption>RC6 · 同一種子，兩種資訊條件</figcaption>
+    <figcaption>RC6 · 從選單提問，或先公開能力效果</figcaption>
     <div class="p-board">
       <span></span><b>Menu-3</b><b class="p-gold">Effect</b>
       <span>通關局數</span><strong>7/10<i class="p-seven" aria-hidden="true"></i></strong><strong class="p-gold">10/10<i class="p-ten" aria-hidden="true"></i></strong>
@@ -83,7 +144,7 @@
 </section>
 <section class="container round-strip" id="rc5" aria-labelledby="rc5-link">
 <div><p class="kicker">RC5 黑塔 · 30 局 · 種子 4259</p>
-<h2 id="rc5-link">終王揭露後，等到哪一層才回頭？</h2></div>
+<h2 id="rc5-link">多給一點線索，AI 會更早回頭嗎？</h2></div>
 <div class="round-stats"><div><strong>4/10</strong><span>Hint 通關</span></div><div><strong>8/10</strong><span>Hint+ 通關</span></div><div><strong>10/10</strong><span>Full 通關</span></div></div>
 <div class="round-links"><a href="./leaderboard/rc5/">比較資訊敏感度曲線 →</a><a href="./leaderboard/compare/#radar">查看 RC5 六軸圖 →</a><a href="./leaderboard/rc5/#ex-balance">EX 少 1 點仍有勝路 · 18 / 22 →</a></div>
 </section>

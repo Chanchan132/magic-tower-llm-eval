@@ -40,6 +40,11 @@ class RC6Study(unittest.TestCase):
             self.assertEqual(len(queries), 3)
             self.assertEqual(run["commands"].count("ASK BOSS"), 1)
 
+    def test_first_questions_in_the_public_summary(self):
+        first = Counter(case["questions"].split("|")[0].split(" ", 1)[1]
+                        for case in table("cases.csv"))
+        self.assertEqual(first, {"ASK BOSS": 13, "ASK DRUG WHEN": 6, "ASK BARRIER WHEN": 1})
+
     def test_paired_outcomes_and_repair_costs(self):
         for group, results, asked in [
             ("Menu-3", (7, 5, 2), (19, 6, 4, 7)),
