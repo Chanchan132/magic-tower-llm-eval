@@ -1885,5 +1885,10 @@
   "RC6 · 從選單提問，或先公開能力效果": "RC6 · Menu only or ability effects shown up front",
   "做報表前，AI 會先問「要細到每小時嗎？」在塔裡，它能從選單問三次。20 局有 13 局先問終王數值，其餘 7 局先查特殊能力的觸發條件。": "Before building a report, would AI ask if you need hourly totals? In the tower, it gets three questions from a menu. In 13 of 20 runs, models asked about the final boss first. In the other seven, they asked how to unlock an ability.",
   "A 塔的 100 條勝路中，只有一條靠 Drug 通關。預先公開能力效果的 Effect 組，五個模型全走上這條路。Astra 直通，Sol 回到 8F，另外三組回到 1F。": "Only one of Tower A’s 100 winning paths uses Drug. With ability effects shown up front, all five models took it. Astra went straight through, Sol returned to 8F and the other three went back to 1F.",
-  "你可以提醒 AI「以後可能要看更細的資料」，也可以明說「請保留每筆交易的時間」。在塔裡，我們比較三種提示，從只說有特殊事件，到多給一句資源線索，再到公開事件規則。": "“We may need more detail later” and “Keep each transaction time” give AI different guidance. In the tower, we mention special events, add a resource clue or give the full event rules."
+  "你可以提醒 AI「以後可能要看更細的資料」，也可以明說「請保留每筆交易的時間」。在塔裡，我們比較三種提示，從只說有特殊事件，到多給一句資源線索，再到公開事件規則。": "“We may need more detail later” and “Keep each transaction time” give AI different guidance. In the tower, we mention special events, add a resource clue or give the full event rules.",
+  "？": "?",
+  "RC4 · 五組模型 · 220 份紀錄": "RC4 · Five models · 220 records",
+  "固定規則下的計畫修復": "Plan repair under fixed rules",
+  "140 局操作包含 20 局盲玩與 120 局固定接盤。": "140 runs include 20 blind starts and 120 fixed handoffs.",
+  "比較種子 4203 與 4259 →": "Compare seeds 4203 and 4259 →"
 }
