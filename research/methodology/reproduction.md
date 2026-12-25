@@ -6,6 +6,12 @@
 
 [返回專案首頁](../../README.md) · [閱讀評測方法](README.md) · [查看公開成績](https://chanchan132.github.io/magic-tower-llm-eval/)
 
+## 一次驗算 RC1–RC6
+
+[RC6.1 工程版操作指南](rc61.md) · [English](rc61.en.md)
+
+在 `main` 根目錄執行 `python -m scripts.verify_release`，核對六個版本的公開模型紀錄、EX 反事實表及網頁重播。RC5 和 RC6 可用 `play` 手動施測或 `run` 啟動模型 CLI。下方的 `run` 範例適用於較早期題本。
+
 ## 離線驗算與測試
 
 需要 Python 3.11 以上。請在專案根目錄執行。以下指令不會呼叫外部模型，也不需要額外套件。

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "magic-tower-llm-eval"
-version = "1.0.0rc2"
+version = "1.0.0rc6.post1"
 description = "Magic Tower counterfactual replay, dead-end recognition and risk evaluation for LLMs"
 readme = "README.md"
 license = "Apache-2.0"
@@ -13,6 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+rc6 = ["numpy>=1.26,<3"]
 gemini = ["google-genai>=3.5.0"]
 
 [project.scripts]

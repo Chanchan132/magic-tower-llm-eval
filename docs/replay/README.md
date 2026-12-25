@@ -44,15 +44,14 @@ The portable HTML includes both languages and all 60 recordings. For the Pages v
 
 ### Rebuild evidence from the judge
 
-The prebuilt `tapes.js` is sufficient to play and run the tests. To regenerate, use a separate checkout of the [RC6 prototype at 022251f](https://github.com/Chanchan132/magic-tower-llm-eval/tree/022251f7efadb90d97bb8fe035f6dd738e03cb3f), which also contains the RC5 engine. Run the following from the repository with this player.
+The committed `tapes.js` is sufficient to play. Run the integrated RC5 and RC6 referees from the repository root to check every recorded frame.
 
-```sh
-git worktree add --detach ../rc6-engine 022251f7efadb90d97bb8fe035f6dd738e03cb3f
-python -m scripts.replay_data ../rc6-engine
+~~~sh
+python -m scripts.replay_data
 # Only to replace the generated data after reviewing a change
-python -m scripts.replay_data ../rc6-engine --write
+python -m scripts.replay_data --write
 python -m scripts.update_archive
 python -m scripts.update_archive --check
-```
+~~~
 
-The builder checks the public command streams against traces and final scores. It exhaustively enumerates legal paths on seed 4259, including conditional EX offers, then indexes winning continuations by prefix. It verifies 100 winning paths for A and 103 for B. Each frame references one of 386 distinct pre-submission decision states. Cached moves exclude questions because the lab simulates game effects only. The judge restores the recorded prefix before any rewind and reapplies that choice. Scene controls, stats, combat breakdowns and alternative moves all work locally.
+The builder checks the public command streams against traces and final scores. It exhaustively enumerates legal paths on seed 4259, including conditional EX offers, then indexes winning continuations by prefix. It verifies 100 winning paths for A and 103 for B. Each frame references one of 436 distinct pre-submission decision states. Cached moves exclude questions because the lab simulates game effects only. The judge restores the recorded prefix before any rewind and reapplies that choice. Scene controls, stats, combat breakdowns and alternative moves all work locally.

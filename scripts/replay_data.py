@@ -7,9 +7,11 @@ import json
 from pathlib import Path
 import sys
 
+ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 from scripts.rc5_study import MODELS, replay_ids
 
-ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'reports'
 DEST = ROOT / 'docs' / 'replay' / 'tapes.js'
 SEED = 4259
@@ -34,8 +36,7 @@ def generate_data(engine):
     from magic_tower_eval.rc5.engine import SLOTS, FLOORS, generate, finish, options, apply
     from magic_tower_eval.rc5.study import grade
     from magic_tower_eval.rc6.game import Session
-    from runpy import run_path
-    Effect = run_path(str(STUDY / 'rc6-4259' / 'replay.py'))['Effect']
+    from magic_tower_eval.published import CONDITIONS
     tower = generate(SEED)
     viable = {s: defaultdict(list) for s in 'AB'}
     wins = {s: [] for s in 'AB'}
@@ -88,8 +89,7 @@ def generate_data(engine):
             case = cases.pop(key)
             trace = traces.pop(key)
             check(len(trace) == len(run['commands']), key)
-            cls = Effect if cond == 'Effect' else Session
-            session = cls(tower, side, 3 if version == 6 else 0, 'menu' if version == 6 else cond.lower())
+            session = Session(tower, side, 3 if version == 6 else 0, CONDITIONS[version][cond])
             g = session.game
             frames = []
             for i, (raw, row) in enumerate(zip(run['commands'], trace), 1):
@@ -128,7 +128,7 @@ def generate_data(engine):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('engine', type=Path)
+    parser.add_argument('engine', type=Path, nargs='?', default=ROOT)
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     data = generate_data(args.engine)

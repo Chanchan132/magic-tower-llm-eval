@@ -35,13 +35,14 @@ def write_or_compare(name, rows, write):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("referee", type=Path, help="RC5 checkout at 999770a")
+    parser.add_argument("referee", type=Path, nargs="?", default=Path(__file__).resolve().parents[2], help="Integrated checkout")
     parser.add_argument("--write", action="store_true", help="regenerate all six CSV files")
     args = parser.parse_args()
     if not (args.referee / "magic_tower_eval/rc5/study.py").is_file():
         parser.error("Pass a local RC5 checkout. See README.md.")
     sys.path.insert(0, str(args.referee.resolve()))
-    from magic_tower_eval.rc5.study import verify, run, setup, grade
+    from magic_tower_eval.published import replay_public
+    from magic_tower_eval.rc5.study import setup, grade
     from magic_tower_eval.rc5.engine import generate, SLOTS, apply, options, finish
     from magic_tower_eval.rc5.oracle import audit, cost, repair_commands
 
@@ -103,11 +104,8 @@ def main():
     traces = []
     for d in src:
         c, side, m, cmds = [d[k] for k in ["condition", "tower", "model", "commands"]]
-        mode = "full" if c == "Full" else "hint"
-        seq = iter(cmds)
-        log = run(t, side, mode, reply=lambda _: next(seq))
-        assert len(log["records"]) == len(cmds) and log["checksum"] == d["public_checksum"]
-        s = verify(log)
+        log = replay_public(5, d)
+        mode, s = log["mode"], log["scores"]
         old = tuple(log["prefix"])
         best = (s["minimum_edits"], s["minimum_replay"])
         opt_paths = [p for p in routes[side] if cost(old, p) == best]

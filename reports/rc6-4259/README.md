@@ -93,12 +93,11 @@ Sol 在 11F 立刻回到 8F，改拿減傷。Hydrogen、Helium 與 Terra 在 14F
 
 四次無效輸出以 `INVALID` 代替，保留順序、扣次與中止結果。資料不含私人環境、原始會話或工具遙測。對話條件與模型設定依施測紀錄標示。日誌可驗算遊戲行為，無法用來獨立驗證模型身分或沙盒設定。
 
-在專案根目錄使用 Python 3.11 以上版本。另開工作樹讀取固定的 RC6 原型，不切換目前分支。
+在專案根目錄使用 Python 3.11 以上版本，僅需標準函式庫。
 
 ```bash
-git fetch origin codex/rc6-prototype
-git worktree add --detach ../tower-rc6-4259 022251f7efadb90d97bb8fe035f6dd738e03cb3f
-PYTHONPATH=../tower-rc6-4259 python reports/rc6-4259/replay.py
+python -m magic_tower_eval rc6 verify reports/rc6-4259/runs.json
+python reports/rc6-4259/replay.py
 ```
 
 程式分別重建兩種提示，核對每局的 `prompt_digest`。Effect 使用專屬提示和可詢問欄位。程式另用標準裁判重播公開指令，核對每步是否接受、問答、狀態、分數與 `public_checksum`。預設比對四份 CSV，預期分別為 24、451、12、8 列。加上 `--write` 可重新產生。驗算不呼叫模型，請保留 Python 的斷言檢查。

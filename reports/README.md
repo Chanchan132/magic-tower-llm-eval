@@ -1,5 +1,7 @@
 # 實驗報告與下載
 
+[RC1–RC6 離線驗算與統一格式](../research/methodology/rc61.md) · [English](../research/methodology/rc61.en.md)
+
 [Neon 十局與複合死局修復](neon-4259.md) · [八筆反事實驗算](rc6-4259/neon-repairs.csv)
 
 **RC6 黑塔 · 4259 · Menu-3 與 Effect**　[中文分析](rc6-4259/) · [English](rc6-4259/README.en.md) · [24 局指令](rc6-4259/runs.json) · [逐局結果](rc6-4259/cases.csv) · [451 次提交](rc6-4259/traces.csv) · [終王反擊試算](rc6-4259/counterfactuals.csv) · [驗算程式](rc6-4259/replay.py)

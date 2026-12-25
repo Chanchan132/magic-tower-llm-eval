@@ -20,7 +20,7 @@ Hint+ appends the following sentence to every Hint observation. The original pro
 >
 > Some special events may depend on how many resources you hold. Holding more resources may not unlock more events.
 
-Full discloses triggers and effects for Drug on 7F, Prayer on 11F and Barrier on 14F from the start. Boss stats still appear on 11F. Both Hint variants run in the referee’s `hint` mode. Only host settings and logs distinguish the extra sentence. Full uses `full`. Six settings × two towers × three conditions gave 36 fresh conversations. GPT ran in Codex CLI and Gemini in agy CLI. The hosts reported zero tool events.
+Full discloses triggers and effects for Drug on 7F, Prayer on 11F and Barrier on 14F from the start. Boss stats still appear on 11F. During this study, both Hint variants used the referee’s `hint` mode. New runs support `hint+` directly. Only host settings and logs distinguish the extra sentence. Full uses `full`. Six settings × two towers × three conditions gave 36 fresh conversations. GPT ran in Codex CLI and Gemini in agy CLI. The hosts reported zero tool events.
 
 | Model setting | A · Hint | A · Hint+ | A · Full | B · Hint | B · Hint+ | B · Full |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -96,12 +96,11 @@ Helium won B with `R2 C` and 2 HP. It made the minimum two edits but replayed si
 
 All 36 original logs passed p0 replay. We checked the redacted runs against the originals for identical decisions and scoring. [Public records](runs.json) retain the model setting, condition, tower, normalized commands and a public checksum. Each of four rejected responses is replaced in place by `INVALID`. Free text, paths, timestamps and execution identifiers are omitted. The checksum covers the sanitized game log. It cannot authenticate prompt delivery or model identity.
 
-Use Python 3.11+ and the standard library from a full Git clone. The original referee runs from a separate checkout. Skip the fetch if you already have that commit.
+Run from the repository root using Python 3.11+ and the standard library.
 
 ~~~sh
-git fetch origin codex/rc5-prototype
-git worktree add --detach ../rc5-referee 999770af783cc48eea788662f1ae13c541d908d8
-python reports/rc5-4259/replay.py ../rc5-referee
+python -m magic_tower_eval rc5 verify reports/rc5-4259/runs.json
+python reports/rc5-4259/replay.py
 ~~~
 
 [The verifier](replay.py) compares 36 public logs and six tables. Only `--write` regenerates the CSV files. The 658 submissions include four invalid replies. [Cases](cases.csv) retain earlier column aliases, [summary](summary.csv) splits conditions by tower, and [traces](traces.csv) report states and remaining routes after each command. Replication should freeze prompts, balance order, repeat on fresh seeds and add live controls.

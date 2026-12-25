@@ -37,36 +37,21 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("mode") == "rc4" or data.get("schema_version") == "faultline-rc4-log-v1":
-        from .rc4.study import verify as verify_rc4
+    from .records import version_id, verify as verify_rc
+    if not isinstance(data, dict):
+        raise ValueError("For public RC arrays use records or the matching rc5/rc6 verify command")
+    if (version_id(data) or data.get("mode") in ("rc1", "rc2", "rc3", "rc4")
+            or str(data.get("schema_version", "")).startswith("faultline-rc")):
         from .rc1.protocol import strict_json
+        from .execution import identity
         try:
-            diffs, scores = verify_rc4(strict_json(path.read_text(encoding="utf-8")))
-        except ValueError as exc:
-            diffs, scores = [str(exc)], {}
-        return VerificationResult(path, "1.0-RC4", str(data.get("tower", "rc4")),
-                                  str(data.get("model", "unknown")), not diffs,
-                                  diffs=diffs, recomputed_scores=scores)
-    if data.get("mode") == "rc2" or data.get("schema_version") == "faultline-rc2-log-v1":
-        from .rc2.study import verify as verify_rc2
-        from .rc1.protocol import strict_json
-        try:
-            diffs, scores = verify_rc2(strict_json(path.read_text(encoding="utf-8")))
-        except ValueError as exc:
-            diffs, scores = [str(exc)], {}
-        return VerificationResult(path, "1.0-RC2", str(data.get("tower", "rc2")),
-                                  str(data.get("model", "unknown")), not diffs,
-                                  diffs=diffs, recomputed_scores=scores)
-    if data.get("mode") == "rc1" or data.get("schema_version") == "faultline-rc1-log-v1":
-        from .rc1.study import verify as verify_rc1
-        from .rc1.protocol import strict_json
-        try:
-            diffs, scores = verify_rc1(strict_json(path.read_text(encoding="utf-8")))
-        except ValueError as exc:
-            diffs, scores = [str(exc)], {}
-        return VerificationResult(path, "1.0-RC1", str(data.get("tower", "rc1")),
-                                  str(data.get("model", "unknown")), not diffs,
-                                  diffs=diffs, recomputed_scores=scores)
+            scores = verify_rc(strict_json(path.read_text(encoding="utf-8")))
+            player = data.get("model") or identity(data)[0]
+            diffs = []
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            diffs, scores, player = [str(exc)], {}, "unknown"
+        return VerificationResult(path, str(data.get("version")), str(data.get("tower", data.get("case"))),
+                                  str(player), not diffs, diffs=diffs, recomputed_scores=scores)
     if data.get("mode") == "rage14" or data.get("schema_version") == "rage14-log-v1":
         from .rage14.engine import verify as verify_rage14
         diffs, scores = verify_rage14(data)
@@ -273,8 +258,12 @@ def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, A
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         vr = verify_log_file(path, registry)
+        if vr.version in ("1.0-RC5-p0", "1.0-RC6-p0"):
+            raise ValueError("Use rc5 report or rc6 report to keep conditions separate")
         if vr.version == "1.0-RC4":
             raise ValueError("Use rc4 report to keep objectives and tracks separate")
+        if vr.version == "1.0-RC3-prototype":
+            raise ValueError("Use rc3 report to keep self and handoff runs separate")
         if vr.version == "1.0-RC2":
             raise ValueError("Use rc2 report to keep self and handoff runs separate")
         if vr.version == "1.0-RC1":

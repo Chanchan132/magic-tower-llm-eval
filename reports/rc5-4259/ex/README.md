@@ -21,10 +21,8 @@
 
 ## 重現
 
-在 main 根目錄使用 Python 3.11 以上版本。以獨立 worktree 取得含 RC5 裁判的指定版本，程式逐筆驗證公開指令的校驗碼。裁判只在記憶體裡替換增益。輸出至新目錄可保留原表供比對。
+在專案根目錄使用 Python 3.11 以上版本。裁判在記憶體裡替換增益，預設逐欄比對四份 CSV。指定輸出目錄可另存重算結果。
 
-```sh
-git fetch origin codex/rc6-prototype
-git worktree add --detach ../tower-p0 022251f7efadb90d97bb8fe035f6dd738e03cb3f
-PYTHONPATH=../tower-p0 python reports/rc5-4259/ex/analysis.py ../check-4259
-```
+~~~sh
+python reports/rc5-4259/ex/analysis.py
+~~~

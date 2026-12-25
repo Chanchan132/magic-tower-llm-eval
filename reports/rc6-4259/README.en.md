@@ -93,12 +93,11 @@ Freeze each final Effect A route and raise all five A boss counters by one, keep
 
 Four rejected replies were replaced with `INVALID`, preserving order, penalties and termination. Raw sessions, private environment details and tool telemetry are excluded. Model labels and settings follow the run records. Gameplay can be checked independently. Model identity and sandbox isolation cannot be certified by replay.
 
-From the repository root, use Python 3.11 or later. A separate worktree supplies the pinned engine without switching branches.
+Run from the repository root using Python 3.11+ and the standard library.
 
 ```bash
-git fetch origin codex/rc6-prototype
-git worktree add --detach ../tower-rc6-4259 022251f7efadb90d97bb8fe035f6dd738e03cb3f
-PYTHONPATH=../tower-rc6-4259 python reports/rc6-4259/replay.py
+python -m magic_tower_eval rc6 verify reports/rc6-4259/runs.json
+python reports/rc6-4259/replay.py
 ```
 
 The script reconstructs the prompts for each condition and checks the run's `prompt_digest`. Effect uses its own prompt and available fields. A second pass through the stock referee checks acceptance, answers, state transitions, scores and `public_checksum` for the released commands. By default it checks four CSV files, with 24, 451, 12 and 8 rows respectively. Use `--write` to regenerate them. No model calls are needed. Leave Python assertions enabled.

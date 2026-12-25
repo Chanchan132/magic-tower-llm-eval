@@ -169,6 +169,10 @@ class StudyTests(unittest.TestCase):
         matched = play("B", "matched", goal_actions(4203, "B1", "edits"), origin=origin)
         self.assertTrue(study.verify(matched)[0])
         self.assertFalse(study.verify(matched, src)[0])
+        from magic_tower_eval.records import normalize_all
+        self.assertEqual(len(list(normalize_all([matched, src]))), 2)
+        with self.assertRaises(ValueError):
+            list(normalize_all([matched]))
         self.assertEqual(len(study.summarize([matched, src])[0]["arms"]), 2)
         for k, v in [("objective", "replay"), ("layout", 23), ("seed", 5303), ("tower", "B")]:
             self.assertTrue(study.verify(dict(src, **{k:v}))[0])

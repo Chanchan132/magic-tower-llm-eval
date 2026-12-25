@@ -15,10 +15,9 @@
 
 ## Verify / 本機驗算
 
-Run from a full Git clone with Python 3.11+. The 16 initial runs cover four settings. Only the two GPT settings repeated the four tasks. Each row is a single trial. The referee checks actions and outcomes, not model identity. One rejected response was redacted in place. The fixed handoffs inherit the first seven choices.
+Run from the repository root with Python 3.11+. The 16 initial runs cover four settings. Only the two GPT settings repeated the four tasks. Each row is a single trial. The referee checks actions and outcomes, not model identity. One rejected response was redacted in place. The fixed handoffs inherit the first seven choices.
 
 ~~~sh
-git fetch origin codex/rc3-prototype
-git worktree add --detach ../rc3-referee 02e3399b7861c9409521e823ad7522d41d82ca05
-python reports/rc3-261208/verify.py ../rc3-referee
+python -m magic_tower_eval rc3 verify reports/rc3-261208/cases.csv
+python reports/rc3-261208/verify.py
 ~~~

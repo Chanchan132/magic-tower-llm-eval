@@ -16,6 +16,8 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 > Spoilers below. For blind play, start with the game or have a host show only the current public observation.
 
+**[RC6.1 engineering guide](research/methodology/rc61.en.md)** · Reproduce the six studies from a single checkout with `python -m scripts.verify_release`. The published rules and scores are unchanged.
+
 ## RC6 Black Tower · What would you ask with three questions?
 
 On seed 4259, six models won **9/12** runs with Menu-3 and **12/12** with Effect. On Tower A under Effect, five models won on 1 HP with Drug. Gemini 4 Neon used a single rewind to change two decisions, unlocked Prayer and finished on 21 HP. Changing either one alone left zero winning endings.
@@ -85,10 +87,11 @@ Seven settings played the same eight handoffs and answered separate diagnosis pr
 Run at the repository root with Python 3.11 or later. These checks use the standard library and require no API key.
 
 ~~~sh
-python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
-python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
-python -m scripts.rc2_wcr --check
+python -m scripts.verify_release
+python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
 ~~~
+
+The first command checks 441 records across RC1–RC6, including diagnosis and simulation tasks. It also checks all 1,109 RC5/RC6 submissions against the web replay. The second groups the 24 RC6 runs by model and condition, keeping combat deaths and invalid-command terminations separate.
 
 [Reproduction](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Mathematical model](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 

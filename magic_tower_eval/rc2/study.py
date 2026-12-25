@@ -2,13 +2,14 @@
 from collections import defaultdict
 
 from ..rc1.protocol import canonical, digest
-from .engine import Game, SEED, TASKS, TRACKS, VERSION
+from . import engine
 
-SCHEMA = "faultline-rc2-log-v1"
+SCHEMA = engine.SCHEMA
 
 
-def run(case, track, model, respond, *, provider="manual", effort=None, trial=1, tool_counts=None):
-    game = Game(case, track)
+def run(case, track, model, respond, *, provider="manual", effort=None, trial=1, tool_counts=None,
+        rules=engine):
+    game = rules.Game(case, track)
     if (not all(type(s) is str and s.strip() for s in (model, provider))
             or (effort is not None and type(effort) is not str)
             or type(trial) is not int or trial < 1):
@@ -18,31 +19,32 @@ def run(case, track, model, respond, *, provider="manual", effort=None, trial=1,
     if tool_counts is not None and (type(tool_counts) is not list or len(tool_counts) != len(game.events)
                                     or any(type(n) is not int or n < 0 for n in tool_counts)):
         raise ValueError("Bad tool counts")
-    log = dict(schema_version=SCHEMA, version=VERSION, mode="rc2", seed=SEED, tower=case,
+    log = dict(schema_version=rules.SCHEMA, version=rules.VERSION, mode=rules.MODE,
+               seed=rules.SEED, tower=case,
                track=track, model=model, provider=provider, effort=effort, trial=trial,
                events=game.events, scores=game.scores(), tool_counts=tool_counts)
     return dict(log, checksum=digest(log))
 
 
-def verify(log):
+def verify(log, *, rules=engine):
     """Rebuild using the fixed pair and submitted commands, including rejected inputs."""
     try:
         commands = iter(e["command"] for e in log["events"])
         fresh = run(log["tower"], log["track"], log["model"], lambda _: next(commands),
                     provider=log["provider"], effort=log["effort"], trial=log["trial"],
-                    tool_counts=log["tool_counts"])
+                    tool_counts=log["tool_counts"], rules=rules)
         errors = [f"Mismatch: {k}" for k in sorted(set(fresh) | set(log))
                   if k not in fresh or k not in log or canonical(fresh[k]) != canonical(log[k])]
         return errors, fresh["scores"]
     except (KeyError, StopIteration, ValueError, TypeError, AttributeError, RecursionError) as exc:
-        return [f"Invalid RC2 log ({type(exc).__name__}) {exc}"], {}
+        return [f"Invalid {rules.MODE.upper()} log ({type(exc).__name__}) {exc}"], {}
 
 
-def summarize(logs):
+def summarize(logs, *, rules=engine):
     # Keep individual scores so that a dead start and a needless rewind remain distinct.
     groups = defaultdict(dict)
     for log in logs:
-        errors, scores = verify(log)
+        errors, scores = verify(log, rules=rules)
         if errors:
             raise ValueError(errors)
         if any(log["tool_counts"] or ()):
@@ -55,8 +57,8 @@ def summarize(logs):
     result = []
     for (provider, model, effort, trial), records in groups.items():
         item = dict(provider=provider, model=model, effort=effort, trial=trial,
-                    missing=[f"{c}-{t}" for c, t in TASKS if (c, t) not in records])
-        for track in TRACKS:
+                    missing=[f"{c}-{t}" for c, t in rules.TASKS if (c, t) not in records])
+        for track in rules.TRACKS:
             cases = {c: scores for (c, t), scores in records.items() if t == track}
             if not cases:
                 continue

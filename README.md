@@ -16,6 +16,8 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 > 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
 
+**[RC6.1 工程版操作指南](research/methodology/rc61.md)**　從同一份 `main` 執行 `python -m scripts.verify_release` 即可驗算六版公開紀錄。沿用各版原始規則與成績。
+
 <a name="目前結果"></a>
 
 ## RC6 黑塔 · 只能問三次，模型會問什麼？
@@ -87,10 +89,11 @@ python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
 在專案根目錄以 Python 3.11 以上執行。以下只用標準函式庫，無需 API 金鑰。
 
 ~~~sh
-python -m magic_tower_eval rc1 verify benchmarks/v1.0-RC1/study/logs
-python -m magic_tower_eval rc2 verify benchmarks/v1.0-RC2/study/logs
-python -m scripts.rc2_wcr --check
+python -m scripts.verify_release
+python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
 ~~~
+
+第一行驗算 RC1–RC6 的 441 份資料，包含獨立診斷與模擬題，並逐步核對網頁重播器的 1,109 次提交。第二行將 RC6 的 24 局依模型與條件分組，區分戰敗和無效指令中止。
 
 [施測與重現指南](research/methodology/reproduction.md) · [評測方法](research/methodology/README.md) · [數學模型](research/math/README.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 

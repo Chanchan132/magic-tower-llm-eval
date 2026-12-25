@@ -99,8 +99,18 @@ def _cmd_solve(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
+    paths = [Path(p) for p in args.paths]
+    if any(p.suffix.lower() == ".csv" or p.name == "runs.json" for p in paths):
+        from .records import load_logs, normalize_all
+        try:
+            rows = list(normalize_all(load_logs(paths)))
+            print(f"Verified {len(rows)} RC records.")
+            return 0
+        except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, StopIteration) as exc:
+            print(f"RC verification failed: {exc}", file=sys.stderr)
+            return 1
     reg = default_registry(args.specs_dir)
-    files = collect_json_files([Path(p) for p in args.paths])
+    files = collect_json_files(paths)
     if not files:
         print("No JSON files found.", file=sys.stderr)
         return 1
@@ -466,8 +476,16 @@ def build_parser() -> argparse.ArgumentParser:
     register_rc1(sub)
     from .rc2.cli import register as register_rc2
     register_rc2(sub)
+    from .rc3 import engine as rc3
+    register_rc2(sub, rc3)
     from .rc4.cli import register as register_rc4
     register_rc4(sub)
+    from .rc5.cli import register as register_rc5
+    from .rc6.cli import register as register_rc6
+    register_rc5(sub)
+    register_rc6(sub)
+    from .records import register as register_records
+    register_records(sub)
 
     p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
     p_bell.add_argument("--spec", type=Path, default=None, help="Path to P2 towers.json (default bundled copy)")
@@ -496,8 +514,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_bell.add_argument("--audit", nargs="+", default=None, help="Audit saved bell_p2 JSON logs")
     p_bell.set_defaults(func=_cmd_bell_p2)
 
-    p_verify = sub.add_parser("verify", help="Verify saved JSON run logs against the independent Python engine")
-    p_verify.add_argument("paths", nargs="+", help="JSON files or directories")
+    p_verify = sub.add_parser("verify", help="Verify native JSON logs or public RC command archives")
+    p_verify.add_argument("paths", nargs="+", help="JSON files, log directories or RC3 cases.csv")
     p_verify.set_defaults(func=_cmd_verify)
 
     p_report = sub.add_parser("report", help="Generate a Markdown or JSON summary report from run logs")

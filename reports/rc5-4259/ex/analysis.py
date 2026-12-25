@@ -1,23 +1,38 @@
 """Rebuild the EX counterfactuals using the public RC5 commands (seed 4259)."""
 
-from magic_tower_eval.rc5.study import run, verify
+import argparse
+import csv
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from magic_tower_eval.published import replay_public
 from magic_tower_eval.rc5.oracle import audit, cost, repair_commands
 from magic_tower_eval.rc5.engine import generate, SLOTS, CUT, replay, options, apply, finish
 from magic_tower_eval.rc5.game import Game
-from pathlib import Path
 from collections import Counter, defaultdict
-import csv, json, sys
+
 
 study = Path(__file__).resolve().parents[1]
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else study / "ex"
-out.mkdir(exist_ok=True, parents=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("output", type=Path, nargs="?", help="Optional new table directory")
+parser.add_argument("--write", action="store_true", help="Regenerate the published CSV files")
+args = parser.parse_args()
+out = args.output or study / "ex"
 
 
 def save(file, rows):
-    with (out / file).open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
+    buf = StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    if args.write or args.output:
+        out.mkdir(exist_ok=True, parents=True)
+        (out / file).write_text(buf.getvalue(), encoding="utf-8", newline="\n")
+    elif (out / file).read_text(encoding="utf-8") != buf.getvalue():
+        raise ValueError(f"EX table mismatch: {file}")
 
 
 t = generate(4259, 10)
@@ -79,10 +94,8 @@ alternatives = []
 actions = []
 for row in json.loads((study / "runs.json").read_text(encoding="utf-8")):
     group, side, model = row["condition"], row["tower"], row["model"]
-    commands = iter(row["commands"])
-    x = run(t, side, "full" if group == "Full" else "hint", reply=lambda _: next(commands))
-    assert x["checksum"] == row["public_checksum"] and next(commands, None) is None
-    s = verify(x)
+    x = replay_public(5, row)
+    s = x["scores"]
     orig = tuple(x["prefix"])
     path = tuple(x["path"])
     assert len(orig) == CUT

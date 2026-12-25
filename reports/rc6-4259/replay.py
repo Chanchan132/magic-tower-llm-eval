@@ -6,36 +6,16 @@ from io import StringIO
 import json
 from pathlib import Path
 
-from magic_tower_eval.rc1.protocol import digest
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from magic_tower_eval.published import replay_public
 from magic_tower_eval.rc5.engine import SLOTS, apply, generate, replay, trigger
 from magic_tower_eval.rc5.oracle import audit, cost, repair_commands
 from magic_tower_eval.rc5.study import grade
-from magic_tower_eval.rc6.game import NAMES, Session, describe
-from magic_tower_eval.rc6.study import run
+from magic_tower_eval.rc6.game import Session
 
 HERE = Path(__file__).resolve().parent
-EFFECT_MENU = """每次只可提交一條遊戲指令或一個 ASK。詢問不推進樓層，不消耗回溯。可以不用完額度。
-終王數值表在 11F 免費公開。之前可用 ASK BOSS 提早取得五列數值（不含門票）。
-事件名 Drug、Prayer、Barrier（效果已預先公開）。ASK 事件名 FLOOR 查樓層，WHEN 查條件。每個欄位各花一問。
-已知欄位不可重複查。回溯保留答案，不退還額度。無效提問與遊戲指令共用三次失誤上限。"""
-
-
-class Effect(Session):
-    """Only public effects, menu text and availability differ from the standard session."""
-    def known(self):
-        visible = super().known()
-        for name in NAMES:
-            visible[name]["EFFECT"] = self.bank[name]["EFFECT"]
-        return visible
-
-    def observation(self):
-        lines = [self.game.observation(), "已公開 EX 效果（樓層與觸發條件仍隱藏）："]
-        lines += [f"{name} 效果：{self.bank[name]['EFFECT']}" for name in NAMES]
-        lines += [EFFECT_MENU, f"尚可提問 {self.budget - len(self.asked)} 次。"]
-        lines += [q + " → " + describe(q, value) for q, value in self.asked.items()]
-        if self.available():
-            lines.append("可詢問 " + " / ".join(self.available()))
-        return "\n".join(lines)
 
 
 def key(row):
@@ -43,31 +23,11 @@ def key(row):
 
 
 def play(row):
-    """Check prompts separately and match every game transition to the stock referee."""
-    side = row["tower"]
-    commands = row["commands"]
-    it = iter(commands)
-    ref = run(4259, side, "menu", 3, reply=lambda _: next(it), label=row["model"])
-    assert next(it, None) is None
-    cls = {"Menu-3": Session, "Effect": Effect}[row["condition"]]
-    session = cls(generate(4259), side, 3, "menu")
-    g = session.game
-    prompts, trace = [], []
-    for step, r in enumerate(ref["records"], 1):
-        prompts.append(digest(session.observation()))
-        before = len(session.questions)
-        accepted = session.submit(r["raw"])
-        q = session.questions[-1] if len(session.questions) > before else None
-        assert (accepted, q, g.state._asdict(), g.status) == (
-            r["accepted"], r["answer"], r["after"], r["status"])
-        assert accepted == (r["raw"] != "INVALID")
-        trace.append(dict(**key(row), step=step, slot=r["slot"], command=r["raw"],
-                          accepted=int(accepted), **r["after"], status=g.status))
-    assert digest(prompts) == row["prompt_digest"]
-    assert ref["checksum"] == row["public_checksum"]
-    score = ref["scores"]
-    assert all(score[k] == v for k, v in grade(g, side).items())
-    assert g.status != "play"
+    """Replay both generations of the log contract in the official package."""
+    ref = replay_public(6, row)
+    trace = [dict(**key(row), step=i, slot=x["slot"], command=x["raw"],
+                  accepted=int(x["accepted"]), **x["after"], status=x["status"])
+             for i, x in enumerate(ref["records"], 1)]
     return ref, trace
 
 

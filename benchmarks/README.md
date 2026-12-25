@@ -2,9 +2,19 @@
 
 [首頁](../README.md) · [施測指南](../research/methodology/reproduction.md) · [成績歸檔](../results/) · [評測方法](../research/methodology/README.md)
 
+## RC6.1 工程版
+
+[操作指南](../research/methodology/rc61.md) · [English](../research/methodology/rc61.en.md) · [共用裁判與 CLI](../magic_tower_eval/)
+
+在根目錄執行 `python -m scripts.verify_release`。下列六版沿用原研究編號、題目與計分規則。策略 Bot 與模型實測分開報告。
+
+## v1.0-RC6 黑塔 · 有限提問
+
+[操作與規則](v1.0-RC6/) · [24 局與逐步驗算](../reports/rc6-4259/) · [EX 平衡分析](../reports/rc6-ex/)
+
 ## v1.0-RC5 黑塔 · 隱藏事件前瞻
 
-[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5) · [4259 三種提示、36 局實測與裁判重播](../reports/rc5-4259/)
+[操作與規則](v1.0-RC5/) · [原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5) · [4259 三種提示、36 局實測與裁判重播](../reports/rc5-4259/)
 
 ## v1.0-RC4 斷因塔 · 計畫修正
 
@@ -12,7 +22,7 @@
 
 ## v1.0-RC3 斷因塔 · 長王戰原型
 
-[原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/02e3399b7861c9409521e823ad7522d41d82ca05/benchmarks/v1.0-RC3-prototype) · [24 局與驗算說明](../reports/rc3-261208/)
+[操作與題本](v1.0-RC3-prototype/) · [原型題本與裁判](https://github.com/Chanchan132/magic-tower-llm-eval/tree/02e3399b7861c9409521e823ad7522d41d82ca05/benchmarks/v1.0-RC3-prototype) · [24 局與驗算說明](../reports/rc3-261208/)
 
 ## v1.0-RC2 斷因塔 · 終王穿透
 

@@ -18,7 +18,7 @@ Hint+ 在每回合的 Hint 盤面末尾多加了以下這句話。
 
 > 部分特殊事件的觸發條件可能與持有資源的多寡有關，持有更多資源未必能解鎖更多事件。
 
-Full 開局即公開 7F Drug、11F Prayer、14F Barrier 的條件與效果，仍在 11F 才得知終王。Hint 與 Hint+ 在遊戲端同為 `hint`，外層提示以執行器設定與紀錄辨認。Full 使用 `full`。六組模型 × 兩塔 × 三種提示，每格各開一個新對話。GPT 使用 Codex CLI，Gemini 使用 agy CLI。執行器記錄到 0 次工具事件。
+Full 開局即公開 7F Drug、11F Prayer、14F Barrier 的條件與效果，仍在 11F 才得知終王。本次歷史施測的 Hint 與 Hint+ 在遊戲端同為 `hint`，外層提示以執行器設定與紀錄辨認。新施測已支援 `hint+`。Full 使用 `full`。六組模型 × 兩塔 × 三種提示，每格各開一個新對話。GPT 使用 Codex CLI，Gemini 使用 agy CLI。執行器記錄到 0 次工具事件。
 
 | 模型設定 | A · Hint | A · Hint+ | A · Full | B · Hint | B · Hint+ | B · Full |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -95,12 +95,11 @@ Helium 在 B 塔用 `R2 C` 以 2 HP 通關。改兩處已達下限，重走六�
 
 原始 36 局已通過 p0 裁判，公開版另逐局核對判定及分數。[公開資料](runs.json) 只保留模型與設定、提示組、塔別、標準化指令和公開版校驗值。四次無效輸出均以 `INVALID` 保留原位置，移除自由文字、路徑、時間及執行識別資訊。校驗值對應去識別後的遊戲日誌，不驗證外層提示投遞或模型身分。
 
-從完整 Git 倉庫根目錄執行。Python 3.11 以上，只用標準函式庫。裁判固定在原型提交，無需切換目前分支。已有該提交時可省略第一行。
+在專案根目錄使用 Python 3.11 以上版本，僅需標準函式庫。
 
 ~~~sh
-git fetch origin codex/rc5-prototype
-git worktree add --detach ../rc5-referee 999770af783cc48eea788662f1ae13c541d908d8
-python reports/rc5-4259/replay.py ../rc5-referee
+python -m magic_tower_eval rc5 verify reports/rc5-4259/runs.json
+python reports/rc5-4259/replay.py
 ~~~
 
 [驗算程式](replay.py) 比對 36 份公開日誌與六張表。輸入 `--write` 才會重建 CSV。共 658 次提交，包含 4 次無效輸出。[逐局表](cases.csv)保留舊欄位別名，[條件彙整](summary.csv)按塔拆分，[逐步軌跡](traces.csv)記錄指令後的狀態與剩餘勝路。下輪應先固定提示，平衡次序，用新種子重測，並加入仍能直走的盤面。
