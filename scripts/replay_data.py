@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from scripts.rc5_study import MODELS
+from scripts.rc5_study import MODELS, replay_ids
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / 'reports'
@@ -74,7 +74,8 @@ def generate_data(engine):
             branches.append(rows)
         return cached[key]
 
-    runs = []
+    ids = replay_ids(ROOT)
+    runs = [None] * len(ids)
     for version in (5, 6):
         folder = STUDY / f'rc{version}-4259'
         cases = {index(r): r for r in csv_rows(folder, 'cases.csv')}
@@ -112,12 +113,14 @@ def generate_data(engine):
             score = grade(g, side)
             for field in ('optimal', 'direct', 'hp', 'result', 'invalid'):
                 check(str(score[field]) == case[field], (key, field))
-            runs.append(dict(model=MODELS[model], effort=run['effort'], cond=cond, side=side,
-                             optimal=score['optimal'], direct=score['direct'],
-                             costs=[score.get(k) for k in ('edits', 'minimum_edits', 'replay', 'minimum_replay')],
-                             frames=frames))
+            runs[ids[model, side, cond]] = dict(
+                model=MODELS[model], effort=run['effort'], cond=cond, side=side,
+                optimal=score['optimal'], direct=score['direct'],
+                costs=[score.get(k) for k in ('edits', 'minimum_edits', 'replay', 'minimum_replay')],
+                frames=frames,
+            )
         check(not cases and not traces, 'Unmatched evidence')
-    check(len(runs) == 50 and sum(len(r['frames']) for r in runs) == 915, 'Incomplete replay set')
+    check(len(runs) == 60 and all(runs) and sum(len(r['frames']) for r in runs) == 1109, 'Incomplete replay set')
     return dict(seed=SEED, start=tower.start, rooms=dict(zip(FLOORS, tower.choices)),
                 fights=dict(zip([3, 6, 9, 13], tower.enemies)), bosses=dict(zip('AB', tower.bosses)),
                 wins=wins, branches=branches, runs=runs)
@@ -134,4 +137,4 @@ if __name__ == '__main__':
     if args.write:
         DEST.write_text(body, encoding='utf-8', newline='\n')
     check(body == DEST.read_text(encoding='utf-8'), 'Stale tapes.js')
-    print(f"Verified 50 runs, 915 submissions and {len(data['branches'])} different decision states.")
+    print(f"Verified 60 runs, 1109 submissions and {len(data['branches'])} different decision states.")

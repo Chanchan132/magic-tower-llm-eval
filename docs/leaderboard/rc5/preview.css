@@ -105,3 +105,6 @@
   .preview .sensitivity th:first-child { width:27% }
   .sensitivity svg { font-size:19px }
 }
+
+.neon-note { background:var(--soft); border-left:4px solid var(--teal); margin:22px 0; padding:clamp(16px,3vw,26px) }
+.neon-note p { margin-block:6px }

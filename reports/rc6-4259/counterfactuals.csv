@@ -9,3 +9,5 @@ gemini-helium,base,win,1,147,19,34,13,17,3,11,11,100,1,99,3,6,R2 B|BELL 4|P 0 8|
 gemini-helium,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,3,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10
 gemini-4-hydrogen,base,win,1,147,19,34,13,17,3,11,11,100,1,99,2,6,R2 B|BELL 4|P 0 8|C|B|C|Y|B|B|A,Prayer,18
 gemini-4-hydrogen,boss_hit_plus_1,dead,0,147,20,34,13,17,4,11,9,20,0,20,2,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10
+gemini-4-neon,base,win,21,144,18,21,3,18,0,47,47,100,1,99,2,6,R2 B|BELL 3|P 0 6|C|C|C|Y|B|B|A,Prayer,10
+gemini-4-neon,boss_hit_plus_1,dead,0,144,19,21,3,18,1,47,21,20,0,20,3,6,R2 B|BELL 4|P 0 8|C|C|C|Y|B|B|A,Prayer,10

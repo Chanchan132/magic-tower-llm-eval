@@ -21,11 +21,11 @@ class ExStudies(unittest.TestCase):
     def test_rc5_keep_rewind_and_keep_route_are_distinct(self):
         cases = records("rc5-4259/ex/cases.csv")
         winners = [r for r in cases if r["result"] == "win"]
-        self.assertEqual(len({(r["tower"], r["final"]) for r in winners}), 11)
-        self.assertEqual(sum(int(r["minus1_hp"]) for r in winners), 0)
+        self.assertEqual(len({(r["tower"], r["final"]) for r in winners}), 13)
+        self.assertEqual(sum(int(r["minus1_hp"]) for r in winners), 21)
         weak = records("rc5-4259/ex/weaker.csv")
-        self.assertEqual(len(weak), 22)
-        for tower, size, still_live in (("A", 8, 8), ("B", 14, 10)):
+        self.assertEqual(len(weak), 28)
+        for tower, size, still_live in (("A", 11, 11), ("B", 17, 13)):
             group = [r for r in weak if r["tower"] == tower]
             self.assertEqual(len(group), size)
             self.assertEqual(sum(int(r["weak_wins_same_rewind"]) > 0 for r in group), still_live)
@@ -72,5 +72,5 @@ class ExStudies(unittest.TestCase):
                     self.assertEqual(len(matching), 160)
                     retention = mean(int(r["kept_prefixes"]) / int(r["base_prefixes"]) for r in matching)
                     self.assertIn("100%" if retention == 1 else f"{retention:.2%}", page)
-            self.assertIn("18 / 22", (board.parent / "index.html").read_text(encoding="utf-8"))
+            self.assertIn("24 / 28", (board.parent / "index.html").read_text(encoding="utf-8"))
             self.assertIn('id="ex-balance"', (board / "rc5/index.html").read_text(encoding="utf-8"))

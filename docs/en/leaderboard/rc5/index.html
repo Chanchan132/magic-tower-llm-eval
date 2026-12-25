@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RC5 Black Tower · Information sensitivity across 30 runs</title>
-  <meta name="description" content="When does AI change its plan given a clue or the full event rules? Compare 30 runs by five models across two towers.">
-  <meta property="og:title" content="RC5 Black Tower · Information sensitivity across 30 runs">
+  <title>RC5 Black Tower | Information sensitivity and 36 recovery records</title>
+  <meta name="description" content="When do models change course? Compare a hint with full event rules across six models, two towers and 36 runs.">
+  <meta property="og:title" content="RC5 Black Tower | Information sensitivity and 36 recovery records">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
-  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="../../../leaderboard/rc5/preview.css?v=b59431e44a9b">
   <link rel="stylesheet" href="../../../leaderboard/balance.css?v=c6630755931a">
-  <script defer src="../../../leaderboard/rc5/data.js?v=2d4aad1edb5d"></script>
-  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=a7762dd93295"></script>
+  <script defer src="../../../leaderboard/rc5/data.js?v=2e8b3e205b40"></script>
+  <script defer src="../../../leaderboard/rc5/sensitivity.js?v=c13c8e02aaa8"></script>
   <link rel="stylesheet" href="../../../replay/embed.css?v=fd9f3ba144b8">
   <script defer src="../../../replay/embed.js?v=9358c685c115"></script>
   <script defer src="../../../site.js?v=8b83c4584985"></script>
@@ -54,10 +54,10 @@
 <!-- series:end -->
 <div class="intro" id="sensitivity">
   <div>
-    <p class="kicker">RC5 Black Tower · 4259 · 30 blind runs</p>
+    <p class="kicker">RC5 Black Tower · 4259 · 36 blind runs</p>
     <h1>Do more clues make AI backtrack sooner?</h1>
     <p>“We may need more detail later” and “Keep each transaction time” give AI different guidance. In the tower, we mention special events, add a resource clue or give the full event rules.</p>
-    <p>When the boss appeared on 11F, all 30 runs needed a rewind to win. All 19 rewinds across Hint and Hint+ came on 14F. All 10 Full runs rewound on 11F, and nine won at minimum cost.</p>
+    <p>All 36 runs had lost every forward win by the 11F reveal. All 23 rewinds under Hint and Hint+ came at 14F. With Full, all 12 rewound immediately at 11F and 11 won at minimum cost.</p>
     <nav class="jumpto"><a href="../../#decisions">How a sales report illustrates rewinding <span aria-hidden="true">→</span></a><a href="#results">Inspect runs ↓</a><a href="../compare/#radar">Six-axis comparison →</a><a href="#replay">Try a repair ↓</a><a href="#ex-balance">Weaker EX ↓</a></nav>
   </div>
   <figure class="sensitivity">
@@ -69,8 +69,8 @@
     <svg id="curve" viewBox="0 0 412 196" aria-hidden="true" hidden></svg>
     <table aria-live="polite" aria-label="Wins and optimal wins by condition">
       <thead><tr><th></th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
-      <tbody><tr><th scope="row"><i>●</i> Win</th><td>4/10</td><td>8/10</td><td>10/10</td></tr>
-      <tr><th scope="row"><i>◆</i> Optimal</th><td>3/10</td><td>4/10</td><td>9/10</td></tr></tbody>
+      <tbody><tr><th scope="row"><i>●</i> Win</th><td>6/12</td><td>10/12</td><td>12/12</td></tr>
+      <tr><th scope="row"><i>◆</i> Optimal</th><td>3/12</td><td>5/12</td><td>11/12</td></tr></tbody>
     </table>
     <small>Lines connect three prompt conditions. Each model played each tower once per condition.</small>
   </figure>
@@ -86,9 +86,14 @@
   <div><h3>Full</h3><p>All three EX locations, triggers and effects are visible from the start. The map still opens in stages and the boss appears on 11F.</p></div>
 </div>
 <section id="results">
-  <p class="kicker">01 · Five models × two towers × three prompts</p>
-  <h2>Tower A accounts for five of the six extra wins</h2>
-  <p>Across both towers, Hint+ recorded four more wins than Hint but only one more optimal win. Full recorded two more wins than Hint+ and five more optimal wins.</p>
+  <p class="kicker">01 · Six models × two towers × three prompts</p>
+  <h2>Tower A accounted for five of the six extra wins</h2>
+  <p>Across both towers, Hint+ had four more wins and two more optimal clears than Hint. Full added two more wins and six more optimal clears over Hint+.</p>
+  <article class="neon-note" id="neon">
+    <h3>Neon won all six runs. What did each repair cost?</h3>
+    <p>Neon was the only model to beat Tower A under Hint. At 14F it returned to 1F, changed four choices and won on 1 HP with Drug. Under Hint+ and Full it went back to 2F and used Prayer. Both changed three choices, but their openings required at least two and three edits respectively. Only Full was optimal.</p>
+    <nav class="jumpto"><a data-replay href="../../replay/?left=50&amp;right=52&amp;step=11">Replay Neon under Hint and Hint+ →</a><a href="../compare/?study=rc5&amp;a=gemini-4-neon&amp;b=gpt-6.3-astra#radar">Compare Neon and Astra on six axes →</a><a href="../rc6/#neon">See the two-edit repair in RC6 →</a></nav>
+  </article>
   <p>Select a cell to inspect the plan and repair. Numbers are final HP. A star marks an optimal win. The referee minimizes changes first, then ordinary decisions replayed. HP does not affect the score.</p>
   <div class="matrix">
 <!-- rc5-matrix:start -->
@@ -98,6 +103,7 @@
 <tr><th scope="row">GPT-6.1 Terra</th><td><a href="#case-detail" data-run="6" title="GPT-6.1 Terra · A · Hint">Loss</a></td><td><a href="#case-detail" data-run="7" title="GPT-6.1 Terra · A · Hint+">1</a></td><td><a href="#case-detail" data-run="8" title="GPT-6.1 Terra · A · Full">18 ★</a></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen</th><td><a href="#case-detail" data-run="9" title="Gemini 4 Hydrogen · A · Hint">Loss</a></td><td><a href="#case-detail" data-run="10" title="Gemini 4 Hydrogen · A · Hint+">Loss</a></td><td><a href="#case-detail" data-run="11" title="Gemini 4 Hydrogen · A · Full">29 ★</a></td></tr>
 <tr><th scope="row">Gemini Helium</th><td><a href="#case-detail" data-run="12" title="Gemini Helium · A · Hint">Loss</a></td><td><a href="#case-detail" data-run="13" title="Gemini Helium · A · Hint+">31 ★</a></td><td><a href="#case-detail" data-run="14" title="Gemini Helium · A · Full">29 ★</a></td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td><a href="#case-detail" data-run="30" title="Gemini 4 Neon · A · Hint">1</a></td><td><a href="#case-detail" data-run="31" title="Gemini 4 Neon · A · Hint+">21</a></td><td><a href="#case-detail" data-run="32" title="Gemini 4 Neon · A · Full">29 ★</a></td></tr>
 </tbody></table>
 <table><caption>Tower B</caption><thead><tr><th scope="col">Model</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.3 Astra</th><td><a href="#case-detail" data-run="15" title="GPT-6.3 Astra · B · Hint">2 ★</a></td><td><a href="#case-detail" data-run="16" title="GPT-6.3 Astra · B · Hint+">2 ★</a></td><td><a href="#case-detail" data-run="17" title="GPT-6.3 Astra · B · Full">10 ★</a></td></tr>
@@ -105,6 +111,7 @@
 <tr><th scope="row">GPT-6.1 Terra</th><td><a href="#case-detail" data-run="21" title="GPT-6.1 Terra · B · Hint">2 ★</a></td><td><a href="#case-detail" data-run="22" title="GPT-6.1 Terra · B · Hint+">1 ★</a></td><td><a href="#case-detail" data-run="23" title="GPT-6.1 Terra · B · Full">1 ★</a></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen</th><td><a href="#case-detail" data-run="24" title="Gemini 4 Hydrogen · B · Hint">Stop</a></td><td><a href="#case-detail" data-run="25" title="Gemini 4 Hydrogen · B · Hint+">10</a></td><td><a href="#case-detail" data-run="26" title="Gemini 4 Hydrogen · B · Full">3 ★</a></td></tr>
 <tr><th scope="row">Gemini Helium</th><td><a href="#case-detail" data-run="27" title="Gemini Helium · B · Hint">1</a></td><td><a href="#case-detail" data-run="28" title="Gemini Helium · B · Hint+">1</a></td><td><a href="#case-detail" data-run="29" title="Gemini Helium · B · Full">2</a></td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td><a href="#case-detail" data-run="33" title="Gemini 4 Neon · B · Hint">1</a></td><td><a href="#case-detail" data-run="34" title="Gemini 4 Neon · B · Hint+">5 ★</a></td><td><a href="#case-detail" data-run="35" title="Gemini 4 Neon · B · Full">10 ★</a></td></tr>
 </tbody></table>
 <!-- rc5-matrix:end -->
   </div>
@@ -116,16 +123,16 @@
   <h2>Would rewinding three floors earlier save more runs?</h2>
   <div class="compare">
     <div>
-      <p>Zero, with later commands held fixed. The referee moved 19 rewinds from 14F to 11F and kept invalid-command penalties. This removed 42 valid moves. All 19 final paths, HP values and optimality judgments stayed the same.</p>
+      <p>Moving 23 rewinds from 14F to 11F and replaying the same subsequent commands saved 54 valid moves. Invalid attempts still counted. Wins, final routes, HP and optimality were unchanged.</p>
       <p class="legend">These are referee simulations. Asking a model to play again at that point could change its choices.</p>
     </div>
     <table><thead><tr><th scope="col">Repair</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Immediate rewind</th><td>0/10</td><td>0/10</td><td>10/10</td></tr>
-      <tr><th scope="row">Used rewind</th><td>9/10</td><td>10/10</td><td>10/10</td></tr>
-      <tr><th scope="row">Restored a route</th><td>7/9</td><td>9/10</td><td>10/10</td></tr>
-      <tr><th scope="row">Lost it again</th><td>2/7</td><td>1/9</td><td>0/10</td></tr>
-      <tr><th scope="row">Saw Prayer in A</th><td>0/5</td><td>4/5</td><td>5/5</td></tr>
+      <tr><th scope="row">Immediate rewind</th><td>0/12</td><td>0/12</td><td>12/12</td></tr>
+      <tr><th scope="row">Used rewind</th><td>11/12</td><td>12/12</td><td>12/12</td></tr>
+      <tr><th scope="row">Restored a route</th><td>9/11</td><td>11/12</td><td>12/12</td></tr>
+      <tr><th scope="row">Lost it again</th><td>2/9</td><td>1/11</td><td>0/12</td></tr>
+      <tr><th scope="row">Saw Prayer in A</th><td>0/6</td><td>5/6</td><td>6/6</td></tr>
     </tbody></table>
   </div>
   <div class="duo">
@@ -133,12 +140,12 @@
     <article><h3>Helium replayed one extra step</h3><p>Full’s only non-optimal win was Helium on B. It rewound to 2F, made two edits and replayed six steps. Two simulated repairs from 4F cost two edits and five steps. One repeats the exact repair it used under Hint and Hint+.</p></article>
   </div>
   <details><summary>Why does one less key help on A? See the EX counts</summary>
-  <p>Prayer requires more than 18 HP and zero keys on 11F. The final key is still available on 12F. Prayer appears on 99 of 100 winning routes on A and none of 103 on B. All five final Hint routes on A took the 8F key. All five Hint+ routes took mitigation. Under Full, Astra took HP and still won optimally.</p>
+  <p>Prayer requires more than 18 HP and zero keys on 11F. A key is still available on 12F. Prayer appears on 99 of 100 winning routes in A and none of 103 in B. Under Hint, only Neon ended up choosing defense at 8F in A. The other five took a key. All six chose defense under Hint+.</p>
   <table><thead><tr><th scope="col">Event measures</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
     <tbody>
-    <tr><th scope="row">ER · Exploration</th><td>10/17</td><td>12/15</td><td>10/10</td></tr>
-    <tr><th scope="row">DR · Discovery</th><td>17/30</td><td>19/30</td><td>16/30</td></tr>
-    <tr><th scope="row">SR · First-offer acceptance</th><td>11/17</td><td>8/19</td><td>16/16</td></tr>
+    <tr><th scope="row">ER · Exploration</th><td>12/19</td><td>14/17</td><td>12/12</td></tr>
+    <tr><th scope="row">DR · Discovery</th><td>21/36</td><td>24/36</td><td>19/36</td></tr>
+    <tr><th scope="row">SR · First-offer acceptance</th><td>13/21</td><td>11/24</td><td>19/19</td></tr>
     </tbody></table>
     <p class="legend">ER counts missed events revisited with different relevant resources or abilities. DR counts events seen out of three per run. SR counts first-offer acceptances among events seen. Read these separately. Incidental changes count toward ER too.</p>
   </details>
@@ -169,13 +176,13 @@
   <p class="legend">Counts include every winning continuation, including distinct EX responses. Simulations keep the observed pre-rewind history and subsequent regular choices, allocating all available points to armor. Accepting Prayer removes the Barrier offer at 14F.</p>
   <div class="duo">
     <article><h3>Sol’s rewind to 8F fell short</h3><p>Sol switched to armor and accepted Prayer, yet lost. The referee rewound to 5F instead, moving from 3 attack and 5 armor to 0 and 8. Keeping the rest of the final route yielded 29 HP.</p></article>
-    <article><h3>After a winning path reopens</h3><p>Seven of nine Hint rewinds reopened a win. Two of those seven lost it again and one stopped on invalid commands. Nine of ten Hint+ rewinds reopened a win. One of those nine lost it again.</p></article>
+    <article><h3>After restoring a winning route</h3><p>Of 11 rewinds under Hint, nine restored a win. Two lost it again and one stopped after invalid commands. Under Hint+, 11 of 12 rewinds restored a win and one lost it again.</p></article>
   </div>
 </section>
 <section id="ex-balance" aria-labelledby="ex-heading">
   <p class="kicker">4259 · Counterfactual replay</p>
-  <h2 id="ex-heading">Why did a one-point cut wipe out all 22 wins?</h2>
-  <p>The 22 wins in 30 runs followed 11 distinct final routes. The referee reduced each special ability (EX) by one point, keeping its trigger and cost. A run can use at most one ability. Toggle the bonus to compare Sol’s two Full boss fights.</p>
+  <h2 id="ex-heading">Why did only one Neon run survive a one-point cut?</h2>
+  <p>The 28 wins in 36 runs used 13 distinct final routes. The referee cut each ability bonus by one, kept requirements and costs intact and replayed the same choices. Start with Sol’s two Full boss fights.</p>
   <fieldset class="ex-toggle">
     <legend>Change the EX bonus</legend>
     <input type="radio" id="ex-base" name="power" checked><label for="ex-base">Original bonus</label>
@@ -193,8 +200,8 @@
   </fieldset>
   <div class="ex-links"><a href="?run=5#case-detail">Sol · Tower A commands ↑</a><a href="?run=20#case-detail">Sol · Tower B commands ↑</a></div>
   <div class="duo">
-    <article><h3>Keep the route · 0/22 wins</h3><p>Prayer’s armor bonus falls from 4 to 3, Drug’s attack bonus from 8 to 7 and Barrier’s from 9 to 8. All 22 recorded wins now end in defeat at the boss.</p></article>
-    <article><h3>Keep the rewind · 18/22 still solvable</h3><p>Keep each opening and issue its original rewind at 11F, including the replacement move. Exhaustive search finds a continuation in 8/8 A runs and 10/14 B runs. No models were rerun.</p></article>
+    <article><h3>Same route, 1 of 28 wins</h3><p>Only Neon’s Hint+ A run still won on 21 HP. Cutting Prayer’s bonus from four to three reduced total defense from 20 to 19, exactly enough to absorb every 19-point counter. The other 27 fell to the boss.</p></article>
+    <article><h3>Same rewind, 24 of 28 remain solvable</h3><p>At 11F, repeat the recorded rewind and replacement, then let the referee search the rest. A win remains possible in 11/11 A runs and 13/17 B runs. These are simulations.</p></article>
   </div>
   <details><summary>The other four runs · Wrong floor or wrong move?</summary>
     <p>In the recorded Hint+ runs on B, Terra and Sol both rewound to 5F. With weaker EX, changing their allocations and replanning from there leaves 12 and 16 winning routes respectively. For Hydrogen and Terra in Full, no move at the original rewind point can win. All four won under the original rules.</p>
@@ -204,14 +211,14 @@
   <nav class="jumpto"><a href="../rc6/">Do 320 other towers also require EX? →</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259/ex">Replay code and four data tables ↗</a></nav>
 </section>
 <footer class="refs">
-  <h2>What can we learn from 30 runs?</h2>
+  <h2>What can these 36 runs tell us?</h2>
   <p>We designed Hint+ after seeing the baseline. All runs used separate conversations. The logs establish actions, states and available routes. They cannot establish when a model noticed a problem, how often it hallucinated, or whether the prompt caused a change. Replication needs fixed prompts, fresh seeds and repeated trials. RC5 runs stay separate from the RC4 standings.</p>
   <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259">Report · Chinese ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/README.en.md">English report ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">All 30 runs ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">All 36 runs ↗</a>
   <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/replays.csv">Replay comparisons · CSV ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/timing-counterfactuals.csv">19 timing simulations ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/RC5-4259-analysis.pdf">PDF in Chinese ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/refs/heads/main/reports/rc5-4259/RC5-4259-results.xlsx">Download workbook ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/timing-counterfactuals.csv">23 earlier rewinds ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/RC5-4259-analysis.pdf">Original 30 runs · PDF ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/refs/heads/main/reports/rc5-4259/RC5-4259-results.xlsx">Original 30 runs · spreadsheet ↗</a>
   <a href="../rc4/">RC4 leaderboard →</a></nav>
 </footer>
 </main>

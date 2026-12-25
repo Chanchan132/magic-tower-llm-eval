@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Model decisions on six axes · RC5 and RC1–2 · Magic Tower</title>
-  <meta name="description" content="Compare RC5 rewind decisions, restored routes and optimal wins by prompt. The original RC1 and RC2 chart is also available.">
-  <meta property="og:title" content="Model decisions on six axes · RC5 and RC1–2 · Magic Tower">
-  <meta property="og:description" content="Compare RC5 rewind decisions, restored routes and optimal wins by prompt. The original RC1 and RC2 chart is also available.">
+  <title>Six-axis decision profiles | RC5, RC6 and earlier studies | Magic Tower</title>
+  <meta name="description" content="Compare rewinds, restored routes and optimal repairs in RC5 and RC6 separately. The original RC1 and RC2 chart is also available.">
+  <meta property="og:title" content="Six-axis decision profiles | RC5, RC6 and earlier studies | Magic Tower">
+  <meta property="og:description" content="Compare rewinds, restored routes and optimal repairs in RC5 and RC6 separately. The original RC1 and RC2 chart is also available.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="../../../assets/rc1-study.css?v=0310f6299ed0">
   <link rel="stylesheet" href="../../../leaderboard/series.css?v=bde08a68827d">
   <link rel="stylesheet" href="../../../leaderboard/radar.css?v=cfc6a9f1c46e">
-  <script defer src="../../../leaderboard/rc5/data.js?v=2d4aad1edb5d"></script>
-  <script defer src="../../../leaderboard/radar.js?v=cf2d91c03ff6"></script>
+  <script defer src="../../../leaderboard/rc5/data.js?v=2e8b3e205b40"></script>
+  <script defer src="../../../leaderboard/radar.js?v=3f003d8ec282"></script>
   <script defer src="../../../site.js?v=8b83c4584985"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/">
@@ -56,14 +56,15 @@
 <section id="radar" class="six-panel" aria-labelledby="radar-title">
 <p class="kicker">Model comparison · Six axes</p>
 <h1 id="radar-title">After the rewind, did the plan hold up?</h1>
-<nav class="study-nav" aria-label="On this page"><a href="#radar">Profiles</a><a href="../rc5/#sensitivity">Information sensitivity →</a><a href="../rc5/#results">All 30 runs →</a></nav>
-<p data-board="rc5">All 30 RC5 runs reached 11F with no forward win. Compare two models under the same prompt to see when they rewound, whether a winning route survived and whether they minimized repair cost.</p>
+<nav class="study-nav" aria-label="On this page"><a href="#radar">Profiles</a><a href="../rc5/#sensitivity">Information sensitivity →</a><a href="../rc5/#results">36 RC5 runs →</a><a href="../rc6/#neon">24 RC6 runs →</a></nav>
+<p data-board="rc5">None of the 36 RC5 runs had a forward win on reaching 11F. Compare two models under the same prompt to see when they rewound, whether they restored a win and at what cost.</p>
+<p data-board="rc6" hidden>Of 24 RC6 runs, 17 had lost every forward win by 11F. Six could win directly and did. One stopped earlier after invalid commands. Direct clears leave the corresponding repair axes blank.</p>
 <p data-board="legacy" hidden>The top axis shows how many winning options a model kept in blind play. The other five measure how it diagnosed and played out a given plan. Each axis has its own score. We do not rank models by area.</p>
 <noscript>Enable JavaScript to compare models. The scores and diagnosis tables remain available.</noscript>
 <div id="radar-ui" hidden>
   <div class="radar-pickers">
-    <label>Study <select id="radar-study"><option value="rc5">RC5 · Black Tower</option><option value="legacy">RC1 + RC2 · Original</option></select></label>
-    <label data-board="rc5">Prompt <select id="radar-condition"><option value="All">All three</option><option>Hint</option><option>Hint+</option><option>Full</option></select></label>
+    <label>Study <select id="radar-study"><option value="rc5">RC5 · Black Tower</option><option value="rc6">RC6 · Three questions</option><option value="legacy">RC1 + RC2 · Original</option></select></label>
+    <label data-board="recent">Prompt <select id="radar-condition"><option value="All">All three</option><option>Hint</option><option>Hint+</option><option>Full</option></select></label>
   </div>
   <div class="radar-tools">
     <label class="series-a"><span>Model A</span>
@@ -95,7 +96,7 @@
       </div>
       <figcaption>The center is 0 and the outer ring is 100. Gaps indicate missing data.</figcaption>
     </figure>
-    <div class="radar-readout rc5-readout" data-board="rc5">
+    <div class="radar-readout rc5-readout" data-board="recent">
       <p class="kicker" id="rc5-scope"></p>
       <h3 id="rc5-count-title">How many opportunities per axis?</h3>
       <table aria-labelledby="rc5-count-title">
@@ -132,11 +133,11 @@
     </div>
   </div>
 </div>
-<details class="study-detail" data-board="rc5"><summary>RC5 denominators and limits</summary>
-  <p>Immediate rewinds, wins and optimal wins use all selected runs. Immediate means no other valid action between the 11F reveal and rewind. Optimal wins minimize edits first and replay distance second.</p>
+<details class="study-detail" data-board="recent"><summary>How the RC5 and RC6 axes are calculated</summary>
+  <p>Immediate rewind covers only runs without a forward win at 11F. It requires no intervening valid move. Wins and optimal wins use all runs, including invalid stops. Optimality minimizes edits first, then replayed decisions.</p>
   <p>First loss matched and route restored use runs with a rewind. A match means the rewind targeted the original decision that closed the last forward route. Restoration means at least one winning continuation immediately after the replacement. An earlier target can also work.</p>
   <p>Recovery held counts wins among restored runs with an observable game outcome. Hydrogen’s Hint run on B stopped on invalid input with routes still open. Only this axis excludes that run. Dashes mark missing denominators.</p>
-  <p>This sample has no live controls or independent diagnosis tasks. Neither timing nor target matching establishes when the model recognized an error.</p>
+  <p>Each version is calculated separately. Neither has an independent diagnosis task. Timing and targets describe actions and cannot establish when a model noticed a problem.</p>
 </details>
 <details class="study-detail" data-board="legacy" hidden><summary>How are the six scores calculated?</summary>
   <p>Each score is 100 times the observed fraction. RC2 blind WCR uses 54 possible endings across two runs. The referee enumerated the endings. Each model played each tower once.</p>

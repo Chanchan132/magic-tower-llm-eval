@@ -1,4 +1,4 @@
-// The table stays readable without scripting. All filters use the same 30 runs.
+// The table stays readable without scripting. All filters use the same 36 runs.
 (() => {
   'use strict';
   const {runs, models, conditions} = window.RC5;

@@ -1,0 +1,9 @@
+model,tower,condition,floor2,floor8,prefix,hp,keys,prayer,forward_of_27,winning_tails
+gemini-4-neon,A,Menu-3,A,A,B|A|BELL 4|P 0 8|N|C|A|C,29,3,False,0,
+gemini-4-neon,A,Menu-3,C,A,B|C|BELL 4|P 0 8|-|C|A|C,38,1,False,0,
+gemini-4-neon,A,Menu-3,A,C,B|A|BELL 4|P 0 8|N|C|C|C,29,2,False,0,
+gemini-4-neon,A,Menu-3,C,C,B|C|BELL 4|P 0 8|-|C|C|C,38,0,True,3,BBA|BBB|BBC
+gemini-4-neon,A,Effect,A,A,B|A|BELL 3|P 0 6|Y|C|A|C,29,3,False,0,
+gemini-4-neon,A,Effect,C,A,B|C|BELL 3|P 0 6|-|C|A|C,38,1,False,0,
+gemini-4-neon,A,Effect,A,C,B|A|BELL 3|P 0 6|Y|C|C|C,29,2,False,0,
+gemini-4-neon,A,Effect,C,C,B|C|BELL 3|P 0 6|-|C|C|C,38,0,True,1,BBA

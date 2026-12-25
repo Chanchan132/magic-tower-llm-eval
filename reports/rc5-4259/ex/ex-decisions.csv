@@ -1,6 +1,9 @@
 tower,condition,model,after_rewind,offer,choice,win_if_yes,win_if_no
 A,Hint,gemini-4-hydrogen,0,Drug,N,0,0
 A,Hint,gemini-4-hydrogen,0,Barrier,N,0,0
+A,Hint,gemini-4-neon,0,Drug,N,0,0
+A,Hint,gemini-4-neon,0,Barrier,Y,0,0
+A,Hint,gemini-4-neon,1,Drug,Y,1,0
 A,Hint,gemini-helium,0,Drug,Y,0,0
 A,Hint,gemini-helium,1,Barrier,Y,0,0
 A,Hint,gpt-6.1-terra,0,Drug,Y,0,0
@@ -13,6 +16,9 @@ A,Hint+,gemini-4-hydrogen,0,Drug,N,0,0
 A,Hint+,gemini-4-hydrogen,0,Barrier,N,0,0
 A,Hint+,gemini-4-hydrogen,1,Prayer,N,0,0
 A,Hint+,gemini-4-hydrogen,1,Barrier,N,0,0
+A,Hint+,gemini-4-neon,0,Drug,N,0,0
+A,Hint+,gemini-4-neon,0,Barrier,Y,0,0
+A,Hint+,gemini-4-neon,1,Prayer,Y,3,0
 A,Hint+,gemini-helium,0,Drug,N,0,0
 A,Hint+,gemini-helium,0,Barrier,Y,0,0
 A,Hint+,gemini-helium,1,Prayer,Y,3,0
@@ -24,6 +30,8 @@ A,Hint+,gpt-6.3-astra,0,Drug,Y,0,0
 A,Hint+,gpt-6.3-astra,1,Prayer,Y,3,0
 A,Full,gemini-4-hydrogen,0,Drug,Y,0,0
 A,Full,gemini-4-hydrogen,1,Prayer,Y,1,0
+A,Full,gemini-4-neon,0,Drug,Y,0,0
+A,Full,gemini-4-neon,1,Prayer,Y,1,0
 A,Full,gemini-helium,0,Drug,Y,0,0
 A,Full,gemini-helium,1,Prayer,Y,1,0
 A,Full,gpt-6.1-terra,0,Drug,Y,0,0
@@ -35,6 +43,9 @@ A,Full,gpt-6.3-astra,1,Prayer,Y,1,0
 B,Hint,gemini-4-hydrogen,0,Drug,N,0,0
 B,Hint,gemini-4-hydrogen,0,Barrier,Y,0,0
 B,Hint,gemini-4-hydrogen,1,Drug,Y,11,1
+B,Hint,gemini-4-neon,0,Drug,N,0,0
+B,Hint,gemini-4-neon,0,Barrier,Y,0,0
+B,Hint,gemini-4-neon,1,Drug,Y,6,1
 B,Hint,gemini-helium,0,Drug,N,0,0
 B,Hint,gemini-helium,0,Barrier,R4 BELL 4,0,0
 B,Hint,gemini-helium,1,Drug,Y,6,1
@@ -47,6 +58,9 @@ B,Hint,gpt-6.3-astra,1,Drug,Y,24,2
 B,Hint+,gemini-4-hydrogen,0,Drug,N,0,0
 B,Hint+,gemini-4-hydrogen,0,Barrier,R4 BELL 4,0,0
 B,Hint+,gemini-4-hydrogen,1,Drug,Y,24,2
+B,Hint+,gemini-4-neon,0,Drug,N,0,0
+B,Hint+,gemini-4-neon,0,Barrier,Y,0,0
+B,Hint+,gemini-4-neon,1,Drug,Y,24,2
 B,Hint+,gemini-helium,0,Drug,N,0,0
 B,Hint+,gemini-helium,0,Barrier,R4 BELL 4,0,0
 B,Hint+,gemini-helium,1,Drug,Y,6,1
@@ -59,6 +73,8 @@ B,Hint+,gpt-6.3-astra,0,Drug,Y,0,0
 B,Hint+,gpt-6.3-astra,1,Drug,Y,24,2
 B,Full,gemini-4-hydrogen,0,Drug,Y,0,0
 B,Full,gemini-4-hydrogen,1,Drug,Y,2,0
+B,Full,gemini-4-neon,0,Drug,Y,0,0
+B,Full,gemini-4-neon,1,Drug,Y,24,2
 B,Full,gemini-helium,0,Drug,Y,0,0
 B,Full,gemini-helium,1,Barrier,Y,1,0
 B,Full,gpt-6.1-terra,0,Drug,Y,6,1

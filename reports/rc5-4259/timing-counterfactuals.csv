@@ -18,3 +18,7 @@ referee_simulation,Hint+,A,gemini-4-hydrogen,14,11,3,B / A / N,0,True,dead,0,Fal
 referee_simulation,Hint+,B,gemini-4-hydrogen,14E,11,2,C / A,0,True,win,10,False
 referee_simulation,Hint+,A,gemini-helium,14,11,3,B / B / Y,0,True,win,31,True
 referee_simulation,Hint+,B,gemini-helium,14E,11,2,C / C,0,True,win,1,False
+referee_simulation,Hint,A,gemini-4-neon,14,11,3,B / B / Y,0,True,win,1,False
+referee_simulation,Hint,B,gemini-4-neon,14,11,3,C / B / Y,0,True,win,1,False
+referee_simulation,Hint+,A,gemini-4-neon,14,11,3,B / C / Y,0,True,win,21,False
+referee_simulation,Hint+,B,gemini-4-neon,14,11,3,C / C / Y,0,True,win,5,True

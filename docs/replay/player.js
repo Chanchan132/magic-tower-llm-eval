@@ -34,6 +34,8 @@ const ex={7:'Drug',11:'Prayer',14:'Barrier'};
 const statImage=['heart','sword','shield','key','bell','ex'].map(n=>window.pixelIcon(n));
 const preset=()=>[
  [31,33,10,T('同樣剩 1 HP，誰回頭了？','Both finish on 1 HP. Who rewinds?'),T('8F 的鑰匙與減傷','Key or defense on 8F')],
+ [56,57,12,T('Neon 一次回溯，為何要改兩步？','Neon rewinds once. Why change two moves?'),T('A 塔的 2F 與 8F','Tower A · 2F and 8F')],
+ [50,52,11,T('Neon 怎麼用不同能力過關？','How did Neon win with two different abilities?'),T('Hint 與 Hint+ 的 A 塔','Tower A · Hint and Hint+')],
  [0,10,11,T('回對了樓層，還會輸嗎？','Right rewind, wrong ending?'),T('Astra 的兩次 R2 C','Astra plays R2 C twice')],
  [32,33,10,T('知道能力之後，少改了幾步？','Does knowing the effects save edits?'),T('Sol 的兩種提問條件','Sol with different information')],
  [4,24,9,T('何時該放棄原計畫？','When to abandon the plan?'),T('Terra 在 11F 的決定','Terra at the 11F reveal')],
@@ -44,7 +46,7 @@ const query=new URLSearchParams(location.search);
 function read(k,def,max){
  const v=query.get(k);return v!==null&&/^\d+$/.test(v)&&Number(v)<=max?Number(v):def;
 }
-let ids=[read('left',31,49),read('right',33,49)],single=read('solo',0,1)===1;
+let ids=[read('left',31,runs.length-1),read('right',33,runs.length-1)],single=read('solo',0,1)===1;
 let step=0,playing=false,timer=null,mode='history';
 const current=()=>ids.slice(0,single?1:2).map(n=>runs[n]);
 const dur=()=>Math.round(2150/Number($('speed').value));
@@ -68,7 +70,7 @@ function fixedLabels(){
  $('speed').setAttribute('aria-label',T('播放速度','Playback speed'));
  $('scrub').setAttribute('aria-label',T('按指令序號定位','Seek by submission'));
  $('history').textContent=T('逐步紀錄','Log');$('score').textContent=T('結局比較','Results');
- $('foot').textContent=T('種子 4259 · 50 局實測 · 每個模型、塔與提示組合各測一次','Seed 4259 · 50 recorded runs · One trial per setting');
+ $('foot').textContent=T('種子 4259 · 60 局實測 · 每個模型、塔與提示組合各測一次','Seed 4259 · 60 recorded runs · One trial per setting');
 }
 function frame(run,n){
  n=Math.min(n,run.frames.length);
@@ -102,7 +104,7 @@ function fight(r,f){
  if(!enemy)return;
  const [hp,hit]=enemy,damage=hurt(hit,state);
  const needed=Math.ceil(hp/state[1]);
- // All automatic mid-fights in these 50 records survive. For the last
+ // All automatic mid-fights in these 60 records survive. For the last
  // room we need the pre-battle HP even if the last hit was lethal.
  const start=fl===15?r.frames[n-2][2]+data.rooms[14]['ABC'.indexOf(action)][0]:
   state[0]+damage*(needed-1);
@@ -415,7 +417,7 @@ function guide(){
  [T('失去勝路時，玩家可能還活著','Alive with no path forward'),T('「勝路」為裁判以全部資訊窮舉的直走通關路線數，不是勝率，也不表示模型當下已經知道。試改功能從該次提交前的盤面出發，不改變任何實測結果。','Paths are winning routes without further rewind, counted in hindsight. They do not represent probabilities or player awareness. Try explores a different choice from just before the recorded submission.')],
  [T('測試條件','Test conditions'),Object.entries(condInfo()).map(([k,v])=>'<b>'+k+'</b> · '+v).join('<br>')],
  [T('一次回溯','One rewind'),T('15 層黑塔在 1、6、11F 分區揭露。自初抵 11F 起，存活時可回溯一次，後續資源一併撤銷。提問不推進樓層，回溯保留答案。無效輸出以 INVALID 代替，三次中止。','The map opens in sections on 1F, 6F and 11F. From 11F a surviving player may rewind once, losing later resources. Queries take no game step and answers persist. INVALID masks rejected replies. Three stop the run.')],
- [T('研究範圍','Scope'),T('RC5 的 30 局與 RC6 的 20 局共用公開種子 4259。五組模型各自於每座塔、每個條件跑一次，適合比較個案，不適合用來排名。','30 RC5 runs and 20 RC6 runs share public seed 4259. Five models played once per tower and condition. These are individual cases, insufficient for general rankings.')]
+ [T('研究範圍','Scope'),T('RC5 的 36 局與 RC6 的 24 局共用公開種子 4259。六組模型各自於每座塔、每個條件跑一次，適合比較個案，不適合用來排名。','36 RC5 runs and 24 RC6 runs share public seed 4259. Six models played once per tower and condition. These are individual cases, insufficient for general rankings.')]
  ];
  sheet(T('讀懂重播','Replay guide'),paras.map(([name,p])=>'<h3>'+name+'</h3><p>'+p+'</p>').join(''));
 }

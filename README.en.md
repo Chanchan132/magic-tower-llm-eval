@@ -18,17 +18,19 @@ Magic Tower LLM Eval tests planning and plan revision through replayable decisio
 
 ## RC6 Black Tower · What would you ask with three questions?
 
-On seed 4259 the five models won **7/10** runs with Menu-3 and **10/10** with all three special effects disclosed up front. All five Effect runs on A ended on the same route with 1 HP. Astra went straight through, Sol rewound to 8F and the other three restarted at 1F. Only the first two matched the lowest repair cost for their own openings.
+On seed 4259, six models won **9/12** runs with Menu-3 and **12/12** with Effect. On Tower A under Effect, five models won on 1 HP with Drug. Gemini 4 Neon used a single rewind to change two decisions, unlocked Prayer and finished on 21 HP. Changing either one alone left zero winning endings.
 
-[Replay Astra and Sol on 8F](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=31&right=33&step=10) · [Compare the 20 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
+[Try the two edits](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#neon) · [Replay both Neon runs](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=56&right=57&step=12) · [All ten Neon results](reports/neon-4259.md) · [RC6 profiles](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/?study=rc6&a=gemini-4-neon&b=gpt-6.3-astra#radar)
+
+[Replay Astra and Sol on 8F](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=31&right=33&step=10) · [Compare the 24 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
 
 ## RC5 Black Tower · When to rewind and which decision to change
 
-All 30 runs had lost every forward win at the 11F reveal. All 19 rewinds under Hint and Hint+ came on 14F. With event rules visible from the start, all ten Full runs rewound immediately on 11F. Out of ten runs per condition, **wins went from 4 to 8 to 10 and optimal wins from 3 to 4 to 9**.
+At the first 11F reveal, none of the 36 original plans had a forward win. All 23 rewinds under Hint and Hint+ came on 14F. With Full, all 12 rewound immediately at 11F. Wins rose from **6/12 to 10/12 to 12/12**, with 3, 5 and 11 optimal clears.
 
-Moving those 19 rewinds earlier with later commands fixed saved 42 moves and added no wins. We report the simulations separately. Each condition ran once on seed `4259`. Hint+ was designed after seeing the baseline. RC4 standings are unchanged.
+Moving those 23 rewinds earlier with later commands fixed saved 54 moves and added no wins. We report the simulations separately. Each condition ran once on seed `4259`. Hint+ was designed after seeing the baseline. RC4 standings are unchanged.
 
-[Replay Astra’s two rewinds](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=0&right=10&step=11) · [Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [30 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
+[Replay Astra’s two rewinds](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=0&right=10&step=11) · [Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [36 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
 
 ## RC4 · All five rewound to the right floor. Why did one lose?
 

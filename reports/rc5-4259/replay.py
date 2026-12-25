@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-MODELS = ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gemini-helium", "gemini-4-hydrogen")
+MODELS = ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gemini-helium", "gemini-4-hydrogen", "gemini-4-neon")
 CONDITIONS = ("Hint", "Hint+", "Full")
 # Replace the suffix beginning with the actual rewind. These are referee
 # interventions on tower A, not further trials or model responses.
@@ -95,7 +95,7 @@ def main():
         return " / ".join(str(i) if i else "–" for i in seq)
 
     src = json.loads((HERE / "runs.json").read_text(encoding="utf-8"))
-    assert len(src) == 30 and set((d["condition"], d["tower"], d["model"]) for d in src) == {
+    assert len(src) == 36 and set((d["condition"], d["tower"], d["model"]) for d in src) == {
         (c, s, m) for m in models for s in "AB" for c in conditions
     }
     rows = []
@@ -280,7 +280,7 @@ def main():
     table("traces", traces)
     table("helium-counterfactuals", probes)
     print(
-        "Verified 30 records,",
+        "Verified 36 records,",
         len(traces),
         "turns,",
         len(probes),
@@ -333,7 +333,7 @@ def main():
                 optimal=b["optimal"],
             )
         )
-    assert len(timing) == 19 and sum(q["removed_valid_steps"] for q in timing) == 42
+    assert len(timing) == 23 and sum(q["removed_valid_steps"] for q in timing) == 54
     table("timing-counterfactuals", timing)
     print(
         "Timing replays:",
@@ -378,8 +378,8 @@ def main():
                 )
             )
     table("replays", lab)
-    assert len(traces) == 540 and len(probes) == 2 and len(lab) == 11
-    print("OK — 30 public runs and 27 additional simulations")
+    assert len(traces) == 658 and len(probes) == 2 and len(lab) == 12
+    print("OK — 36 public runs and 31 additional simulations")
 
 
 if __name__ == "__main__":

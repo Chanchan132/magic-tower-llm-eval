@@ -31,8 +31,8 @@ class ReplayTests(unittest.TestCase):
             cases.update(rows(version, 'cases.csv'))
             for key, row in rows(version, 'traces.csv'):
                 traces[key].append(row)
-        self.assertEqual(len(self.runs), 50)
-        self.assertEqual(sum(len(run['frames']) for run in self.runs), 915)
+        self.assertEqual(len(self.runs), 60)
+        self.assertEqual(sum(len(run['frames']) for run in self.runs), 1109)
         for run in self.runs:
             key = run['model'], run['cond'], run['side']
             with self.subTest(key=key):

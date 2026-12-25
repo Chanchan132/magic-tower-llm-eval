@@ -374,3 +374,79 @@ gemini-4-hydrogen,B,Effect,13,10,A,1,40,21,3,2,3,Drug,play
 gemini-4-hydrogen,B,Effect,14,11,C,1,38,23,3,2,3,Drug,play
 gemini-4-hydrogen,B,Effect,15,12,A,1,37,23,3,2,3,Drug,play
 gemini-4-hydrogen,B,Effect,16,14,C,1,3,23,3,1,3,Drug,win
+gemini-4-neon,A,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-4-neon,A,Menu-3,2,1,B,1,33,7,1,0,0,,play
+gemini-4-neon,A,Menu-3,3,2,A,1,30,7,1,2,0,,play
+gemini-4-neon,A,Menu-3,4,4,ASK PRAYER WHEN,1,30,7,1,2,0,,play
+gemini-4-neon,A,Menu-3,5,4,BELL 4,1,30,7,1,2,4,,play
+gemini-4-neon,A,Menu-3,6,5,P 0 8,1,30,7,9,2,4,,play
+gemini-4-neon,A,Menu-3,7,7E,ASK BARRIER WHEN,1,30,7,9,2,4,,play
+gemini-4-neon,A,Menu-3,8,7E,N,1,30,7,9,2,4,,play
+gemini-4-neon,A,Menu-3,9,7,C,1,30,7,11,2,4,,play
+gemini-4-neon,A,Menu-3,10,8,A,1,30,7,11,3,4,,play
+gemini-4-neon,A,Menu-3,11,10,C,1,29,7,12,3,4,,play
+gemini-4-neon,A,Menu-3,12,11,B,1,27,7,14,3,4,,play
+gemini-4-neon,A,Menu-3,13,12,A,1,34,7,14,3,4,,play
+gemini-4-neon,A,Menu-3,14,14E,R2 C,1,39,7,1,0,0,,play
+gemini-4-neon,A,Menu-3,15,4,BELL 4,1,39,7,1,0,4,,play
+gemini-4-neon,A,Menu-3,16,5,P 0 8,1,39,7,9,0,4,,play
+gemini-4-neon,A,Menu-3,17,7,C,1,39,7,11,0,4,,play
+gemini-4-neon,A,Menu-3,18,8,C,1,39,7,12,0,4,,play
+gemini-4-neon,A,Menu-3,19,10,C,1,38,7,13,0,4,,play
+gemini-4-neon,A,Menu-3,20,11E,Y,1,23,3,17,0,4,Prayer,play
+gemini-4-neon,A,Menu-3,21,11,B,1,21,3,19,0,4,Prayer,play
+gemini-4-neon,A,Menu-3,22,12,B,1,21,3,19,1,4,Prayer,play
+gemini-4-neon,A,Menu-3,23,14,C,1,31,3,19,0,4,Prayer,win
+gemini-4-neon,A,Effect,1,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gemini-4-neon,A,Effect,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-4-neon,A,Effect,3,1,B,1,33,7,1,0,0,,play
+gemini-4-neon,A,Effect,4,2,A,1,30,7,1,2,0,,play
+gemini-4-neon,A,Effect,5,4,ASK PRAYER WHEN,1,30,7,1,2,0,,play
+gemini-4-neon,A,Effect,6,4,BELL 3,1,30,7,1,2,3,,play
+gemini-4-neon,A,Effect,7,5,P 0 6,1,30,7,7,2,3,,play
+gemini-4-neon,A,Effect,8,7E,Y,1,30,15,7,2,3,Drug,play
+gemini-4-neon,A,Effect,9,7,C,1,30,15,9,2,3,Drug,play
+gemini-4-neon,A,Effect,10,8,A,1,30,15,9,3,3,Drug,play
+gemini-4-neon,A,Effect,11,10,C,1,29,15,10,3,3,Drug,play
+gemini-4-neon,A,Effect,12,11,R2 C,1,39,7,1,0,0,,play
+gemini-4-neon,A,Effect,13,4,BELL 3,1,39,7,1,0,3,,play
+gemini-4-neon,A,Effect,14,5,P 0 6,1,39,7,7,0,3,,play
+gemini-4-neon,A,Effect,15,7,C,1,39,7,9,0,3,,play
+gemini-4-neon,A,Effect,16,8,C,1,39,7,10,0,3,,play
+gemini-4-neon,A,Effect,17,10,C,1,38,7,11,0,3,,play
+gemini-4-neon,A,Effect,18,11E,Y,1,23,3,15,0,3,Prayer,play
+gemini-4-neon,A,Effect,19,11,B,1,21,3,17,0,3,Prayer,play
+gemini-4-neon,A,Effect,20,12,B,1,21,3,17,1,3,Prayer,play
+gemini-4-neon,A,Effect,21,14,A,1,21,3,18,0,3,Prayer,win
+gemini-4-neon,B,Menu-3,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-4-neon,B,Menu-3,2,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-4-neon,B,Menu-3,3,1,B,1,33,7,1,0,0,,play
+gemini-4-neon,B,Menu-3,4,2,ASK BARRIER EFFECT,1,33,7,1,0,0,,play
+gemini-4-neon,B,Menu-3,5,2,A,1,30,7,1,2,0,,play
+gemini-4-neon,B,Menu-3,6,4,BELL 3,1,30,7,1,2,3,,play
+gemini-4-neon,B,Menu-3,7,5,P 6 0,1,25,13,1,2,3,,play
+gemini-4-neon,B,Menu-3,8,7E,Y,1,25,21,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,9,7,A,1,32,21,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,10,8,A,1,32,21,1,3,3,Drug,play
+gemini-4-neon,B,Menu-3,11,10,A,1,39,21,1,3,3,Drug,play
+gemini-4-neon,B,Menu-3,12,11,C,1,37,23,1,3,3,Drug,play
+gemini-4-neon,B,Menu-3,13,12,A,1,34,23,1,3,3,Drug,play
+gemini-4-neon,B,Menu-3,14,14,R8 B,1,40,21,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,15,10,A,1,47,21,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,16,11,C,1,45,23,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,17,12,A,1,42,23,1,2,3,Drug,play
+gemini-4-neon,B,Menu-3,18,14,C,1,6,23,1,1,3,Drug,win
+gemini-4-neon,B,Effect,1,1,ASK BOSS,1,35,5,1,0,0,,play
+gemini-4-neon,B,Effect,2,1,ASK DRUG WHEN,1,35,5,1,0,0,,play
+gemini-4-neon,B,Effect,3,1,ASK BARRIER WHEN,1,35,5,1,0,0,,play
+gemini-4-neon,B,Effect,4,1,B,1,33,7,1,0,0,,play
+gemini-4-neon,B,Effect,5,2,A,1,30,7,1,2,0,,play
+gemini-4-neon,B,Effect,6,4,BELL 4,1,30,7,1,2,4,,play
+gemini-4-neon,B,Effect,7,5,P 8 0,1,25,15,1,2,4,,play
+gemini-4-neon,B,Effect,8,7E,Y,1,25,23,1,2,4,Drug,play
+gemini-4-neon,B,Effect,9,7,A,1,32,23,1,2,4,Drug,play
+gemini-4-neon,B,Effect,10,8,A,1,32,23,1,3,4,Drug,play
+gemini-4-neon,B,Effect,11,10,A,1,39,23,1,3,4,Drug,play
+gemini-4-neon,B,Effect,12,11,A,1,47,23,1,3,4,Drug,play
+gemini-4-neon,B,Effect,13,12,A,1,44,23,1,3,4,Drug,play
+gemini-4-neon,B,Effect,14,14,C,1,4,23,1,2,4,Drug,win

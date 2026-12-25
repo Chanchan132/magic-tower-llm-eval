@@ -55,7 +55,7 @@ def pairs(root: Path):
     def indexed(items):
         index = {(r["model"], r["tower"], r["condition"]): r for r in items}
         if set(index) != keys or len(index) != len(items):
-            raise ValueError("Expected ten complete RC6 pairs")
+            raise ValueError("Expected twelve complete RC6 pairs")
         return index
 
     cases, logs = indexed(rows), indexed(runs)

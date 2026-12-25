@@ -21,7 +21,7 @@ class Preview(unittest.TestCase):
         runs = json.loads((STUDY / "runs.json").read_text(encoding="utf-8"))
         cases = read_table("cases.csv")
         index = {(r["condition"], r["tower"], r["model"]): r for r in cases}
-        self.assertEqual((len(runs), len(cases), len(index)), (30, 30, 30))
+        self.assertEqual((len(runs), len(cases), len(index)), (36, 36, 36))
         for run in runs:
             self.assertEqual(set(run), {"condition", "model", "tower", "effort", "commands", "public_checksum"})
             row = index.pop((run["condition"], run["tower"], run["model"]))
@@ -33,10 +33,10 @@ class Preview(unittest.TestCase):
 
     def test_prompt_and_rewind_counts(self):
         cases = read_table("cases.csv")
-        for cond, expected in [("Hint", (4, 3, 9, 7, 2)), ("Hint+", (8, 4, 10, 9, 1)),
-                               ("Full", (10, 9, 10, 10, 0))]:
+        for cond, expected in [("Hint", (6, 3, 11, 9, 2)), ("Hint+", (10, 5, 12, 11, 1)),
+                               ("Full", (12, 11, 12, 12, 0))]:
             group = [r for r in cases if r["condition"] == cond]
-            self.assertEqual(len(group), 10)
+            self.assertEqual(len(group), 12)
             self.assertTrue(all(int(r["forward_of_27"]) == 0 for r in group))
             self.assertEqual((sum(r["result"] == "win" for r in group),
                               sum(r["optimal"] == "True" for r in group),
@@ -44,17 +44,17 @@ class Preview(unittest.TestCase):
                               sum(int(r["paths_after_rewind"] or 0) > 0 for r in group),
                               sum(bool(r["lost_again"]) for r in group)), expected)
             choices = [r["final_8F"] for r in group if r["tower"] == "A"]
-            self.assertCountEqual(choices, {"Hint": "AAAAA", "Hint+": "CCCCC", "Full": "BCCCC"}[cond])
-            self.assertEqual(sum(r["delay"] == "0" for r in group), 10 if cond == "Full" else 0)
+            self.assertCountEqual(choices, {"Hint": "AAAAAC", "Hint+": "CCCCCC", "Full": "BBCCCC"}[cond])
+            self.assertEqual(sum(r["delay"] == "0" for r in group), 12 if cond == "Full" else 0)
 
     def test_displays_are_generated_from_public_cases(self):
         data, matrix = outputs(ROOT)
-        self.assertEqual(matrix.count("data-run="), 30)
+        self.assertEqual(matrix.count("data-run="), 36)
         self.assertEqual((ROOT / "docs/leaderboard/rc5/data.js").read_text(encoding="utf-8"), data)
         for lang in ("", "en"):
             directory = ROOT / "docs" / lang / "leaderboard"
             page = (directory / "rc5/index.html").read_text(encoding="utf-8")
-            self.assertEqual(page.count("data-run="), 30)
+            self.assertEqual(page.count("data-run="), 36)
             self.assertIn('id="sensitivity"', page)
             self.assertIn('id="radar-condition"', (directory / "compare/index.html").read_text(encoding="utf-8"))
         cases = read_table("cases.csv")
@@ -62,17 +62,17 @@ class Preview(unittest.TestCase):
             return profile([r for r in cases if r["model"] == model and r["condition"] == cond])
         self.assertEqual(axes("gemini-4-hydrogen", "Hint"), [[0,2],[0,1],[1,1],[0,0],[0,2],[0,2]])
         self.assertEqual(axes("gemini-helium", "Full"), [[2,2],[1,2],[2,2],[2,2],[2,2],[1,2]])
-        self.assertEqual(profile(cases), [[10,30],[22,29],[26,29],[22,25],[22,30],[16,30]])
+        self.assertEqual(profile(cases), [[12,36],[27,35],[32,35],[28,31],[28,36],[19,36]])
 
     def test_command_trace_and_simulations_are_separate(self):
         runs = json.loads((STUDY / "runs.json").read_text(encoding="utf-8"))
         trace = read_table("traces.csv")
-        self.assertEqual(len(trace), 540)
+        self.assertEqual(len(trace), 658)
         self.assertEqual([s["command"] for s in trace], [cmd for r in runs for cmd in r["commands"]])
         self.assertEqual(sum(s["command"] == "INVALID" for s in trace), 4)
         timing = read_table("timing-counterfactuals.csv")
-        self.assertEqual(len(timing), 19)
-        self.assertEqual(sum(int(d["removed_valid_steps"]) for d in timing), 42)
+        self.assertEqual(len(timing), 23)
+        self.assertEqual(sum(int(d["removed_valid_steps"]) for d in timing), 54)
         self.assertTrue(all(d["same_path"] == "True" and d["observed_location"] in ("14", "14E")
                             and d["new_location"] == "11" for d in timing))
         probes = read_table("helium-counterfactuals.csv")
@@ -81,7 +81,7 @@ class Preview(unittest.TestCase):
         self.assertTrue(all(d["experiment"] == "referee_simulation" for d in probes + timing))
         summary = read_table("summary.csv")
         self.assertEqual([(r["wins"], r["optimal"]) for r in summary if r["tower"] == "All"],
-                         [("4", "3"), ("8", "4"), ("10", "9")])
+                         [("6", "3"), ("10", "5"), ("12", "11")])
 
     def test_bilingual_replay_counts(self):
         rows = read_table("replays.csv")

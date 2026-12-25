@@ -2,9 +2,13 @@
 
 [首頁](../README.md) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/) · [題本與裁判](../benchmarks/) · [重播指令](../research/methodology/reproduction.md)
 
+## v1.0-RC6 · 黑塔提問
+
+[24 局與六軸](../reports/rc6-4259/) · [Neon 十局分析](../reports/neon-4259.md) · [兩處改動的反事實驗算](../reports/rc6-4259/neon-repairs.csv)
+
 ## v1.0-RC5 · 黑塔前瞻
 
-[Hint、Hint+、Full 共 30 局](../reports/rc5-4259/) · [19 局提前回溯](../reports/rc5-4259/timing-counterfactuals.csv) · [Full 兩條替代路線](../reports/rc5-4259/helium-counterfactuals.csv) · [Hint+ 六組反事實重播](../reports/rc5-4259/replays.csv) · [互動對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity)
+[Hint、Hint+、Full 共 36 局](../reports/rc5-4259/) · [23 局提前回溯](../reports/rc5-4259/timing-counterfactuals.csv) · [Full 兩條替代路線](../reports/rc5-4259/helium-counterfactuals.csv) · [Hint+ 六組反事實重播](../reports/rc5-4259/replays.csv) · [互動對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity)
 
 只測種子 `4259`，獨立呈現，未併入 RC4 成績。
 

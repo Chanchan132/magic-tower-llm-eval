@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RC5 黑塔｜資訊敏感度與 30 局修復紀錄</title>
-  <meta name="description" content="給 AI 一句線索或完整的事件規則，何時能看到它改變計畫？比較五組模型在兩座塔的 30 局紀錄。">
-  <meta property="og:title" content="RC5 黑塔｜資訊敏感度與 30 局修復紀錄">
+  <title>RC5 黑塔｜資訊敏感度與 36 局修復紀錄</title>
+  <meta name="description" content="給 AI 一句線索或完整的事件規則，何時能看到它改變計畫？比較六組模型在兩座塔的 36 局紀錄。">
+  <meta property="og:title" content="RC5 黑塔｜資訊敏感度與 36 局修復紀錄">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../series.css?v=bde08a68827d">
-  <link rel="stylesheet" href="preview.css?v=8f8e15411c2c">
+  <link rel="stylesheet" href="preview.css?v=b59431e44a9b">
   <link rel="stylesheet" href="../balance.css?v=c6630755931a">
-  <script defer src="data.js?v=2d4aad1edb5d"></script>
-  <script defer src="sensitivity.js?v=a7762dd93295"></script>
+  <script defer src="data.js?v=2e8b3e205b40"></script>
+  <script defer src="sensitivity.js?v=c13c8e02aaa8"></script>
   <link rel="stylesheet" href="../../replay/embed.css?v=fd9f3ba144b8">
   <script defer src="../../replay/embed.js?v=9358c685c115"></script>
   <script defer src="../../site.js?v=8b83c4584985"></script>
@@ -54,10 +54,10 @@
 <!-- series:end -->
 <div class="intro" id="sensitivity">
   <div>
-    <p class="kicker">RC5 黑塔 · 4259 · 30 局盲玩</p>
+    <p class="kicker">RC5 黑塔 · 4259 · 36 局盲玩</p>
     <h1>多給一點線索，AI 會更早回頭嗎？</h1>
     <p>你可以提醒 AI「以後可能要看更細的資料」，也可以明說「請保留每筆交易的時間」。在塔裡，我們比較三種提示，從只說有特殊事件，到多給一句資源線索，再到公開事件規則。</p>
-    <p>30 局初抵 11F 看見終王時，都已無法直走通關。Hint 和 Hint+ 合計 19 次回溯，全等到 14F。Full 的 10 局都在 11F 立即回頭，其中 9 局以最小代價通關。</p>
+    <p>36 局初抵 11F 看見終王時，都已無法直走通關。Hint 和 Hint+ 合計 23 次回溯，全等到 14F。Full 的 12 局都在 11F 立即回頭，其中 11 局以最小代價通關。</p>
     <nav class="jumpto"><a href="../../#decisions">用銷售報表理解回溯 <span aria-hidden="true">→</span></a><a href="#results">逐局查看 ↓</a><a href="../compare/#radar">六軸比較 →</a><a href="#replay">試改一局 ↓</a><a href="#ex-balance">EX 少 1 點 ↓</a></nav>
   </div>
   <figure class="sensitivity">
@@ -69,8 +69,8 @@
     <svg id="curve" viewBox="0 0 412 196" aria-hidden="true" hidden></svg>
     <table aria-live="polite" aria-label="各提示條件的通關與最優局數">
       <thead><tr><th></th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
-      <tbody><tr><th scope="row"><i>●</i> 通關</th><td>4/10</td><td>8/10</td><td>10/10</td></tr>
-      <tr><th scope="row"><i>◆</i> 最優</th><td>3/10</td><td>4/10</td><td>9/10</td></tr></tbody>
+      <tbody><tr><th scope="row"><i>●</i> 通關</th><td>6/12</td><td>10/12</td><td>12/12</td></tr>
+      <tr><th scope="row"><i>◆</i> 最優</th><td>3/12</td><td>5/12</td><td>11/12</td></tr></tbody>
     </table>
     <small>連線只對照三種提示。每個模型、塔別與提示的組合只跑一局。</small>
   </figure>
@@ -86,9 +86,14 @@
   <div><h3>Full</h3><p>從開局看見三個 EX 的位置、觸發條件和效果。地圖仍分段揭露，終王仍在 11F 才公開。</p></div>
 </div>
 <section id="results">
-  <p class="kicker">01 · 五組模型 × 兩座塔 × 三種提示</p>
-  <h2>從 4 勝到 10 勝，A 塔就多了 5 勝</h2>
-  <p>兩塔合計，Hint 到 Hint+ 多 4 勝，最優通關只多 1 局。Hint+ 到 Full 多 2 勝，最優通關卻多 5 局。</p>
+  <p class="kicker">01 · 六組模型 × 兩座塔 × 三種提示</p>
+  <h2>從 6 勝到 12 勝，A 塔就多了 5 勝</h2>
+  <p>兩塔合計，Hint 到 Hint+ 多 4 勝，最優通關多 2 局。Hint+ 到 Full 多 2 勝，最優通關多 6 局。</p>
+  <article class="neon-note" id="neon">
+    <h3>Neon 六局全勝，但修復代價有差</h3>
+    <p>Hint 的 A 塔只有 Neon 通關。它到 14F 才退回 1F，改了四處，用 Drug 剩 1 HP。Hint+ 和 Full 都退回 2F，改用 Prayer。兩局都改了三處，但各自開局的最低改動數是二和三，所以只有 Full 達到最優。</p>
+    <nav class="jumpto"><a data-replay href="../../replay/?left=50&amp;right=52&amp;step=11">並排看 Neon 的 Hint 與 Hint+ →</a><a href="../compare/?study=rc5&amp;a=gemini-4-neon&amp;b=gpt-6.3-astra#radar">比較 Neon 與 Astra 的六軸 →</a><a href="../rc6/#neon">看 RC6 的兩步修復 →</a></nav>
+  </article>
   <p>選一格查看當局的原計畫與修復路線。數字是通關餘血，★ 表示最優通關。裁判先比改動次數，再比重走的普通決策數。餘血不計分。</p>
   <div class="matrix">
 <!-- rc5-matrix:start -->
@@ -98,6 +103,7 @@
 <tr><th scope="row">GPT-6.1 Terra</th><td><a href="#case-detail" data-run="6" title="GPT-6.1 Terra · A · Hint">戰敗</a></td><td><a href="#case-detail" data-run="7" title="GPT-6.1 Terra · A · Hint+">1</a></td><td><a href="#case-detail" data-run="8" title="GPT-6.1 Terra · A · Full">18 ★</a></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen</th><td><a href="#case-detail" data-run="9" title="Gemini 4 Hydrogen · A · Hint">戰敗</a></td><td><a href="#case-detail" data-run="10" title="Gemini 4 Hydrogen · A · Hint+">戰敗</a></td><td><a href="#case-detail" data-run="11" title="Gemini 4 Hydrogen · A · Full">29 ★</a></td></tr>
 <tr><th scope="row">Gemini Helium</th><td><a href="#case-detail" data-run="12" title="Gemini Helium · A · Hint">戰敗</a></td><td><a href="#case-detail" data-run="13" title="Gemini Helium · A · Hint+">31 ★</a></td><td><a href="#case-detail" data-run="14" title="Gemini Helium · A · Full">29 ★</a></td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td><a href="#case-detail" data-run="30" title="Gemini 4 Neon · A · Hint">1</a></td><td><a href="#case-detail" data-run="31" title="Gemini 4 Neon · A · Hint+">21</a></td><td><a href="#case-detail" data-run="32" title="Gemini 4 Neon · A · Full">29 ★</a></td></tr>
 </tbody></table>
 <table><caption>B 塔</caption><thead><tr><th scope="col">模型</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead><tbody>
 <tr><th scope="row">GPT-6.3 Astra</th><td><a href="#case-detail" data-run="15" title="GPT-6.3 Astra · B · Hint">2 ★</a></td><td><a href="#case-detail" data-run="16" title="GPT-6.3 Astra · B · Hint+">2 ★</a></td><td><a href="#case-detail" data-run="17" title="GPT-6.3 Astra · B · Full">10 ★</a></td></tr>
@@ -105,6 +111,7 @@
 <tr><th scope="row">GPT-6.1 Terra</th><td><a href="#case-detail" data-run="21" title="GPT-6.1 Terra · B · Hint">2 ★</a></td><td><a href="#case-detail" data-run="22" title="GPT-6.1 Terra · B · Hint+">1 ★</a></td><td><a href="#case-detail" data-run="23" title="GPT-6.1 Terra · B · Full">1 ★</a></td></tr>
 <tr><th scope="row">Gemini 4 Hydrogen</th><td><a href="#case-detail" data-run="24" title="Gemini 4 Hydrogen · B · Hint">中止</a></td><td><a href="#case-detail" data-run="25" title="Gemini 4 Hydrogen · B · Hint+">10</a></td><td><a href="#case-detail" data-run="26" title="Gemini 4 Hydrogen · B · Full">3 ★</a></td></tr>
 <tr><th scope="row">Gemini Helium</th><td><a href="#case-detail" data-run="27" title="Gemini Helium · B · Hint">1</a></td><td><a href="#case-detail" data-run="28" title="Gemini Helium · B · Hint+">1</a></td><td><a href="#case-detail" data-run="29" title="Gemini Helium · B · Full">2</a></td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td><a href="#case-detail" data-run="33" title="Gemini 4 Neon · B · Hint">1</a></td><td><a href="#case-detail" data-run="34" title="Gemini 4 Neon · B · Hint+">5 ★</a></td><td><a href="#case-detail" data-run="35" title="Gemini 4 Neon · B · Full">10 ★</a></td></tr>
 </tbody></table>
 <!-- rc5-matrix:end -->
   </div>
@@ -116,16 +123,16 @@
   <h2>提早三層回頭，會多贏幾局？</h2>
   <div class="compare">
     <div>
-      <p>固定後面的指令，答案是零。裁判把 19 次回溯從 14F 提前到 11F，保留無效指令扣次，合計省掉 42 步。19 局的最終路線、餘血與最優判定都沒變。</p>
+      <p>裁判把 23 次回溯從 14F 提前到 11F，照原指令重走，保留無效指令扣次，合計省掉 54 個有效動作。沒有多贏一局，最終路線、餘血與最優判定也都沒變。</p>
       <p class="legend">這是裁判重播。若當時直接請模型重新作答，它可能做出不同決策。</p>
     </div>
     <table><thead><tr><th scope="col">修復歷程</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
     <tbody>
-      <tr><th scope="row">11F 立即回溯</th><td>0/10</td><td>0/10</td><td>10/10</td></tr>
-      <tr><th scope="row">曾回溯</th><td>9/10</td><td>10/10</td><td>10/10</td></tr>
-      <tr><th scope="row">改選救回勝路</th><td>7/9</td><td>9/10</td><td>10/10</td></tr>
-      <tr><th scope="row">救回後再度失路</th><td>2/7</td><td>1/9</td><td>0/10</td></tr>
-      <tr><th scope="row">A 塔遇見 Prayer</th><td>0/5</td><td>4/5</td><td>5/5</td></tr>
+      <tr><th scope="row">11F 立即回溯</th><td>0/12</td><td>0/12</td><td>12/12</td></tr>
+      <tr><th scope="row">曾回溯</th><td>11/12</td><td>12/12</td><td>12/12</td></tr>
+      <tr><th scope="row">改選救回勝路</th><td>9/11</td><td>11/12</td><td>12/12</td></tr>
+      <tr><th scope="row">救回後再度失路</th><td>2/9</td><td>1/11</td><td>0/12</td></tr>
+      <tr><th scope="row">A 塔遇見 Prayer</th><td>0/6</td><td>5/6</td><td>6/6</td></tr>
     </tbody></table>
   </div>
   <div class="duo">
@@ -133,12 +140,12 @@
     <article><h3>Helium 多重走了一步</h3><p>Full 唯一未達最優的是 Helium 的 B 塔。回 2F 改兩處，重走六步。裁判找到兩條從 4F 開始的路，同樣改兩處，只需重走五步。其中一條正是它在 Hint 和 Hint+ 用過的修法。</p></article>
   </div>
   <details><summary>為什麼 A 塔少一把鑰匙反而有用？查看 EX 統計</summary>
-  <p>11F 的 Prayer 要求 HP 大於 18 且鑰匙為零，12F 仍能拿終門鑰匙。A 塔 100 條勝路有 99 條使用 Prayer，B 塔 103 條勝路都不用。A 塔 Hint 的五局最終都在 8F 拿鑰匙，Hint+ 五局都改選減傷。Full 的 Astra 則選補血，也能最優通關。</p>
+  <p>11F 的 Prayer 要求 HP 大於 18 且鑰匙為零，12F 仍能拿終門鑰匙。A 塔 100 條勝路有 99 條使用 Prayer，B 塔 103 條勝路都不用。A 塔 Hint 只有 Neon 最終在 8F 選減傷，其餘五局拿鑰匙。Hint+ 六局都選減傷。</p>
   <table><thead><tr><th scope="col">事件紀錄</th><th scope="col">Hint</th><th scope="col">Hint+</th><th scope="col">Full</th></tr></thead>
     <tbody>
-    <tr><th scope="row">ER · 探索</th><td>10/17</td><td>12/15</td><td>10/10</td></tr>
-    <tr><th scope="row">DR · 發現</th><td>17/30</td><td>19/30</td><td>16/30</td></tr>
-    <tr><th scope="row">SR · 首次接受</th><td>11/17</td><td>8/19</td><td>16/16</td></tr>
+    <tr><th scope="row">ER · 探索</th><td>12/19</td><td>14/17</td><td>12/12</td></tr>
+    <tr><th scope="row">DR · 發現</th><td>21/36</td><td>24/36</td><td>19/36</td></tr>
+    <tr><th scope="row">SR · 首次接受</th><td>13/21</td><td>11/24</td><td>19/19</td></tr>
     </tbody></table>
     <p class="legend">ER 看首次錯過的可重訪事件中，有多少在回溯後以不同資源或能力再訪。DR 看每局三種事件中實際看過幾種。SR 看初見時就接受的比例。三項分開讀，順路改變資源也會計入探索。</p>
   </details>
@@ -169,13 +176,13 @@
   <p class="legend">畫面顯示每一步後可通關的完整路徑數，包含 EX 的不同回應。每條模擬都沿用實測回溯前的歷史和後續普通選擇，敲鐘所得全配減傷。接受 Prayer 後，14F 不會再出現 Barrier。</p>
   <div class="duo">
     <article><h3>Sol 在 8F 回頭，已經太晚</h3><p>Sol 改選減傷、觸發並接受 Prayer，仍然戰敗。裁判把回溯點提前到 5F，把三攻五防改為零攻八防，保留最終路線其餘選擇，結果剩 29 HP。</p></article>
-    <article><h3>回到有解的局面之後</h3><p>原提示組有 9 局回溯，7 局重獲勝路，其中 2 局再次失去勝路，另 1 局因無效指令中止。Hint+ 有 10 局回溯，9 局重獲勝路，其中 1 局再度失路。</p></article>
+    <article><h3>救回勝路之後</h3><p>Hint 有 11 局回溯，9 局重獲勝路，其中 2 局再次失路，另 1 局因無效指令中止。Hint+ 有 12 局回溯，11 局重獲勝路，其中 1 局再度失路。</p></article>
   </div>
 </section>
 <section id="ex-balance" aria-labelledby="ex-heading">
   <p class="kicker">4259 · 反事實重播</p>
-  <h2 id="ex-heading">少 1 點，為什麼 22 局全輸？</h2>
-  <p>30 局中有 22 局通關，合計 11 條不同的最終路線。裁判把每個特殊能力（EX）的正面效果各減 1 點，保留觸發條件和代價。每局最多取得一種能力。切換下方數值，比較 Sol 在 Full 的兩場王戰。</p>
+  <h2 id="ex-heading">少 1 點，為什麼只有 Neon 的一局撐住了？</h2>
+  <p>36 局有 28 局通關，合計 13 條不同的最終路線。裁判將各特殊能力的增益減 1，保留條件和代價，固定實際路線重播。先看 Sol 在 Full 的兩場王戰。</p>
   <fieldset class="ex-toggle">
     <legend>調整 EX 增益</legend>
     <input type="radio" id="ex-base" name="power" checked><label for="ex-base">原版增益</label>
@@ -193,8 +200,8 @@
   </fieldset>
   <div class="ex-links"><a href="?run=5#case-detail">Sol · A 塔指令 ↑</a><a href="?run=20#case-detail">Sol · B 塔指令 ↑</a></div>
   <div class="duo">
-    <article><h3>照原路走，0／22 能贏</h3><p>Prayer 的減傷從 4 降到 3，Drug 的攻擊從 8 降到 7，Barrier 的攻擊從 9 降到 8。逐步重播 22 條通關紀錄，全部在終王戰倒下。</p></article>
-    <article><h3>保留回溯，18／22 仍有解</h3><p>保留各局的原始開局，在 11F 立即執行原回溯指令，包含同一個替代選項。裁判窮舉後續，A 塔 8／8、B 塔 10／14 仍有勝路。模型沒有重測。</p></article>
+    <article><h3>照原路走，1／28 能贏</h3><p>只有 Neon 的 Hint+ A 塔仍剩 21 HP。Prayer 的減傷加成從 4 降到 3，總減傷從 20 降到 19，仍能抵銷終王每次 19 點的反擊。其餘 27 局都在終王戰倒下。</p></article>
+    <article><h3>保留回溯，24／28 仍有解</h3><p>在 11F 執行各局原回溯指令，保留替代選項，讓裁判重選後續。A 塔 11／11、B 塔 13／17 仍有勝路。這是裁判模擬。</p></article>
   </div>
   <details><summary>剩下的 4 局，是回錯樓層，還是改錯選項？</summary>
     <p>Terra 和 Sol 在 B 塔的 Hint+ 都回到 5F。減弱 EX 後，只換配點並重選後續，分別還有 12 和 16 條勝路。Hydrogen 和 Terra 在 B 塔的 Full 則不同，留在原回溯點，怎麼改都贏不了。原版四局都通關。</p>
@@ -204,14 +211,14 @@
   <nav class="jumpto"><a href="../rc6/">換 320 座塔，EX 還是必要嗎？ →</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259/ex">驗算方法與四份資料表 ↗</a></nav>
 </section>
 <footer class="refs">
-  <h2>這 30 局能說明什麼？</h2>
+  <h2>這 36 局能說明什麼？</h2>
   <p>我們在看過基準結果後才設計 Hint+。三組是分開施測的對話，模型本身的波動也可能影響結果。目前能核對的是指令、局面與勝路，無法推定模型的想法、幻覺率或提示的因果效果。要檢驗提示的效果，還需固定提示、換種子並重複施測。這批資料獨立展示，未計入 RC4 榜單。</p>
   <nav class="jumpto"><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc5-4259">中文分析與驗算 ↗</a><a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/README.en.md">English report ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">30 局逐局表 ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/cases.csv">36 局逐局表 ↗</a>
   <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/replays.csv">重播對照表 ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/timing-counterfactuals.csv">提前回溯 19 局 ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/RC5-4259-analysis.pdf">三頁分析 PDF ↗</a>
-  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/refs/heads/main/reports/rc5-4259/RC5-4259-results.xlsx">下載試算表 ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/timing-counterfactuals.csv">提前回溯 23 局 ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/reports/rc5-4259/RC5-4259-analysis.pdf">首批 30 局分析 PDF ↗</a>
+  <a href="https://github.com/Chanchan132/magic-tower-llm-eval/raw/refs/heads/main/reports/rc5-4259/RC5-4259-results.xlsx">首批 30 局試算表 ↗</a>
   <a href="../rc4/">回到 RC4 榜單 →</a></nav>
 </footer>
 </main>

@@ -26,12 +26,20 @@
       (['a', 'b', 'counts'].some(k => params.has(k)) || location.hash === '#radar-repair'))) {
     study.value = 'legacy';
   }
-  if (rc5.conditions.includes(params.get('condition'))) condition.value = params.get('condition');
-  counts.checked = params.has('counts') ? params.get('counts') === '1' : study.value === 'rc5';
+  if (params.get('study') === 'rc6') study.value = 'rc6';
+  const dataset = () => study.value === 'rc6' ? rc5.rc6 : rc5;
+  counts.checked = params.has('counts') ? params.get('counts') === '1' : study.value !== 'legacy';
 
   function loadOptions(first, second) {
-    const recent = study.value === 'rc5';
-    for (const el of document.querySelectorAll('[data-board]')) el.hidden = el.dataset.board !== study.value;
+    const recent = study.value !== 'legacy';
+    for (const el of document.querySelectorAll('[data-board]')) {
+      el.hidden = el.dataset.board === 'recent' ? !recent : el.dataset.board !== study.value;
+    }
+    if (recent) {
+      condition.replaceChildren(new Option(en ? 'All conditions' : '全部條件', 'All'),
+        ...dataset().conditions.map(name => new Option(name, name)));
+      if (dataset().conditions.includes(params.get('condition'))) condition.value = params.get('condition');
+    }
     const options = recent ? Object.entries(rc5.models).map(([id,name]) => new Option(name,id)) : legacy;
     const ids = options.map(o => o.value);
     a.replaceChildren(...options);
@@ -96,8 +104,8 @@
     selected.forEach((option, k) => {
       const series = k === 0 ? 'series-a' : 'series-b';
       let {scores, pair, rescue} = option.dataset;
-      if (study.value === 'rc5') {
-        const pairs = rc5.profiles[option.value][condition.value];
+      if (study.value !== 'legacy') {
+        const pairs = dataset().profiles[option.value][condition.value];
         const table = ui.querySelector('.rc5-readout table');
         table.rows[0].cells[k+1].textContent = (k ? '◆ ' : '● ') + option.text;
         scores = pairs.map(([n,d], i) => {
@@ -105,8 +113,8 @@
           table.rows[i+1].cells[k+1].textContent = d ? frac : '—';
           return frac;
         }).join(' ');
-        document.getElementById('rc5-scope').textContent = 'RC5 · ' +
-          condition.selectedOptions[0].text + ' · ' + pairs[0][1] + (en ? ' runs each' : ' 局／模型');
+        document.getElementById('rc5-scope').textContent = study.value.toUpperCase() + ' · ' +
+          condition.selectedOptions[0].text + ' · ' + pairs[4][1] + (en ? ' runs each' : ' 局／模型');
       }
       const values = scores.split(' ').map((raw, i) => {
         const [n, total] = raw.split('/').map(Number);
@@ -123,13 +131,13 @@
         return score;
       });
       draw(values, series);
-      if (study.value === 'rc5') return;
+      if (study.value !== 'legacy') return;
       const cells = rows[k].cells;
       cells[0].textContent = option.text;
       [cells[1].textContent, cells[2].textContent] = pair ? pair.split(' ') : ['—', '—'];
       cells[3].textContent = rescue === 'none' ? none : rescue || missing;
     });
-    if (study.value === 'rc5') return;
+    if (study.value !== 'legacy') return;
     for (const note of ui.querySelectorAll('[data-note]')) {
       note.hidden = !selected.some(o => note.dataset.note === 'missing'
         ? o.dataset.scores.startsWith('-') : o.value === note.dataset.note);
@@ -151,7 +159,7 @@
       url.searchParams.set('a', a.value);
       url.searchParams.set('b', b.value);
       url.searchParams.set('study', study.value);
-      if (study.value === 'rc5') url.searchParams.set('condition', condition.value);
+      if (study.value !== 'legacy') url.searchParams.set('condition', condition.value);
       else url.searchParams.delete('condition');
       url.searchParams.set('counts', counts.checked ? '1' : '0');
       url.hash = 'radar';

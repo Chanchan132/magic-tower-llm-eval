@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from magic_tower_eval.rc1.protocol import digest
-from magic_tower_eval.rc5.engine import SLOTS, apply, generate, replay
+from magic_tower_eval.rc5.engine import SLOTS, apply, generate, replay, trigger
 from magic_tower_eval.rc5.oracle import audit, cost, repair_commands
 from magic_tower_eval.rc5.study import grade
 from magic_tower_eval.rc6.game import NAMES, Session, describe
@@ -75,7 +75,7 @@ def route(path):
     return "|".join(x or "-" for x in (path or []))
 
 
-def case(row, ref):
+def case(row, ref, t):
     s = ref["scores"]
     qs = [q["answer"] for q in ref["records"] if q["answer"]]
     rew = next((r for r in ref["records"] if r["accepted"] and r["raw"].startswith("R")), None)
@@ -85,7 +85,44 @@ def case(row, ref):
     result.update(rewind_from=rew["slot"] if rew else "", rewind=rew["raw"] if rew else "",
                   questions="|".join(q["slot"] + " " + q["query"] for q in qs),
                   opening=route(ref["prefix"]), final=route(ref["path"]))
+    result["restored"] = None
+    if rew:
+        slot, choice = rew["raw"][1:].split(" ", 1)
+        index = SLOTS.index(slot)
+        fixed = tuple(ref["prefix"][:index]) + (choice,)
+        result["restored"] = any(p[:len(fixed)] == fixed for p in audit(t).sides[row["tower"]].routes)
     return result
+
+
+def neon_repairs(t, row, ref):
+    """Hold other ordinary choices through 10F fixed. Re-evaluate EX eligibility."""
+    data = audit(t).sides["A"]
+    original = ref["prefix"]
+    assert (ref["scores"]["minimum_edits"], ref["scores"]["minimum_replay"]) == (2, 6)
+    two, eight, drug = map(SLOTS.index, ("2", "8", "7E"))
+    assert original[two] == original[eight] == "A"
+    # Verify the global minimum separately from the four chosen interventions.
+    opening = tuple(original)
+    optimum = min(cost(opening, path) for path in data.routes)
+    starts = {repair_commands(opening, path)[0] for path in data.routes
+              if cost(opening, path) == optimum}
+    assert optimum == (2, 6) and starts == {"R2 B", "R2 C"}
+    for a, b in ("AA", "CA", "AC", "CC"):
+        path = list(original)
+        path[two], path[eight] = a, b
+        before, _ = replay(t, path[:drug], "A")
+        if not trigger(before, 7):
+            path[drug] = ""
+        state, _ = replay(t, path, "A")
+        tails = data.suffixes.get(tuple(path), ())
+        if a == b == "C":
+            assert path == list(ref["path"][:len(path)]) and ref["scores"]["optimal"]
+            assert len(tails) == {"Menu-3": 3, "Effect": 1}[row["condition"]]
+        else:
+            assert not tails
+        yield dict(**key(row), floor2=a, floor8=b, prefix=route(path), hp=state.hp,
+                   keys=state.keys, prayer=trigger(state, 11), forward_of_27=len(tails),
+                   winning_tails="|".join("".join(tail) for tail in sorted(tails)))
 
 
 def trial(t, opening, moves):
@@ -127,19 +164,22 @@ def probe(row, ref, t, variant):
 
 def tables():
     rows = json.loads((HERE / "runs.json").read_text(encoding="utf-8"))
-    assert len(rows) == len({tuple(key(r).values()) for r in rows}) == 20
+    assert len(rows) == len({tuple(key(r).values()) for r in rows}) == 24
     t = generate(4259)
     other = replace(t, bosses=(tuple((hp, hit + 1) for hp, hit in t.table("A")), t.table("B")))
     assert not audit(other).issues()
     assert audit(t).sides["B"].digest.digest() == audit(other).sides["B"].digest.digest()
-    cases, traces, probes = [], [], []
+    cases, traces, probes, repairs = [], [], [], []
     for row in rows:
         ref, trace = play(row)
-        cases.append(case(row, ref))
+        cases.append(case(row, ref, t))
+        if row["model"] == "gemini-4-neon" and row["tower"] == "A":
+            repairs.extend(neon_repairs(t, row, ref))
         traces.extend(trace)
         if row["condition"] == "Effect" and row["tower"] == "A":
             probes.extend([probe(row, ref, t, "base"), probe(row, ref, other, "boss_hit_plus_1")])
-    return {"cases.csv": cases, "traces.csv": traces, "counterfactuals.csv": probes}
+    return {"cases.csv": cases, "traces.csv": traces, "counterfactuals.csv": probes,
+            "neon-repairs.csv": repairs}
 
 
 if __name__ == "__main__":

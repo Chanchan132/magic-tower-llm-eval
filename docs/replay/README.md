@@ -2,7 +2,11 @@
 
 [繁中播放器](index.html) · [English player](../en/replay/index.html) · [RC5 原始資料](../../reports/rc5-4259/) · [RC6 原始資料](../../reports/rc6-4259/)
 
-這是種子 4259 的逐步重播器。五組模型各玩 A、B 兩塔，在 RC5 的 Hint、Hint+、Full 與 RC6 的 Menu-3、Effect 各留下一次實測。共 50 局、915 次提交。資料固定在原倉庫的 `2428042cc775d7c463d35dc92f66a3fe7ad33eed`，保留無效指令與未通關紀錄。每個組合只跑過一次，不能從個案推算一般勝率。
+這是種子 4259 的逐步重播器。六組模型各玩 A、B 兩塔，在 RC5 的 Hint、Hint+、Full 與 RC6 的 Menu-3、Effect 各留下一次實測。共 60 局、1,109 次提交。資料取自本版兩份公開指令集，保留無效指令與未通關紀錄。每個組合只跑過一次，不能從個案推算一般勝率。
+
+[Neon 一次回溯改兩步](https://chanchan132.github.io/magic-tower-llm-eval/replay/?left=56&right=57&step=12) · [Two edits in one rewind](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=56&right=57&step=12)
+
+IDs 0–49 keep the original cases. IDs 50–55 cover Neon RC5 and 56–59 cover Neon RC6.
 
 ## 從實驗頁進入
 
@@ -36,7 +40,7 @@ python -m scripts.replay_export Magic-Tower-Replay.html
 python -m unittest discover -s tests -p test_replay.py
 ```
 
-The portable HTML includes both languages and all 50 recordings. For the Pages version, query parameters `left` and `right` are zero-based indices in the bundled run list. `step` is the submission number, with 0 representing the opening. `solo=1` shows only the left run. For example, `/replay/?left=0&right=10&step=11` compares the two Astra rewinds in RC5. The shared language picker transfers the selection.
+The portable HTML includes both languages and all 60 recordings. For the Pages version, query parameters `left` and `right` are zero-based indices in the bundled run list. `step` is the submission number, with 0 representing the opening. `solo=1` shows only the left run. For example, `/replay/?left=0&right=10&step=11` compares the two Astra rewinds in RC5. The shared language picker transfers the selection.
 
 ### Rebuild evidence from the judge
 

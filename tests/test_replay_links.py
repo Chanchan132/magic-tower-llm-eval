@@ -29,9 +29,20 @@ class ReplayLinks(unittest.TestCase):
     def setUpClass(cls):
         cls.runs = data('replay/tapes.js', 'window.TOWER_TAPES=')['runs']
 
+    def test_neon_ids_and_featured_rewinds(self):
+        self.assertEqual([i for i,r in enumerate(self.runs) if r["model"] == "Gemini 4 Neon"],
+                         list(range(50, 60)))
+        for i, turn, condition, hp in [(56, 14, "Menu-3", 31), (57, 12, "Effect", 21)]:
+            run = self.runs[i]
+            self.assertEqual((run["side"],run["cond"],run["costs"]), ("A", condition, [2,2,6,6]))
+            self.assertEqual(run["frames"][turn-1][1], "R2 C")
+            self.assertEqual(run["frames"][turn-1][9], 8)
+            self.assertEqual([f[1] for f in run["frames"] if f[0] == "8"], ["A","C"])
+            self.assertEqual(run["frames"][-1][2], hp)
+
     def test_rc5_matrix(self):
         matrix = data('leaderboard/rc5/data.js', 'window.RC5 =')['runs']
-        self.assertEqual({row['replay_id'] for row in matrix}, set(range(30)))
+        self.assertEqual({row['replay_id'] for row in matrix}, set(range(30)) | set(range(50, 56)))
         for row in matrix:
             run = self.runs[row['replay_id']]
             self.assertEqual((run['model'], run['side'], run['cond']),
@@ -42,7 +53,7 @@ class ReplayLinks(unittest.TestCase):
         for lang in ('', 'en'):
             text = (DOCS / lang / 'leaderboard/rc6/index.html').read_text(encoding='utf-8')
             rows = re.findall(r'<details class="p-case">(.*?)</details>', text, re.S)
-            self.assertEqual(len(rows), 10)
+            self.assertEqual(len(rows), 12)
             seen = set()
             for j, row in enumerate(rows):
                 links = re.findall(r'data-replay href="([^"]+)"', row)
@@ -54,8 +65,8 @@ class ReplayLinks(unittest.TestCase):
                 for i, cond in zip(pair, ('Menu-3', 'Effect')):
                     r = self.runs[i]
                     self.assertIn(f'<span>{r["model"]}</span>', row)
-                    self.assertEqual((r['cond'], r['side']), (cond, 'A' if j < 5 else 'B'))
-            self.assertEqual(seen, set(range(30, 50)))
+                    self.assertEqual((r['cond'], r['side']), (cond, 'A' if j < 6 else 'B'))
+            self.assertEqual(seen, set(range(30, 50)) | set(range(56, 60)))
 
     def test_two_featured_clips_in_both_languages(self):
         for lang in ('', 'en'):

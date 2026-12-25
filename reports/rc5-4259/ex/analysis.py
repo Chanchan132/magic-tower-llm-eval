@@ -186,7 +186,7 @@ for row in json.loads((study / "runs.json").read_text(encoding="utf-8")):
             final=fmt(path),
         )
     )
-assert len(rows) == len(set((r["tower"], r["condition"], r["model"]) for r in rows)) == 30
+assert len(rows) == len(set((r["tower"], r["condition"], r["model"]) for r in rows)) == 36
 for rr in (rows, actions, alternatives):
     rr.sort(key=lambda r: (r["tower"], ["Hint", "Hint+", "Full"].index(r["condition"]), r["model"]))
 save("cases.csv", rows)
@@ -260,7 +260,8 @@ for r in rows:
         if move:
             s = apply(t, s, slot, move)
         u = weak(u, slot, move)
-    assert min(s.hp, u.hp) > 0 and finish(t, u, side)[1] == "dead"
+    assert min(s.hp, u.hp) > 0
+    assert finish(t, u, side)[0].hp == r["minus1_hp"]
 
     def desc(n):
         hp, hit = t.table(side)[n.bell]
@@ -272,7 +273,7 @@ for r in rows:
 
     a = desc(s)
     b = desc(u)
-    assert a[-1] == r["hp"] and b[-1] <= 0
+    assert a[-1] == r["hp"] and max(0, b[-1]) == r["minus1_hp"]
     j = SLOTS.index(r["rewind"].split()[0][1:])
     keep = [x for x in weakwins[side] if h[: j + 1] == x[0][: j + 1]]
     same_first = [x for x in weakwins[side] if h[:j] == x[0][:j] and x[0][j] != old[j]]
@@ -315,11 +316,13 @@ for r in rows:
     j = SLOTS.index(r["rewind"].split()[0][1:])
     assert old[:j] == h[:j] and old[j] != h[j]
     assert r["rewind"] == ("R" + SLOTS[j] + " " + h[j])
-    assert r["no_ex_hp"] == 0 and r["minus1_hp"] == 0
+    assert r["no_ex_hp"] == 0
 assert (
-    len(checks) == 22
-    and len({(r["tower"], r["final"]) for r in rows if r["result"] == "win"}) == 11
+    len(checks) == 28
+    and len({(r["tower"], r["final"]) for r in rows if r["result"] == "win"}) == 13
 )
+assert [(r["model"], r["condition"], r["tower"], r["minus1_hp"])
+        for r in rows if r["result"] == "win" and r["minus1_hp"]] == [("gemini-4-neon", "Hint+", "A", 21)]
 print(
-    "30 verified. 22 wins, 11 different final paths. All winning histories still reached the first 11F under the reduced bonuses."
+    "36 verified. 28 wins, 13 different final paths. All winning histories still reached the first 11F under the reduced bonuses."
 )

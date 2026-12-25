@@ -4,12 +4,12 @@
 .p-board strong { font:700 clamp(1.2rem,2.15vw,1.78rem) var(--mono); letter-spacing:-.05em }
 .p-board span { font-weight:600; line-height:1.35 }
 .p-board .p-gold { color:#ffcf89 }
-.p-board i { display:block; width:100%; height:8px; border-radius:1px; margin-top:6px; background:linear-gradient(to right,currentColor var(--wins),#42665f var(--wins)); mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 2px),transparent 0 10%) }
-.p-board .p-ten { --wins:100% }
-.p-board .p-seven { --wins:70% }
-.p-board .p-five { --wins:50% }
-.p-board .p-three { --wins:30% }
-.p-board .p-two { --wins:20% }
+.p-board i { display:block; width:100%; height:8px; border-radius:1px; margin-top:6px; background:linear-gradient(to right,currentColor var(--wins),#42665f var(--wins)); mask:repeating-linear-gradient(90deg,#000 0 calc(100% / 12 - 2px),transparent 0 calc(100% / 12)) }
+.p-board .p-twelve { --wins:100% }
+.p-board .p-nine { --wins:75% }
+.p-board .p-seven { --wins:calc(700% / 12) }
+.p-board .p-four { --wins:calc(400% / 12) }
+.p-board .p-two { --wins:calc(200% / 12) }
 .p-study .p-panel figcaption,.ex-feature .p-panel figcaption { margin-bottom:20px }
 .p-pairs { margin:20px 0; min-width:0; border:0; padding:0 }
 .p-pairs > input,.p-pairs legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
@@ -57,4 +57,33 @@
  .p-board { font-size:.87rem; gap:14px 7px }
  .p-path { display:grid; grid-template-columns:repeat(4,1fr); padding:12px 6px; row-gap:15px; column-gap:0 }
  .p-path .p-drug { padding:4px 1px }
+}
+
+/* Toggling either decision restores the corresponding audited 11F state. */
+.neon-lab { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; min-width:0; margin:1.5rem 0 1rem; padding:clamp(12px,2vw,24px); border:1px solid var(--thin); border-radius:12px }
+.neon-lab legend { padding:0 .5em; font-weight:700; color:var(--teal) }
+.neon-lab input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.neon-lab label { position:relative; padding:14px 16px 14px 48px; text-align:left; cursor:pointer; border:1px solid var(--thin); border-radius:8px; background:var(--soft); line-height:1.5 }
+.neon-lab label b { display:block; font:700 1.05rem var(--mono) }
+.neon-lab label::before { content:""; position:absolute; left:15px; top:15px; height:20px; width:20px; text-align:center; line-height:19px; border-radius:4px; border:1px solid currentColor }
+.neon-lab input:checked + label { background:var(--teal); color:white }
+.neon-lab input:checked + label::before { content:"✓" }
+.neon-lab input:focus-visible + label { outline:3px solid var(--rust); outline-offset:3px }
+.neon-states { grid-column:1 / -1 }
+.neon-case { display:none; grid-template-columns:1.4fr 1fr 1fr; align-items:center; text-align:center; background:#103e36; color:white; padding:22px 10px; border-radius:8px }
+.neon-case > div { padding:0 9px }
+.neon-case > div + div { border-left:1px solid #61847b }
+.neon-case small { display:block; font-weight:500; color:#e5f5f2 }
+.neon-case strong { display:block; margin:8px 0; font:700 clamp(1.6rem,3vw,2.5rem) var(--mono) }
+.neon-case.n-CC strong { color:#ffcf89 }
+#neon .duo + p { margin-block:20px }
+#swap2:not(:checked) ~ #swap8:not(:checked) ~ .neon-states .n-AA,
+#swap2:checked ~ #swap8:not(:checked) ~ .neon-states .n-CA,
+#swap2:not(:checked) ~ #swap8:checked ~ .neon-states .n-AC,
+#swap2:checked ~ #swap8:checked ~ .neon-states .n-CC { display:grid }
+@media (max-width:600px) {
+  .neon-lab { grid-template-columns:1fr; gap:8px; padding:10px }
+  .neon-case { grid-template-columns:1fr 1fr; padding:16px 2px }
+  .neon-case > div:first-child { grid-column:1/-1; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid #61847b }
+  .neon-case > div:nth-child(2) { border:0 }
 }
