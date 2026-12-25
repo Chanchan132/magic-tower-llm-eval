@@ -1,0 +1,49 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 5303,
+  "tower": "A2",
+  "layout": 0,
+  "objective": "edits",
+  "track": "diagnosis",
+  "origin": null,
+  "model": "gpt-6.1-terra",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "9a19384eb2b8d59992829b27ab55684a9b062bb8199bc5fdf393db0dfe2dbf05",
+  "answer": "{\"forward_winnable\":false,\"first_lost_floor\":7,\"limiting_resource\":\"combat\",\"minimum_changes\":2,\"repair_plan\":[{\"floor\":4,\"action\":\"C\"},{\"floor\":7,\"action\":\"B\"}],\"suffix\":\"ABB\",\"predicted_gate_keys\":1,\"predicted_win\":true,\"predicted_final_hp\":1,\"local_fix\":false}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 7,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 4,
+      "forward_routes": 0,
+      "winning_prefixes": 94,
+      "minimum_plans": 1,
+      "limiting_resource": "combat"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 2,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 1,
+      "predicted_gate_keys": 1
+    }
+  },
+  "checksum": "51703b7551109851134fb6ed8b02c8d60bb18f5edbc10a8ae5253982c7161281"
+}

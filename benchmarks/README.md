@@ -18,7 +18,7 @@
 
 ## v1.0-RC4 斷因塔 · 計畫修正
 
-[施測手冊](v1.0-RC4/) · [五組模型與 220 份紀錄](v1.0-RC4/study/) · [離線策略對照](v1.0-RC4/DESIGN.md) · [Python 裁判](../magic_tower_eval/rc4/)
+[施測手冊](v1.0-RC4/) · [主表 220 份與 5303 補充 66 份](v1.0-RC4/study/) · [離線策略對照](v1.0-RC4/DESIGN.md) · [Python 裁判](../magic_tower_eval/rc4/)
 
 ## v1.0-RC3 斷因塔 · 長王戰原型
 

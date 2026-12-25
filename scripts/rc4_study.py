@@ -9,13 +9,19 @@ from magic_tower_eval.rc1.protocol import strict_json
 from magic_tower_eval.rc4 import cli, engine, study
 
 STUDY = Path("benchmarks/v1.0-RC4/study")
-SEEDS = (4203, 4259)
+PRIMARY = (4203, 4259)
+PRIMARY_LABEL = "+".join(map(str, PRIMARY))
 SETTINGS = {
     "gemini-4-hydrogen": ("Gemini 4 Hydrogen", "agy_cli", "xhigh"),
     "gemini-helium": ("Gemini Helium", "agy_cli", "xhigh"),
     "gpt-6.1-terra": ("GPT-6.1 Terra", "codex_cli", "max"),
     "gpt-6.2-sol": ("GPT-6.2 Sol", "codex_cli", "max"),
     "gpt-6.3-astra": ("GPT-6.3 Astra", "codex_cli", "max"),
+}
+# Only complete blocks are accepted. The supplement cannot affect the five-way comparison.
+COVERAGE = {
+    **{seed: tuple(SETTINGS) for seed in PRIMARY},
+    5303: ("gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"),
 }
 FIELDS = ("optimal", "direct", "rescued", "both_objectives", "diagnosis", "simulation")
 HEADERS = ("操作最優", "盲玩直通", "盲玩最優自救", "雙目標皆最優", "獨立診斷", "指定重播")
@@ -31,7 +37,7 @@ def csv_text(rows):
 
 def load(folder):
     expected = {f"{seed}/{model}/{case}-{track}-{goal}.json"
-                for seed in SEEDS for model in SETTINGS for case, track, goal in cli.tasks("all")}
+                for seed, models in COVERAGE.items() for model in models for case, track, goal in cli.tasks("all")}
     files = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*.json")}
     if set(files) != expected:
         raise ValueError(f"RC4 coverage mismatch: {sorted(set(files) ^ expected)}")
@@ -53,17 +59,19 @@ def ratio(values):
 
 def summary(logs, report):
     rows = []
-    for seed in (None, *SEEDS):
-        for model, (_, provider, effort) in SETTINGS.items():
+    for seed in (PRIMARY_LABEL, *COVERAGE):
+        seeds = PRIMARY if seed == PRIMARY_LABEL else (seed,)
+        for model in COVERAGE[seeds[0]]:
+            _, provider, effort = SETTINGS[model]
             def matches(r):
-                return r["model"] == model and (seed is None or r["seed"] == seed)
+                return r["model"] == model and r["seed"] in seeds
             records = list(filter(matches, logs))
             games = [r["scores"] for r in records if "events" in r]
             blinds = [r["scores"] for r in records if r["track"] == "self"]
             dead = [s for s in blinds if s["reached_11"] and not s["profile"]["forward"]]
             groups = list(filter(matches, report))
             rows.append(dict(
-                seed=seed or "all", model=model, provider=provider, effort=effort,
+                seed=seed, model=model, provider=provider, effort=effort,
                 optimal=ratio(s["optimal_win"] for s in games),
                 direct=ratio(s["direct_win"] for s in blinds),
                 rescued=ratio(s["optimal_win"] for s in dead),
@@ -131,13 +139,13 @@ def outputs(root):
 
 
 def score_tables(rows):
-    for seed in ("all", *SEEDS):
+    for seed in ("all", *COVERAGE):
         hidden = "" if seed == "all" else " hidden"
         yield f'<table data-scope="{seed}" class="six-table"{hidden} aria-labelledby="rc4-title">'
         headings = "".join(f'<th scope="col">{label}</th>' for label in HEADERS)
         yield f'<thead><tr><th scope="col">模型與設定</th>{headings}</tr></thead><tbody>'
         for r in rows:
-            if r["seed"] != seed:
+            if r["seed"] != (PRIMARY_LABEL if seed == "all" else seed):
                 continue
             name, _, effort = SETTINGS[r["model"]]
             yield f'<tr><th scope="row">{escape(name)}<small>{effort}</small></th>'

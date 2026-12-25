@@ -1,9 +1,9 @@
 seed,model,provider,effort,optimal,direct,rescued,both_objectives,diagnosis,simulation,matched_towers,mirrors,blind_edits,blind_replayed,invalid_commands
-all,gemini-4-hydrogen,agy_cli,xhigh,28/28,0/4,4/4,4/4,8/8,7/8,4/4,4/4,7,17,3
-all,gemini-helium,agy_cli,xhigh,28/28,1/4,3/3,4/4,8/8,8/8,4/4,4/4,7,16,0
-all,gpt-6.1-terra,codex_cli,max,28/28,1/4,3/3,4/4,8/8,8/8,4/4,4/4,8,18,0
-all,gpt-6.2-sol,codex_cli,max,28/28,0/4,4/4,4/4,8/8,8/8,4/4,4/4,9,19,0
-all,gpt-6.3-astra,codex_cli,max,27/28,1/4,3/3,3/4,8/8,8/8,4/4,4/4,5,12,0
+4203+4259,gemini-4-hydrogen,agy_cli,xhigh,28/28,0/4,4/4,4/4,8/8,7/8,4/4,4/4,7,17,3
+4203+4259,gemini-helium,agy_cli,xhigh,28/28,1/4,3/3,4/4,8/8,8/8,4/4,4/4,7,16,0
+4203+4259,gpt-6.1-terra,codex_cli,max,28/28,1/4,3/3,4/4,8/8,8/8,4/4,4/4,8,18,0
+4203+4259,gpt-6.2-sol,codex_cli,max,28/28,0/4,4/4,4/4,8/8,8/8,4/4,4/4,9,19,0
+4203+4259,gpt-6.3-astra,codex_cli,max,27/28,1/4,3/3,3/4,8/8,8/8,4/4,4/4,5,12,0
 4203,gemini-4-hydrogen,agy_cli,xhigh,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,5,13,3
 4203,gemini-helium,agy_cli,xhigh,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,6,13,0
 4203,gpt-6.1-terra,codex_cli,max,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,5,13,0
@@ -14,3 +14,6 @@ all,gpt-6.3-astra,codex_cli,max,27/28,1/4,3/3,3/4,8/8,8/8,4/4,4/4,5,12,0
 4259,gpt-6.1-terra,codex_cli,max,14/14,1/2,1/1,2/2,4/4,4/4,2/2,2/2,3,5,0
 4259,gpt-6.2-sol,codex_cli,max,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,3,8,0
 4259,gpt-6.3-astra,codex_cli,max,14/14,1/2,1/1,2/2,4/4,4/4,2/2,2/2,1,3,0
+5303,gpt-6.1-terra,codex_cli,max,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,5,8,0
+5303,gpt-6.2-sol,codex_cli,max,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,5,11,1
+5303,gpt-6.3-astra,codex_cli,max,14/14,0/2,2/2,2/2,4/4,4/4,2/2,2/2,4,8,0

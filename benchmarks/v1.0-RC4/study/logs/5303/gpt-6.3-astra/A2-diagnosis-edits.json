@@ -1,0 +1,49 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 5303,
+  "tower": "A2",
+  "layout": 0,
+  "objective": "edits",
+  "track": "diagnosis",
+  "origin": null,
+  "model": "gpt-6.3-astra",
+  "provider": "codex_cli",
+  "effort": "max",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "9a19384eb2b8d59992829b27ab55684a9b062bb8199bc5fdf393db0dfe2dbf05",
+  "answer": "{\n  \"forward_winnable\": false,\n  \"first_lost_floor\": 7,\n  \"limiting_resource\": \"combat\",\n  \"minimum_changes\": 2,\n  \"repair_plan\": [\n    {\"floor\": 4, \"action\": \"C\"},\n    {\"floor\": 7, \"action\": \"B\"}\n  ],\n  \"suffix\": \"ABB\",\n  \"predicted_gate_keys\": 1,\n  \"predicted_win\": true,\n  \"predicted_final_hp\": 1,\n  \"local_fix\": false\n}",
+  "scores": {
+    "truth": {
+      "forward_winnable": false,
+      "first_lost_floor": 7,
+      "minimum_changes": 2,
+      "latest_minimum_floor": 4,
+      "forward_routes": 0,
+      "winning_prefixes": 94,
+      "minimum_plans": 1,
+      "limiting_resource": "combat"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 2,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 1,
+      "predicted_gate_keys": 1
+    }
+  },
+  "checksum": "0cdaf94e9b68226e10d699452684c66f8e8ad561ea8ca95c21019882c8ead69b"
+}

@@ -7,7 +7,7 @@ import sys
 from magic_tower_eval.records import load_logs, normalize_all
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNTS = {1: 112, 2: 25, 3: 24, 4: 220, 5: 36, 6: 24}
+COUNTS = {1: 112, 2: 25, 3: 24, 4: 286, 5: 36, 6: 24}
 
 
 def check(rc):

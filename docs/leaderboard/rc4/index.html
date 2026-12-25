@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RC4 雙目標與配對塔｜魔塔評測</title>
-  <meta name="description" content="五組模型、兩個種子、220 份紀錄。切換目標並重播 8F 的分歧。">
+  <meta name="description" content="五組模型的雙種子比較，另收錄 5303 三組實測。共 286 份紀錄。">
   <meta property="og:title" content="RC4 雙目標與配對塔｜魔塔評測">
-  <meta property="og:description" content="五組模型、兩個種子、220 份紀錄。切換目標並重播 8F 的分歧。">
+  <meta property="og:description" content="五組模型的雙種子比較，另收錄 5303 三組實測。共 286 份紀錄。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -56,13 +56,14 @@
 <div class="pagehead wcr-head">
 <p class="kicker">Faultline Tower · v1.0-RC4</p>
 <h1 id="rc4-title">換個修復目標，模型會跟著改嗎？</h1>
-<p>五組模型各做 44 題。20 局盲玩中，3 局直接通關，另外 17 局都在 11F 立即回溯，以最少改動救回。</p>
+<p>主表比較 4203 和 4259。五組模型的 20 局盲玩中，3 局直通，17 局在 11F 立即回溯、最優救回。5303 另列三組 GPT 的 66 份紀錄，缺少的兩組不計分。</p>
 <nav class="study-nav" aria-label="本頁章節"><a href="#rc4-b2">重播 8F 分歧</a><a href="../../contribute/#verify">驗算指令 →</a></nav>
 </div>
 <div class="r4-bar"><div class="r4-buttons" id="rc4-seeds" role="group" aria-label="選擇種子" hidden>
-<button type="button" aria-pressed="true" data-seed="all">兩種子合計</button>
+<button type="button" aria-pressed="true" data-seed="all">主表合計</button>
 <button type="button" aria-pressed="false" data-seed="4203">4203</button>
-<button type="button" aria-pressed="false" data-seed="4259">4259</button></div>
+<button type="button" aria-pressed="false" data-seed="4259">4259</button>
+<button type="button" aria-pressed="false" data-seed="5303">5303 補充</button></div>
 <span>版面 0 · 每題一次 · 分項計分</span></div>
 <div class="six-frame" id="rc4-tables" aria-live="polite">
 <!-- rc4-scores:start -->
@@ -195,17 +196,45 @@
 <td><span>指定重播</span>4/4</td>
 </tr>
 </tbody></table>
+<table data-scope="5303" class="six-table" hidden aria-labelledby="rc4-title">
+<thead><tr><th scope="col">模型與設定</th><th scope="col">操作最優</th><th scope="col">盲玩直通</th><th scope="col">盲玩最優自救</th><th scope="col">雙目標皆最優</th><th scope="col">獨立診斷</th><th scope="col">指定重播</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.2 Sol<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+<tr><th scope="row">GPT-6.3 Astra<small>max</small></th>
+<td><span>操作最優</span>14/14</td>
+<td><span>盲玩直通</span>0/2</td>
+<td><span>盲玩最優自救</span>2/2</td>
+<td><span>雙目標皆最優</span>2/2</td>
+<td><span>獨立診斷</span>4/4</td>
+<td><span>指定重播</span>4/4</td>
+</tr>
+</tbody></table>
 <!-- rc4-scores:end -->
 </div>
 <p class="r4-key">操作最優涵蓋盲玩與固定接盤。自救只計盲玩中無法直走通關的局。雙目標只計有取捨的盤面，要求「少改選項」與「少重走樓層」兩局都達到各自最優。</p>
 <div class="r4-notes">
 <p data-seed-note="4203"><b>4203</b> Astra 在 B2 少重走局回對了樓層，卻在 8F 再次失去勝路。這一局同時影響操作與雙目標。</p>
 <p data-seed-note="4259"><b>4259</b> Hydrogen 在 B2 重播題多加了 Markdown 圍欄。三個欄位都正確，表中保留嚴格格式判分。</p>
+<p data-seed-note="5303"><b>5303</b> 六局盲玩在 11F 都沒有直走勝路，六局都立即回溯並最優通關。B 塔三組各改三步，Terra 從 7F 重走三步，Astra 和 Sol 從 2F 重走六步。開局不同，最少重走的距離也不同。</p>
 </div>
 <div class="study-links">
-<a href="../rc4-scores.csv?v=3de8c2c0149c" download>分項成績 CSV</a><a href="../rc4-cases.csv?v=bda8096f2d21" download>220 份紀錄索引 CSV</a>
+<a href="../rc4-scores.csv?v=2d62179aaf31" download>分項成績 CSV</a><a href="../rc4-cases.csv?v=3c6d4f77a428" download>286 份紀錄索引 CSV</a>
 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4/study">原始日誌與方法 ↗</a><a href="../../contribute/#verify">驗算指令 →</a></div>
-<p class="r4-key">GPT 使用 Codex CLI，Gemini 使用 agy_cli。獨立診斷與指定重播各開新對話。各欄有重疊，請分開解讀。這兩組雙塔無法代表一般勝率。</p>
+<p class="r4-key">GPT 使用 Codex CLI，Gemini 使用 agy_cli。獨立診斷與指定重播各開新對話。各欄有重疊，請分開解讀。每題僅測一次，無法推估一般勝率。</p>
 </section>
 <section class="six-panel" id="rc4-b2" aria-labelledby="r4-story">
 <p class="kicker">4203 · B2 · Switch</p>

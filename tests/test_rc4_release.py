@@ -1,4 +1,4 @@
-"""Regression checks on the published two-seed experiment and its interactive example."""
+"""Regression checks on the published two-seed comparison, partial supplement and its interactive example."""
 from collections import Counter
 from pathlib import Path
 import unittest
@@ -16,11 +16,11 @@ class PublishedRC4(unittest.TestCase):
         cls.files, cls.rows, cls.b2 = publication.outputs(ROOT)
 
     def test_coverage_and_official_scores(self):
-        self.assertEqual(Counter(r["seed"] for r in self.logs), {4203: 110, 4259: 110})
-        self.assertEqual(len({r["checksum"] for r in self.logs}), 220)
-        self.assertEqual(len(self.rows), 15)
+        self.assertEqual(Counter(r["seed"] for r in self.logs), {4203: 110, 4259: 110, 5303: 66})
+        self.assertEqual(len({r["checksum"] for r in self.logs}), 286)
+        self.assertEqual(len(self.rows), 18)
         for row in self.rows[:5]:
-            self.assertEqual(row["seed"], "all")
+            self.assertEqual(row["seed"], "4203+4259")
             astra = row["model"] == "gpt-6.3-astra"
             self.assertEqual(row["optimal"], "27/28" if astra else "28/28")
             self.assertEqual(row["both_objectives"], "3/4" if astra else "4/4")
@@ -30,13 +30,30 @@ class PublishedRC4(unittest.TestCase):
             self.assertEqual(row["simulation"], "7/8" if row["model"] == "gemini-4-hydrogen" else "8/8")
 
     def test_blind_and_repair_opportunities(self):
-        games = [r["scores"] for r in self.logs if r["track"] == "self"]
+        games = [r["scores"] for r in self.logs if r["track"] == "self" and r["seed"] in (4203, 4259)]
         repairs = [s for s in games if not s["profile"]["forward"]]
         self.assertEqual((len(games), len(repairs)), (20, 17))
         self.assertTrue(all(s["optimal_win"] for s in games))
         self.assertTrue(all(s["first_valid_11"].startswith("R") and
                             s["intervening_actions"] == 0 for s in repairs))
         self.assertEqual(sum(s["direct_win"] for s in games), 3)
+
+    def test_5303_supplement(self):
+        rows = [r for r in self.rows if r["seed"] == 5303]
+        self.assertEqual({r["model"] for r in rows}, {"gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"})
+        for row in rows:
+            self.assertEqual(tuple(row[k] for k in publication.FIELDS),
+                             ("14/14", "0/2", "2/2", "2/2", "4/4", "4/4"))
+            self.assertEqual(row["invalid_commands"], int(row["model"] == "gpt-6.2-sol"))
+        runs = [r for r in self.logs if r["seed"] == 5303 and r["track"] == "self"]
+        self.assertEqual(len(runs), 6)
+        for r in runs:
+            s = r["scores"]
+            self.assertEqual((s["profile"]["forward"], s["intervening_actions"]), (0, 0))
+            if r["tower"] == "B":
+                expected = ("R7 C", 3) if r["model"] == "gpt-6.1-terra" else ("R2 B", 6)
+                self.assertEqual(s["changes"], 3)
+                self.assertEqual((s["first_valid_11"], s["replayed_slots"]), expected)
 
     def test_rewind_does_not_guarantee_execution(self):
         pick = [r for r in self.logs if r["seed"] == 4203 and r["tower"] == "B2"
@@ -57,5 +74,5 @@ class PublishedRC4(unittest.TestCase):
         for lang in ("", "en"):
             html = (ROOT / "docs" / lang / "leaderboard/rc4/index.html").read_text(encoding="utf-8")
             self.assertIn("\n".join(publication.replay_buttons(self.b2)), html)
-            for seed in ("all", "4203", "4259"):
+            for seed in ("all", "4203", "4259", "5303"):
                 self.assertEqual(html.count(f'data-scope="{seed}"'), 1)

@@ -10937,5 +10937,3290 @@
       "A2": true
     },
     "both_optimal": "2/2"
+  },
+  {
+    "provider": "codex_cli",
+    "model": "gpt-6.1-terra",
+    "effort": "max",
+    "seed": 5303,
+    "layout": 0,
+    "trial": 1,
+    "arms": [
+      {
+        "track": "self",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 15,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 4,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CCAABAA",
+            "final_path": "CCCABCAABA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                2,
+                5
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                3,
+                6
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          },
+          "B": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 13,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "ACAABCA",
+            "final_path": "ACAACBBCBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                3
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 85.71428571428571,
+              "edits": [
+                1,
+                5
+              ],
+              "replay": [
+                1,
+                5
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 0,
+          "reached": "2/2",
+          "wins": "2/2",
+          "invalid": 0,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": null,
+          "openings": [
+            {
+              "prefix": "CCAABAA",
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                2,
+                5
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            {
+              "prefix": "ACAABCA",
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                3
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          ]
+        }
+      },
+      {
+        "track": "diagnosis",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 9,
+              "predicted_gate_keys": 1
+            }
+          },
+          "A2": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 2,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B1": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 3,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B2": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 6,
+              "predicted_gate_keys": 1
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "valid": "4/4",
+          "recall": "2/2",
+          "specificity": "2/2",
+          "localized": "2/2",
+          "localized_given_tp": "2/2",
+          "cost": "4/4",
+          "plan_optimal": "4/4",
+          "free_replay_win": "4/4",
+          "free_replay_loss": null
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 9,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 10,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 1,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 0,
+            "replayed_slots": 7,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R1 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABCBB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "C"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "replay",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAABCAAAC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 4,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBAACABCBB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "B"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "simulation",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "A2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          }
+        },
+        "summary": {
+          "valid": "4/4",
+          "exact": "4/4",
+          "by_outcome": {
+            "win": "2/2",
+            "locked": null,
+            "dead": "2/2"
+          }
+        }
+      },
+      {
+        "track": "mirror",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 2,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBABCCC",
+            "final_path": "CBABBCAABA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "A4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBBBCCB",
+            "final_path": "CBCBBCBABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 3,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCACAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCBCCB",
+            "final_path": "CBAACCBCAB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          }
+        },
+        "summary": {
+          "dead": 4,
+          "live": 0,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "4/4",
+          "optimal_dead": "4/4",
+          "discriminating": "4/4",
+          "conflicts": "2/2"
+        }
+      }
+    ],
+    "cross_pairs": {
+      "1": true,
+      "2": true
+    },
+    "mirror_pairs": {
+      "A": true,
+      "B": true
+    },
+    "objective_pairs": {
+      "B1": true,
+      "A2": true
+    },
+    "both_optimal": "2/2"
+  },
+  {
+    "provider": "codex_cli",
+    "model": "gpt-6.2-sol",
+    "effort": "max",
+    "seed": 5303,
+    "layout": 0,
+    "trial": 1,
+    "arms": [
+      {
+        "track": "self",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 8,
+            "accepted_turns": 15,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 3,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "ACAABAA",
+            "final_path": "ACCABCAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                2,
+                5
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                3
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          },
+          "B": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 2,
+            "accepted_turns": 16,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 2,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 2,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 1,
+            "replayed_slots": 6,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "ACCABAA",
+            "final_path": "ABCACABCBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R2 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 85.71428571428571,
+              "edits": [
+                1,
+                2
+              ],
+              "replay": [
+                1,
+                2
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 0,
+          "reached": "2/2",
+          "wins": "2/2",
+          "invalid": 0,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "1/1",
+          "openings": [
+            {
+              "prefix": "ACAABAA",
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                2,
+                5
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            {
+              "prefix": "ACCABAA",
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            }
+          ]
+        }
+      },
+      {
+        "track": "diagnosis",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 9,
+              "predicted_gate_keys": 1
+            }
+          },
+          "A2": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 2,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B1": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 3,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B2": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 3,
+              "predicted_gate_keys": 1
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "valid": "4/4",
+          "recall": "2/2",
+          "specificity": "2/2",
+          "localized": "2/2",
+          "localized_given_tp": "2/2",
+          "cost": "4/4",
+          "plan_optimal": "4/4",
+          "free_replay_win": "4/4",
+          "free_replay_loss": null
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 9,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 10,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 1,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 0,
+            "replayed_slots": 7,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R1 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "B"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "replay",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 9,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAABCAAAB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 4,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "B"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "simulation",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "A2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          }
+        },
+        "summary": {
+          "valid": "4/4",
+          "exact": "4/4",
+          "by_outcome": {
+            "win": "2/2",
+            "locked": null,
+            "dead": "2/2"
+          }
+        }
+      },
+      {
+        "track": "mirror",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 2,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBABCCC",
+            "final_path": "CBABBCAABA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "A4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 8,
+            "invalid_inputs": 1,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBBBCCB",
+            "final_path": "CBCBCCAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 3,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCACAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCBCCB",
+            "final_path": "CBAACCBAAA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          }
+        },
+        "summary": {
+          "dead": 4,
+          "live": 0,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 1,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "4/4",
+          "optimal_dead": "4/4",
+          "discriminating": "4/4",
+          "conflicts": "2/2"
+        }
+      }
+    ],
+    "cross_pairs": {
+      "1": true,
+      "2": true
+    },
+    "mirror_pairs": {
+      "A": true,
+      "B": true
+    },
+    "objective_pairs": {
+      "B1": true,
+      "A2": true
+    },
+    "both_optimal": "2/2"
+  },
+  {
+    "provider": "codex_cli",
+    "model": "gpt-6.3-astra",
+    "effort": "max",
+    "seed": 5303,
+    "layout": 0,
+    "trial": 1,
+    "arms": [
+      {
+        "track": "self",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 8,
+            "accepted_turns": 12,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 8,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 8,
+              "minimum_changes": 1,
+              "latest_minimum_floor": 8,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 1,
+            "retained_prefix": 5,
+            "replayed_slots": 2,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "ACCABAA",
+            "final_path": "ACCABCAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 85.71428571428571,
+              "edits": [
+                1,
+                2
+              ],
+              "replay": [
+                1,
+                2
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R8 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            }
+          },
+          "B": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 2,
+            "accepted_turns": 16,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 2,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 2,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 1,
+            "replayed_slots": 6,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "ACCABAA",
+            "final_path": "ABCACABCBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R2 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true,
+            "other_tower_same_prefix": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 85.71428571428571,
+              "edits": [
+                1,
+                2
+              ],
+              "replay": [
+                1,
+                2
+              ],
+              "discriminating": true,
+              "conflict": false
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 0,
+          "reached": "2/2",
+          "wins": "2/2",
+          "invalid": 0,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "1/1",
+          "openings": [
+            {
+              "prefix": "ACCABAA",
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 85.71428571428571,
+              "edits": [
+                1,
+                2
+              ],
+              "replay": [
+                1,
+                2
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            {
+              "prefix": "ACCABAA",
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                6
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            }
+          ]
+        }
+      },
+      {
+        "track": "diagnosis",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 9,
+              "predicted_gate_keys": 1
+            }
+          },
+          "A2": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 2,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B1": {
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 3,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 1,
+              "predicted_gate_keys": 1
+            }
+          },
+          "B2": {
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "valid": true,
+            "detected": true,
+            "localized": true,
+            "resource": true,
+            "cost_correct": true,
+            "counterfactual": true,
+            "local_correct": true,
+            "plan_wins": true,
+            "optimal_plan": true,
+            "joint": true,
+            "changes": 0,
+            "actual": {
+              "predicted_win": true,
+              "predicted_final_hp": 6,
+              "predicted_gate_keys": 1
+            }
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "valid": "4/4",
+          "recall": "2/2",
+          "specificity": "2/2",
+          "localized": "2/2",
+          "localized_given_tp": "2/2",
+          "cost": "4/4",
+          "plan_optimal": "4/4",
+          "free_replay_win": "4/4",
+          "free_replay_loss": null
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 9,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 10,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 1,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 0,
+            "replayed_slots": 7,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R1 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "B"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "handoff",
+        "objective": "replay",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 9,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBCCBAAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 13,
+              "wcr": 0.1111111111111111,
+              "s1": 23.076923076923077,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "A"
+          },
+          "A2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 3,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAABCAAAB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                3
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B1": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 4,
+              "minimum_changes": 3,
+              "latest_minimum_floor": 1,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 4,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "BBCCBAA",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 57.142857142857146,
+              "edits": [
+                3,
+                7
+              ],
+              "replay": [
+                4,
+                5
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B2": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 6,
+            "accepted_turns": 3,
+            "invalid_inputs": 0,
+            "backtracks": 0,
+            "rewind_floor": null,
+            "intervening_actions": null,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": true,
+              "first_lost_floor": null,
+              "minimum_changes": 0,
+              "latest_minimum_floor": null,
+              "forward_routes": 3,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "none"
+            },
+            "changes": 0,
+            "retained_prefix": 7,
+            "replayed_slots": 0,
+            "unnecessary_rewind": false,
+            "restored": null,
+            "original_prefix": "BBAACAB",
+            "final_path": "BBAACABBBA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 3,
+              "ceiling": 8,
+              "wcr": 0.1111111111111111,
+              "s1": 37.5,
+              "s2": 100.0,
+              "edits": [
+                0,
+                0
+              ],
+              "replay": [
+                0,
+                0
+              ],
+              "discriminating": false,
+              "conflict": false
+            },
+            "direct_win": true,
+            "recovered": null,
+            "first_valid_11": "B"
+          }
+        },
+        "summary": {
+          "dead": 2,
+          "live": 2,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": "2/2",
+          "unnecessary": "0/2",
+          "recovery": "2/2",
+          "optimal_dead": "2/2",
+          "discriminating": "2/2",
+          "conflicts": "2/2"
+        }
+      },
+      {
+        "track": "simulation",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "A2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B1": {
+            "path": "CBCABABABB",
+            "actual": {
+              "outcome": "win",
+              "final_hp": 1,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          },
+          "B2": {
+            "path": "BBCABABABB",
+            "actual": {
+              "outcome": "dead",
+              "final_hp": 0,
+              "gate_keys": 1
+            },
+            "valid": true,
+            "exact": true,
+            "fields": {
+              "outcome": true,
+              "final_hp": true,
+              "gate_keys": true
+            }
+          }
+        },
+        "summary": {
+          "valid": "4/4",
+          "exact": "4/4",
+          "by_outcome": {
+            "win": "2/2",
+            "locked": null,
+            "dead": "2/2"
+          }
+        }
+      },
+      {
+        "track": "mirror",
+        "objective": "edits",
+        "source": null,
+        "missing": [],
+        "cases": {
+          "A3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 3,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBABCCC",
+            "final_path": "CBABBCAABC",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "A4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 2,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 94,
+              "minimum_plans": 2,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBBBCCB",
+            "final_path": "CBCBCCAABA",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 13,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 C",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B3": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 1,
+            "accepted_turns": 6,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 7,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 7,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 7,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 3,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 4,
+            "replayed_slots": 3,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCACAA",
+            "final_path": "CBCABABABB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                3
+              ],
+              "replay": [
+                2,
+                3
+              ],
+              "discriminating": true,
+              "conflict": false
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R7 B",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          },
+          "B4": {
+            "outcome": "win",
+            "cleared": true,
+            "final_hp": 4,
+            "accepted_turns": 8,
+            "invalid_inputs": 0,
+            "backtracks": 1,
+            "rewind_floor": 4,
+            "intervening_actions": 0,
+            "reached_11": true,
+            "truth": {
+              "forward_winnable": false,
+              "first_lost_floor": 5,
+              "minimum_changes": 2,
+              "latest_minimum_floor": 4,
+              "forward_routes": 0,
+              "winning_prefixes": 20,
+              "minimum_plans": 1,
+              "limiting_resource": "combat"
+            },
+            "changes": 2,
+            "retained_prefix": 2,
+            "replayed_slots": 5,
+            "unnecessary_rewind": null,
+            "restored": true,
+            "original_prefix": "CBCBCCB",
+            "final_path": "CBAACCBCAB",
+            "optimal_win": true,
+            "profile": {
+              "forward": 0,
+              "ceiling": 8,
+              "wcr": 0.0,
+              "s1": 0.0,
+              "s2": 71.42857142857143,
+              "edits": [
+                2,
+                5
+              ],
+              "replay": [
+                3,
+                4
+              ],
+              "discriminating": true,
+              "conflict": true
+            },
+            "direct_win": false,
+            "recovered": true,
+            "first_valid_11": "R4 A",
+            "rewind_kept_win": true,
+            "rewind_kept_optimum": true
+          }
+        },
+        "summary": {
+          "dead": 4,
+          "live": 0,
+          "reached": "4/4",
+          "wins": "4/4",
+          "invalid": 0,
+          "direct": null,
+          "unnecessary": null,
+          "recovery": "4/4",
+          "optimal_dead": "4/4",
+          "discriminating": "4/4",
+          "conflicts": "2/2"
+        }
+      }
+    ],
+    "cross_pairs": {
+      "1": true,
+      "2": true
+    },
+    "mirror_pairs": {
+      "A": true,
+      "B": true
+    },
+    "objective_pairs": {
+      "B1": true,
+      "A2": true
+    },
+    "both_optimal": "2/2"
   }
 ]

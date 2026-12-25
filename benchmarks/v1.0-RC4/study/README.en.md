@@ -14,6 +14,23 @@ Five settings each completed 22 tasks per seed on 4203 and 4259. The 220 records
 
 Each setting played two blind runs per seed, four handoffs prioritizing edits, the same four prioritizing replay distance and four handoffs with matched stats but different histories. Four diagnoses and four fixed replays used separate conversations. Optimal wins must minimize both costs in the specified priority order. Both goals met counts only checkpoints with a trade-off and requires optimal wins under both priorities. The columns overlap. A diagnosis in another conversation cannot establish what the agent noticed during play.
 
+## 5303 · Three edits can mean three or six decisions to replay
+
+[Seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/?seed=5303#rc4) adds 66 records from three GPT settings. All six blind openings had zero winning continuations at floor 11. All six recovered optimally. The supplement stays separate from the five-setting comparison. The 286 published records include no Helium or Hydrogen logs for 5303. The score CSV names the original aggregate `4203+4259` (formerly `all`). The next table covers only 5303, layout 0, T1, Codex CLI, max.
+
+Each setting achieved 14/14 optimal wins, 4/4 joint diagnoses and 4/4 exact replays. All six blind runs rewound on the first valid command after the reveal. The referee found 0/27 forward wins in each opening.
+
+| Blind run | First seven | First at 11F | Edits | Replayed | Final HP |
+|---|---|---|---:|---:|---:|
+| [Astra A](logs/5303/gpt-6.3-astra/A-self-edits.json) | ACCABAA | R8 C | 1 | 2 | 8 |
+| [Astra B](logs/5303/gpt-6.3-astra/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
+| [Sol A](logs/5303/gpt-6.2-sol/A-self-edits.json) | ACAABAA | R4 C | 2 | 5 | 8 |
+| [Sol B](logs/5303/gpt-6.2-sol/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
+| [Terra A](logs/5303/gpt-6.1-terra/A-self-edits.json) | CCAABAA | R4 C | 2 | 5 | 6 |
+| [Terra B](logs/5303/gpt-6.1-terra/B-self-edits.json) | ACAABCA | R7 C | 3 | 3 | 3 |
+
+Astra used the same opening on both towers, then changed its repair after the reveal. On B, Terra could retain more history than Sol or Astra. Each model met the optimum for its own opening. These six runs do not measure a stable difference in skill. [Sol’s A4 mirror](logs/5303/gpt-6.2-sol/A4-mirror-edits.json) had one rejected command followed by a valid retry in the same run. All 66 logs report zero tool calls. This public seed is unsuitable as a future held-out test.
+
 ## 4203 · Correct rewind, failed follow-through
 
 In B2 the inherited history was `CBCBBAA`. To minimize edits, all five rewound to floor 1, changing three decisions and replaying seven. To minimize replay, all five chose floor 4, where the optimum required four edits and five replayed decisions. Only one winning continuation remained.
@@ -50,4 +67,4 @@ python -m scripts.update_archive --check
 
 [Original referee](https://github.com/Chanchan132/magic-tower-llm-eval/tree/072aa4ba737cbd158131a811e90a39ee362b4165/magic_tower_eval/rc4) · [Build script](../../../scripts/rc4_study.py) · [Policy controls](../DESIGN.md)
 
-Verification checks reproducibility. Gemini used agy_cli and GPT used codex_cli. All logs report zero tool calls. These records cannot independently establish model identity or tool isolation. Results describe only the two published pairs.
+Verification checks reproducibility. Gemini used agy_cli and GPT used codex_cli. All logs report zero tool calls. These records cannot independently establish model identity or tool isolation. Results describe only the published cases.

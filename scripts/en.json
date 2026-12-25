@@ -1980,5 +1980,16 @@
   "六組模型在兩塔分別使用 Hint、Hint+、Full。比較 36 局的通關、最優修復與回溯時機。": "Compare 36 runs across six models, two towers and three levels of event information.",
   "查看 36 局對照 →": "Compare all 36 runs →",
   "RC6 黑塔 · 24 局提問對照 →": "RC6 Black Tower · Questions in 24 runs →",
-  "RC5 黑塔 · 三種提示與 36 局盲玩 →": "RC5 Black Tower · Three prompts, 36 blind runs →"
+  "RC5 黑塔 · 三種提示與 36 局盲玩 →": "RC5 Black Tower · Three prompts, 36 blind runs →",
+  "五組模型的雙種子比較，另收錄 5303 三組實測。共 286 份紀錄。": "A five-model comparison on two seeds, plus three settings on seed 5303. 286 records in total.",
+  "主表比較 4203 和 4259。五組模型的 20 局盲玩中，3 局直通，17 局在 11F 立即回溯、最優救回。5303 另列三組 GPT 的 66 份紀錄，缺少的兩組不計分。": "The main table compares five settings on 4203 and 4259. Three of 20 blind runs cleared directly. The other 17 rewound immediately on floor 11 and recovered optimally. Seed 5303 lists 66 additional records from three GPT settings separately. The two missing settings are unscored.",
+  "主表合計": "Main pair",
+  "5303 補充": "5303 extra",
+  "六局盲玩在 11F 都沒有直走勝路，六局都立即回溯並最優通關。B 塔三組各改三步，Terra 從 7F 重走三步，Astra 和 Sol 從 2F 重走六步。開局不同，最少重走的距離也不同。": "All six blind runs had zero winning continuations at floor 11. All rewound immediately and won optimally. On B, each changed three decisions. Terra replayed three from floor 7. Astra and Sol replayed six from floor 2. Different openings required different amounts of replay.",
+  "286 份紀錄索引 CSV": "286 records CSV",
+  "GPT 使用 Codex CLI，Gemini 使用 agy_cli。獨立診斷與指定重播各開新對話。各欄有重疊，請分開解讀。每題僅測一次，無法推估一般勝率。": "GPT used Codex CLI and Gemini used agy_cli. Diagnostics and fixed replays used fresh sessions. Metrics overlap. One trial per task cannot establish a general win rate.",
+  "RC4 · 主表 220 份 · 補充 66 份": "RC4 · 220 main records · 66 additional",
+  "下列成績取自 4203、4259 的五組模型。5303 的三組紀錄另列。": "Figures below cover five settings on 4203 and 4259. Three settings on 5303 are shown separately.",
+  "看 5303 補充結果 →": "Explore 5303 →",
+  "主表比較五組模型在 4203、4259 的取捨。另看 5303 的三組模型如何改同樣多步、卻重走不同距離。": "The main comparison covers five settings on 4203 and 4259. On 5303, three settings made the same number of edits on B but replayed different amounts."
 }

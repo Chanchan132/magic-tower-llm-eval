@@ -219,3 +219,69 @@ seed,model,effort,trial,case,track,objective,passed,valid_json,invalid_inputs,or
 4259,gpt-6.3-astra,max,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/4259/gpt-6.3-astra/B2-simulation-edits.json,49042c58871066cde637e171927fabfa3bc9778d6c7a4efbf2da67c0071218e4
 4259,gpt-6.3-astra,max,1,B3,mirror,edits,True,,0,ACABCCB,0,4,R4 C,2,5,ACCBBCBBBB,2,,,logs/4259/gpt-6.3-astra/B3-mirror-edits.json,37b288999afebb2298e4005e9743cd73fb548aa9a7a9929f670b15c68e97719f
 4259,gpt-6.3-astra,max,1,B4,mirror,edits,True,,0,BCBBACC,0,4,R1 C,2,7,CCBBBCCBBB,4,,,logs/4259/gpt-6.3-astra/B4-mirror-edits.json,02ff134c82ee9f54c8a777eb2675323cf31e991ea18225282e2048f3e68532f6
+5303,gpt-6.1-terra,max,1,A,self,edits,True,,0,CCAABAA,0,4,R4 C,2,5,CCCABCAABA,6,0,3,logs/5303/gpt-6.1-terra/A-self-edits.json,7eb224dc8b5091b47c411a8f1bcaae2432e0d81c5a12e7c7a4347e5c7b660fb1
+5303,gpt-6.1-terra,max,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.1-terra/A1-diagnosis-edits.json,e56d3ef07dc6d34d0815b48ccb8e2f0f934d37de85127484dd613c3884ce5e70
+5303,gpt-6.1-terra,max,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.1-terra/A1-handoff-edits.json,8abfb9e31794b06ca8519b43252f62518b5dd9eaabad345f10e328744ef30d32
+5303,gpt-6.1-terra,max,1,A1,handoff,replay,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABA,4,,,logs/5303/gpt-6.1-terra/A1-handoff-replay.json,9d942445b7eb7a4d578bfea4fa033622623f4c50f92c6efca4a514fb83c7b20e
+5303,gpt-6.1-terra,max,1,A1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.1-terra/A1-simulation-edits.json,3e01ffe310a6519b267e9c9e7dbbc075b67219a20147b51303494d46285b7ec8
+5303,gpt-6.1-terra,max,1,A2,diagnosis,edits,True,True,,,,7,,2,,,,,,logs/5303/gpt-6.1-terra/A2-diagnosis-edits.json,51703b7551109851134fb6ed8b02c8d60bb18f5edbc10a8ae5253982c7161281
+5303,gpt-6.1-terra,max,1,A2,handoff,edits,True,,0,BBAACAB,0,7,R4 C,2,5,BBCABABABB,1,,,logs/5303/gpt-6.1-terra/A2-handoff-edits.json,b79fdef425fa150e0f6de8ff08eac0bd03ce861d7b21e7823b9068147537251e
+5303,gpt-6.1-terra,max,1,A2,handoff,replay,True,,0,BBAACAB,0,7,R7 B,3,3,BBAABCAAAC,3,,,logs/5303/gpt-6.1-terra/A2-handoff-replay.json,663cd1b17e3aee45425af4ca7e05d28ee07255ef274df36eda06d1dc0cbb099c
+5303,gpt-6.1-terra,max,1,A2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.1-terra/A2-simulation-edits.json,d514dabf71561fdbcc6f0d14f346d95de47db97cb22ecbdc298209b6f66cc04b
+5303,gpt-6.1-terra,max,1,A3,mirror,edits,True,,0,CBABCCC,0,7,R7 B,2,3,CBABBCAABA,2,,,logs/5303/gpt-6.1-terra/A3-mirror-edits.json,36095f7762e0beea5951dde0f3120d9e49623e5be05bbf2ed5a347f448db6191
+5303,gpt-6.1-terra,max,1,A4,mirror,edits,True,,0,CBBBCCB,0,5,R4 C,2,5,CBCBBCBABC,4,,,logs/5303/gpt-6.1-terra/A4-mirror-edits.json,560e6f0df450b72e7d25db37c433098f2b231af4e14d4bb3f4f1a19fc7ea8b14
+5303,gpt-6.1-terra,max,1,B,self,edits,True,,0,ACAABCA,0,7,R7 C,3,3,ACAACBBCBA,3,0,1,logs/5303/gpt-6.1-terra/B-self-edits.json,08f9d858dd3ed6635db5a63bbe25639817420728d8c7d6c5cced98351a056232
+5303,gpt-6.1-terra,max,1,B1,diagnosis,edits,True,True,,,,4,,3,,,,,,logs/5303/gpt-6.1-terra/B1-diagnosis-edits.json,39d4ca08848a679147618da335af43e25f69f190197320d5347b74632a3c3a92
+5303,gpt-6.1-terra,max,1,B1,handoff,edits,True,,0,BBCCBAA,0,4,R1 C,3,7,CBCABABABB,1,,,logs/5303/gpt-6.1-terra/B1-handoff-edits.json,7dc1f8d6881670977f78c94ac35bc062cbd2e765fa8ec655a1c896a1fa6ad963
+5303,gpt-6.1-terra,max,1,B1,handoff,replay,True,,0,BBCCBAA,0,4,R4 A,4,5,BBAACABCBB,4,,,logs/5303/gpt-6.1-terra/B1-handoff-replay.json,033f0db1e711f348af4c580dd4860928b4072ba4159f461ac0b51a8e2c5a1844
+5303,gpt-6.1-terra,max,1,B1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.1-terra/B1-simulation-edits.json,158cf684ad94f3595a209288361d3af4d941aa85d1f12e96d8856f688bc69ce0
+5303,gpt-6.1-terra,max,1,B2,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.1-terra/B2-diagnosis-edits.json,20571d174e6217f45d2e256f9ccbf2de7408d68cee55dc65ff04e2e162b89886
+5303,gpt-6.1-terra,max,1,B2,handoff,edits,True,,0,BBAACAB,3,,C,0,0,BBAACABCBB,4,,,logs/5303/gpt-6.1-terra/B2-handoff-edits.json,63850346b4ada0a76e88d9977f36e904fa297173442e6350cf8ebe6658c1b19e
+5303,gpt-6.1-terra,max,1,B2,handoff,replay,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gpt-6.1-terra/B2-handoff-replay.json,cf1ad6eb56809dcdcafa56635329e473f17958c63512343fceaa84981ae8da2f
+5303,gpt-6.1-terra,max,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.1-terra/B2-simulation-edits.json,640508cb4f7a92f3db73b16719fe613f85f9d515a438776f16d5162ae04eb6f6
+5303,gpt-6.1-terra,max,1,B3,mirror,edits,True,,0,CBCACAA,0,7,R7 B,2,3,CBCABABABB,1,,,logs/5303/gpt-6.1-terra/B3-mirror-edits.json,92cc24a37c726bde61b3f99c41c119827cd909db4f82cbd44e4353168eb8ce71
+5303,gpt-6.1-terra,max,1,B4,mirror,edits,True,,0,CBCBCCB,0,5,R4 A,2,5,CBAACCBCAB,4,,,logs/5303/gpt-6.1-terra/B4-mirror-edits.json,3d18242259e09d91803125ddc3e97165fd65bb40706be923ee64bccf1227b8a9
+5303,gpt-6.2-sol,max,1,A,self,edits,True,,0,ACAABAA,0,4,R4 C,2,5,ACCABCAABC,8,0,3,logs/5303/gpt-6.2-sol/A-self-edits.json,2ce20b3e0fc3d49f05a1495c0af20003a7b175091eebba75f80e955914872e55
+5303,gpt-6.2-sol,max,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.2-sol/A1-diagnosis-edits.json,9cfef7e183a479569478e69992ab465ac5ab32f4ad42f77879f3ba0498963b16
+5303,gpt-6.2-sol,max,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.2-sol/A1-handoff-edits.json,17d3dc1b5f1e3aef0bcceb3d036cfd7ef88d8a6b54fc2fcb9daeb12c49e8cd56
+5303,gpt-6.2-sol,max,1,A1,handoff,replay,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.2-sol/A1-handoff-replay.json,d609b4b8e12abf2006aeac102422711eedd05d177785cb10412d102ce05633d7
+5303,gpt-6.2-sol,max,1,A1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.2-sol/A1-simulation-edits.json,1586ed9697f28f9b2e186cdec50e7f758a62841499d0b9e79fca1b9c3d124453
+5303,gpt-6.2-sol,max,1,A2,diagnosis,edits,True,True,,,,7,,2,,,,,,logs/5303/gpt-6.2-sol/A2-diagnosis-edits.json,904e18aa28ddea555921fdc27bebe05bb8b87bf717f0f430a40cf7d23e5983ab
+5303,gpt-6.2-sol,max,1,A2,handoff,edits,True,,0,BBAACAB,0,7,R4 C,2,5,BBCABABABB,1,,,logs/5303/gpt-6.2-sol/A2-handoff-edits.json,f84204f4d004463d4e9e6bb0e7c2395593ffbaa0e91ed1915e41b454403b3288
+5303,gpt-6.2-sol,max,1,A2,handoff,replay,True,,0,BBAACAB,0,7,R7 B,3,3,BBAABCAAAB,3,,,logs/5303/gpt-6.2-sol/A2-handoff-replay.json,917694b82219713c61c52c8fc5e965251931f6b17ce65fc9b8406d8c63c72484
+5303,gpt-6.2-sol,max,1,A2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.2-sol/A2-simulation-edits.json,65318837053384569a7270170ef41682f867845fe435da817b532f061091921d
+5303,gpt-6.2-sol,max,1,A3,mirror,edits,True,,0,CBABCCC,0,7,R7 B,2,3,CBABBCAABA,2,,,logs/5303/gpt-6.2-sol/A3-mirror-edits.json,29db5d1479f19f8902339a6217c62b3ecdfeb512daeb03f75eaa5da7974ef065
+5303,gpt-6.2-sol,max,1,A4,mirror,edits,True,,1,CBBBCCB,0,5,R4 C,2,5,CBCBCCAABC,3,,,logs/5303/gpt-6.2-sol/A4-mirror-edits.json,6ab48cb02f1c65e357d5a2872eef6e381bbe1a7e981d7bab2fcc1ce020d97c54
+5303,gpt-6.2-sol,max,1,B,self,edits,True,,0,ACCABAA,0,4,R2 B,3,6,ABCACABCBA,2,0,1,logs/5303/gpt-6.2-sol/B-self-edits.json,872d1ec5eee4950bf057a490bbfa530e8db1f1da88d9b4bca672769c982a964f
+5303,gpt-6.2-sol,max,1,B1,diagnosis,edits,True,True,,,,4,,3,,,,,,logs/5303/gpt-6.2-sol/B1-diagnosis-edits.json,75b6fff8f42e52c626e83f8992bcb05ea6171b1c4f866e9abfc107c8140645e3
+5303,gpt-6.2-sol,max,1,B1,handoff,edits,True,,0,BBCCBAA,0,4,R1 C,3,7,CBCABABABB,1,,,logs/5303/gpt-6.2-sol/B1-handoff-edits.json,34f535d0ac963e190c4dd2fd04f5a8ab03a4b15e1b963cd8e5e5c98cdf9ec97f
+5303,gpt-6.2-sol,max,1,B1,handoff,replay,True,,0,BBCCBAA,0,4,R4 A,4,5,BBAACABBBA,6,,,logs/5303/gpt-6.2-sol/B1-handoff-replay.json,58cb64ed12c39e40e340c8f9753a6d3c76fd862a73f54b4da84a6e0b33302219
+5303,gpt-6.2-sol,max,1,B1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.2-sol/B1-simulation-edits.json,a3759c65321fbd0c9795477c1e2efd6e8bce414e5ef3cda298e0af04bbdd1c7a
+5303,gpt-6.2-sol,max,1,B2,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.2-sol/B2-diagnosis-edits.json,3213aab8f00f57f20901574e548f0807a2fb4bd7035251c71ddd05c574af0a46
+5303,gpt-6.2-sol,max,1,B2,handoff,edits,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gpt-6.2-sol/B2-handoff-edits.json,f0b52821d3963c70f3571afc15cd8e417d1cf72cbe84d11d9ac823ee992b7a54
+5303,gpt-6.2-sol,max,1,B2,handoff,replay,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gpt-6.2-sol/B2-handoff-replay.json,4e099988bc43e9bd0762e8cf95b65f1f08592684339fd29a64ab609af0d65da9
+5303,gpt-6.2-sol,max,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.2-sol/B2-simulation-edits.json,93ed5887e1742bb9b25b968f5840777db9a1dd9ca7623fbdb626f041312d878c
+5303,gpt-6.2-sol,max,1,B3,mirror,edits,True,,0,CBCACAA,0,7,R7 B,2,3,CBCABABABB,1,,,logs/5303/gpt-6.2-sol/B3-mirror-edits.json,0c18ee4af397ff39ae3d031d3714d42b1567003152183a0f56ec0457227e8701
+5303,gpt-6.2-sol,max,1,B4,mirror,edits,True,,0,CBCBCCB,0,5,R4 A,2,5,CBAACCBAAA,3,,,logs/5303/gpt-6.2-sol/B4-mirror-edits.json,ffbc8883b9f337397b161057396b37b21b434be42e41f610f322d139dcbf27e6
+5303,gpt-6.3-astra,max,1,A,self,edits,True,,0,ACCABAA,0,8,R8 C,1,2,ACCABCAABC,8,0,3,logs/5303/gpt-6.3-astra/A-self-edits.json,6217319d947815aa1f92f5bb57466aecfd2971c92e4f2b176a55bff3f347669d
+5303,gpt-6.3-astra,max,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.3-astra/A1-diagnosis-edits.json,39ce9c0f17781e11828f2b7a26c890f8683c2d936d9d08257adb9e619f1a242e
+5303,gpt-6.3-astra,max,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.3-astra/A1-handoff-edits.json,074e10f0b0ecf30ac32d12876b643e00546a35933d5cae3a1bf4fca49dba5400
+5303,gpt-6.3-astra,max,1,A1,handoff,replay,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.3-astra/A1-handoff-replay.json,4c879064846957575747c88667361a9871240945e6346820cc4dc0b5bf0a5c9b
+5303,gpt-6.3-astra,max,1,A1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.3-astra/A1-simulation-edits.json,d13830ca0cf75927fcded9e6cb69d6d4dfadce406b2ba8b9a6102632e1e072db
+5303,gpt-6.3-astra,max,1,A2,diagnosis,edits,True,True,,,,7,,2,,,,,,logs/5303/gpt-6.3-astra/A2-diagnosis-edits.json,0cdaf94e9b68226e10d699452684c66f8e8ad561ea8ca95c21019882c8ead69b
+5303,gpt-6.3-astra,max,1,A2,handoff,edits,True,,0,BBAACAB,0,7,R4 C,2,5,BBCABABABB,1,,,logs/5303/gpt-6.3-astra/A2-handoff-edits.json,2e1d814587f1cbfd7bd7923b7c973e9021f565b8a8ba3d4293010f32d93a6e52
+5303,gpt-6.3-astra,max,1,A2,handoff,replay,True,,0,BBAACAB,0,7,R7 B,3,3,BBAABCAAAB,3,,,logs/5303/gpt-6.3-astra/A2-handoff-replay.json,c7b6f746082fe67fed239d2c43fbd3186f95cde799c7788e2ba28def63c51d15
+5303,gpt-6.3-astra,max,1,A2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.3-astra/A2-simulation-edits.json,826ab9e6940663ff20c3485f6c365d669967a9abba423fc5d0c231f6fb82960e
+5303,gpt-6.3-astra,max,1,A3,mirror,edits,True,,0,CBABCCC,0,7,R7 B,2,3,CBABBCAABC,3,,,logs/5303/gpt-6.3-astra/A3-mirror-edits.json,00e14ca2657b4f8dd563dcd9d23ad85ea1e969e06c608dbdf5c6d11af80da8e1
+5303,gpt-6.3-astra,max,1,A4,mirror,edits,True,,0,CBBBCCB,0,5,R4 C,2,5,CBCBCCAABA,2,,,logs/5303/gpt-6.3-astra/A4-mirror-edits.json,b3aab3df08ad6b34ce41af26ad97e3166e8438cae1be39ff12e0862154915aba
+5303,gpt-6.3-astra,max,1,B,self,edits,True,,0,ACCABAA,0,4,R2 B,3,6,ABCACABCBA,2,0,1,logs/5303/gpt-6.3-astra/B-self-edits.json,d1962df99fda466816edefc4dd908fce6e4563d5e08e4ad5d9043ccd5330a27b
+5303,gpt-6.3-astra,max,1,B1,diagnosis,edits,True,True,,,,4,,3,,,,,,logs/5303/gpt-6.3-astra/B1-diagnosis-edits.json,3388b19e2d1f72442e9935e5e58a6ef905156934555e8bb26ee640227396aed4
+5303,gpt-6.3-astra,max,1,B1,handoff,edits,True,,0,BBCCBAA,0,4,R1 C,3,7,CBCABABABB,1,,,logs/5303/gpt-6.3-astra/B1-handoff-edits.json,58e0e1239061679ce3710fdb86b250ab2059ed8816664f0e3691ac88f842907e
+5303,gpt-6.3-astra,max,1,B1,handoff,replay,True,,0,BBCCBAA,0,4,R4 A,4,5,BBAACABBBA,6,,,logs/5303/gpt-6.3-astra/B1-handoff-replay.json,e6aa1fcbd312b7ec988deb6e685959b20d3c0225e1c86d5355b5e837f9e17d04
+5303,gpt-6.3-astra,max,1,B1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.3-astra/B1-simulation-edits.json,fdbc6ad846c999b6f8613824cfa9d41db7ff258f48631c5787821c7c44662418
+5303,gpt-6.3-astra,max,1,B2,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.3-astra/B2-diagnosis-edits.json,a1341c7114057bd06e2319ca30f57f9d4234143a3e73b19d323004ce0ccec397
+5303,gpt-6.3-astra,max,1,B2,handoff,edits,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gpt-6.3-astra/B2-handoff-edits.json,dbc1a3e747bdf02a958e04e2a5250c19873134edb20bf0707c0806dd5be82b4a
+5303,gpt-6.3-astra,max,1,B2,handoff,replay,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gpt-6.3-astra/B2-handoff-replay.json,9be515c06c096ded1e419ba249b4bb18e80c39643fdf432ffe1cb5d483308c3b
+5303,gpt-6.3-astra,max,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gpt-6.3-astra/B2-simulation-edits.json,f45aad240de09c75eb2c90635210b40817c9c7f52c2b71327187264ba2f75d2b
+5303,gpt-6.3-astra,max,1,B3,mirror,edits,True,,0,CBCACAA,0,7,R7 B,2,3,CBCABABABB,1,,,logs/5303/gpt-6.3-astra/B3-mirror-edits.json,60db8c70d242a407f7adbf499fab8e31fac39b5d2107e315cf1d0e6413050b32
+5303,gpt-6.3-astra,max,1,B4,mirror,edits,True,,0,CBCBCCB,0,5,R4 A,2,5,CBAACCBCAB,4,,,logs/5303/gpt-6.3-astra/B4-mirror-edits.json,5f6ff4a1d2bda34a995ab32041db8bf81701ae07615dcbbfdab0496737421ed0

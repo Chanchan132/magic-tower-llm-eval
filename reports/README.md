@@ -10,7 +10,7 @@
 
 **RC5 黑塔前瞻 · 4259**　[EX 增益試算](rc5-4259/ex/) · [中文分析](rc5-4259/) · [English](rc5-4259/README.en.md) · [36 局指令](rc5-4259/runs.json) · [逐局結果](rc5-4259/cases.csv) · [658 次提交](rc5-4259/traces.csv) · [回溯時點](rc5-4259/timing-counterfactuals.csv) · [Full 替代路線](rc5-4259/helium-counterfactuals.csv) · [Hint+ 反事實重播](rc5-4259/replays.csv) · [驗算程式](rc5-4259/replay.py)
 
-**RC4 · 4203 + 4259**　[中文分析](../benchmarks/v1.0-RC4/study/) · [English](../benchmarks/v1.0-RC4/study/README.en.md) · [Scores CSV](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [220 records CSV](../benchmarks/v1.0-RC4/study/rc4-cases.csv) · [Report JSON](../benchmarks/v1.0-RC4/study/rc4-report.json)
+**RC4 · 4203 + 4259 · 5303 補充**　[中文分析](../benchmarks/v1.0-RC4/study/) · [English](../benchmarks/v1.0-RC4/study/README.en.md) · [Scores CSV](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [286 records CSV](../benchmarks/v1.0-RC4/study/rc4-cases.csv) · [Report JSON](../benchmarks/v1.0-RC4/study/rc4-report.json)
 
 **RC3 長王戰原型 · 261208**　[首測與重測](rc3-261208/) · [24 局去識別紀錄](rc3-261208/cases.csv)
 
