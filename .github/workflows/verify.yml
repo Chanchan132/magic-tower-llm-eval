@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
+      - name: Replay RC1–RC6 public archives, EX tables and bilingual replay data
+        run: python -m scripts.verify_release
       - name: Run regression tests
         run: python -m unittest discover -s tests
       - name: Verify archived runs
