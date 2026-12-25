@@ -71,12 +71,12 @@ def execute(args):
     op = args.operation
     if op in ("verify", "report"):
         files = [p for f in args.files for p in (sorted(f.rglob("*.json")) if f.is_dir() else [f])]
-        if not files:
-            raise ValueError("No logs found")
         if args.rules.MODE == "rc3":
             from ..records import load_logs
             logs = load_logs(args.files, rc=3)
         else:
+            if not files:
+                raise ValueError("No logs found")
             logs = [read(p) for p in files]
         if op == "report":
             emit(summarize(logs, rules=args.rules))

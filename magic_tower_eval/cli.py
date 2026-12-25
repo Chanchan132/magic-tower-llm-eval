@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -18,7 +19,7 @@ from .engine import (
 )
 from .manual import play_manual
 from .registry import default_registry
-from .report import build_summary, collect_json_files, format_markdown_report, verify_log_file
+from .report import build_summary, collect_json_files, format_markdown_report, verify_log_data
 from .runner import run_batch
 
 SUITE_ALIASES: dict[str, str] = {
@@ -99,37 +100,62 @@ def _cmd_solve(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
-    paths = [Path(p) for p in args.paths]
-    if any(p.suffix.lower() == ".csv" or p.name == "runs.json" for p in paths):
-        from .records import load_logs, normalize_all
+    from .records import input_pairs, normalize_all, read_input, source_index, version_id
+
+    input_errors = (OSError, csv.Error, KeyError, ValueError, TypeError, AttributeError,
+                    IndexError, StopIteration, OverflowError, RecursionError)
+    rc_batches = []
+    failed = warned = passed = 0
+    registry = None
+    for path in map(Path, args.paths):
         try:
-            rows = list(normalize_all(load_logs(paths)))
-            print(f"Verified {len(rows)} RC records.")
-            return 0
-        except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, StopIteration) as exc:
-            print(f"RC verification failed: {exc}", file=sys.stderr)
-            return 1
-    reg = default_registry(args.specs_dir)
-    files = collect_json_files(paths)
-    if not files:
-        print("No JSON files found.", file=sys.stderr)
-        return 1
-
-    failed = 0
-    warned = 0
-    for path in files:
-        vr = verify_log_file(path, reg)
-        status = "PASS" if vr.ok else "FAIL"
-        print(f"[{status}] v{vr.version:<10} {vr.tower:<4} | {vr.model:<24} | {path.name}")
-        for diff in vr.diffs:
-            print(f"       DIFF: {diff}")
-        for w in vr.warnings:
-            warned += 1
-            print(f"       NOTE: {w}")
-        if not vr.ok:
+            files = list(input_pairs(path))
+        except input_errors as exc:
+            print(f"[FAIL] {path}: {exc}", file=sys.stderr)
             failed += 1
+            continue
+        for file, meta in files:
+            try:
+                logs = read_input(file, meta)
+                if version_id(logs[0]):
+                    # Keep related self and handoff logs together, in either order.
+                    rc_batches.append((file, logs))
+                    continue
+                if registry is None:
+                    registry = default_registry(args.specs_dir)
+                vr = verify_log_data(file, registry, logs[0])
+            except input_errors as exc:
+                print(f"[FAIL] {file}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                failed += 1
+                continue
+            status = "PASS" if vr.ok else "FAIL"
+            print(f"[{status}] v{vr.version:<10} {vr.tower:<4} | {vr.model:<24} | {file.name}")
+            for diff in vr.diffs:
+                print(f"       DIFF: {diff}")
+            for w in vr.warnings:
+                warned += 1
+                print(f"       NOTE: {w}")
+            passed += int(vr.ok)
+            failed += int(not vr.ok)
 
-    print(f"\nVerified {len(files)} file(s): {len(files) - failed} passed, {failed} failed, {warned} note(s).")
+    rc_files = 0
+    if rc_batches:
+        sources = source_index(row for _, logs in rc_batches for row in logs)
+        checked = 0
+        for file, logs in rc_batches:
+            try:
+                checked += sum(1 for _ in normalize_all(logs, sources))
+                rc_files += 1
+            except input_errors as exc:
+                print(f"[FAIL] {file}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                failed += 1
+        if checked:
+            unit = "record" if checked == 1 else "records"
+            print(f"Verified {checked} RC {unit}.")
+    if passed or failed:
+        total_passed = passed + rc_files
+        print(f"\nVerified {total_passed + failed} input(s): {total_passed} passed, "
+              f"{failed} failed, {warned} note(s).")
     return 1 if failed else 0
 
 
