@@ -71,6 +71,21 @@ class PublishedRecords(unittest.TestCase):
         self.assertCountEqual(linked, range(60))
         self.assertEqual(sum(r["seed"] == "5303" for r in self.rows), 110)
 
+    def test_bilingual_indexes_match_the_browser_download(self):
+        # The Pages reader splits a controlled projection on commas and newlines.
+        # Private CLI exports can contain quoted fields and are tested separately.
+        text = DOWNLOAD.read_text(encoding="utf-8")
+        self.assertNotIn('"', text)
+        self.assertEqual(len(text.splitlines()), 1 + len(self.rows))
+        counts = Counter(r["version"] for r in self.rows)
+        for lang, prefix in (("README.md", ""), ("README.en.md", "en/")):
+            page = (ROOT / lang).read_text(encoding="utf-8")
+            url = f"https://chanchan132.github.io/magic-tower-llm-eval/{prefix}records/"
+            self.assertIn(f"]({url})", page)
+            self.assertIn("](docs/records/records.csv)", page)
+            for rc, version in records.VERSIONS.items():
+                self.assertIn(f"[{counts[version]}]({url}?rc={rc})", page)
+
     def test_reject_ambiguous_inputs_and_partial_exports(self):
         with TemporaryDirectory() as temp, chdir(temp):
             for command, status in (("verify", 1), ("records", 2)):

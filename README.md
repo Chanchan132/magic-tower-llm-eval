@@ -4,7 +4,7 @@
 
 <a name="這個評測在測什麼"></a>
 
-走到 11F，模型才看見終王的規則。它還活著，最後一條勝路卻可能在 4F 就消失了。**如果只能回溯一次，它會回到哪一層，改掉哪個決定？**
+斷因塔有 15 層，每次揭露 5 層。走到 11F，模型才看見終王的數值。它還活著，最後一條勝路卻可能在 4F 就消失了。**如果只能回溯一次，它會回到哪一層，改掉哪個決定？**
 
 魔塔評測用逐回合遊戲觀察 AI 如何規劃與修正。玩家每次提交一條指令，離線裁判重播整段路線，找出失去勝路的位置，並算出通關需要改動的最少步數。
 
@@ -37,7 +37,9 @@ python -m magic_tower_eval records --published --format csv --out runs/records.c
 python -m scripts.verify_release
 ~~~
 
-第一行重播六版公開紀錄，第二行匯出新檔。最後一行會比對分析表和 60 局重播中的 1,109 次提交。[JSON 欄位與操作指南](research/methodology/rc61.md) · [施測與重現](research/methodology/reproduction.md)
+第一行重播六版公開紀錄，第二行匯出新檔。最後一行會比對分析表、60 局重播中的 1,109 次提交與 26 個 Bot 資料檔。執行完整測試請用 `python -m unittest discover -s tests`。
+
+[JSON 欄位與操作指南](research/methodology/rc61.md) · [重建 Bot 實驗](research/methodology/rc61.md#重建策略-bot-實驗) · [施測與重現](research/methodology/reproduction.md)
 
 ## RC6 黑塔 · 只能問三次，模型會問什麼？
 

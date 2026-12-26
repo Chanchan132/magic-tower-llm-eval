@@ -18,7 +18,7 @@
   };
   const modelName = name => name.replace('5-5', '5.5').split('-').map(
     part => part === 'gpt' ? 'GPT' : part[0].toUpperCase() + part.slice(1)
-  ).join(' ');
+  ).join(' ').replace(/^GPT /, 'GPT-');
   const label = (field, value) => field === 'rc' ? 'RC' + value :
     field === 'model' ? modelName(value) : labels[value] || value;
   const el = (tag, text = '', cls = '') => {

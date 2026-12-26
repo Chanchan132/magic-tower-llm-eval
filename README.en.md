@@ -4,7 +4,7 @@
 
 <a name="what-the-benchmark-measures"></a>
 
-On floor 11, the model sees the final boss for the first time. The player is still alive, but the last winning route may have closed on floor 4. **With a single rewind, which decision should it change?**
+Faultline Tower reveals its 15 floors in groups of five. On floor 11, the model sees the final boss stats for the first time. The player is still alive, but the last winning route may have closed on floor 4. **With a single rewind, which decision should it change?**
 
 Magic Tower LLM Eval tests planning and revision. A player submits one action per turn. An offline referee replays the route and checks which changes were needed to win.
 
@@ -35,7 +35,9 @@ python -m magic_tower_eval records --published --format csv --out runs/records.c
 python -m scripts.verify_release
 ~~~
 
-The first command replays all six studies. The second writes a new CSV. The last checks the archive against the published tables and 1,109 submissions across 60 web replays. [JSON fields and CLI guide](research/methodology/rc61.en.md) · [Run the tests](tests/)
+The first command replays all six studies. The second writes a new CSV. The last checks the published tables, 1,109 submissions across 60 web replays and 26 Bot data files. Run the test suite with `python -m unittest discover -s tests`.
+
+[JSON fields and CLI guide](research/methodology/rc61.en.md) · [Reproduce the Bot studies](research/methodology/rc61.en.md#reproduce-the-bot-studies) · [Tests](tests/)
 
 ## RC6 Black Tower · What would you ask with three questions?
 
