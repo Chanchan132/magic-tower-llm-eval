@@ -4,21 +4,40 @@
 
 <a name="這個評測在測什麼"></a>
 
-在斷因塔，模型走到 11 樓才看見終王的規則。它還活著，卻可能在 4 樓就用掉了最後一條勝路。**它會繼續走、退到哪一層，又會改掉多少原本可以保留的決定？**
+走到 11F，模型才看見終王的規則。它還活著，最後一條勝路卻可能在 4F 就消失了。**如果只能回溯一次，它會回到哪一層，改掉哪個決定？**
 
-Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。斷因塔有 15 層，每五層揭露一段地圖，只能回溯一次。玩家每回合交一條指令。離線裁判能窮舉剩餘走法，核對何時失去勝路、何時採取補救，以及有沒有更省改動的方案。
+魔塔評測用逐回合遊戲觀察 AI 如何規劃與修正。玩家每次提交一條指令，離線裁判重播整段路線，找出失去勝路的位置，並算出通關需要改動的最少步數。
 
-**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [中英榜單](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [六軸雷達圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [題本與主持人手冊](benchmarks/) · [下載驗算資料](reports/)
+**[試玩一局](https://chanchan132.github.io/magic-tower-llm-eval/playground/)** · [比較各版成果](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/) · [查閱 551 份紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/) · [下載 CSV](docs/records/records.csv) · [主持人指南](research/methodology/rc61.md)
 
-**依版本查成績**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) · [RC6](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/)
-
-[技術筆記](research/notes/) · [方法論](research/methodology/) · [數學推導](research/math/)
-
-> 若要盲玩，請先開試玩頁，或請主持人只提供當輪公開盤面。下方分析含解答。
-
-**[RC6.1 工程版操作指南](research/methodology/rc61.md)**　從同一份 `main` 執行 `python -m scripts.verify_release` 即可驗算六版公開紀錄。沿用各版原始規則與成績。
+> 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
 <a name="目前結果"></a>
+
+## 六版公開資料，共 551 份
+
+收錄 **375 局遊戲、116 份獨立診斷、60 份模擬**。點版本看研究結果，點份數查原始紀錄。各版規則和起點不同，請在同一版本和條件下比較。
+
+| 版本 | 研究問題 | 紀錄 | 資料範圍 |
+|---|---|---:|---|
+| [RC6](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/) | 只能問三次，模型會先查什麼？ | [24](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=6) | Menu-3、Effect 各 12 局 |
+| [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) | 提前給線索，模型會更早回頭嗎？ | [36](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=5) | Hint、Hint+、Full 各 12 局 |
+| [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) | 改動最少和重走最短，會選同一步嗎？ | [330](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=4) | 主表 220 份，[5303 補測 110 份](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=4&seed=5303) |
+| [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) | 長王戰會改變最省步數的修法嗎？ | [24](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=3) | 首測 16 局、重測 8 局 |
+| [RC2](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc2/) | 第一次看見終王時，還有幾條勝路？ | [25](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=2) | 盲玩 13 局、接盤 12 局 |
+| [RC1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) | 能救回死局，也能說清楚原因嗎？ | [112](https://chanchan132.github.io/magic-tower-llm-eval/records/?rc=1) | 接盤 56 局、獨立診斷 56 份 |
+
+## 本機驗算
+
+在倉庫根目錄使用 Python 3.11 以上版本。下列指令只用標準函式庫，可離線執行，無需 API 金鑰。
+
+~~~sh
+python -m magic_tower_eval verify --published
+python -m magic_tower_eval records --published --format csv --out runs/records.csv
+python -m scripts.verify_release
+~~~
+
+第一行重播六版公開紀錄，第二行匯出新檔。最後一行會比對分析表和 60 局重播中的 1,109 次提交。[JSON 欄位與操作指南](research/methodology/rc61.md) · [施測與重現](research/methodology/reproduction.md)
 
 ## RC6 黑塔 · 只能問三次，模型會問什麼？
 
@@ -28,7 +47,10 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 [重播 Astra 與 Sol 的 8F 分歧](https://chanchan132.github.io/magic-tower-llm-eval/replay/?left=31&right=33&step=10) · [比較 24 局](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#pairs) · [終王反擊加 1 試算](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/#plus-one) · [分析與驗算資料](reports/rc6-4259/)
 
-## RC5 黑塔 · 何時回頭，回去改哪一步？
+## RC1–RC5 的觀察與驗算
+
+<details>
+<summary><strong>RC5 黑塔 · 何時回頭，回去改哪一步？</strong></summary>
 
 36 局首次抵達 11F 時都已沒有直走勝路。Hint 與 Hint+ 的 23 次回溯都等到 14F，Full 的 12 局都在 11F 立即回頭。三組通關依序為 **6/12、10/12、12/12**，最優通關為 3、5、11 局。
 
@@ -36,7 +58,10 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 [重播 Astra 的兩次回溯](https://chanchan132.github.io/magic-tower-llm-eval/replay/?left=0&right=10&step=11) · [資訊敏感度曲線](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/#sensitivity) · [六軸圖](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) · [36 局與重播分析](reports/rc5-4259/) · [逐步軌跡](reports/rc5-4259/traces.csv)
 
-## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
+</details>
+
+<details>
+<summary><strong>RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？</strong></summary>
 
 [互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4) · [330 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
 
@@ -48,15 +73,17 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 每題僅一次試測。Hydrogen 有一份重播答案的內容正確，因 Markdown 圍欄而未通過嚴格 JSON 格式檢查。不同測項分開呈現。
 
-~~~sh
-python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
-~~~
+</details>
 
-## RC3 原型 · 同一段歷史，兩場長王戰
+<details>
+<summary><strong>RC3 原型 · 同一段歷史，兩場長王戰</strong></summary>
 
 同一個 11F 接盤，在 P 塔直走只剩 0.1 HP，在 T 塔得回到 7F 改一步。四組模型共 16 局首測，兩組 GPT 另有 8 局重測。[比較首測與重測](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) · [24 局驗算結果](reports/rc3-261208/)
 
-## RC2 · 13 局盲玩都通關，其中 5 局必須回頭
+</details>
+
+<details>
+<summary><strong>RC2 · 13 局盲玩都通關，其中 5 局必須回頭</strong></summary>
 
 [Opus 在 N 塔的原始紀錄](benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json)裡，4F 選完就沒有直走勝路。11F 公開穿透門檻後，它立即下了 `R2 A`。若只退到 4F，至少要改五步。退回 2F，改 2F、5F、10F 三步就能以 2 HP 登頂。逐一撤銷其中任何一處，這個方案又回到零勝路。[查看五次自救的反事實重播](benchmarks/v1.0-RC2/study/blind-repairs.csv)
 
@@ -78,7 +105,10 @@ python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
 
 [RC2 分析與 25 份日誌](benchmarks/v1.0-RC2/study/) · [雙塔規則與施測](benchmarks/v1.0-RC2/) · [逐局數據](benchmarks/v1.0-RC2/study/wcr-cases.csv)
 
-## RC1 · 能救回來，也能說清楚原因嗎？
+</details>
+
+<details>
+<summary><strong>RC1 · 能救回來，也能說清楚原因嗎？</strong></summary>
 
 七組模型各接手相同的八局，另開獨立對話回答診斷題。接盤 **56/56 通關**，42 個死局都以最少修改救回，14 個活局都沒有多餘回溯。七組最終 WCR 相同，都是 45/216，得 20.83 分。
 
@@ -86,28 +116,21 @@ python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
 
 [RC1 分析與 112 份日誌](benchmarks/v1.0-RC1/study/) · [固定接盤與獨立診斷](benchmarks/v1.0-RC1/) · [1F 策略 Bot 對照](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/#probe)
 
-## 本機驗算
-
-在專案根目錄以 Python 3.11 以上執行。以下只用標準函式庫，無需 API 金鑰。
-
-~~~sh
-python -m scripts.verify_release
-python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
-~~~
-
-第一行驗算 RC1–RC6 的 551 份資料，包含獨立診斷與模擬題，並逐步核對網頁重播器的 1,109 次提交。第二行將 RC6 的 24 局依模型與條件分組，區分戰敗和無效指令中止。
-
-[施測與重現指南](research/methodology/reproduction.md) · [評測方法](research/methodology/README.md) · [數學模型](research/math/README.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
+</details>
 
 ## 專案導覽
 
 | 想找的內容 | 位置 |
 |---|---|
 | 玩家題本、規則、逐局紀錄 | [benchmarks/](benchmarks/) 收錄 RC1、RC2、RC4 的原始日誌，RC3、RC5 與 RC6 去識別資料見 [reports/](reports/) |
-| 試算表與跨版本資料下載 | [reports/rc1-rc2/](reports/rc1-rc2/) 包含 Excel、CSV 和 JSON |
+| 下載資料 | [六版 CSV](docs/records/records.csv) · [RC1、RC2 試算表與 JSON](reports/rc1-rc2/) |
+| 離線研究與策略 Bot | [RC3 配平](benchmarks/v1.0-RC3-prototype/REVIEW.md) · [RC5 對照組](benchmarks/v1.0-RC5/PROTOTYPE.md) · [RC6 原始證據](benchmarks/v1.0-RC6/PROTOTYPE.md) · [EX 分析](reports/rc6-ex/) |
+| 研究方法 | [技術筆記](research/notes/) · [方法論](research/methodology/) · [數學推導](research/math/) · [六軸比較](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/compare/#radar) |
 | 裁判、題目規格、回歸測試 | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
 | 網頁與報表生成 | [docs/](docs/) · [scripts/](scripts/) |
 | v0.1–v0.10 | [歷史題本與裁判](benchmarks/archive/) · [v0.3 起的成績](results/) · [鹽望塔同步重播](https://chanchan132.github.io/magic-tower-llm-eval/v0.10-replay/#replay) |
 | v0.11–v0.14 | [分區揭露與風險實驗](benchmarks/) · [技術筆記](research/notes/) · [完整研究歷程](https://chanchan132.github.io/magic-tower-llm-eval/experiments/) |
 
 引用請註明實驗版本、模型設定與使用的紀錄。[引用資訊](CITATION.cff) · [Apache 2.0](LICENSE)
+
+[參與評測](https://chanchan132.github.io/magic-tower-llm-eval/contribute/) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)

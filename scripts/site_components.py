@@ -34,6 +34,8 @@ def shell(path: Path):
     active = parts[0] if parts else ""
     if active in ("play", "v0.10-replay"):
         active = "playground"
+    if active == "records":
+        active = "leaderboard"
     if active == "models":
         active = "experiments"
     links = []
@@ -77,5 +79,7 @@ def shell(path: Path):
             target = "../" + (slug + "/" if slug else "")
             current = ' aria-current="page"' if parts[1] == slug else ""
             items.append(f'<a href="{target}"{current}>{label}</a>')
+        query = f"?rc={parts[1][2:]}" if parts[1].startswith("rc") else ""
+        items.append(f'<a href="../../records/{query}">查紀錄</a>')
         sections["series"] = '<nav class="series" aria-label="RC 版本">' + "".join(items) + "</nav>"
     return sections

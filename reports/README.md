@@ -4,6 +4,8 @@
 
 [Neon 十局與複合死局修復](neon-4259.md) · [八筆反事實驗算](rc6-4259/neon-repairs.csv)
 
+[公開紀錄庫](https://chanchan132.github.io/magic-tower-llm-eval/records/) · [六版 CSV](../docs/records/records.csv) · [欄位與驗算](../research/methodology/rc61.md)　375 局遊戲、116 份診斷、60 份模擬各自解讀。Bot 與反事實試算另列。
+
 **RC6 黑塔 · 4259 · Menu-3 與 Effect**　[中文分析](rc6-4259/) · [English](rc6-4259/README.en.md) · [24 局指令](rc6-4259/runs.json) · [逐局結果](rc6-4259/cases.csv) · [451 次提交](rc6-4259/traces.csv) · [終王反擊試算](rc6-4259/counterfactuals.csv) · [驗算程式](rc6-4259/replay.py)
 
 **RC6 黑塔原型**　[320 座塔 EX 平衡分析](rc6-ex/) · [種子與勝路](rc6-ex/routes.csv) · [Bot 對照](../benchmarks/v1.0-RC6/RESULTS.md)

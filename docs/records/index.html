@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公開紀錄庫｜魔塔評測</title>
+  <meta name="description" content="逐筆查閱六版魔塔評測的遊戲、診斷與模擬。按模型和條件篩選，下載 CSV 或開啟單局重播。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="公開紀錄庫｜魔塔評測">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="records.css?v=d77c82ff94f6">
+  <script defer src="../site.js?v=8b83c4584985"></script>
+  <script defer src="records.js?v=b9dad1c88ddb"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/records/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/records/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/records/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/records/">
+<link rel="stylesheet" href="../language.css?v=aeec3dcdedc4">
+<script defer src="../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../">首頁</a>
+        <a href="../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../playground/">互動實驗</a>
+        <a href="../method/">評測方法</a>
+        <a href="../experiments/">研究歷程</a>
+        <a href="../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../en/records/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content">
+  <div class="archive-head">
+    <div class="container intro">
+      <div>
+        <p class="kicker">Magic Tower · RC1–RC6</p>
+        <h1>公開紀錄庫</h1>
+        <p class="lede">選一座塔查看該版本的紀錄。展開模型名稱，核對這一局的起點、回溯與裁判結果。</p>
+        <div class="actions-row">
+          <a id="full-download" href="records.csv?v=f6665bc38dc9" class="button-link main" download="magic-tower-rc1-rc6.csv">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>下載完整 CSV</a>
+          <a class="more" href="../contribute/#verify">自己驗算 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure id="overview" hidden>
+        <div id="towers" role="group" aria-label="依版本篩選"></div>
+        <figcaption>
+          <span>每格一份紀錄</span>
+          <span class="key game">遊戲 <b id="games"></b></span>
+          <span class="key diagnosis">診斷 <b id="diagnoses"></b></span>
+          <span class="key simulation">模擬 <b id="simulations"></b></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="container archive-body">
+    <noscript><p>互動篩選需要 JavaScript。可直接下載完整 CSV，或查看 <a href="../leaderboard/">各版成績</a>。</p></noscript>
+    <p id="loading" role="status" hidden>正在讀取逐局紀錄…</p>
+    <div id="comparison" hidden>
+      <div class="compact">
+        <button type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">篩選條件</button>
+        <button type="reset" form="filters">清除篩選</button>
+      </div>
+      <p id="selection"></p>
+      <form id="filters" aria-label="篩選公開紀錄">
+        <label>版本<select id="rc"></select></label>
+        <label>模型<select id="model"></select></label>
+        <label>種子<select id="seed"></select></label>
+        <label>任務<select id="track"></select></label>
+        <label>條件或試次<select id="condition"></select></label>
+        <label>判定<select id="result"></select></label>
+        <button type="reset" id="reset">清除篩選</button>
+      </form>
+      <div class="result-bar">
+        <h2 id="summary" tabindex="-1" aria-live="polite" aria-atomic="true"></h2>
+        <div class="tools">
+          <button id="share" type="button">複製連結</button>
+          <button id="download" type="button">匯出篩選結果</button>
+        </div>
+      </div>
+      <p id="message" role="status"></p>
+      <input id="share-url" type="text" aria-label="目前的查詢網址" readonly hidden>
+      <p id="context"></p>
+      <table id="results" aria-labelledby="summary">
+        <thead><tr>
+          <th scope="col">模型與設定</th>
+          <th scope="col">版本與種子</th>
+          <th scope="col">任務與塔別</th>
+          <th scope="col">條件或試次</th>
+          <th scope="col">判定</th>
+          <th scope="col">回溯位置</th>
+          <th scope="col">查閱</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>
+        <p>這組條件沒有紀錄。試著放寬條件或清除篩選。</p>
+        <button type="reset" form="filters">顯示全部紀錄</button>
+      </div>
+      <nav id="pages" aria-label="紀錄分頁">
+        <button type="button" id="prev">← 上一頁</button>
+        <span id="page"></span>
+        <button type="button" id="next">下一頁 →</button>
+      </nav>
+    </div>
+    <aside class="notes">
+      <h2>怎麼讀這些紀錄？</h2>
+      <p>遊戲看通關與回溯，診斷看各項條件是否同時答對，模擬看指定路線的計算是否完全吻合。不同版本各自計分。</p>
+      <p>RC4 的 5303 為補測。RC3 的第二次作答另標重測。空白欄位代表未提供或不適用，零表示實際數值。</p>
+      <div class="actions-row">
+        <a href="../leaderboard/">各版成績 →</a>
+        <a href="../models/">歷代模型紀錄 →</a>
+        <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/research/methodology">資料欄位與重現方法 ↗</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

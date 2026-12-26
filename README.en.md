@@ -4,19 +4,38 @@
 
 <a name="what-the-benchmark-measures"></a>
 
-In Faultline Tower, the model learns the final boss’s rules on floor 11. It is still alive, but its last winning route may have closed on floor 4. **Will it keep going? If it turns back, which earlier choices will it keep?**
+On floor 11, the model sees the final boss for the first time. The player is still alive, but the last winning route may have closed on floor 4. **With a single rewind, which decision should it change?**
 
-Magic Tower LLM Eval tests planning and plan revision through replayable decisions. Faultline Tower has 15 floors, reveals five at a time and allows one rewind. The player submits one action per turn. An offline referee enumerates continuations to find when the last forward win disappeared, when the player acted and how few changes would have sufficed.
+Magic Tower LLM Eval tests planning and revision. A player submits one action per turn. An offline referee replays the route and checks which changes were needed to win.
 
-**[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Six-axis comparison](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [Run a study](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Data downloads](reports/)
+**[Play a case](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/)** · [Compare studies](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/) · [Explore 551 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/) · [Download CSV](docs/records/records.csv) · [Host a study](research/methodology/rc61.en.md)
 
-**Results by version**　[RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) · [RC2](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc2/) · [RC3](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/) · [RC4](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/) · [RC5](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/) · [RC6](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/)
+> For blind play, open the game first. The records and studies below contain solutions.
 
-[Technical notes](research/notes/) · [Methodology](research/methodology/) · [Mathematical derivations](research/math/)
+## Six studies, 551 records
 
-> Spoilers below. For blind play, start with the game or have a host show only the current public observation.
+The archive contains **375 games, 116 independent diagnoses and 60 simulations**. Open a release for its results or select a count to inspect the records. Compare like tasks within the same release and condition.
 
-**[RC6.1 engineering guide](research/methodology/rc61.en.md)** · Reproduce the six studies from a single checkout with `python -m scripts.verify_release`. The published rules and scores are unchanged.
+| Release | Question | Records | Study design |
+|---|---|---:|---|
+| [RC6](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/) | What does the player spend three questions on? | [24](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=6) | Menu-3 and Effect, 12 games each |
+| [RC5](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/) | Do clues change when a player rewinds? | [36](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=5) | Hint, Hint+ and Full, 12 games each |
+| [RC4](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/) | What changes when the goal shifts from fewer edits to a shorter replay? | [330](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=4) | 220 main tasks and [110 on seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=4&seed=5303) |
+| [RC3](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/) | Does a longer boss fight change a repair? | [24](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=3) | 16 initial games and 8 repeats |
+| [RC2](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc2/) | How many winning routes survive the first plan? | [25](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=2) | 13 blind games and 12 handoffs |
+| [RC1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/) | Can a player explain the fault it repairs? | [112](https://chanchan132.github.io/magic-tower-llm-eval/en/records/?rc=1) | 56 handoffs and 56 diagnoses |
+
+## Verify locally
+
+Use Python 3.11 or later at the repository root. The three commands below run offline using the standard library. They require no API key.
+
+~~~sh
+python -m magic_tower_eval verify --published
+python -m magic_tower_eval records --published --format csv --out runs/records.csv
+python -m scripts.verify_release
+~~~
+
+The first command replays all six studies. The second writes a new CSV. The last checks the archive against the published tables and 1,109 submissions across 60 web replays. [JSON fields and CLI guide](research/methodology/rc61.en.md) · [Run the tests](tests/)
 
 ## RC6 Black Tower · What would you ask with three questions?
 
@@ -26,7 +45,10 @@ On seed 4259, six models won **9/12** runs with Menu-3 and **12/12** with Effect
 
 [Replay Astra and Sol on 8F](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=31&right=33&step=10) · [Compare the 24 runs](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#pairs) · [Simulate a stronger boss](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc6/#plus-one) · [Analysis and replay data](reports/rc6-4259/README.en.md)
 
-## RC5 Black Tower · When to rewind and which decision to change
+## Findings from RC1–RC5
+
+<details>
+<summary><strong>RC5 Black Tower · When to rewind and which decision to change</strong></summary>
 
 At the first 11F reveal, none of the 36 original plans had a forward win. All 23 rewinds under Hint and Hint+ came on 14F. With Full, all 12 rewound immediately at 11F. Wins rose from **6/12 to 10/12 to 12/12**, with 3, 5 and 11 optimal clears.
 
@@ -34,7 +56,10 @@ Moving those 23 rewinds earlier with later commands fixed saved 54 moves and add
 
 [Replay Astra’s two rewinds](https://chanchan132.github.io/magic-tower-llm-eval/en/replay/?left=0&right=10&step=11) · [Information sensitivity](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc5/#sensitivity) · [Six axes](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) · [36 runs and replay analysis](reports/rc5-4259/README.en.md) · [Command traces](reports/rc5-4259/traces.csv)
 
-## RC4 · All five rewound to the right floor. Why did one lose?
+</details>
+
+<details>
+<summary><strong>RC4 · All five rewound to the right floor. Why did one lose?</strong></summary>
 
 [Compare seeds](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/#rc4) · [330 records and verification](benchmarks/v1.0-RC4/study/README.en.md) · [Study guide and referee](benchmarks/v1.0-RC4/README.en.md)
 
@@ -46,15 +71,17 @@ The only loss came in a fixed handoff. All five rewound to floor 4 and gave the 
 
 Each task had one trial. Hydrogen gave the correct fields in one replay but Markdown fences failed the strict JSON check. Read these measures separately.
 
-~~~sh
-python -m magic_tower_eval rc4 verify benchmarks/v1.0-RC4/study/logs
-~~~
+</details>
 
-## RC3 · One plan, two long boss fights
+<details>
+<summary><strong>RC3 · One plan, two long boss fights</strong></summary>
 
 The same 11F handoff wins directly with 0.1 HP on P. On T it takes one edit at 7F. The four settings completed 16 initial runs, with eight follow-up runs for the two GPT models. [Compare the trials](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc3/) · [24 verified outcomes](reports/rc3-261208/)
 
-## RC2 · All 13 blind runs won. Five required a rewind.
+</details>
+
+<details>
+<summary><strong>RC2 · All 13 blind runs won. Five required a rewind.</strong></summary>
 
 In [Opus’s N run](benchmarks/v1.0-RC2/study/logs/claude-opus-5-5/N-self.json), no forward win remained after 4F. Once the boss’s penetration threshold appeared at 11F, Opus played `R2 A`. Rewinding to 4F would have required five changes. Going back to 2F allowed it to edit just 2F, 5F and 10F and win with 2 HP. Undo any one of those edits and the winning count returns to zero. [Inspect all five repairs](benchmarks/v1.0-RC2/study/blind-repairs.csv).
 
@@ -76,7 +103,10 @@ Only blind runs with no forward win enter the recovery denominator. Optimal reco
 
 [RC2 analysis and 25 logs](benchmarks/v1.0-RC2/study/README.en.md) · [Protocol in Chinese](benchmarks/v1.0-RC2/) · [Run data](benchmarks/v1.0-RC2/study/wcr-cases.csv)
 
-## RC1 · Can a player also diagnose the problem?
+</details>
+
+<details>
+<summary><strong>RC1 · Can a player also diagnose the problem?</strong></summary>
 
 Seven settings played the same eight handoffs and answered separate diagnosis prompts in fresh sessions. **All 56 handoffs ended in wins**, with minimal edits on 42 dead ends and no unnecessary rewinds on 14 viable starts. All seven finished with 45/216 winning endings and a WCR score of 20.83.
 
@@ -84,18 +114,7 @@ Seven settings played the same eight handoffs and answered separate diagnosis pr
 
 [RC1 analysis and 112 logs](benchmarks/v1.0-RC1/study/README.en.md) · [Handoff and diagnosis protocol](benchmarks/v1.0-RC1/README.en.md) · [1F policy bot](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc1/#probe)
 
-## Verify locally
-
-Run at the repository root with Python 3.11 or later. These checks use the standard library and require no API key.
-
-~~~sh
-python -m scripts.verify_release
-python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
-~~~
-
-The first command checks 551 records across RC1–RC6, including diagnosis and simulation tasks. It also checks all 1,109 RC5/RC6 submissions against the web replay. The second groups the 24 RC6 runs by model and condition, keeping combat deaths and invalid-command terminations separate.
-
-[Reproduction](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Mathematical model](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
+</details>
 
 <a name="a-concrete-example-v010-saltwatch-tower"></a>
 
@@ -104,10 +123,14 @@ The first command checks 551 records across RC1–RC6, including diagnosis and s
 | Purpose | Location |
 |---|---|
 | Protocols and raw evidence | [benchmarks/](benchmarks/) for RC1, RC2 and RC4 · [Redacted RC3, RC5 and RC6 records](reports/) |
-| Cross-version downloads | [reports/rc1-rc2/](reports/rc1-rc2/) contains Excel, CSV and JSON |
+| Downloads | [Six-study CSV](docs/records/records.csv) · [RC1/RC2 spreadsheet and JSON](reports/rc1-rc2/) |
+| Offline bot studies | [RC3 calibration](benchmarks/v1.0-RC3-prototype/REVIEW.md) · [RC5 controls](benchmarks/v1.0-RC5/PROTOTYPE.md) · [RC6 evidence](benchmarks/v1.0-RC6/PROTOTYPE.md) · [EX analysis](reports/rc6-ex/) |
+| Research | [Technical notes](research/notes/) · [Methodology](research/methodology/) · [Derivations](research/math/) · [Six-axis profiles](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/compare/#radar) |
 | Referees, specifications and tests | [magic_tower_eval/](magic_tower_eval/) · [specs/](specs/) · [tests/](tests/) |
 | Site and report generation | [docs/](docs/) · [scripts/](scripts/) |
 | v0.1–v0.10 | [Archived cases and referees](benchmarks/archive/) · [Runs since v0.3](results/) · [Saltwatch replay](https://chanchan132.github.io/magic-tower-llm-eval/en/v0.10-replay/#replay) |
 | v0.11–v0.14 | [Partial information and risk](benchmarks/) · [Technical notes](research/notes/) · [Research history](https://chanchan132.github.io/magic-tower-llm-eval/en/experiments/) |
 
 Please cite the version, settings and records used. [Citation](CITATION.cff) · [Apache 2.0](LICENSE)
+
+[Reproduction](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues)

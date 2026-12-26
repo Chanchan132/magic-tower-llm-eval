@@ -17,6 +17,7 @@
 | [RC3](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc3/) | 長王戰與防禦如何影響最小修復？ | [首測與重測](../reports/rc3-261208/) |
 | [RC4](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/) | 改動最少與重走最短會導向不同決定嗎？ | [雙目標與鏡像配對](../benchmarks/v1.0-RC4/study/) |
 | [RC5](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc5/) | 提示改變時，回溯時機與修復成本如何變化？ | [36 局與 31 組反事實重播](../reports/rc5-4259/) |
+| [RC6](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc6/) | 三次提問的額度下，玩家會先查什麼，又保留了哪些原決策？ | [24 局與重播](../reports/rc6-4259/) · [EX 選題分析](../reports/rc6-ex/) |
 
 ## 依研究問題查閱
 
