@@ -4,7 +4,7 @@
 
 A model learns the final boss stats on floor 11. Can it recognize when its original seven decisions still permit a win? If a revision is necessary, will it change its repair when the user changes the objective?
 
-RC4 reuses RC1 integer combat, 15 floors, ten three-way decisions, reveals on floors 1, 6 and 11, and one rewind after the last reveal. Players see only the current observation. A host runs the Python referee separately. The [report](study/README.en.md) includes spoilers, 220 records for the five-setting comparison and 66 more from three settings on 5303.
+RC4 reuses RC1 integer combat, 15 floors, ten three-way decisions, reveals on floors 1, 6 and 11, and one rewind after the last reveal. Players see only the current observation. A host runs the Python referee separately. The [report](study/README.en.md) includes spoilers, 220 records for the five-setting comparison and 110 more from the same five settings on 5303.
 
 ## Start small
 

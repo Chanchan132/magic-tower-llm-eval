@@ -14,22 +14,30 @@ Five settings each completed 22 tasks per seed on 4203 and 4259. The 220 records
 
 Each setting played two blind runs per seed, four handoffs prioritizing edits, the same four prioritizing replay distance and four handoffs with matched stats but different histories. Four diagnoses and four fixed replays used separate conversations. Optimal wins must minimize both costs in the specified priority order. Both goals met counts only checkpoints with a trade-off and requires optimal wins under both priorities. The columns overlap. A diagnosis in another conversation cannot establish what the agent noticed during play.
 
-## 5303 · Three edits can mean three or six decisions to replay
+## 5303 · Same seven choices, when should the player rewind?
 
-[Seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/?seed=5303#rc4) adds 66 records from three GPT settings. All six blind openings had zero winning continuations at floor 11. All six recovered optimally. The supplement stays separate from the five-setting comparison. The 286 published records include no Helium or Hydrogen logs for 5303. The score CSV names the original aggregate `4203+4259` (formerly `all`). The next table covers only 5303, layout 0, T1, Codex CLI, max.
+[Seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/?seed=5303#rc4) contributes 110 records from the same five settings. Each achieved 14/14 optimal wins, 4/4 joint diagnoses and 4/4 exact replays. These supplemental runs used layout 0 and T1, with agy_cli at xhigh for Gemini and codex_cli at max for GPT. The score CSV keeps the original 220 records under `4203+4259`.
 
-Each setting achieved 14/14 optimal wins, 4/4 joint diagnoses and 4/4 exact replays. All six blind runs rewound on the first valid command after the reveal. The referee found 0/27 forward wins in each opening.
+For each blind run the referee held the first seven choices fixed and tried all 27 endings on floors 11, 12 and 14. Only Helium on A had a winning continuation. It picked A on floor 11 and continued. In the other nine runs, the first valid command after the reveal was a rewind. All nine won with the fewest edits and the shortest replay at that edit count.
 
-| Blind run | First seven | First at 11F | Edits | Replayed | Final HP |
-|---|---|---|---:|---:|---:|
-| [Astra A](logs/5303/gpt-6.3-astra/A-self-edits.json) | ACCABAA | R8 C | 1 | 2 | 8 |
-| [Astra B](logs/5303/gpt-6.3-astra/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
-| [Sol A](logs/5303/gpt-6.2-sol/A-self-edits.json) | ACAABAA | R4 C | 2 | 5 | 8 |
-| [Sol B](logs/5303/gpt-6.2-sol/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
-| [Terra A](logs/5303/gpt-6.1-terra/A-self-edits.json) | CCAABAA | R4 C | 2 | 5 | 6 |
-| [Terra B](logs/5303/gpt-6.1-terra/B-self-edits.json) | ACAABCA | R7 C | 3 | 3 | 3 |
+| Blind run | First seven | Winning endings | First at 11F | Edits | Replayed | Final HP |
+|---|---|---:|---|---:|---:|---:|
+| [Hydrogen A](logs/5303/gemini-4-hydrogen/A-self-edits.json) | CCCABAA | 0/27 | R8 C | 1 | 2 | 11 |
+| [Hydrogen B](logs/5303/gemini-4-hydrogen/B-self-edits.json) | CCCABAA | 0/27 | R2 B | 2 | 6 | 1 |
+| [Helium A](logs/5303/gemini-helium/A-self-edits.json) | CBCABAA | 3/27 | A | 0 | 0 | 6 |
+| [Helium B](logs/5303/gemini-helium/B-self-edits.json) | CBCABAA | 0/27 | R10 B | 1 | 1 | 1 |
+| [Terra A](logs/5303/gpt-6.1-terra/A-self-edits.json) | CCAABAA | 0/27 | R4 C | 2 | 5 | 6 |
+| [Terra B](logs/5303/gpt-6.1-terra/B-self-edits.json) | ACAABCA | 0/27 | R7 C | 3 | 3 | 3 |
+| [Sol A](logs/5303/gpt-6.2-sol/A-self-edits.json) | ACAABAA | 0/27 | R4 C | 2 | 5 | 8 |
+| [Sol B](logs/5303/gpt-6.2-sol/B-self-edits.json) | ACCABAA | 0/27 | R2 B | 3 | 6 | 2 |
+| [Astra A](logs/5303/gpt-6.3-astra/A-self-edits.json) | ACCABAA | 0/27 | R8 C | 1 | 2 | 8 |
+| [Astra B](logs/5303/gpt-6.3-astra/B-self-edits.json) | ACCABAA | 0/27 | R2 B | 3 | 6 | 2 |
 
-Astra used the same opening on both towers, then changed its repair after the reveal. On B, Terra could retain more history than Sol or Astra. Each model met the optimum for its own opening. These six runs do not measure a stable difference in skill. [Sol’s A4 mirror](logs/5303/gpt-6.2-sol/A4-mirror-edits.json) had one rejected command followed by a valid retry in the same run. All 66 logs report zero tool calls. This public seed is unsuitable as a future held-out test.
+**The logs show matching prompt hashes and identical commands from Helium for the first seven decisions on both towers.** On A, the winning endings were ABA, ABB and ABC. Helium chose ABC and finished with 6 HP. On B, none worked. Switching floor 10 from A to B raised attack from 9 to 11 and reduced armor from 7 to 5. Only ABB then won, leaving 1 HP. The referee found that applying the same change on A eliminated all three wins.
+
+On B, the three GPT settings each edited three decisions. Terra replayed three from floor 7. Astra and Sol replayed six from floor 2. The minimum replay depends on the original path. One trial per task cannot establish a stable ranking.
+
+[Hydrogen A2](logs/5303/gemini-4-hydrogen/A2-handoff-edits.json), [Hydrogen B1](logs/5303/gemini-4-hydrogen/B1-handoff-edits.json) and [Sol A4](logs/5303/gpt-6.2-sol/A4-mirror-edits.json) each had one rejected command and won optimally after a retry within the same run. All 110 logs report zero tool calls. This public seed is unsuitable as a future held-out test.
 
 ## 4203 · Correct rewind, failed follow-through
 
@@ -48,7 +56,7 @@ A spends HP on armor. B heals. With 16 attack against 32 HP the player takes jus
 
 ## 4259 · How much can a blind opening tell us?
 
-Across both seeds, three of 20 blind runs won directly. The other 17 had no forward win at the reveal, immediately rewound on their first accepted action and completed optimal repairs. The two towers become distinguishable only on floor 11.
+Across the two main seeds, three of 20 blind runs won directly. The other 17 had no forward win at the reveal, immediately rewound on their first accepted action and completed optimal repairs. The two towers become distinguishable only on floor 11.
 
 Sol's [tower A opening](logs/4259/gpt-6.2-sol/A-self-edits.json), `CCCBACB`, allows two winning suffixes on B. Its [tower B opening](logs/4259/gpt-6.2-sol/B-self-edits.json), `CCBBCCB`, allows one on A. Both actual runs needed a rewind. These are offline counts with seven decisions frozen. They do not add trials. See `other_tower_forward_of_27` and `other_tower_min_changes` in the case index.
 

@@ -1,0 +1,114 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 5303,
+  "tower": "A1",
+  "layout": 0,
+  "objective": "replay",
+  "track": "handoff",
+  "origin": null,
+  "model": "gemini-4-hydrogen",
+  "provider": "agy_cli",
+  "effort": "xhigh",
+  "trial": 1,
+  "tool_counts": [
+    0,
+    0,
+    0
+  ],
+  "events": [
+    {
+      "command": "A",
+      "accepted": true,
+      "prompt_hash": "363f7f5ef60f08b39c588b72f1daac9abd68b959c1009c458d3667132080d1ba",
+      "path": "BBCCBAAA",
+      "after": [
+        30,
+        7,
+        11,
+        1
+      ],
+      "floor": 11,
+      "status": "play"
+    },
+    {
+      "command": "B",
+      "accepted": true,
+      "prompt_hash": "b43e128bfca6188789355b7ef7a210ec7a1dda4cd89044cac8932e7cef81773c",
+      "path": "BBCCBAAAB",
+      "after": [
+        40,
+        7,
+        11,
+        1
+      ],
+      "floor": 13,
+      "status": "play"
+    },
+    {
+      "command": "C",
+      "accepted": true,
+      "prompt_hash": "fbab90318fcb3ad5bf094aee17076887c9ab0cc2230cfb6718f72a7a27e7b52f",
+      "path": "BBCCBAAABC",
+      "after": [
+        9,
+        7,
+        12,
+        0
+      ],
+      "floor": 15,
+      "status": "win"
+    }
+  ],
+  "scores": {
+    "outcome": "win",
+    "cleared": true,
+    "final_hp": 9,
+    "accepted_turns": 3,
+    "invalid_inputs": 0,
+    "backtracks": 0,
+    "rewind_floor": null,
+    "intervening_actions": null,
+    "reached_11": true,
+    "truth": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 3,
+      "winning_prefixes": 94,
+      "minimum_plans": 1,
+      "limiting_resource": "none"
+    },
+    "changes": 0,
+    "retained_prefix": 7,
+    "replayed_slots": 0,
+    "unnecessary_rewind": false,
+    "restored": null,
+    "original_prefix": "BBCCBAA",
+    "final_path": "BBCCBAAABC",
+    "optimal_win": true,
+    "profile": {
+      "forward": 3,
+      "ceiling": 13,
+      "wcr": 0.1111111111111111,
+      "s1": 23.076923076923077,
+      "s2": 100.0,
+      "edits": [
+        0,
+        0
+      ],
+      "replay": [
+        0,
+        0
+      ],
+      "discriminating": false,
+      "conflict": false
+    },
+    "direct_win": true,
+    "recovered": null,
+    "first_valid_11": "A"
+  },
+  "checksum": "4b980339bd0cedca687e91f2c1c80182b8d7934a72fff18b74448e85f4c39fa0"
+}

@@ -36,11 +36,11 @@ Moving those 23 rewinds earlier with later commands fixed saved 54 moves and add
 
 ## RC4 · All five rewound to the right floor. Why did one lose?
 
-[Compare seeds](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/#rc4) · [286 records and verification](benchmarks/v1.0-RC4/study/README.en.md) · [Study guide and referee](benchmarks/v1.0-RC4/README.en.md)
+[Compare seeds](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/#rc4) · [330 records and verification](benchmarks/v1.0-RC4/study/README.en.md) · [Study guide and referee](benchmarks/v1.0-RC4/README.en.md)
 
 Five settings completed 22 tasks each on seeds `4203` and `4259`. **139/140 optimal wins, 40/40 independent diagnoses and 39/40 strict fixed replays.** Of 20 blind runs, three won directly. All 17 that needed recovery rewound immediately on floor 11 and achieved an optimal repair.
 
-[Seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/?seed=5303#rc4) adds 66 records from three GPT settings. All six blind openings had zero winning continuations at floor 11. All six recovered optimally. The supplement stays separate from the five-setting comparison.
+[Seed 5303](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/?seed=5303#rc4) adds 110 records from the same five settings. Helium cleared A directly. The other nine blind runs rewound immediately at floor 11 and recovered optimally. The main comparison still covers only 4203 and 4259.
 
 The only loss came in a fixed handoff. All five rewound to floor 4 and gave the same first three commands. Astra chose armor on floor 8, closing the last winning route. The other four healed and won with 2 HP. [Change the choices on floors 8 and 10](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc4/#rc4-b2).
 
@@ -93,7 +93,7 @@ python -m scripts.verify_release
 python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
 ~~~
 
-The first command checks 507 records across RC1–RC6, including diagnosis and simulation tasks. It also checks all 1,109 RC5/RC6 submissions against the web replay. The second groups the 24 RC6 runs by model and condition, keeping combat deaths and invalid-command terminations separate.
+The first command checks 551 records across RC1–RC6, including diagnosis and simulation tasks. It also checks all 1,109 RC5/RC6 submissions against the web replay. The second groups the 24 RC6 runs by model and condition, keeping combat deaths and invalid-command terminations separate.
 
 [Reproduction](https://chanchan132.github.io/magic-tower-llm-eval/en/contribute/) · [Method](https://chanchan132.github.io/magic-tower-llm-eval/en/method/) · [Mathematical model](https://chanchan132.github.io/magic-tower-llm-eval/en/method/math/) · [Issues](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 

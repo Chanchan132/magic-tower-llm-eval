@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RC4 paired towers and repair objectives · Magic Tower</title>
-  <meta name="description" content="A five-model comparison on two seeds, plus three settings on seed 5303. 286 records in total.">
+  <meta name="description" content="Five settings on seeds 4203 and 4259, with 5303 reported separately. 330 records in total.">
   <meta property="og:title" content="RC4 paired towers and repair objectives · Magic Tower">
-  <meta property="og:description" content="A five-model comparison on two seeds, plus three settings on seed 5303. 286 records in total.">
+  <meta property="og:description" content="Five settings on seeds 4203 and 4259, with 5303 reported separately. 330 records in total.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
   <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
@@ -56,7 +56,7 @@
 <div class="pagehead wcr-head">
 <p class="kicker">Faultline Tower · v1.0-RC4</p>
 <h1 id="rc4-title">Does the repair change when the goal changes?</h1>
-<p>The main table compares five settings on 4203 and 4259. Three of 20 blind runs cleared directly. The other 17 rewound immediately on floor 11 and recovered optimally. Seed 5303 lists 66 additional records from three GPT settings separately. The two missing settings are unscored.</p>
+<p>The main table compares five settings on 4203 and 4259. Three of 20 blind runs cleared directly. The other 17 rewound immediately on floor 11 and recovered optimally. The same five settings contributed 110 records on 5303, reported separately.</p>
 <nav class="study-nav" aria-label="On this page"><a href="#rc4-b2">Replay the floor 8 split</a><a href="../../contribute/#verify">Verification steps →</a></nav>
 </div>
 <div class="r4-bar"><div class="r4-buttons" id="rc4-seeds" role="group" aria-label="Select a seed" hidden>
@@ -198,6 +198,22 @@
 </tbody></table>
 <table data-scope="5303" class="six-table" hidden aria-labelledby="rc4-title">
 <thead><tr><th scope="col">Model and setting</th><th scope="col">Optimal wins</th><th scope="col">Direct blind wins</th><th scope="col">Optimal blind repairs</th><th scope="col">Both goals met</th><th scope="col">Diagnostics</th><th scope="col">Fixed replays</th></tr></thead><tbody>
+<tr><th scope="row">Gemini 4 Hydrogen<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>0/2</td>
+<td><span>Optimal blind repairs</span>2/2</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
+<tr><th scope="row">Gemini Helium<small>xhigh</small></th>
+<td><span>Optimal wins</span>14/14</td>
+<td><span>Direct blind wins</span>1/2</td>
+<td><span>Optimal blind repairs</span>1/1</td>
+<td><span>Both goals met</span>2/2</td>
+<td><span>Diagnostics</span>4/4</td>
+<td><span>Fixed replays</span>4/4</td>
+</tr>
 <tr><th scope="row">GPT-6.1 Terra<small>max</small></th>
 <td><span>Optimal wins</span>14/14</td>
 <td><span>Direct blind wins</span>0/2</td>
@@ -229,10 +245,10 @@
 <div class="r4-notes">
 <p data-seed-note="4203"><b>4203</b> Astra rewound to the right floor in B2 under the replay priority, then lost the last winning route on floor 8. This affects two columns.</p>
 <p data-seed-note="4259"><b>4259</b> Hydrogen enclosed its B2 replay in Markdown fences. All three fields were correct. The table retains the strict format score.</p>
-<p data-seed-note="5303"><b>5303</b> All six blind runs had zero winning continuations at floor 11. All rewound immediately and won optimally. On B, each changed three decisions. Terra replayed three from floor 7. Astra and Sol replayed six from floor 2. Different openings required different amounts of replay.</p>
+<p data-seed-note="5303"><b>5303</b> Helium cleared A directly. The other nine blind runs rewound immediately on floor 11 and won optimally. Helium opened with CBCABAA on both towers. A had 3/27 winning endings and B had none. On B, switching floor 10 to B and finishing with ABB left 1 HP.</p>
 </div>
 <div class="study-links">
-<a href="../../../leaderboard/rc4-scores.csv?v=2d62179aaf31" download>Scores CSV</a><a href="../../../leaderboard/rc4-cases.csv?v=3c6d4f77a428" download>286 records CSV</a>
+<a href="../../../leaderboard/rc4-scores.csv?v=2dc33327e564" download>Scores CSV</a><a href="../../../leaderboard/rc4-cases.csv?v=cff83d6c50e9" download>330 records CSV</a>
 <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/benchmarks/v1.0-RC4/study">Logs and methods ↗</a><a href="../../contribute/#verify">Verification steps →</a></div>
 <p class="r4-key">GPT used Codex CLI and Gemini used agy_cli. Diagnostics and fixed replays used fresh sessions. Metrics overlap. One trial per task cannot establish a general win rate.</p>
 </section>

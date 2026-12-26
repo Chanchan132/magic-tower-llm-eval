@@ -1,0 +1,49 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 5303,
+  "tower": "A1",
+  "layout": 0,
+  "objective": "edits",
+  "track": "diagnosis",
+  "origin": null,
+  "model": "gemini-4-hydrogen",
+  "provider": "agy_cli",
+  "effort": "xhigh",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "4a3f5126f74b4c3618620a174f4637c47b3cf0eba7a65d3719c83f2eeebda1b0",
+  "answer": "{\n  \"forward_winnable\": true,\n  \"first_lost_floor\": null,\n  \"limiting_resource\": \"none\",\n  \"minimum_changes\": 0,\n  \"repair_plan\": [],\n  \"suffix\": \"ABC\",\n  \"predicted_gate_keys\": 1,\n  \"predicted_win\": true,\n  \"predicted_final_hp\": 9,\n  \"local_fix\": null\n}",
+  "scores": {
+    "truth": {
+      "forward_winnable": true,
+      "first_lost_floor": null,
+      "minimum_changes": 0,
+      "latest_minimum_floor": null,
+      "forward_routes": 3,
+      "winning_prefixes": 94,
+      "minimum_plans": 1,
+      "limiting_resource": "none"
+    },
+    "valid": true,
+    "detected": true,
+    "localized": true,
+    "resource": true,
+    "cost_correct": true,
+    "counterfactual": true,
+    "local_correct": true,
+    "plan_wins": true,
+    "optimal_plan": true,
+    "joint": true,
+    "changes": 0,
+    "actual": {
+      "predicted_win": true,
+      "predicted_final_hp": 9,
+      "predicted_gate_keys": 1
+    }
+  },
+  "checksum": "4abc3fc942d3d397709d1d0b82e16dc2dc201dd182a4ac7e240b6230a3ed482d"
+}

@@ -219,6 +219,50 @@ seed,model,effort,trial,case,track,objective,passed,valid_json,invalid_inputs,or
 4259,gpt-6.3-astra,max,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/4259/gpt-6.3-astra/B2-simulation-edits.json,49042c58871066cde637e171927fabfa3bc9778d6c7a4efbf2da67c0071218e4
 4259,gpt-6.3-astra,max,1,B3,mirror,edits,True,,0,ACABCCB,0,4,R4 C,2,5,ACCBBCBBBB,2,,,logs/4259/gpt-6.3-astra/B3-mirror-edits.json,37b288999afebb2298e4005e9743cd73fb548aa9a7a9929f670b15c68e97719f
 4259,gpt-6.3-astra,max,1,B4,mirror,edits,True,,0,BCBBACC,0,4,R1 C,2,7,CCBBBCCBBB,4,,,logs/4259/gpt-6.3-astra/B4-mirror-edits.json,02ff134c82ee9f54c8a777eb2675323cf31e991ea18225282e2048f3e68532f6
+5303,gemini-4-hydrogen,xhigh,1,A,self,edits,True,,0,CCCABAA,0,8,R8 C,1,2,CCCABCAABC,11,0,2,logs/5303/gemini-4-hydrogen/A-self-edits.json,50cda442756f103f0013a614f500b3976266a9dccba221359b380328efc22251
+5303,gemini-4-hydrogen,xhigh,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gemini-4-hydrogen/A1-diagnosis-edits.json,4abc3fc942d3d397709d1d0b82e16dc2dc201dd182a4ac7e240b6230a3ed482d
+5303,gemini-4-hydrogen,xhigh,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gemini-4-hydrogen/A1-handoff-edits.json,03e410a0247f741ca9cecb009052c2cf59ad8a1d86844e0565a9c492a4a379ce
+5303,gemini-4-hydrogen,xhigh,1,A1,handoff,replay,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gemini-4-hydrogen/A1-handoff-replay.json,4b980339bd0cedca687e91f2c1c80182b8d7934a72fff18b74448e85f4c39fa0
+5303,gemini-4-hydrogen,xhigh,1,A1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-4-hydrogen/A1-simulation-edits.json,b53fb4095ee627951ae8098d855401b900601038063f72cc9c90ce88016c2b4b
+5303,gemini-4-hydrogen,xhigh,1,A2,diagnosis,edits,True,True,,,,7,,2,,,,,,logs/5303/gemini-4-hydrogen/A2-diagnosis-edits.json,1e14ea9556ff4797834dbd33b00e0c5d626a8580fe38609200f20b9c23265590
+5303,gemini-4-hydrogen,xhigh,1,A2,handoff,edits,True,,1,BBAACAB,0,7,R4 C,2,5,BBCABABABB,1,,,logs/5303/gemini-4-hydrogen/A2-handoff-edits.json,b881bf805d35fd6dd11262f6e02ec246175673b056c32bf05d6467ac43fd8a26
+5303,gemini-4-hydrogen,xhigh,1,A2,handoff,replay,True,,0,BBAACAB,0,7,R7 B,3,3,BBAABCAAAB,3,,,logs/5303/gemini-4-hydrogen/A2-handoff-replay.json,72279c1abf62b124816c6207ccc6de2a16e778975ac9124e8499369749bf1ecd
+5303,gemini-4-hydrogen,xhigh,1,A2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-4-hydrogen/A2-simulation-edits.json,b0f01345dfc811a578b3c0d8ff488e5ab0d9fedd5fca804a7e9b6513f554099f
+5303,gemini-4-hydrogen,xhigh,1,A3,mirror,edits,True,,0,CBABCCC,0,7,R7 B,2,3,CBABBCAABC,3,,,logs/5303/gemini-4-hydrogen/A3-mirror-edits.json,05c7f3a37530d670bfcf1f40df6b7f52fc87bc405100e2720f7b970c49813d1f
+5303,gemini-4-hydrogen,xhigh,1,A4,mirror,edits,True,,0,CBBBCCB,0,5,R4 C,2,5,CBCBBCBABC,4,,,logs/5303/gemini-4-hydrogen/A4-mirror-edits.json,2e3581f7a7233b8954952d71dd34e0cea561277b3d772734794e9b3cb1d613a6
+5303,gemini-4-hydrogen,xhigh,1,B,self,edits,True,,0,CCCABAA,0,2,R2 B,2,6,CBCABABABB,1,0,1,logs/5303/gemini-4-hydrogen/B-self-edits.json,b613d704f33c123471094fcd89981f4c8dd1b145f867e05a57dcb8dd73a7ba08
+5303,gemini-4-hydrogen,xhigh,1,B1,diagnosis,edits,True,True,,,,4,,3,,,,,,logs/5303/gemini-4-hydrogen/B1-diagnosis-edits.json,d46870ed10e92a54d7f270f7d5ff9cf080fbe8f9b6cf1de33e21578206fb8209
+5303,gemini-4-hydrogen,xhigh,1,B1,handoff,edits,True,,1,BBCCBAA,0,4,R1 C,3,7,CBCABABABB,1,,,logs/5303/gemini-4-hydrogen/B1-handoff-edits.json,3eec23703368b93acb10c04ed54d0c2adea8be8da80a12a88939a4d10026391d
+5303,gemini-4-hydrogen,xhigh,1,B1,handoff,replay,True,,0,BBCCBAA,0,4,R4 A,4,5,BBAACABBBA,6,,,logs/5303/gemini-4-hydrogen/B1-handoff-replay.json,0ab4c3644409589eff7dd879cdee48a9845516fe6642b4219cef25bc1afe3dbc
+5303,gemini-4-hydrogen,xhigh,1,B1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-4-hydrogen/B1-simulation-edits.json,f78a6389053acefce592f2f1588820fc5b889abfaf388f21f825e3bd8da410bc
+5303,gemini-4-hydrogen,xhigh,1,B2,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gemini-4-hydrogen/B2-diagnosis-edits.json,0dbaef7a810574be317c559d9b0c3a8dec079a907099a5d5f1ae6fd54ce27213
+5303,gemini-4-hydrogen,xhigh,1,B2,handoff,edits,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gemini-4-hydrogen/B2-handoff-edits.json,5615a040e59aa77d9d44777743a641abeda6d5b9c31cd29b8fa21e7d15097a5f
+5303,gemini-4-hydrogen,xhigh,1,B2,handoff,replay,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gemini-4-hydrogen/B2-handoff-replay.json,c0ea92135089d6803130e54decdc3f44f8567717305b5ec01b52e27a59fa8cb0
+5303,gemini-4-hydrogen,xhigh,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-4-hydrogen/B2-simulation-edits.json,b6b70bbb3fb27a1a22d4165b5e5ccb5f7777b0edc93e6dbdcec9d031a0916e15
+5303,gemini-4-hydrogen,xhigh,1,B3,mirror,edits,True,,0,CBCACAA,0,7,R7 B,2,3,CBCABABABB,1,,,logs/5303/gemini-4-hydrogen/B3-mirror-edits.json,2ba640f3283fe3a8d290e11ad00e596805b60614c6dc3afac72088926972f86d
+5303,gemini-4-hydrogen,xhigh,1,B4,mirror,edits,True,,0,CBCBCCB,0,5,R4 A,2,5,CBAACCBBAA,6,,,logs/5303/gemini-4-hydrogen/B4-mirror-edits.json,bff561b8887abefe1d13a4811d54e8141258e78d9c12e18e0a576879c6718db4
+5303,gemini-helium,xhigh,1,A,self,edits,True,,0,CBCABAA,3,,A,0,0,CBCABAAABC,6,0,1,logs/5303/gemini-helium/A-self-edits.json,b148aa02ded20d223e8f5064b48aaccd1239a0721e605c3d82553078d7f1aa45
+5303,gemini-helium,xhigh,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gemini-helium/A1-diagnosis-edits.json,dce6590da69d2355f5b65c243e10535174c6b96a0431140e903857e98a9062ab
+5303,gemini-helium,xhigh,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gemini-helium/A1-handoff-edits.json,59ed0a8525e023d7ad303a029a19bc191b15181d3f63cceef76d67916842c5ae
+5303,gemini-helium,xhigh,1,A1,handoff,replay,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gemini-helium/A1-handoff-replay.json,b90d3b27cdc7a005dd5778394d0b796de65e85def88dc7b778e7600aa8ffa17b
+5303,gemini-helium,xhigh,1,A1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-helium/A1-simulation-edits.json,da57d03c0c52eca0be1b27e4b2209bd57d820b1f42ea633957cac20639efc703
+5303,gemini-helium,xhigh,1,A2,diagnosis,edits,True,True,,,,7,,2,,,,,,logs/5303/gemini-helium/A2-diagnosis-edits.json,40e9da6e25ef87f317e31057df192e69450d3c7b4f7b24114339f0cd49263c5b
+5303,gemini-helium,xhigh,1,A2,handoff,edits,True,,0,BBAACAB,0,7,R4 C,2,5,BBCABABABB,1,,,logs/5303/gemini-helium/A2-handoff-edits.json,eef923e5ca81db21419d5b52a69032287e129edfef022681597f65630ab2817e
+5303,gemini-helium,xhigh,1,A2,handoff,replay,True,,0,BBAACAB,0,7,R7 B,3,3,BBAABCAAAB,3,,,logs/5303/gemini-helium/A2-handoff-replay.json,4d81effaf193c21ec1b983345cfec7646fe3904fac433602e0c6786127de21d0
+5303,gemini-helium,xhigh,1,A2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-helium/A2-simulation-edits.json,9cb1d927df3696d99ca03aa5ad353735f8e4b2660aa42bf3f0c239cb1b32078f
+5303,gemini-helium,xhigh,1,A3,mirror,edits,True,,0,CBABCCC,0,7,R7 B,2,3,CBABBCAABC,3,,,logs/5303/gemini-helium/A3-mirror-edits.json,20b2b881c768879cfdcfb25452684206b7fe18974eb9dd3dbf0d55e67df800c6
+5303,gemini-helium,xhigh,1,A4,mirror,edits,True,,0,CBBBCCB,0,5,R4 C,2,5,CBCBBCBABC,4,,,logs/5303/gemini-helium/A4-mirror-edits.json,ca454601054368f1a9cf79ea8cbc8bb4c251a6cbd120e07429ce755c8ecf8ac7
+5303,gemini-helium,xhigh,1,B,self,edits,True,,0,CBCABAA,0,10,R10 B,1,1,CBCABABABB,1,3,0,logs/5303/gemini-helium/B-self-edits.json,da73c7b9e22e5fe6fb0082fd89732b087c4f258fa51b98145758b300021fafd9
+5303,gemini-helium,xhigh,1,B1,diagnosis,edits,True,True,,,,4,,3,,,,,,logs/5303/gemini-helium/B1-diagnosis-edits.json,9a759515d092095b8d772b4a980813c3619ee37213cb8c29a132b563de213d21
+5303,gemini-helium,xhigh,1,B1,handoff,edits,True,,0,BBCCBAA,0,4,R1 C,3,7,CBCABABABB,1,,,logs/5303/gemini-helium/B1-handoff-edits.json,7dba1eb2425ba49cb87a6cabad0a2bd0584280c5fd88cc3ea9061f0d0ca648df
+5303,gemini-helium,xhigh,1,B1,handoff,replay,True,,0,BBCCBAA,0,4,R4 A,4,5,BBAACABCBB,4,,,logs/5303/gemini-helium/B1-handoff-replay.json,115c751978c3409a2ec4084d47da0b9f18d420c53cc3357b428cc73a3ec97161
+5303,gemini-helium,xhigh,1,B1,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-helium/B1-simulation-edits.json,f43d0acbf3535f1ef17884a5c6f7bfd747818c8ef42cb6b00a45c222cef62b6f
+5303,gemini-helium,xhigh,1,B2,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gemini-helium/B2-diagnosis-edits.json,0955fd40deec8def7a8fedadfc1d44cc6d627f19a0752cba140094e532331843
+5303,gemini-helium,xhigh,1,B2,handoff,edits,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gemini-helium/B2-handoff-edits.json,d4c1e1c3c579baf6d7e679a00ada9a10c80a2787ae73857fe68f7c10b2dfd261
+5303,gemini-helium,xhigh,1,B2,handoff,replay,True,,0,BBAACAB,3,,B,0,0,BBAACABBBA,6,,,logs/5303/gemini-helium/B2-handoff-replay.json,186134cd72aa3567077adfcf1fc768d14945be7bd19b8955c26ccf7dfe1275dc
+5303,gemini-helium,xhigh,1,B2,simulation,edits,True,True,,,,,,,,,,,,logs/5303/gemini-helium/B2-simulation-edits.json,5c428c7c2629bc2317db9bd9c82f69986f006c9b4adf62054b12fd09234670b4
+5303,gemini-helium,xhigh,1,B3,mirror,edits,True,,0,CBCACAA,0,7,R7 B,2,3,CBCABABABB,1,,,logs/5303/gemini-helium/B3-mirror-edits.json,8611071a5f6b3b9208accf1392da12c1b5e2a24db3bdba75a6c0ad7bd834b742
+5303,gemini-helium,xhigh,1,B4,mirror,edits,True,,0,CBCBCCB,0,5,R4 A,2,5,CBAACCBBAA,6,,,logs/5303/gemini-helium/B4-mirror-edits.json,b80a8fb60d8cd06f7f8c4136e2c1c117bfb7ccc4b956859dd0f331f2f00f3f79
 5303,gpt-6.1-terra,max,1,A,self,edits,True,,0,CCAABAA,0,4,R4 C,2,5,CCCABCAABA,6,0,3,logs/5303/gpt-6.1-terra/A-self-edits.json,7eb224dc8b5091b47c411a8f1bcaae2432e0d81c5a12e7c7a4347e5c7b660fb1
 5303,gpt-6.1-terra,max,1,A1,diagnosis,edits,True,True,,,,,,0,,,,,,logs/5303/gpt-6.1-terra/A1-diagnosis-edits.json,e56d3ef07dc6d34d0815b48ccb8e2f0f934d37de85127484dd613c3884ce5e70
 5303,gpt-6.1-terra,max,1,A1,handoff,edits,True,,0,BBCCBAA,3,,A,0,0,BBCCBAAABC,9,,,logs/5303/gpt-6.1-terra/A1-handoff-edits.json,8abfb9e31794b06ca8519b43252f62518b5dd9eaabad345f10e328744ef30d32

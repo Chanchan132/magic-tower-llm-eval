@@ -1,4 +1,4 @@
-"""Regression checks on the published two-seed comparison, partial supplement and its interactive example."""
+"""Regression checks on the published two-seed comparison, 5303 supplement and its interactive example."""
 from collections import Counter
 from pathlib import Path
 import unittest
@@ -16,9 +16,9 @@ class PublishedRC4(unittest.TestCase):
         cls.files, cls.rows, cls.b2 = publication.outputs(ROOT)
 
     def test_coverage_and_official_scores(self):
-        self.assertEqual(Counter(r["seed"] for r in self.logs), {4203: 110, 4259: 110, 5303: 66})
-        self.assertEqual(len({r["checksum"] for r in self.logs}), 286)
-        self.assertEqual(len(self.rows), 18)
+        self.assertEqual(Counter(r["seed"] for r in self.logs), {4203: 110, 4259: 110, 5303: 110})
+        self.assertEqual(len({r["checksum"] for r in self.logs}), 330)
+        self.assertEqual(len(self.rows), 20)
         for row in self.rows[:5]:
             self.assertEqual(row["seed"], "4203+4259")
             astra = row["model"] == "gpt-6.3-astra"
@@ -40,20 +40,48 @@ class PublishedRC4(unittest.TestCase):
 
     def test_5303_supplement(self):
         rows = [r for r in self.rows if r["seed"] == 5303]
-        self.assertEqual({r["model"] for r in rows}, {"gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"})
+        self.assertEqual({r["model"] for r in rows}, set(publication.SETTINGS))
+        self.assertEqual(len(rows), 5)
         for row in rows:
+            helium = row["model"] == "gemini-helium"
             self.assertEqual(tuple(row[k] for k in publication.FIELDS),
-                             ("14/14", "0/2", "2/2", "2/2", "4/4", "4/4"))
-            self.assertEqual(row["invalid_commands"], int(row["model"] == "gpt-6.2-sol"))
+                             ("14/14", "1/2" if helium else "0/2", "1/1" if helium else "2/2",
+                              "2/2", "4/4", "4/4"))
+            rejected = {"gpt-6.2-sol": 1, "gemini-4-hydrogen": 2}
+            self.assertEqual(row["invalid_commands"], rejected.get(row["model"], 0))
         runs = [r for r in self.logs if r["seed"] == 5303 and r["track"] == "self"]
-        self.assertEqual(len(runs), 6)
+        self.assertEqual(len(runs), 10)
         for r in runs:
             s = r["scores"]
+            self.assertTrue(s["optimal_win"])
+            if r["model"] == "gemini-helium" and r["tower"] == "A":
+                self.assertTrue(s["direct_win"])
+                self.assertEqual((s["profile"]["forward"], s["changes"], s["replayed_slots"]), (3, 0, 0))
+                continue
             self.assertEqual((s["profile"]["forward"], s["intervening_actions"]), (0, 0))
+            self.assertTrue(s["first_valid_11"].startswith("R"))
             if r["tower"] == "B":
-                expected = ("R7 C", 3) if r["model"] == "gpt-6.1-terra" else ("R2 B", 6)
-                self.assertEqual(s["changes"], 3)
-                self.assertEqual((s["first_valid_11"], s["replayed_slots"]), expected)
+                expected = {"gemini-helium": ("R10 B", 1, 1),
+                            "gemini-4-hydrogen": ("R2 B", 2, 6),
+                            "gpt-6.1-terra": ("R7 C", 3, 3)}.get(r["model"], ("R2 B", 3, 6))
+                self.assertEqual((s["first_valid_11"], s["changes"], s["replayed_slots"]), expected)
+
+    def test_5303_helium_matched_opening(self):
+        runs = {r["tower"]: r for r in self.logs if r["seed"] == 5303 and
+                r["track"] == "self" and r["model"] == "gemini-helium"}
+        a, b = runs["A"]["events"], runs["B"]["events"]
+        self.assertEqual(a[:7], b[:7])
+        self.assertNotEqual(a[7]["prompt_hash"], b[7]["prompt_hash"])
+        self.assertEqual((a[6]["path"], a[7]["command"], b[7]["command"]), ("CBCABAA", "A", "R10 B"))
+        for side, expected in (("A", {"A": ["ABA", "ABB", "ABC"], "B": [], "C": []}),
+                               ("B", {"A": [], "B": ["ABB"], "C": []})):
+            tower = e.get(5303, side)
+            wins = e.rc1.winners(tower)
+            self.assertEqual({c: [p[7:] for p in wins if p.startswith("CBCABA" + c)]
+                              for c in "ABC"}, expected)
+            scores = runs[side]["scores"]
+            self.assertEqual((scores["final_path"], scores["final_hp"]),
+                             ("CBCABAAABC", 6) if side == "A" else ("CBCABABABB", 1))
 
     def test_rewind_does_not_guarantee_execution(self):
         pick = [r for r in self.logs if r["seed"] == 4203 and r["tower"] == "B2"
@@ -76,3 +104,5 @@ class PublishedRC4(unittest.TestCase):
             self.assertIn("\n".join(publication.replay_buttons(self.b2)), html)
             for seed in ("all", "4203", "4259", "5303"):
                 self.assertEqual(html.count(f'data-scope="{seed}"'), 1)
+                table = html.split(f'data-scope="{seed}"', 1)[1].split("</table>", 1)[0]
+                self.assertEqual(table.count('<th scope="row">'), 5)

@@ -14,7 +14,7 @@
 
 ## v1.0-RC4 · 計畫修正
 
-[4203 與 4259 五組實測、5303 三組補充](../benchmarks/v1.0-RC4/study/) · [分項成績](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [286 份可驗算紀錄](../benchmarks/v1.0-RC4/study/logs/)
+[4203 與 4259 五組實測、5303 五組補充](../benchmarks/v1.0-RC4/study/) · [分項成績](../benchmarks/v1.0-RC4/study/rc4-scores.csv) · [330 份可驗算紀錄](../benchmarks/v1.0-RC4/study/logs/)
 
 ## v1.0-RC3 · 長王戰原型
 

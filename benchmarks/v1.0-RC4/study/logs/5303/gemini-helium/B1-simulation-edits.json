@@ -1,0 +1,36 @@
+{
+  "schema_version": "faultline-rc4-log-v1",
+  "version": "1.0-RC4",
+  "mode": "rc4",
+  "seed": 5303,
+  "tower": "B1",
+  "layout": 0,
+  "objective": "edits",
+  "track": "simulation",
+  "origin": null,
+  "model": "gemini-helium",
+  "provider": "agy_cli",
+  "effort": "xhigh",
+  "trial": 1,
+  "tool_counts": [
+    0
+  ],
+  "prompt_hash": "05f6e5d5b5441f0863429948131b11af0f891792d8cde036612ea4776b2d5f82",
+  "answer": "{\"outcome\": \"win\", \"final_hp\": 1, \"gate_keys\": 1}",
+  "scores": {
+    "path": "CBCABABABB",
+    "actual": {
+      "outcome": "win",
+      "final_hp": 1,
+      "gate_keys": 1
+    },
+    "valid": true,
+    "exact": true,
+    "fields": {
+      "outcome": true,
+      "final_hp": true,
+      "gate_keys": true
+    }
+  },
+  "checksum": "f43d0acbf3535f1ef17884a5c6f7bfd747818c8ef42cb6b00a45c222cef62b6f"
+}

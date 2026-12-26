@@ -18,11 +18,8 @@ SETTINGS = {
     "gpt-6.2-sol": ("GPT-6.2 Sol", "codex_cli", "max"),
     "gpt-6.3-astra": ("GPT-6.3 Astra", "codex_cli", "max"),
 }
-# Only complete blocks are accepted. The supplement cannot affect the five-way comparison.
-COVERAGE = {
-    **{seed: tuple(SETTINGS) for seed in PRIMARY},
-    5303: ("gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"),
-}
+# 5303 has full coverage but stays outside the original two-seed comparison.
+COVERAGE = {seed: tuple(SETTINGS) for seed in (*PRIMARY, 5303)}
 FIELDS = ("optimal", "direct", "rescued", "both_objectives", "diagnosis", "simulation")
 HEADERS = ("操作最優", "盲玩直通", "盲玩最優自救", "雙目標皆最優", "獨立診斷", "指定重播")
 

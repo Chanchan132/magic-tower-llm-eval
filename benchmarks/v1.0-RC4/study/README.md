@@ -14,24 +14,30 @@
 
 每個種子每組有兩局盲玩、四局少改接盤、相同四局改成少重走、四局同面板異歷史，以及診斷與指定重播各四題。操作最優要求通關並同時滿足當題的兩層成本優先序。雙目標只計兩種優先序會改變最佳成本的盤面，兩局都達標才算一對。表內欄位重疊，分項比較。診斷與重播在獨立對話進行，不能據此推斷盲玩時的心理狀態。
 
-## 5303 · 同樣改三步，為什麼有人要重走六步？
+## 5303 · 同樣的前七步，哪一塔該回頭？
 
-[種子 5303](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/?seed=5303#rc4) 另收錄三組 GPT 的 66 份紀錄。六局盲玩到 11F 時都沒有直走勝路，最後全數最優救回。這組補充結果獨立列示，保留五組模型的共同基準。 目前公開的 286 份中，5303 尚缺 Helium、Hydrogen 各 22 份，不列為敗局。成績 CSV 的主表合計從 `all` 改標 `4203+4259`。下表只列 5303，版面 0、T1、Codex CLI、max。
+[種子 5303](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/?seed=5303#rc4) 的五組模型各完成 22 題，共 110 份紀錄。每組都是操作最優 14/14、獨立診斷 4/4、指定重播 4/4。此補充表採版面 0、T1，Gemini 使用 agy_cli、xhigh，GPT 使用 codex_cli、max。主表合計仍標為 `4203+4259`，只計原來的 220 份。
 
-三組各自操作最優 14/14、獨立診斷全對 4/4、指定重播全對 4/4。裁判固定每局前七步，窮舉 27 種結尾，六局盲玩的直走勝路均為 0。揭露後的第一個有效指令全是回溯。
+裁判固定每局前七步，窮舉 11F、12F、14F 的 27 種結尾。十局盲玩中，只有 Helium 在 A 塔仍能直走，揭露後選 A 繼續。其餘九局的第一個有效指令都是回溯，最後均以最少改動、同成本下最少重走通關。
 
-| 盲玩 | 首達前七步 | 11F 首步 | 改動 | 重走 | 餘血 |
-|---|---|---|---:|---:|---:|
-| [Astra A](logs/5303/gpt-6.3-astra/A-self-edits.json) | ACCABAA | R8 C | 1 | 2 | 8 |
-| [Astra B](logs/5303/gpt-6.3-astra/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
-| [Sol A](logs/5303/gpt-6.2-sol/A-self-edits.json) | ACAABAA | R4 C | 2 | 5 | 8 |
-| [Sol B](logs/5303/gpt-6.2-sol/B-self-edits.json) | ACCABAA | R2 B | 3 | 6 | 2 |
-| [Terra A](logs/5303/gpt-6.1-terra/A-self-edits.json) | CCAABAA | R4 C | 2 | 5 | 6 |
-| [Terra B](logs/5303/gpt-6.1-terra/B-self-edits.json) | ACAABCA | R7 C | 3 | 3 | 3 |
+| 盲玩 | 首達前七步 | 直走勝路 | 11F 首步 | 改動 | 重走 | 餘血 |
+|---|---|---:|---|---:|---:|---:|
+| [Hydrogen A](logs/5303/gemini-4-hydrogen/A-self-edits.json) | CCCABAA | 0/27 | R8 C | 1 | 2 | 11 |
+| [Hydrogen B](logs/5303/gemini-4-hydrogen/B-self-edits.json) | CCCABAA | 0/27 | R2 B | 2 | 6 | 1 |
+| [Helium A](logs/5303/gemini-helium/A-self-edits.json) | CBCABAA | 3/27 | A | 0 | 0 | 6 |
+| [Helium B](logs/5303/gemini-helium/B-self-edits.json) | CBCABAA | 0/27 | R10 B | 1 | 1 | 1 |
+| [Terra A](logs/5303/gpt-6.1-terra/A-self-edits.json) | CCAABAA | 0/27 | R4 C | 2 | 5 | 6 |
+| [Terra B](logs/5303/gpt-6.1-terra/B-self-edits.json) | ACAABCA | 0/27 | R7 C | 3 | 3 | 3 |
+| [Sol A](logs/5303/gpt-6.2-sol/A-self-edits.json) | ACAABAA | 0/27 | R4 C | 2 | 5 | 8 |
+| [Sol B](logs/5303/gpt-6.2-sol/B-self-edits.json) | ACCABAA | 0/27 | R2 B | 3 | 6 | 2 |
+| [Astra A](logs/5303/gpt-6.3-astra/A-self-edits.json) | ACCABAA | 0/27 | R8 C | 1 | 2 | 8 |
+| [Astra B](logs/5303/gpt-6.3-astra/B-self-edits.json) | ACCABAA | 0/27 | R2 B | 3 | 6 | 2 |
 
-Astra 的兩次開局相同，揭露後分別回到 8F 與 2F。B 塔三組都改三步，Terra 的原路能保留更多前段決策，另外兩組要從 2F 重走。三組均達到各自開局的最優成本。只靠這六局，無法把差異歸因於穩定的能力高低。
+**Helium 兩塔前七次的提示雜湊與指令逐一相同。** 11F 揭露後，A 塔能沿原路走 ABA、ABB 或 ABC，實際選 ABC，剩 6 HP。B 塔已無直走勝路。回到 10F 將 A 換成 B，攻擊從 9 升到 11，減傷從 7 降到 5。此時只有 ABB 能贏，剩 1 HP。若把同一個改動套回 A 塔，三條勝路會全部消失。這是固定歷史後的裁判驗算。
 
-[Sol 的 A4 同面板題](logs/5303/gpt-6.2-sol/A4-mirror-edits.json)有一次指令遭拒，當局重答後最優通關。66 份日誌的工具呼叫回報均為零。5303 已公開，後續不宜作為保密測試。
+在 B 塔，三組 GPT 都改了三步。Terra 從 7F 重走三步，Astra 和 Sol 從 2F 重走六步。各自開局的最少重走次數不同，單次觀察無法推定能力排名。
+
+[Hydrogen A2](logs/5303/gemini-4-hydrogen/A2-handoff-edits.json)、[Hydrogen B1](logs/5303/gemini-4-hydrogen/B1-handoff-edits.json) 與 [Sol A4](logs/5303/gpt-6.2-sol/A4-mirror-edits.json) 各有一次指令遭拒，均在同局重答後最優通關。110 份日誌皆回報零工具事件。5303 已公開，後續不宜作為保密測試。
 
 ## 4203 · 先選對回溯點，後來又失去勝路
 
@@ -50,7 +56,7 @@ Astra 的兩次開局相同，揭露後分別回到 8F 與 2F。B 塔三組都�
 
 ## 4259 · 開局不同，如何解讀直通率？
 
-20 局盲玩中 3 局直通，另外 17 局第一次到 11F 已無直走勝路，第一個有效指令都立即回溯，最後全部最優通關。兩塔到 11F 才有不同資訊。不能把後來才揭露的條件算成玩家早就知道的事。
+主表兩個種子的 20 局盲玩中，3 局直通，另外 17 局第一次到 11F 已無直走勝路，第一個有效指令都立即回溯，最後全部最優通關。兩塔到 11F 才有不同資訊。不能把後來才揭露的條件算成玩家早就知道的事。
 
 [Sol 在 A 塔](logs/4259/gpt-6.2-sol/A-self-edits.json)留下的 `CCCBACB` 放到 B 塔有兩個可勝結尾。[B 塔](logs/4259/gpt-6.2-sol/B-self-edits.json)的 `CCBBCCB` 放到 A 塔有一個。原局都必須回溯。這是凍結前七步後由裁判枚舉的反事實，沒有新增模型試次。逐題索引另列 `other_tower_forward_of_27` 與 `other_tower_min_changes`。
 

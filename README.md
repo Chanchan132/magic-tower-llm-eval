@@ -38,11 +38,11 @@ Magic Tower LLM Eval 用可重播的遊戲測試長程規劃與計畫修正。�
 
 ## RC4 · 五組模型都回對了樓層，為什麼有一組沒救回來？
 
-[互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4) · [286 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
+[互動成績與種子切換](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4) · [330 份紀錄與驗算](benchmarks/v1.0-RC4/study/) · [題本與裁判](benchmarks/v1.0-RC4/)
 
 種子 `4203` 與 `4259` 各有五組模型、每組各跑 22 題。**139/140 局最優通關，獨立診斷 40/40，指定重播 39/40**。在 20 局從頭盲玩的紀錄中，3 局直通，17 局都在 11F 揭露後立即回溯並完成最優修復。
 
-[種子 5303](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/?seed=5303#rc4) 另收錄三組 GPT 的 66 份紀錄。六局盲玩到 11F 時都沒有直走勝路，最後全數最優救回。這組補充結果獨立列示，保留五組模型的共同基準。
+[種子 5303](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/?seed=5303#rc4) 另列同五組模型的 110 份紀錄。十局盲玩中，Helium 在 A 塔直通，其餘九局都在 11F 立即回溯、最優救回。主表仍只比較 4203、4259。
 
 唯一的戰敗發生在固定接盤。五組都回到 4F，前三個指令完全相同。Astra 在 8F 選了減傷，最後的勝路就此消失。其他四組選了補血，最後剩 2 HP。[試著只改 8F 或 10F](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc4/#rc4-b2)。
 
@@ -95,7 +95,7 @@ python -m scripts.verify_release
 python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
 ~~~
 
-第一行驗算 RC1–RC6 的 507 份資料，包含獨立診斷與模擬題，並逐步核對網頁重播器的 1,109 次提交。第二行將 RC6 的 24 局依模型與條件分組，區分戰敗和無效指令中止。
+第一行驗算 RC1–RC6 的 551 份資料，包含獨立診斷與模擬題，並逐步核對網頁重播器的 1,109 次提交。第二行將 RC6 的 24 局依模型與條件分組，區分戰敗和無效指令中止。
 
 [施測與重現指南](research/methodology/reproduction.md) · [評測方法](research/methodology/README.md) · [數學模型](research/math/README.md) · [問題回報](https://github.com/Chanchan132/magic-tower-llm-eval/issues)
 
