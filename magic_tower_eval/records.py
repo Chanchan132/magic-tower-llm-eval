@@ -11,6 +11,9 @@ from .rc5 import engine as black
 from .rc5.game import EXTRA
 from .rc6 import VERSION as MENU_VERSION
 
+INPUT_ERRORS = (OSError, csv.Error, KeyError, ValueError, TypeError, AttributeError,
+                IndexError, StopIteration, OverflowError, RecursionError)
+
 VERSIONS = {i: import_module(f".rc{i}.engine", __package__).VERSION for i in range(1, 6)}
 VERSIONS[6] = MENU_VERSION
 
@@ -38,7 +41,13 @@ def rc3_rows(path):
     from .rc3.study import run
 
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
+        reader = csv.DictReader(stream, strict=True)
+        names = reader.fieldnames or []
+        if "commands" not in names or len(set(names)) != len(names):
+            raise ValueError(f"Invalid RC3 CSV header in {path}")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"Wrong field count in {path} at line {reader.line_num}")
             actions = row["commands"].split(" / ")
             commands = iter(actions)
 
@@ -116,7 +125,8 @@ def input_pairs(path):
         # RC3 has commands in cases.csv. Later studies use that name for scores only.
         for table in sorted(path.rglob("cases.csv")):
             with table.open(encoding="utf-8-sig", newline="") as stream:
-                if "commands" in next(csv.reader(stream), ()):
+                header = next(csv.reader(stream, strict=True), ())
+                if "commands" in header or {"rounds", "prefix", "final_path"}.issubset(header):
                     files.append(table)
     if not files:
         raise ValueError(f"No logs in {path}")
@@ -152,11 +162,21 @@ def read_input(path, meta=None, rc=None):
     return [with_sidecar(data, read(meta)) if meta else data]
 
 
+def input_logs(inputs, rc=None):
+    """Yield file, one-based data row (excluding any header), and native log."""
+    for path in inputs:
+        for file, meta in input_pairs(path):
+            logs = read_input(file, meta, rc)
+            for position, log in enumerate(logs, 1):
+                if rc and version_id(log) != rc:
+                    raise ValueError(f"Expected RC{rc} logs in {file}")
+                yield file, position, log
+
+
 def load_logs(inputs, rc=None):
-    logs = [row for path in inputs for f, meta in input_pairs(path)
-            for row in read_input(f, meta, rc)]
-    if not logs or (rc and any(version_id(log) != rc for log in logs)):
-        raise ValueError("Missing or wrong-version logs")
+    logs = [log for _, _, log in input_logs(inputs, rc)]
+    if not logs:
+        raise ValueError("Missing logs")
     return logs
 
 
@@ -221,17 +241,39 @@ def normalized(log, source=None):
                 scores=s)
 
 
+def add_inputs(parser):
+    parser.add_argument("paths", nargs="*", type=Path, help="JSON logs, directories or RC3 cases.csv")
+    parser.add_argument("--published", action="store_true",
+                        help="Use the six published RC archives from the repository root")
+
+
+def validate_inputs(args):
+    if bool(args.paths) == args.published:
+        raise ValueError("Supply input paths or --published, never both")
+
+
 def register(sub):
     p = sub.add_parser("records", help="Verify RC1–RC6 inputs and export a common analysis view")
-    p.add_argument("files", nargs="+", type=Path)
+    add_inputs(p)
+    p.add_argument("--format", choices=("json", "csv"), default="json")
     p.add_argument("--out", type=Path)
     p.set_defaults(func=main)
 
 
 def main(args):
+    from . import release
+
     try:
-        emit(list(normalize_all(load_logs(args.files))), args.out)
+        validate_inputs(args)
+        if args.published:
+            entries = list(release.published(Path.cwd()))
+        else:
+            entries = [release.Entry(row) for row in normalize_all(load_logs(args.paths))]
+        if args.format == "csv":
+            emit(release.as_csv(entries).removesuffix("\n"), args.out)
+        else:
+            emit([entry.row for entry in entries], args.out)
         return 0
-    except (KeyError, OSError, TypeError, ValueError, StopIteration, AttributeError, IndexError) as e:
+    except INPUT_ERRORS as e:
         print("records:", e, file=sys.stderr)
         return 2

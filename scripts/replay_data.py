@@ -1,4 +1,4 @@
-"""Build the portable replay data with the pinned RC6 prototype (see docs/replay/README.md)."""
+"""Build the portable replay data with the integrated referees (see docs/replay/README.md)."""
 import argparse
 import copy
 import csv
@@ -10,7 +10,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
-from scripts.rc5_study import MODELS, replay_ids
 
 STUDY = ROOT / 'reports'
 DEST = ROOT / 'docs' / 'replay' / 'tapes.js'
@@ -33,6 +32,7 @@ def index(row):
 
 def generate_data(engine):
     sys.path.insert(0, str(engine.resolve()))
+    from scripts.rc5_study import MODELS, replay_ids
     from magic_tower_eval.rc5.engine import SLOTS, FLOORS, generate, finish, options, apply
     from magic_tower_eval.rc5.study import grade
     from magic_tower_eval.rc6.game import Session

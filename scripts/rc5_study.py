@@ -5,6 +5,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from magic_tower_eval.release import replay_ids
+
 MODELS = {
     "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.2-sol": "GPT-6.2 Sol",
@@ -14,21 +16,6 @@ MODELS = {
     "gemini-4-neon": "Gemini 4 Neon",
 }
 CONDITIONS = ("Hint", "Hint+", "Full")
-
-
-def replay_ids(root):
-    """Join the report tables to the player by identity, never by table position."""
-    ids = {}
-    for version in (5, 6):
-        path = root / f"reports/rc{version}-4259/runs.json"
-        for run in json.loads(path.read_text(encoding="utf-8")):
-            key = run["model"], run["tower"], run["condition"]
-            if key in ids:
-                raise ValueError(f"Ambiguous replay {key}")
-            ids[key] = len(ids)
-    # The first release used IDs 0–49, so merge the two append-only tables by release.
-    order = sorted(ids, key=lambda k: k[0] == "gemini-4-neon")
-    return {key: i for i, key in enumerate(order)}
 
 
 def profile(rows):

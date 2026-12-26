@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import os
 import sys
@@ -100,17 +99,28 @@ def _cmd_solve(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
-    from .records import input_pairs, normalize_all, read_input, source_index, version_id
+    from .records import (
+        INPUT_ERRORS, input_pairs, normalize_all, read_input, source_index, validate_inputs, version_id,
+    )
 
-    input_errors = (OSError, csv.Error, KeyError, ValueError, TypeError, AttributeError,
-                    IndexError, StopIteration, OverflowError, RecursionError)
+    try:
+        validate_inputs(args)
+        if args.published:
+            from . import release
+            entries = list(release.published(Path.cwd()))
+            print(release.summary(entries))
+            print(f"Verified {len(entries)} RC records.")
+            return 0
+    except INPUT_ERRORS as exc:
+        print(f"[FAIL] {exc}", file=sys.stderr)
+        return 1
     rc_batches = []
     failed = warned = passed = 0
     registry = None
-    for path in map(Path, args.paths):
+    for path in args.paths:
         try:
             files = list(input_pairs(path))
-        except input_errors as exc:
+        except INPUT_ERRORS as exc:
             print(f"[FAIL] {path}: {exc}", file=sys.stderr)
             failed += 1
             continue
@@ -124,7 +134,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
                 if registry is None:
                     registry = default_registry(args.specs_dir)
                 vr = verify_log_data(file, registry, logs[0])
-            except input_errors as exc:
+            except INPUT_ERRORS as exc:
                 print(f"[FAIL] {file}: {type(exc).__name__}: {exc}", file=sys.stderr)
                 failed += 1
                 continue
@@ -146,7 +156,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
             try:
                 checked += sum(1 for _ in normalize_all(logs, sources))
                 rc_files += 1
-            except input_errors as exc:
+            except INPUT_ERRORS as exc:
                 print(f"[FAIL] {file}: {type(exc).__name__}: {exc}", file=sys.stderr)
                 failed += 1
         if checked:
@@ -510,7 +520,7 @@ def build_parser() -> argparse.ArgumentParser:
     from .rc6.cli import register as register_rc6
     register_rc5(sub)
     register_rc6(sub)
-    from .records import register as register_records
+    from .records import add_inputs, register as register_records
     register_records(sub)
 
     p_bell = sub.add_parser("bell-p2", help="Run or audit Bell Tower P2 (bell-pair-p2) on the v0.11 engine")
@@ -541,7 +551,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bell.set_defaults(func=_cmd_bell_p2)
 
     p_verify = sub.add_parser("verify", help="Verify native JSON logs or public RC command archives")
-    p_verify.add_argument("paths", nargs="+", help="JSON files, log directories or RC3 cases.csv")
+    add_inputs(p_verify)
     p_verify.set_defaults(func=_cmd_verify)
 
     p_report = sub.add_parser("report", help="Generate a Markdown or JSON summary report from run logs")

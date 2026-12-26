@@ -12,6 +12,7 @@ from html import escape
 import json
 from pathlib import Path
 
+from magic_tower_eval import release
 from scripts.pilot_tables import (
     BELL, BELL13, BELL13R1, FOG, bell13_tables, bell13r1_tables, pilot_tables,
 )
@@ -123,6 +124,7 @@ def changes():
     rage = rage_study.pilot_rows(ROOT)
     generated = {
         index: payload,
+        ROOT / "docs/records/records.csv": release.as_csv(release.published(ROOT)),
         ROOT / "docs/models/rage.json": json.dumps(rage, ensure_ascii=False, indent=2) + "\n",
         ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
     }
