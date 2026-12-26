@@ -202,6 +202,29 @@ class HostTests(unittest.TestCase):
             self.assertIn(str(missing), out)
             self.assertIn("1 passed, 1 failed", out)
 
+    def test_history_report_rejects_partial_mixed_and_destructive_outputs(self):
+        repo = Path(__file__).resolve().parents[1]
+        old = next((repo / "results/v0.4").glob("*.json"))
+        log = self.root / "history.json"
+        log.write_bytes(old.read_bytes())
+        output = self.root / "summary.md"
+        for path, hint in [
+            (repo / "reports", "records"),
+            (repo / "reports/rc3-261208", "rc3 report"),
+            (repo / "reports/rc6-4259/runs.json", "rc6 report"),
+            (repo / "benchmarks/v1.0-RC4/study/logs", "rc4 report"),
+            (self.root / "missing", "Input not found"),
+        ]:
+            with self.subTest(path=path):
+                error = self.cli("report", log, path, "--out", output, expected=1)
+                self.assertIn(hint, error)
+                self.assertFalse(output.exists())
+        self.assertIn("overwrite", self.cli("report", log, "--out", log, expected=1))
+        self.assertEqual(log.read_bytes(), old.read_bytes())
+        self.cli("report", log, "--out", output)
+        self.assertIn("PASS", output.read_text(encoding="utf-8"))
+        self.assertEqual(json.loads(self.cli("report", self.root, "--format", "json"))["total_runs"], 1)
+
     def test_sidecar_directory_validates_identity_and_timing(self):
         game = rc5.run(self.t, "A", reply=invalid)
         log = self.root / "logs/player/A.json"

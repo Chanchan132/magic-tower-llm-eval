@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -256,22 +255,24 @@ def _diagnostic_note(version: str, scores: dict[str, Any]) -> str:
 
 
 def build_summary(paths: Iterable[Path], registry: SuiteRegistry) -> dict[str, Any]:
+    from .records import read, version_id
+
     rows: list[dict[str, Any]] = []
     by_model: dict[str, dict[str, int]] = defaultdict(lambda: {"runs": 0, "wins": 0, "invalid": 0})
 
     for path in paths:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        vr = verify_log_file(path, registry)
-        if vr.version in ("1.0-RC5-p0", "1.0-RC6-p0"):
-            raise ValueError("Use rc5 report or rc6 report to keep conditions separate")
-        if vr.version == "1.0-RC4":
-            raise ValueError("Use rc4 report to keep objectives and tracks separate")
-        if vr.version == "1.0-RC3-prototype":
-            raise ValueError("Use rc3 report to keep self and handoff runs separate")
-        if vr.version == "1.0-RC2":
-            raise ValueError("Use rc2 report to keep self and handoff runs separate")
-        if vr.version == "1.0-RC1":
-            raise ValueError("Report RC1 separately with rc1 report to keep diagnosis and play distinct")
+        if path.suffix.lower() == ".csv":
+            raise ValueError(f"{path}: use rc3 report for command CSVs or records for mixed RC inputs")
+        data = read(path)
+        if isinstance(data, list):
+            raise ValueError(f"{path}: use rc5 report or rc6 report for command archives, "
+                             "or records for mixed RC inputs")
+        if not isinstance(data, dict):
+            raise ValueError(f"{path}: expected a JSON game log")
+        rc = version_id(data)
+        if rc:
+            raise ValueError(f"{path}: use rc{rc} report to keep tasks separate or records for mixed RC inputs")
+        vr = verify_log_data(path, registry, data)
         scores = vr.recomputed_scores
         model_norm = _normalize_model_name(vr.model)
         final, hp = _result_fields(scores)

@@ -18,7 +18,7 @@ from .engine import (
 )
 from .manual import play_manual
 from .registry import default_registry
-from .report import build_summary, collect_json_files, format_markdown_report, verify_log_data
+from .report import build_summary, format_markdown_report, verify_log_data
 from .runner import run_batch
 
 SUITE_ALIASES: dict[str, str] = {
@@ -170,24 +170,27 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
-    reg = default_registry(args.specs_dir)
-    files = collect_json_files([Path(p) for p in args.paths])
-    if not files:
-        print("No JSON files found.", file=sys.stderr)
+    from .records import INPUT_ERRORS, input_pairs
+
+    try:
+        files = [file for path in args.paths for file, _ in input_pairs(path)]
+        if args.out and args.out.exists() and any(args.out.samefile(f) for f in files):
+            raise ValueError(f"Output would overwrite an input log: {args.out}")
+        summary = build_summary(files, default_registry(args.specs_dir))
+        output = (
+            json.dumps(summary, ensure_ascii=False, indent=2)
+            if args.format == "json"
+            else format_markdown_report(summary)
+        )
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(output, encoding="utf-8")
+            print(f"Report written to {args.out}")
+        else:
+            print(output)
+    except INPUT_ERRORS as exc:
+        print(f"report: {exc}", file=sys.stderr)
         return 1
-    summary = build_summary(files, reg)
-    output = (
-        json.dumps(summary, ensure_ascii=False, indent=2)
-        if args.format == "json"
-        else format_markdown_report(summary)
-    )
-    if args.out:
-        out_path = Path(args.out)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(output, encoding="utf-8")
-        print(f"Report written to {out_path}")
-    else:
-        print(output)
     return 0
 
 
@@ -554,10 +557,10 @@ def build_parser() -> argparse.ArgumentParser:
     add_inputs(p_verify)
     p_verify.set_defaults(func=_cmd_verify)
 
-    p_report = sub.add_parser("report", help="Generate a Markdown or JSON summary report from run logs")
-    p_report.add_argument("paths", nargs="+", help="JSON files or directories")
+    p_report = sub.add_parser("report", help="Summarize v0.x logs. For RC studies use rcN report or records")
+    p_report.add_argument("paths", type=Path, nargs="+", help="v0.x JSON files or directories")
     p_report.add_argument("--format", choices=("md", "json"), default="md")
-    p_report.add_argument("--out", default=None, help="Optional output file path")
+    p_report.add_argument("--out", type=Path, help="Optional output file path")
     p_report.set_defaults(func=_cmd_report)
 
     p_run = sub.add_parser("run", help="Run automated multi-turn evaluation against Codex CLI, AGY CLI, APIs, or bots")
