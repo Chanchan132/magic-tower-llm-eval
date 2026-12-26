@@ -38,6 +38,22 @@
 
 [RC1 七組模型實測與分析](../benchmarks/v1.0-RC1/study/) · [11F 接盤及獨立診斷](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/) · [1F 策略 Bot](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc1/#probe)
 
+## 離線重建策略 Bot 實驗
+
+`python -m scripts.verify_release` 會比對 [RC5 的 11 個檔案](v1.0-RC5/SHA256SUMS.txt)與 [RC6 的 15 個檔案](v1.0-RC6/SHA256SUMS.txt)，檢查檔案清單與 SHA-256。單獨檢查這兩組資料可執行 `python -m scripts.verify_prototypes`。
+
+若要從種子開始重跑，請在倉庫根目錄執行以下指令。RC5 只需標準函式庫，RC6 另需 NumPy。重建使用暫存目錄，不會改寫公開資料，也不會呼叫模型。
+
+~~~sh
+python -m pip install ".[rc6]"
+python -m scripts.verify_prototypes --rebuild all --jobs 2
+~~~
+
+把 `all` 換成 `rc5` 或 `rc6` 可以單獨重建一版。
+
+- [RC5](v1.0-RC5/PROTOTYPE.md) 會比對六組開發種子的 252 局、追加的 42 局、配點對照 72 局，以及 57,600 局固定策略掃描、勝路與 EX 決策。
+- [RC6](v1.0-RC6/PROTOTYPE.md) 會重做種子篩選，逐一比對開發組 339,968 局、事後重播 400 局和新種子 12,288 局，再重建 [EX 分析的六張表](../reports/rc6-ex/)。壓縮紀錄以解壓後的 CSV 內容比對。
+
 ## 研究歷程 · v0.1–v0.14
 
 [早期題本、裁判與生成器 v0.1–v0.10](archive/) · [歷史逐局資料](../results/) · [技術筆記](../research/notes/)

@@ -4,6 +4,7 @@ from subprocess import run
 import sys
 
 from magic_tower_eval import release
+from scripts import verify_prototypes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     if not __debug__:
         raise SystemExit("Run without -O. Independent research checks use assertions.")
+    verify_prototypes.check()
     entries = list(release.published(ROOT, check_reports=True))
     print(release.summary(entries), flush=True)
     if release.as_csv(entries) != (ROOT / "docs/records/records.csv").read_text(encoding="utf-8"):

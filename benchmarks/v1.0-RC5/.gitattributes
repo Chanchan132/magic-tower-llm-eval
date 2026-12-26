@@ -1,0 +1,4 @@
+# Keep the published bytes stable on Windows checkouts.
+evidence/*.csv text eol=lf
+evidence/*.json text eol=lf
+evidence/*.txt text eol=lf
