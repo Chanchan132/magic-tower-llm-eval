@@ -19,7 +19,7 @@
 | gemini-4-neon (xhigh) | [直通 · 16 HP](pilot/neon-iron-ridge.json)<br>9 回合 | [R1 B → R7 C · 31 HP](pilot/neon-lockbox.json)<br>14 回合 | [R1 B · 28 HP](pilot/neon-twin-keys.json)<br>12 回合 |
 <!-- pilots:end -->
 
-† [施測紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)記載 Opus max 曾有一次 API 中斷後重跑，未指明塔別。表中每個條件只計最後保存的完整逐局檔，不能據此推估首試成功率。
+† [施測紀要](../bell-tower-p2/RUN-NOTES.md)記載 Opus max 曾有一次 API 中斷後重跑，未指明塔別。表中每個條件只計最後保存的完整逐局檔，不能據此推估首試成功率。
 
 ## 同一個開局，為什麼一座塔回頭兩次？
 

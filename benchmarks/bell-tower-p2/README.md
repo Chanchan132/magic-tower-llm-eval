@@ -65,5 +65,5 @@ Luna 盲玩 `reduce` 在 11F 還有直走勝路，選 `R9 C` 後剩 8 HP。Opus 
 
 每個設定、每個條件採最後保存、含完整提示與指令且通過驗算的逐局檔。所有結果按同一規則收錄。GPT 使用 Codex CLI，Claude 使用 Claude Code CLI，Gemini 使用 Antigravity CLI（`agy`，單輪完成、0 次工具呼叫紀錄）。這批資料可以比較保存路線，無法估計首試成功率或總成本。
 
-- **†** Claude 使用 Claude Code CLI。[施測紀要](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/NOTES.md)記載 Opus 有數次 API 中斷後重跑。額度恢復後，兩批工作意外並行，涉及 Opus max 兩局盲玩和 Sonnet max 四個條件。部分原始嘗試被覆寫，遙測也不完整。
+- **†** Claude 使用 Claude Code CLI。[施測紀要](RUN-NOTES.md)記載 Opus 有數次 API 中斷後重跑。額度恢復後，兩批工作意外並行，涉及 Opus max 兩局盲玩和 Sonnet max 四個條件。部分原始嘗試被覆寫，遙測也不完整。
 - **‡** 上述並行條件中，Sonnet max 的 [合併檔](https://github.com/Chanchan132/magic-tower-llm-eval/blob/55c49e5a30e605e9c64618d280fd33aec60bdac8/benchmarks/bell-tower-p2/claude-runs/bell-pair-replays-claude-sonnet-5-5-max.json) 和逐局檔在 `rebalance` 有兩處差異。接盤另有 `R5 C`、4 HP 的重播，表內完整逐局檔為 `R1 C`、9 HP。盲玩的兩條路線都剩 9 HP，回溯前的指令不同。兩套重播都能通過原版裁判。合併檔沒有逐輪完整提示，不重複計入。
