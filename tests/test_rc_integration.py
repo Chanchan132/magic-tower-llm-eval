@@ -167,6 +167,62 @@ class HostTests(unittest.TestCase):
         self.assertFalse(other.exists())
         self.assertEqual(a.close.call_count, 2)
 
+    def test_top_level_verify_discovers_public_directories(self):
+        reports = Path(__file__).resolve().parents[1] / "reports"
+        for folder, count in [("rc3-261208", 24), ("rc5-4259", 36), ("rc6-4259", 24)]:
+            with self.subTest(folder=folder):
+                out = self.cli("verify", reports / folder)
+                self.assertEqual(out.strip(), f"Verified {count} RC records.")
+        self.assertEqual(self.cli("verify", reports).strip(), "Verified 84 RC records.")
+        self.assertEqual(self.cli("rc3", "verify", reports / "rc3-261208").count("OK "), 24)
+
+    def test_mixed_directory_and_invalid_inputs(self):
+        repo = Path(__file__).resolve().parents[1]
+        old = next((repo / "results/v0.4").glob("*.json"))
+        game = rc5.run(self.t, "A", reply=invalid)
+        (self.root / "run.json").write_text(json.dumps(game), encoding="utf-8")
+        archive = records.read(repo / "reports/rc6-4259/runs.json")
+        (self.root / "renamed.json").write_text(json.dumps(archive[:1]), encoding="utf-8")
+        before = self.cli("verify", self.root, old)
+        self.assertIn("Verified 2 RC records.", before)
+        self.assertIn("3 passed, 0 failed", before)
+
+        bad = self.root / "broken.json"
+        for content in ("{", "[]", "null", '{"bad":true}', json.dumps(dict(game, checksum="broken"))):
+            with self.subTest(content=content[:15]):
+                bad.write_text(content, encoding="utf-8")
+                out = self.cli("verify", self.root, expected=1)
+                self.assertIn("broken.json", out)
+                self.assertIn("Verified 2 RC records.", out)
+                self.assertNotIn("Traceback", out)
+        empty = self.root / "empty"
+        empty.mkdir()
+        for missing in (empty, self.root / "absent"):
+            out = self.cli("verify", old, missing, expected=1)
+            self.assertIn(str(missing), out)
+            self.assertIn("1 passed, 1 failed", out)
+
+    def test_sidecar_directory_validates_identity_and_timing(self):
+        game = rc5.run(self.t, "A", reply=invalid)
+        log = self.root / "logs/player/A.json"
+        meta = self.root / "meta/player/A.meta.json"
+        log.parent.mkdir(parents=True)
+        meta.parent.mkdir(parents=True)
+        log.write_text(json.dumps(game), encoding="utf-8")
+        (self.root / "report.json").write_text("{}", encoding="utf-8")
+        info = dict(version=game["version"], seed=4259, case="A", barrier=10, provider="agy_cli",
+                    trial=1, model="player", log_checksum=game["checksum"], tool_counts=[0]*3,
+                    total_tool_calls=0, scores=game["scores"], turn_times_ms=[3, 4, 5],
+                    reasoning_effort="high")
+        self.assertIn("Missing legacy metadata", self.cli("verify", self.root, expected=1))
+        self.assertIn("Verified 1 RC record", self.cli("verify", log))
+        meta.write_text(json.dumps(info), encoding="utf-8")
+        self.assertIn("Verified 1 RC record", self.cli("verify", self.root))
+        meta.write_text(json.dumps(dict(info, log_checksum="bad")), encoding="utf-8")
+        self.assertIn("Sidecar mismatch", self.cli("verify", self.root, expected=1))
+        log.unlink()
+        self.assertIn("Unpaired", self.cli("verify", self.root, expected=1))
+
     def test_redacted_and_native_records(self):
         runs = Path(__file__).resolve().parents[1] / "reports/rc6-4259/runs.json"
         payload = records.read(runs)

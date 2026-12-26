@@ -41,7 +41,14 @@ def rc3_rows(path):
         for row in csv.DictReader(stream):
             actions = row["commands"].split(" / ")
             commands = iter(actions)
-            log = run(row["tower"], row["track"], row["model"], lambda _: next(commands),
+
+            def reply(_):
+                command = next(commands, None)
+                if command is None:
+                    raise ValueError(f"Incomplete RC3 commands: {row['model']} {row['tower']}")
+                return command
+
+            log = run(row["tower"], row["track"], row["model"], reply,
                       provider=row["provider"], effort=row["effort"], trial=int(row["trial"]))
             s = verify(log)
             actual = dict(seed=log["seed"], prefix=s["original_prefix"], final_path=s["final_path"],
@@ -93,46 +100,74 @@ def with_sidecar(log, meta):
                             meta["trial"], turns, source="legacy-sidecar")
 
 
-def load_logs(inputs, rc=None):
-    """Only consult metadata explicitly included in the input tree."""
-    logs = []
-    for path in inputs:
-        if path.suffix.lower() == ".csv" and path.is_file():
-            logs.extend(rc3_rows(path))
+def input_pairs(path):
+    """Discover logs and their optional sidecars within one explicit input."""
+    if not path.is_dir():
+        if not path.is_file():
+            raise FileNotFoundError(f"Input not found: {path}")
+        if path.suffix.lower() not in (".json", ".csv"):
+            raise ValueError(f"Expected a JSON log or RC3 CSV: {path}")
+        files = [path]
+    else:
+        # Host summaries are generated alongside the original logs/ and meta/.
+        files = [f for f in sorted(path.rglob("*.json"))
+                 if not (f.name in ("report.json", "reports-by-model.json")
+                         and (f.parent / "logs").is_dir() and (f.parent / "meta").is_dir())]
+        # RC3 has commands in cases.csv. Later studies use that name for scores only.
+        for table in sorted(path.rglob("cases.csv")):
+            with table.open(encoding="utf-8-sig", newline="") as stream:
+                if "commands" in next(csv.reader(stream), ()):
+                    files.append(table)
+    if not files:
+        raise ValueError(f"No logs in {path}")
+    sidecars = {f for f in files if f.name.endswith(".meta.json")}
+    for f in files:
+        if f.name.endswith(".meta.json"):
             continue
-        files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
-        if path.is_dir():
-            # Early runner bundles put generated summaries beside logs/ and meta/.
-            files = [f for f in files if not (f.name in ("report.json", "reports-by-model.json")
-                     and (f.parent / "logs").is_dir() and (f.parent / "meta").is_dir())]
-        if not files:
-            raise ValueError(f"No logs in {path}")
-        sidecars = {f for f in files if f.name.endswith(".meta.json")}
-        for f in files:
-            if f.name.endswith(".meta.json"):
-                continue
-            data = read(f)
-            if isinstance(data, list):
-                logs.extend(public_rows(data, rc))
-                continue
-            if not isinstance(data, dict):
-                raise ValueError(f"Unexpected JSON value in {f}")
-            if sidecars and f.parent.parent.name == "logs":
-                meta = f.parents[2] / "meta" / f.parent.name / f.with_suffix(".meta.json").name
-                if meta in sidecars:
-                    data = with_sidecar(data, read(meta))
-                    sidecars.remove(meta)
-            logs.append(data)
-        if sidecars:
-            raise ValueError("Unpaired legacy metadata")
+        meta = None
+        if f.parent.parent.name == "logs":
+            meta_root = f.parent.parent.parent / "meta"
+            # A standalone log is valid. A supplied two-directory bundle must pair.
+            if meta_root.is_relative_to(path) and meta_root.is_dir():
+                meta = meta_root / f.parent.name / f.with_suffix(".meta.json").name
+                if meta not in sidecars:
+                    raise ValueError(f"Missing legacy metadata: {meta}")
+                sidecars.remove(meta)
+        yield f, meta
+    if sidecars:
+        raise ValueError(f"Unpaired legacy metadata: {min(sidecars)}")
+
+
+def read_input(path, meta=None, rc=None):
+    if path.suffix.lower() == ".csv":
+        rows = list(rc3_rows(path))
+        if not rows:
+            raise ValueError(f"No RC3 records in {path}")
+        return rows
+    data = read(path)
+    if isinstance(data, list) and meta is None:
+        return list(public_rows(data, rc))
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a game log in {path}")
+    return [with_sidecar(data, read(meta)) if meta else data]
+
+
+def load_logs(inputs, rc=None):
+    logs = [row for path in inputs for f, meta in input_pairs(path)
+            for row in read_input(f, meta, rc)]
     if not logs or (rc and any(version_id(log) != rc for log in logs)):
         raise ValueError("Missing or wrong-version logs")
     return logs
 
 
-def normalize_all(logs):
+def source_index(logs):
+    return {digest(row): row for row in logs if row.get("track") == "self"}
+
+
+def normalize_all(logs, sources=None):
     """Match a derived handoff to the verified self run, regardless of file order."""
-    sources = {digest(row): row for row in logs if row.get("track") == "self"}
+    if sources is None:
+        sources = source_index(logs)
     for log in logs:
         origin = log.get("origin") or {}
         source_id = origin.get("source_hash")

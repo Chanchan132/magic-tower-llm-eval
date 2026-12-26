@@ -36,16 +36,20 @@ def collect_json_files(inputs: Iterable[Path]) -> list[Path]:
 
 def verify_log_file(path: Path, registry: SuiteRegistry) -> VerificationResult:
     """Independently replay every recorded event in a JSON log and verify all scores."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    from .rc1.cli import read
+    return verify_log_data(path, registry, read(path))
+
+
+def verify_log_data(path: Path, registry: SuiteRegistry, data: dict) -> VerificationResult:
+    """Replay a parsed log. The caller supplies the path for diagnostics."""
     from .records import version_id, verify as verify_rc
     if not isinstance(data, dict):
         raise ValueError("For public RC arrays use records or the matching rc5/rc6 verify command")
     if (version_id(data) or data.get("mode") in ("rc1", "rc2", "rc3", "rc4")
             or str(data.get("schema_version", "")).startswith("faultline-rc")):
-        from .rc1.protocol import strict_json
         from .execution import identity
         try:
-            scores = verify_rc(strict_json(path.read_text(encoding="utf-8")))
+            scores = verify_rc(data)
             player = data.get("model") or identity(data)[0]
             diffs = []
         except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
