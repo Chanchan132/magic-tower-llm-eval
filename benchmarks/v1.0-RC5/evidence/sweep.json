@@ -1,0 +1,36 @@
+{
+  "seeds": [
+    4203,
+    4259,
+    4260,
+    4264,
+    4279,
+    4281
+  ],
+  "towers": 12,
+  "policies": 4800,
+  "distinct_traces": 749,
+  "best_wins": 1,
+  "example": {
+    "bell": 2,
+    "attack": 0,
+    "priority": "DKHA",
+    "accepts": [
+      "Drug"
+    ]
+  },
+  "max_retain_live": 6,
+  "win_histogram": {
+    "0": 4784,
+    "1": 16
+  },
+  "viable_histogram": {
+    "0": 2880,
+    "1": 1344,
+    "2": 272,
+    "3": 128,
+    "4": 64,
+    "5": 96,
+    "6": 16
+  }
+}

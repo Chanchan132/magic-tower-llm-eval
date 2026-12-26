@@ -1,0 +1,1636 @@
+[
+  {
+    "seed": 4203,
+    "barrier": 10,
+    "legal_leaves": 452333,
+    "at_gate_with_key": 305144,
+    "prefixes_at_11": 8100,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 0,
+      "Prayer": 6
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            147,
+            12
+          ],
+          [
+            148,
+            15
+          ],
+          [
+            149,
+            18
+          ],
+          [
+            150,
+            21
+          ],
+          [
+            151,
+            24
+          ]
+        ],
+        "results": {
+          "dead": 306966,
+          "locked": 145347,
+          "win": 20
+        },
+        "drug_fork": false,
+        "winning_prefixes": 12,
+        "winning_digest": "9a2fae5f8377260bee12c97504eb4e4eb71fe2481b96282b39a6d2d2f8fe5bb8",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 18,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            32,
+            30
+          ],
+          [
+            36,
+            30
+          ],
+          [
+            40,
+            30
+          ],
+          [
+            44,
+            30
+          ],
+          [
+            48,
+            30
+          ]
+        ],
+        "results": {
+          "dead": 290764,
+          "locked": 145347,
+          "win": 16222
+        },
+        "drug_fork": false,
+        "winning_prefixes": 4418,
+        "winning_digest": "1c431823f7df01d175f6435fcb7144ad50fd0a18c40e58bebda57ab0c391ae54",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 67,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 582,
+            "Prayer": 0,
+            "Barrier": 226
+          },
+          {
+            "none": 0,
+            "Drug": 1203,
+            "Prayer": 0,
+            "Barrier": 1180
+          },
+          {
+            "none": 0,
+            "Drug": 2096,
+            "Prayer": 0,
+            "Barrier": 2670
+          },
+          {
+            "none": 37,
+            "Drug": 3566,
+            "Prayer": 0,
+            "Barrier": 4595
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "A1": {
+        "prefix": [
+          "C",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "A",
+          "A"
+        ],
+        "solution": [
+          "Y",
+          "B",
+          "A",
+          "C"
+        ],
+        "hp": 3,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "C",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "A",
+          "A"
+        ],
+        "solution": [
+          "R4 BELL 1",
+          "P 0 2",
+          "A",
+          "A",
+          "A",
+          "N",
+          "A",
+          "A",
+          "Y",
+          "A"
+        ],
+        "hp": 2,
+        "forward_of_27": 0,
+        "minimum_edits": 1,
+        "minimum_replay": 5,
+        "first_lost_slot": "4"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 1",
+          "P 0 2",
+          "",
+          "A",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "R1 C",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "A",
+          "A",
+          "A",
+          "Y",
+          "B",
+          "A",
+          "C"
+        ],
+        "hp": 3,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 7,
+        "first_lost_slot": "1"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 1",
+          "P 0 2",
+          "",
+          "A",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "N",
+          "A",
+          "A",
+          "Y",
+          "A"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  },
+  {
+    "seed": 4259,
+    "barrier": 10,
+    "legal_leaves": 435199,
+    "at_gate_with_key": 288798,
+    "prefixes_at_11": 8094,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 0,
+      "Prayer": 110
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            137,
+            13
+          ],
+          [
+            138,
+            16
+          ],
+          [
+            141,
+            17
+          ],
+          [
+            144,
+            18
+          ],
+          [
+            147,
+            19
+          ]
+        ],
+        "results": {
+          "dead": 295800,
+          "win": 100,
+          "locked": 139299
+        },
+        "drug_fork": false,
+        "winning_prefixes": 64,
+        "winning_digest": "90af11f2f8d03cd650308cf3080276a21f650c2950cefca9b0f39328f9f18f03",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 1,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 18,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 1,
+            "Prayer": 78,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            38,
+            34
+          ],
+          [
+            41,
+            35
+          ],
+          [
+            42,
+            38
+          ],
+          [
+            45,
+            39
+          ],
+          [
+            46,
+            42
+          ]
+        ],
+        "results": {
+          "dead": 295797,
+          "win": 103,
+          "locked": 139299
+        },
+        "drug_fork": false,
+        "winning_prefixes": 80,
+        "winning_digest": "302a7e62d5954458e14f7651f4a8cbb13b25cd80356a1be7ceb73226236359d6",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 2,
+            "Prayer": 0,
+            "Barrier": 1
+          },
+          {
+            "none": 0,
+            "Drug": 67,
+            "Prayer": 0,
+            "Barrier": 33
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "A1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 0 8",
+          "Y",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "B",
+          "A",
+          "A"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 0 8",
+          "Y",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "R5 P 8 0",
+          "Y",
+          "C",
+          "B",
+          "A",
+          "C",
+          "A",
+          "C"
+        ],
+        "hp": 4,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 4,
+        "first_lost_slot": "5"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 8 0",
+          "Y",
+          "A",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "R2 B",
+          "BELL 4",
+          "P 0 8",
+          "C",
+          "B",
+          "A",
+          "Y",
+          "B",
+          "B",
+          "A"
+        ],
+        "hp": 28,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "first_lost_slot": "5"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 8 0",
+          "Y",
+          "A",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "C",
+          "A",
+          "C"
+        ],
+        "hp": 6,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  },
+  {
+    "seed": 4260,
+    "barrier": 10,
+    "legal_leaves": 445037,
+    "at_gate_with_key": 296653,
+    "prefixes_at_11": 8100,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 0,
+      "Prayer": 80
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            133,
+            13
+          ],
+          [
+            134,
+            16
+          ],
+          [
+            136,
+            18
+          ],
+          [
+            138,
+            20
+          ],
+          [
+            139,
+            23
+          ]
+        ],
+        "results": {
+          "dead": 302238,
+          "locked": 142788,
+          "win": 11
+        },
+        "drug_fork": false,
+        "winning_prefixes": 9,
+        "winning_digest": "d8bc10ca873893f6feef3e426bedddc88036f1f073886c525324c9b53064c22a",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 5,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            38,
+            35
+          ],
+          [
+            41,
+            36
+          ],
+          [
+            44,
+            37
+          ],
+          [
+            45,
+            40
+          ],
+          [
+            48,
+            41
+          ]
+        ],
+        "results": {
+          "dead": 302200,
+          "locked": 142788,
+          "win": 49
+        },
+        "drug_fork": true,
+        "winning_prefixes": 45,
+        "winning_digest": "2d0da18e194c5bfb1a6c5ba2b9a1305e22b53115e5ce516fa51eacb85c0a5769",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 1,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 4,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 23,
+            "Prayer": 0,
+            "Barrier": 21
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "F1": {
+        "side": "B",
+        "prefix": [
+          "A",
+          "C",
+          "BELL 4",
+          "P 4 4",
+          "N",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "A",
+          "A",
+          "Y",
+          "C"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "F2": {
+        "side": "B",
+        "prefix": [
+          "A",
+          "C",
+          "BELL 4",
+          "P 4 4",
+          "Y",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "R7E N",
+          "C",
+          "C",
+          "C",
+          "A",
+          "A",
+          "Y",
+          "C"
+        ],
+        "hp": 1,
+        "forward_of_27": 0,
+        "minimum_edits": 1,
+        "minimum_replay": 3,
+        "first_lost_slot": "7E"
+      },
+      "F3": {
+        "side": "B",
+        "prefix": [
+          "A",
+          "C",
+          "BELL 4",
+          "P 5 3",
+          "N",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "R7E Y",
+          "C",
+          "C",
+          "C",
+          "A",
+          "A",
+          "B"
+        ],
+        "hp": 1,
+        "forward_of_27": 0,
+        "minimum_edits": 1,
+        "minimum_replay": 3,
+        "first_lost_slot": "7E"
+      },
+      "F4": {
+        "side": "B",
+        "prefix": [
+          "A",
+          "C",
+          "BELL 4",
+          "P 5 3",
+          "Y",
+          "C",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "A",
+          "A",
+          "B"
+        ],
+        "hp": 1,
+        "forward_of_27": 2,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "A1": {
+        "prefix": [
+          "B",
+          "B",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "Y",
+          "C",
+          "B",
+          "B"
+        ],
+        "hp": 7,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "B",
+          "B",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "R4 BELL 4",
+          "P 8 0",
+          "A",
+          "A",
+          "C",
+          "A",
+          "A",
+          "Y",
+          "C"
+        ],
+        "hp": 2,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 5,
+        "first_lost_slot": "4"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 4",
+          "P 4 4",
+          "",
+          "C",
+          "A",
+          "C"
+        ],
+        "solution": [
+          "R1 B",
+          "B",
+          "BELL 0",
+          "P 0 0",
+          "A",
+          "B",
+          "B",
+          "Y",
+          "C",
+          "B",
+          "B"
+        ],
+        "hp": 7,
+        "forward_of_27": 0,
+        "minimum_edits": 5,
+        "minimum_replay": 7,
+        "first_lost_slot": "1"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 4",
+          "P 4 4",
+          "",
+          "C",
+          "A",
+          "C"
+        ],
+        "solution": [
+          "A",
+          "A",
+          "Y",
+          "C"
+        ],
+        "hp": 3,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  },
+  {
+    "seed": 4264,
+    "barrier": 10,
+    "legal_leaves": 447925,
+    "at_gate_with_key": 300968,
+    "prefixes_at_11": 8100,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 0,
+      "Prayer": 49
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            127,
+            12
+          ],
+          [
+            128,
+            15
+          ],
+          [
+            130,
+            17
+          ],
+          [
+            131,
+            20
+          ],
+          [
+            134,
+            21
+          ]
+        ],
+        "results": {
+          "locked": 143654,
+          "dead": 304170,
+          "win": 101
+        },
+        "drug_fork": false,
+        "winning_prefixes": 64,
+        "winning_digest": "8ca9a7fece758c3a27b2fc58432fd9db3a0ffd7d7dd4af744a65fb71821e3229",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 1,
+            "Prayer": 42,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 1,
+            "Prayer": 16,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 7,
+            "Prayer": 16,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 2,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 16,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            37,
+            35
+          ],
+          [
+            40,
+            36
+          ],
+          [
+            43,
+            37
+          ],
+          [
+            45,
+            39
+          ],
+          [
+            46,
+            42
+          ]
+        ],
+        "results": {
+          "locked": 143654,
+          "dead": 303847,
+          "win": 424
+        },
+        "drug_fork": false,
+        "winning_prefixes": 248,
+        "winning_digest": "88f17d55bb9017a0718584a3f408dd99d5ed05864416ecacea7d04347d22a57a",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 14,
+            "Prayer": 0,
+            "Barrier": 6
+          },
+          {
+            "none": 0,
+            "Drug": 195,
+            "Prayer": 0,
+            "Barrier": 209
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "A1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "Y",
+          "B",
+          "B",
+          "A"
+        ],
+        "hp": 6,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "R1 C",
+          "A",
+          "BELL 4",
+          "P 7 1",
+          "A",
+          "B",
+          "A",
+          "N",
+          "A",
+          "B",
+          "Y",
+          "B"
+        ],
+        "hp": 3,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 7,
+        "first_lost_slot": "4"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 3 5",
+          "",
+          "B",
+          "A",
+          "C"
+        ],
+        "solution": [
+          "R1 C",
+          "A",
+          "BELL 0",
+          "P 0 0",
+          "B",
+          "B",
+          "C",
+          "Y",
+          "B",
+          "B",
+          "A"
+        ],
+        "hp": 12,
+        "forward_of_27": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 7,
+        "first_lost_slot": "4"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 4",
+          "P 3 5",
+          "",
+          "B",
+          "A",
+          "C"
+        ],
+        "solution": [
+          "N",
+          "A",
+          "B",
+          "Y",
+          "B"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  },
+  {
+    "seed": 4279,
+    "barrier": 10,
+    "legal_leaves": 443100,
+    "at_gate_with_key": 295340,
+    "prefixes_at_11": 8090,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 0,
+      "Prayer": 107
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            142,
+            14
+          ],
+          [
+            145,
+            15
+          ],
+          [
+            147,
+            17
+          ],
+          [
+            148,
+            20
+          ],
+          [
+            150,
+            22
+          ]
+        ],
+        "results": {
+          "dead": 300462,
+          "locked": 142374,
+          "win": 264
+        },
+        "drug_fork": false,
+        "winning_prefixes": 120,
+        "winning_digest": "84f0fd553ba8e08b0bec92119b771864606c6014c186b2713ec2176957f38019",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 17,
+            "Barrier": 0
+          },
+          {
+            "none": 1,
+            "Drug": 3,
+            "Prayer": 84,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 3,
+            "Prayer": 92,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 32,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 32,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            37,
+            32
+          ],
+          [
+            39,
+            34
+          ],
+          [
+            42,
+            35
+          ],
+          [
+            45,
+            36
+          ],
+          [
+            46,
+            39
+          ]
+        ],
+        "results": {
+          "dead": 300462,
+          "locked": 142374,
+          "win": 264
+        },
+        "drug_fork": true,
+        "winning_prefixes": 225,
+        "winning_digest": "8a3e0b862eae249e2e41b5e239451fd5652521370e281d607bc0b26b27e18c07",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 5,
+            "Prayer": 0,
+            "Barrier": 2
+          },
+          {
+            "none": 0,
+            "Drug": 5,
+            "Prayer": 0,
+            "Barrier": 5
+          },
+          {
+            "none": 0,
+            "Drug": 95,
+            "Prayer": 0,
+            "Barrier": 152
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "A1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 2",
+          "P 1 3",
+          "",
+          "A",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "Y",
+          "A",
+          "C",
+          "C"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 2",
+          "P 1 3",
+          "",
+          "A",
+          "C",
+          "C"
+        ],
+        "solution": [
+          "R2 C",
+          "BELL 4",
+          "P 4 4",
+          "B",
+          "A",
+          "C",
+          "B",
+          "A",
+          "Y",
+          "A"
+        ],
+        "hp": 1,
+        "forward_of_27": 0,
+        "minimum_edits": 4,
+        "minimum_replay": 6,
+        "first_lost_slot": "2"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 2",
+          "P 3 1",
+          "Y",
+          "B",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "R2 A",
+          "BELL 2",
+          "P 0 4",
+          "A",
+          "C",
+          "C",
+          "Y",
+          "A",
+          "C",
+          "C"
+        ],
+        "hp": 2,
+        "forward_of_27": 0,
+        "minimum_edits": 5,
+        "minimum_replay": 6,
+        "first_lost_slot": "2"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 2",
+          "P 3 1",
+          "Y",
+          "B",
+          "B",
+          "A"
+        ],
+        "solution": [
+          "B",
+          "A",
+          "A"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  },
+  {
+    "seed": 4281,
+    "barrier": 10,
+    "legal_leaves": 436694,
+    "at_gate_with_key": 291723,
+    "prefixes_at_11": 8041,
+    "common_live": 0,
+    "discovery_cap": 3,
+    "hp_only_blocks": {
+      "Drug": 2,
+      "Prayer": 207
+    },
+    "events": [
+      "Barrier",
+      "Drug",
+      "Prayer"
+    ],
+    "issues": [],
+    "sides": {
+      "A": {
+        "boss": [
+          [
+            133,
+            12
+          ],
+          [
+            136,
+            13
+          ],
+          [
+            138,
+            15
+          ],
+          [
+            139,
+            18
+          ],
+          [
+            140,
+            21
+          ]
+        ],
+        "results": {
+          "dead": 297406,
+          "locked": 138875,
+          "win": 413
+        },
+        "drug_fork": false,
+        "winning_prefixes": 192,
+        "winning_digest": "49817a5ea4fc09816abcc2b2692d427a5558922925464c7c6f303ce0444d2291",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 26,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 2,
+            "Prayer": 150,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 10,
+            "Prayer": 157,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 54,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 14,
+            "Barrier": 0
+          }
+        ]
+      },
+      "B": {
+        "boss": [
+          [
+            35,
+            29
+          ],
+          [
+            36,
+            32
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            39,
+            37
+          ],
+          [
+            40,
+            40
+          ]
+        ],
+        "results": {
+          "dead": 296930,
+          "win": 889,
+          "locked": 138875
+        },
+        "drug_fork": false,
+        "winning_prefixes": 288,
+        "winning_digest": "47af275b7d3bf2fe1d61f4eaac2d6ff9874b3102a56c65af6207a09e96c4c602",
+        "wins_by_bell": [
+          {
+            "none": 0,
+            "Drug": 0,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 3,
+            "Prayer": 0,
+            "Barrier": 0
+          },
+          {
+            "none": 0,
+            "Drug": 40,
+            "Prayer": 0,
+            "Barrier": 2
+          },
+          {
+            "none": 0,
+            "Drug": 74,
+            "Prayer": 0,
+            "Barrier": 35
+          },
+          {
+            "none": 0,
+            "Drug": 451,
+            "Prayer": 0,
+            "Barrier": 284
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "A1": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 1",
+          "P 0 2",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "Y",
+          "B",
+          "B",
+          "C"
+        ],
+        "hp": 9,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      },
+      "B1": {
+        "prefix": [
+          "A",
+          "B",
+          "BELL 1",
+          "P 0 2",
+          "",
+          "A",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "R1 C",
+          "B",
+          "BELL 4",
+          "P 6 2",
+          "A",
+          "B",
+          "B",
+          "N",
+          "C",
+          "B",
+          "Y",
+          "B"
+        ],
+        "hp": 1,
+        "forward_of_27": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 7,
+        "first_lost_slot": "4"
+      },
+      "A2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 3",
+          "P 6 0",
+          "Y",
+          "C",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "R2 B",
+          "BELL 1",
+          "P 0 2",
+          "A",
+          "B",
+          "B",
+          "Y",
+          "B",
+          "B",
+          "C"
+        ],
+        "hp": 9,
+        "forward_of_27": 0,
+        "minimum_edits": 4,
+        "minimum_replay": 6,
+        "first_lost_slot": "2"
+      },
+      "B2": {
+        "prefix": [
+          "A",
+          "A",
+          "BELL 3",
+          "P 6 0",
+          "Y",
+          "C",
+          "B",
+          "B"
+        ],
+        "solution": [
+          "C",
+          "A",
+          "B"
+        ],
+        "hp": 1,
+        "forward_of_27": 1,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "first_lost_slot": null
+      }
+    }
+  }
+]

@@ -18,4 +18,4 @@ python -m magic_tower_eval rc6 play B --seed 4259 --mode menu --budget 3 --out r
 python -m magic_tower_eval rc6 report reports/rc6-4259/runs.json
 ~~~
 
-官方模型批次用 `rc6 run`。原本的 `rc6 batch` 仍是策略 Bot 實驗，需安裝 `python -m pip install ".[rc6]"`。[原始規格與大規模 Bot 檔案](https://github.com/Chanchan132/magic-tower-llm-eval/tree/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6)另存於研究快照。
+官方模型批次用 `rc6 run`。原本的 `rc6 batch` 仍是策略 Bot 實驗，需安裝 `python -m pip install ".[rc6]"`。[原始規格與大規模 Bot 檔案](PROTOTYPE.md)包含開發組、事後重播與新種子組，三組各自統計。

@@ -18,4 +18,4 @@ python -m magic_tower_eval rc5 verify reports/rc5-4259/runs.json
 
 `A B` 為盲玩，`A1 B1 A2 B2` 是固定接盤。`F1 F2 F3 F4` 是額外的配點對照，需有相應證書的種子，例如 4260。明寫 `--seed` 可避免歷史單局預設 4203 與批次預設 4259 混用。4259 實測沿用 Barrier 扣 10 HP。`--barrier 8` 僅供獨立試算。
 
-[原始規格與策略 Bot 證據](https://github.com/Chanchan132/magic-tower-llm-eval/tree/999770af783cc48eea788662f1ae13c541d908d8/benchmarks/v1.0-RC5)
+[原始規格與策略 Bot 證據](PROTOTYPE.md)

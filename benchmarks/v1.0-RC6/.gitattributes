@@ -1,0 +1,5 @@
+# Published checksums and replay comparisons use LF across platforms.
+*.csv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.gz binary

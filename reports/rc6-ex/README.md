@@ -1,6 +1,6 @@
 # RC6 p0｜EX 是選擇，還是通關門票？
 
-分析基於 [RC6 p0 的程式與資料](https://github.com/Chanchan132/magic-tower-llm-eval/tree/022251f7efadb90d97bb8fe035f6dd738e03cb3f/benchmarks/v1.0-RC6)，沒有修改正式題目或評分。以下是對固定題庫的離線反事實分析。先前 Bot 的通關率和本次窮舉的勝路比例是不同數字。
+分析基於 [RC6 p0 的程式與資料](../../benchmarks/v1.0-RC6/PROTOTYPE.md)，沒有修改正式題目或評分。以下是對固定題庫的離線反事實分析。先前 Bot 的通關率和本次窮舉的勝路比例是不同數字。
 
 **結論**　320 座塔中，264 座（82.5%）完全沒有不取得 EX 的勝路。設計問題集中在兩處。A 塔的 Prayer 幾乎總是有利。B 塔有兩條主要路線，但如果前面沒有拿任何 EX 而且還能直走通關，14F 一律要接受 Barrier。能測出玩家是否知道要走到哪種狀態，卻很難單靠最後的 Y／N 看出有沒有權衡。
 
@@ -99,17 +99,21 @@ A 有 120 座的 Prayer 勝路佔比至少九成，62 座非拿不可。B 有 15
 
 ## 資料與重現
 
-在 main 根目錄執行以下命令，使用 Python 3.11 以上及 NumPy。另開 worktree 讀取原型程式和資料。若已經有同一版裁判，可以直接使用該目錄。
+原型資料已收錄於 [RC6 目錄](../../benchmarks/v1.0-RC6/)。在倉庫根目錄使用 Python 3.11 以上及 NumPy，將結果重建到新目錄。最後逐一核對六份 CSV。
 
 ```sh
-git fetch origin codex/rc6-prototype
-git worktree add --detach ../tower-rc6 022251f7efadb90d97bb8fe035f6dd738e03cb3f
-report="$PWD/reports/rc6-ex"
-cd ../tower-rc6
-PYTHONPATH=. python "$report/audit.py" check-ex --raw
-PYTHONPATH=. python "$report/repair.py" check-ex
-PYTHONPATH=. python "$report/example.py" check-ex
-python "$report/metrics.py" check-ex
+python -m pip install ".[rc6]"
+export PYTHONPATH=.
+report=reports/rc6-ex
+out=runs/check-ex
+python "$report/audit.py" "$out" --raw
+python "$report/repair.py" "$out"
+python "$report/example.py" "$out"
+python "$report/metrics.py" "$out"
+for table in example routes variants offers unscreened optimal
+do
+  cmp "$out/$table.csv" "$report/$table.csv" || exit 1
+done
 ```
 
 - routes.csv 是各種子勝路數，按取得的能力分類。同一普通路線在不同 EX 下能贏可計多次，ordinary_wins 已去重。所有入選塔的基準勝路總數與可直走歷史數均對上 RC6 原裁判存檔。
