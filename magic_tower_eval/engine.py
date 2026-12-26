@@ -249,8 +249,8 @@ def solvable(tower: TowerSpec, path: Sequence[str]) -> bool:
     state = replay(tower, path)
     if state.phase != "play":
         return state.phase == "win"
-    if tower.use_hp_thresholds:
-        return state.hp >= tower.required_health(len(path), state.atk, state.armor, state.keys, state.potions)
+    if tower.health_bound is not None:
+        return state.hp >= tower.health_bound(len(path), state.atk, state.armor, state.keys, state.potions)
     step = tower.steps[len(path)]
     return any(solvable(tower, [*path, code]) for code in step.choices)
 
@@ -264,7 +264,7 @@ def iter_winning_paths(tower: TowerSpec, prefix: Sequence[str] = ()) -> Iterator
             return
         if state.phase == "loss":
             return
-        if tower.use_hp_thresholds and state.hp < tower.required_health(
+        if tower.health_bound is not None and state.hp < tower.health_bound(
             len(curr), state.atk, state.armor, state.keys, state.potions
         ):
             return
@@ -296,12 +296,9 @@ def min_winning_changes(
     base = tuple(seed_path) if seed_path is not None else tower.seed_path
     if base is None:
         return None
-    wins = find_winning_paths(tower)
-    if not wins:
-        return None
     return min(
-        sum(1 for a, b in zip(path, base) if a != b)
-        for path, _ in wins
+        (sum(a != b for a, b in zip(path, base)) for path, _ in iter_winning_paths(tower)),
+        default=None,
     )
 
 

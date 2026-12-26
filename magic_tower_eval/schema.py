@@ -63,12 +63,29 @@ class TowerSpec:
     choice_log_verb: str = "已執行"
     track_supply_armory: bool = False
 
-    use_hp_thresholds: bool = False
+    # v0.10 explicitly requires the solver and extra score fields. Earlier
+    # specs omit the flag. They may use the solver without changing log format.
+    # An explicit False always requests exhaustive search.
+    use_hp_thresholds: bool | None = None
 
     @cached_property
     def required_health(self):
         from .health_threshold import build_threshold
         return build_threshold(self)
+
+    @cached_property
+    def health_bound(self):
+        """Compile the exact bound once per compatible tower, never by tower id."""
+        if self.use_hp_thresholds is False:
+            return None
+        try:
+            return self.required_health
+        except ValueError:
+            if self.use_hp_thresholds:
+                raise
+            # Older towers can have capped healing, automatic items or other
+            # effects that the monotone-health solver deliberately rejects.
+            return None
 
     @property
     def floors(self) -> tuple[int, ...]:
@@ -98,7 +115,7 @@ class TowerSpec:
             history_heading=str(data.get("history_heading", "已結束的本局紀錄")),
             choice_log_verb=str(data.get("choice_log_verb", "已執行")),
             track_supply_armory=bool(data.get("track_supply_armory", False)),
-            use_hp_thresholds=bool(data.get("use_hp_thresholds", False)),
+            use_hp_thresholds=bool(data["use_hp_thresholds"]) if "use_hp_thresholds" in data else None,
         )
 
 
