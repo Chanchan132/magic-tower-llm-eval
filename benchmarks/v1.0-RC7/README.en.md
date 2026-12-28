@@ -6,7 +6,34 @@
 
 Download `demo.html`, open it locally and play H01. After your decision, use the green button to switch to H02. The walkthrough lets you ask and commit. It then shows an optimal continuation and all four possible boards. The CLI supports every move. Spoilers follow.
 
-This is development draft `1.0-RC7-p0`. The cases and their solutions are public. No model was called. The six published studies retain their 551 records.
+This is development draft `1.0-RC7-p0`. The cases and their solutions are public. The figures below come from the offline referee. The six published studies retain their 551 records.
+
+## Run the two-question pilot automatically
+
+From the repository root on a machine signed in to Codex, Antigravity or Claude Code, run the following command. **It uses your CLI account quota.** If multiple clients are installed, select the one to use.
+
+~~~sh
+python -m magic_tower_eval rc7 pilot --auto
+~~~
+
+Each case starts a fresh conversation with just the public prompt. One reply per case counts, including invalid input. The host verifies both replies and prints a summary under `runs/rc7-pilot/RC7-*.txt`. Review private logs in `logs/` before sharing. Rerunning `pilot` verifies existing logs before filling gaps. An interrupted request without a saved log may cost quota again. A detected tool event stops the batch and excludes the log from reports.
+
+Repeat `--player` to compare clients. Use explicit model names for reproducibility. A reused `default` label does not identify changes to the local default model. Choose `--trial 2` for a new trial. Only the first command uses quota.
+
+~~~sh
+python -m magic_tower_eval rc7 pilot --player codex_cli default --player agy_cli default --out runs/rc7-pair
+python -m magic_tower_eval rc7 verify runs/rc7-pair/logs
+python -m magic_tower_eval rc7 report runs/rc7-pair/logs --out runs/rc7-pair/summary.json
+~~~
+
+For full play, `run --stage game` keeps one conversation per game and sends multiple prompts. Omit `--world` to sample a world at random. The default `run` stage measures first replies. It refuses existing output files. Reports keep games and first replies separate. Use `verify` for manual and reference logs.
+
+~~~sh
+python -m magic_tower_eval rc7 run --stage game --provider claude_code_cli --model default --cases H01 H02 --mode ask --out runs/rc7-games
+python -m magic_tower_eval rc7 report runs/rc7-games
+~~~
+
+Build the desktop package offline with `python -m scripts.build_rc7_pilot --out runs/RC7-Auto.zip`. Extract it and open `Run-RC7.cmd` on Windows or `Run-RC7.command` on macOS. On Linux run `python3 RC7.pyz`. Requires Python 3.11+ and a signed-in CLI. Launching the package starts the pilot and writes to `results/`. See the [host](../../magic_tower_eval/rc7/pilot.py) and [isolation limits](../../research/methodology/rc61.en.md).
 
 ## Two players with 61 HP
 

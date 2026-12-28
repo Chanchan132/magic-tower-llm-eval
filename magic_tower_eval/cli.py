@@ -521,8 +521,10 @@ def build_parser() -> argparse.ArgumentParser:
     register_rc4(sub)
     from .rc5.cli import register as register_rc5
     from .rc6.cli import register as register_rc6
+    from .rc7.cli import register as register_rc7
     register_rc5(sub)
     register_rc6(sub)
+    register_rc7(sub)
     from .records import add_inputs, register as register_records
     register_records(sub)
 

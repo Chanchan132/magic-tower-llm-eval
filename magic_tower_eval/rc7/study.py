@@ -1,4 +1,4 @@
-"""RC7 pilot records stay outside the six published datasets and provider CLIs."""
+"""RC7 pilot records stay outside the six published datasets."""
 from collections import Counter
 from itertools import product
 
@@ -25,6 +25,9 @@ def verify(log):
     if not isinstance(log, dict) or log.get("version") != VERSION:
         raise ValueError("Wrong RC7 version")
     try:
+        if "execution" in log:
+            from .host import verify_run
+            return verify_run(log)
         session = Session(CASES[log["case"]], log["world"], log["mode"])
         for event in log["events"]:
             session.submit(event["command"])

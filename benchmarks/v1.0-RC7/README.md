@@ -6,7 +6,36 @@
 
 下載 `demo.html` 後用瀏覽器開啟。先玩 H01，驗算後按「切換到配對路線」玩 H02。試玩頁讓你提問、決定直走或回溯，並顯示最佳接續方式。完整逐步玩法見下方命令列。**以下含解答。**
 
-這是開發草案 `1.0-RC7-p0`，所有題目和解答都已公開。沒有呼叫模型。RC1–RC6 的 551 份紀錄和 RC6.2 的分析維持原樣。
+這是開發草案 `1.0-RC7-p0`，所有題目和解答都已公開。下方的參考數據由離線裁判產生。RC1–RC6 的 551 份紀錄和 RC6.2 的分析維持原樣。
+
+## 讓模型自動試跑兩題
+
+在原本已登入模型 CLI 的電腦，從倉庫根目錄執行下面一行。**會使用 CLI 帳號額度。** 支援 Codex、Antigravity 與 Claude Code。若找到多個 CLI，選一個已登入的編號即可。
+
+~~~sh
+python -m magic_tower_eval rc7 pilot --auto
+~~~
+
+主持程式會替 H01、H02 各開一個新對話，只傳玩家當下可見的文字。每題只收一次回覆，無效不重問。裁判重播後把摘要寫到 `runs/rc7-pilot/RC7-*.txt`。原始回覆與計時留在 `logs/`，請先檢查再分享。只計兩題的選問，無法推算實際勝率。
+
+同一模型、推理設定與試次重跑時，`pilot` 會先驗算已存檔的題目，只補缺題。存檔前中斷的呼叫仍可能消耗額度。登入失效請先在當地重新登入相應 CLI。工具事件會保留供稽核並中止批次，報表拒絕計分。
+
+比較多個模型時可重複 `--player`，建議把 `default` 換成各 CLI 接受的明確模型名稱。`default` 僅代表當時設定。用 `--trial 2` 另開試次。下列第一行會使用模型額度。
+
+~~~sh
+python -m magic_tower_eval rc7 pilot --player codex_cli default --player agy_cli default --out runs/rc7-pair
+python -m magic_tower_eval rc7 verify runs/rc7-pair/logs
+python -m magic_tower_eval rc7 report runs/rc7-pair/logs --out runs/rc7-pair/summary.json
+~~~
+
+若要逐步玩到終局，使用 `run --stage game`。每局保留對話，全程可能呼叫模型多次。省略 `--world` 則各局隨機抽取真值。`run` 預設只測首答，遇到既有檔案會停止。`report` 依模型、試次、條件及測試階段分開統計。手動和參考策略日誌只用 `verify` 重播。
+
+~~~sh
+python -m magic_tower_eval rc7 run --stage game --provider claude_code_cli --model default --cases H01 H02 --mode ask --out runs/rc7-games
+python -m magic_tower_eval rc7 report runs/rc7-games
+~~~
+
+**製作雙擊啟動包**　`python -m scripts.build_rc7_pilot --out runs/RC7-Auto.zip` 只在本機打包。解壓後在 Windows 開 `Run-RC7.cmd`，macOS 開 `Run-RC7.command`，Linux 執行 `python3 RC7.pyz`。需要 Python 3.11 以上與已登入的 CLI。啟動後自動執行兩題並把結果存到旁邊的 `results/`。詳見[主持程式](../../magic_tower_eval/rc7/pilot.py)與[隔離限制](../../research/methodology/rc61.md)。
 
 ## 兩個人都剩 61 HP，為什麼該問不同的問題？
 

@@ -1,4 +1,4 @@
-"""Host metadata for RC5 and RC6. No host fields enter the player observation."""
+"""Model CLI host for RC5–RC7. No host fields enter the player observation."""
 from collections import Counter
 from math import isfinite
 from pathlib import Path
@@ -147,7 +147,7 @@ def stats(key, rows):
                 usage={k: sum(t[k] for t in usage) for k in sorted(common)} or None)
 
 
-def play_cases(args, run_one, verify):
+def play_cases(args, run_one, verify, *, filename=None):
     """One adapter per case. Validate the complete output plan before any calls."""
     from .adapters import build_adapter
     from .rc1.cli import emit
@@ -161,8 +161,10 @@ def play_cases(args, run_one, verify):
             or (args.effort is not None and not args.effort.strip())):
         raise ValueError("Check --model, --trial, --timeout and --effort")
     cases = args.cases if multi else [args.case]
-    paths = [args.out / f"{args.seed}-{c}-{args.mode}-T{args.trial}.json"
-             if multi else args.out for c in cases]
+    if filename is None:
+        def filename(case):
+            return f"{args.seed}-{case}-{args.mode}-T{args.trial}.json"
+    paths = [args.out / filename(c) if multi else args.out for c in cases]
     if len(set(paths)) != len(paths) or any(p.exists() or p.is_symlink() for p in paths):
         raise ValueError("Output exists or duplicate case. Use a new path per model and condition")
     for path in paths:
@@ -196,5 +198,7 @@ def play_cases(args, run_one, verify):
         emit(log, path)
         if any(t["tool_count"] for t in turns):
             raise ValueError("Tool events detected. Audit log saved, batch stopped")
-        print(f"[host] {case} {scores['result']} HP {scores['hp']} invalid={scores['invalid']}")
+        detail = (f"HP {scores['hp']}" if "hp" in scores else
+                  f"choice={scores['query']} optimal={scores['optimal_question']}")
+        print(f"[host] {case} {scores['result']} {detail} invalid={scores['invalid']}", flush=True)
     return 0
