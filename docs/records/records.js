@@ -167,8 +167,11 @@
     }
     const links = el('div', '', 'actions-row');
     const ref = ['3', '5', '6'].includes(row.rc) ? ' · #' + row.source_row : '';
+    const profile = new URLSearchParams({model:row.model, rc:row.rc, seed:row.seed});
     links.append(link(versionURL(row), 'RC' + row.rc + t(' 研究說明 →', ' study →')),
-                 link(source(row), t('原始紀錄', 'Source') + ref + ' ↗'));
+                 link('../profiles/?' + profile, t('模型能力檔案 →', 'Model profile →')));
+    if (row.outcome) links.append(link('../lab/?run=' + (row.id + 1), t('逐步試改 →', 'Explore moves →')));
+    links.append(link(source(row), t('原始紀錄', 'Source') + ref + ' ↗'));
     box.append(list, links);
     return box;
   }

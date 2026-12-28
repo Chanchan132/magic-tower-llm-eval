@@ -1,5 +1,7 @@
 # 實驗報告與下載
 
+[RC6.2 模型能力檔案與失敗分析](../research/methodology/rc62.md) · [English](../research/methodology/rc62.md#english) · [路線實驗室](https://chanchan132.github.io/magic-tower-llm-eval/lab/)
+
 [RC1–RC6 離線驗算與統一格式](../research/methodology/rc61.md) · [English](../research/methodology/rc61.en.md)
 
 [Neon 十局與複合死局修復](neon-4259.md) · [八筆反事實驗算](rc6-4259/neon-repairs.csv)

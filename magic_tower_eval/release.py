@@ -69,7 +69,7 @@ def check_archive(rc, rows):
         raise ValueError(f"RC{rc}: expected {spec.submissions} submissions")
 
 
-def published(root: Path, *, check_reports=False):
+def verified_inputs(root: Path, *, check_reports=False):
     """Replay the six frozen sources and retain the exact file or array location."""
     ids = replay_ids(root)
     for rc, archive in ARCHIVES.items():
@@ -81,11 +81,17 @@ def published(root: Path, *, check_reports=False):
         if check_reports and rc in CONDITIONS:
             (rc5 if rc == 5 else rc6).report(logs)
         names = {mode: name for name, mode in CONDITIONS.get(rc, {}).items()}
-        for (file, position, _), row in zip(items, rows, strict=True):
+        for (file, position, log), row in zip(items, rows, strict=True):
             tape = None
             if names:
                 tape = ids[row["model"], row["case"], names[row["condition"]]]
-            yield Entry(row, file.relative_to(root).as_posix(), position, tape)
+            yield Entry(row, file.relative_to(root).as_posix(), position, tape), log
+
+
+def published(root: Path, *, check_reports=False):
+    """Return the verified projections without any original submissions."""
+    for entry, _ in verified_inputs(root, check_reports=check_reports):
+        yield entry
 
 
 def summary(entries):

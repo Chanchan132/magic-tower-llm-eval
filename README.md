@@ -12,6 +12,14 @@
 
 > 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
+## RC6.2 · 4F 救回的勝路，怎麼又在 8F 消失了？
+
+在 [Astra 的 B2 接盤](https://chanchan132.github.io/magic-tower-llm-eval/lab/?run=268&step=11) 裡，模型回到 4F 救回一條勝路，卻在還有 21 HP 時再次失去它。試把 8F 改成 B，再改 10F，看看哪一步讓結局翻轉。
+
+**[8 個模型的能力檔案](https://chanchan132.github.io/magic-tower-llm-eval/profiles/)** · [逐步試改 375 局](https://chanchan132.github.io/magic-tower-llm-eval/lab/) · [分母、失敗分類與驗算](research/methodology/rc62.md)
+
+本次沿用六版公開資料。375 局中有 363 局通關、10 局戰敗、2 局因無效指令中止。10 局戰敗裡，4 局回溯後救回勝路又失去，5 局回溯後仍無勝路，1 局沒有回溯。
+
 <a name="目前結果"></a>
 
 ## 六版公開資料，共 551 份

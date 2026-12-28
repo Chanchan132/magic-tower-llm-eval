@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why did the AI lose? · Magic Tower</title>
+  <meta name="description" content="Find the move that closed the last winning path. Explore 375 games, change a decision and compare two ways to recover.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Why did the AI lose? · Magic Tower">
+  <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+  <meta name="theme-color" content="#f8f7ef">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+  <link rel="stylesheet" href="../../profiles/archive.css?v=9eb437c86300">
+  <script defer src="../../site.js?v=8b83c4584985"></script>
+  <script defer src="../../profiles/archive.js?v=ec345c165494"></script>
+  <script defer src="../../lab/routes.js?v=901f436bc713"></script>
+  <script defer src="../../lab/lab.js?v=07bd177350d2"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/lab/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/lab/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/lab/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/lab/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../leaderboard/" aria-current="page">Results</a>
+        <a href="../playground/">Try it</a>
+        <a href="../method/">Method</a>
+        <a href="../experiments/">Research history</a>
+        <a href="../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../lab/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main id="content" class="rc62 container">
+  <nav class="crumbs" aria-label="Study navigation">
+    <a href="../leaderboard/">Results</a>
+    <a href="../profiles/">Model profiles</a>
+    <a href="../lab/" aria-current="page">Why did the AI lose?</a>
+    <a href="../records/">Public records</a>
+  </nav>
+  <div id="loading" role="status">
+    <p>Why did the AI lose? · RC6.2</p>
+    <noscript>Interactive analysis needs JavaScript. You can still download the records or read the results.</noscript>
+  </div>
+  <div id="comparison" hidden>
+    <div class="lab-top">
+      <div>
+        <p class="kicker">RC6.2 · Route lab</p>
+        <h1>Why did the AI lose?</h1>
+        <p class="dim">375 games, 363 wins, 10 losses and 2 stops due to invalid inputs. Spoilers ahead.</p>
+      </div>
+      <div class="case-select">
+        <label for="case">Choose a recorded game</label>
+        <select id="case"></select>
+        <div id="provenance"></div>
+      </div>
+    </div>
+    <div id="reasons" role="group" aria-label="Choose a game by outcome"></div>
+    <section class="timeline" aria-labelledby="run-title">
+      <div class="run-head">
+        <div>
+          <p id="run-meta"></p>
+          <h2 id="run-title"></h2>
+        </div>
+        <a class="button-link" href="#editor">Try a move ↓</a>
+      </div>
+      <p id="story"></p>
+      <div id="markers" role="group" aria-label="Key decisions"></div>
+      <div class="chart-head">
+        <b>Winning routes left</b>
+        <span>Log scale · ? Question · R Rewind · × Rejected</span>
+      </div>
+      <div id="columns" role="group" aria-label="Select step"></div>
+      <div class="readout">
+        <button id="back" aria-label="Previous">←</button>
+        <div id="step" aria-live="polite"></div>
+        <button id="forward" aria-label="Next">→</button>
+      </div>
+      <div class="run-links" id="step-links"></div>
+    </section>
+    <p class="dim caption">Counts include all winning continuations without another rewind, including EX choices. Questions do not advance play. A rewind can restore options. The judge sees the entire tower, even before the model sees the boss.</p>
+    <section class="chapter" id="editor" aria-labelledby="editor-title">
+      <div class="row-heading">
+        <h2 id="editor-title">Repair the route</h2>
+        <div class="picker">
+          <button id="undo">Undo</button>
+          <button id="reset">Reset to model</button>
+        </div>
+      </div>
+      <p class="dim">Change a move on any floor. Later choices stay in place until a new event or an incompatible point allocation needs your input. Your experiment leaves the original run intact.</p>
+      <div class="bench">
+        <div class="work">
+          <div id="path" role="group" aria-label="Choose a floor to change"></div>
+          <div id="move-info">
+            <h3 id="choice-title"></h3>
+            <div id="moves" role="group" aria-labelledby="choice-title"></div>
+            <p id="hint" class="dim"></p>
+          </div>
+        </div>
+        <div class="compare-box">
+          <div id="verdict" aria-live="polite"></div>
+          <table>
+            <caption>Select a route to load it</caption>
+            <thead><tr><th>Route</th><th>Change</th><th>Replay</th><th>Outcome</th></tr></thead>
+            <tbody id="compare"></tbody>
+          </table>
+          <p class="dim" id="cost-note"></p>
+        </div>
+      </div>
+      <details class="rules">
+        <summary>How do edits, replay and maximum HP work?</summary>
+        <p>Compare decisions against the opening at the first visit to 11F. Replay counts regular choices from the first difference up to 11F, excluding 11F itself. In Black Tower, forced budget changes, missing events and newly offered events you decline cost no edits.</p>
+        <p>Both repair objectives require a win. The other cost breaks ties. Max HP picks a winning route with the most health left, independent of scoring. If the model never reached 11F, there is no edit baseline.</p>
+      </details>
+    </section>
+  </div>
+  <nav class="footnotes" aria-label="Verification files">
+    <a href="../records/">Public records</a>
+    <a href="../../records/records.csv?v=f6665bc38dc9" download>Download full CSV</a>
+    <a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/research/methodology/rc62.md">RC6.2 methods ↗</a>
+    <a id="profile-data" href="../../profiles/data.json?v=3d65e8c4d4b2" download>JSON · 551</a>
+    <a id="trace-data" href="../../lab/traces.json?v=868c4eb873d2" download>JSON · 375</a>
+  </nav>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../"><img src="../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

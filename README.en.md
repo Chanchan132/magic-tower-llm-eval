@@ -12,6 +12,14 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 > For blind play, open the game first. The records and studies below contain solutions.
 
+## RC6.2 · Why did a route saved at 4F disappear again at 8F?
+
+In [Astra’s B2 handoff](https://chanchan132.github.io/magic-tower-llm-eval/en/lab/?run=268&step=11), a rewind to 4F restored one winning route. It disappeared again with 21 HP left. Try B at 8F, then change 10F and watch the outcome.
+
+**[Profiles for eight models](https://chanchan132.github.io/magic-tower-llm-eval/en/profiles/)** · [Explore 375 games](https://chanchan132.github.io/magic-tower-llm-eval/en/lab/) · [Methods and verification](research/methodology/rc62.md#english)
+
+The six studies contain 363 wins, ten losses and two stops at the invalid-input limit. Of the ten losses, four recovered a winning route before losing it again, five still had no route after rewinding and one never rewound.
+
 ## Six studies, 551 records
 
 The archive contains **375 games, 116 independent diagnoses and 60 simulations**. Open a release for its results or select a count to inspect the records. Compare like tasks within the same release and condition.

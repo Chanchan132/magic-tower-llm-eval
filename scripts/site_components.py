@@ -34,7 +34,7 @@ def shell(path: Path):
     active = parts[0] if parts else ""
     if active in ("play", "v0.10-replay"):
         active = "playground"
-    if active == "records":
+    if active in ("records", "profiles", "lab"):
         active = "leaderboard"
     if active == "models":
         active = "experiments"

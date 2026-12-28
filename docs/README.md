@@ -6,6 +6,8 @@
 
 | 路徑 | 內容 |
 |---|---|
+| [profiles/](profiles/) · [en/profiles/](en/profiles/) | RC6.2 模型能力檔案。依模型、版本與種子瀏覽，分開呈現各任務和條件的分母與逐筆資料 |
+| [lab/](lab/) · [en/lab/](en/lab/) | 375 局的勝路變化與改步試算。從[產生器](../scripts/rc62.py)重建時間軸與 20 種塔盤，詳見[計算與驗證](../research/methodology/rc62.md) |
 | [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC6 獨立頁、[RC6 兩種提問條件各 12 局比較](leaderboard/rc6/#pairs)、Bot 與 EX 平衡試算、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |
 | [records/](records/) · [en/records/](en/records/) | 公開紀錄庫。每格代表一份紀錄，依版本、模型、種子、任務和條件篩選，或[下載 CSV](records/records.csv)。資料由 [release.py](../magic_tower_eval/release.py) 驗算產生。 |
 | [experiments/](experiments/) · [models/](models/) | v0.1 至 v0.14 研究歷程與模型紀錄 |
