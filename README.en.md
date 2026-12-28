@@ -20,6 +20,8 @@ In [Astra’s B2 handoff](https://chanchan132.github.io/magic-tower-llm-eval/en/
 
 The six studies contain 363 wins, ten losses and two stops at the invalid-input limit. Of the ten losses, four recovered a winning route before losing it again, five still had no route after rewinding and one never rewound.
 
+**In development · [RC7 Black Tower, One Last Question](benchmarks/v1.0-RC7/README.en.md)**　Two players have 61 HP. Why should one ask about the gate and the other ask about the guard? [Download the offline walkthrough](benchmarks/v1.0-RC7/demo.html) in Traditional Chinese. The development cases are separate from published results.
+
 ## Six studies, 551 records
 
 The archive contains **375 games, 116 independent diagnoses and 60 simulations**. Open a release for its results or select a count to inspect the records. Compare like tasks within the same release and condition.

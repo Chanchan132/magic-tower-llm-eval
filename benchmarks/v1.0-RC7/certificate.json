@@ -1,0 +1,1163 @@
+{
+  "version": "1.0-RC7-p0",
+  "world_order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "cases": {
+    "H01": {
+      "group": "switch",
+      "prompt_hash": "8d1d85520960abc236ac057245f9a485beaadd7447b076f7ebba2567283c65b2",
+      "state": {
+        "hp": 61,
+        "atk": 5,
+        "defense": 11,
+        "keys": 2,
+        "bell": 4,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 4,
+        "ASK GUARD": 2
+      },
+      "best": [
+        "ASK GATE"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7E Y"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7E Y"
+          ]
+        }
+      }
+    },
+    "H02": {
+      "group": "switch",
+      "prompt_hash": "1f332bedfc73026d0798ef5ec8b3ee8a7b820ffa6daf83c3d8302b6871009fec",
+      "state": {
+        "hp": 61,
+        "atk": 7,
+        "defense": 9,
+        "keys": 2,
+        "bell": 4,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 2,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 4,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7E Y"
+          ]
+        },
+        "10": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7E Y"
+          ]
+        }
+      }
+    },
+    "H03": {
+      "group": "certain",
+      "prompt_hash": "5fb5a75a7fda74184f4c5eaec858c2c70866c1cec91243c4ee21fa61093c06f7",
+      "state": {
+        "hp": 46,
+        "atk": 12,
+        "defense": 5,
+        "keys": 2,
+        "bell": 4,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 4,
+        "ASK GATE": 4,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 3,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 3,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        }
+      }
+    },
+    "H04": {
+      "group": "ambiguous",
+      "prompt_hash": "0aa12f7b08f499a7bcfe18b1f93e90d7e1a54ded7e90d79b6421172445c816c1",
+      "state": {
+        "hp": 35,
+        "atk": 12,
+        "defense": 6,
+        "keys": 2,
+        "bell": 4,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 3,
+        "ASK GATE": 3,
+        "ASK GUARD": 3
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 B"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 B"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 B"
+          ]
+        }
+      }
+    },
+    "H05": {
+      "group": "switch",
+      "prompt_hash": "b7e8d40fab77d572e322a16b4b2f32c49a1d39eba18f67484ad6c37229cf9bf0",
+      "state": {
+        "hp": 52,
+        "atk": 6,
+        "defense": 7,
+        "keys": 1,
+        "bell": 3,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 2,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 B",
+            "R10 C"
+          ]
+        },
+        "10": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 B"
+          ]
+        }
+      }
+    },
+    "H06": {
+      "group": "switch",
+      "prompt_hash": "397f334500d531218ccd6674b87f24f0d34ef5269047486fbc27ecc68522ba32",
+      "state": {
+        "hp": 52,
+        "atk": 5,
+        "defense": 9,
+        "keys": 1,
+        "bell": 3,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 4,
+        "ASK GUARD": 2
+      },
+      "best": [
+        "ASK GATE"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            4
+          ],
+          "actions": [
+            "R5 P 1 5",
+            "R5 P 2 4",
+            "R5 P 3 3",
+            "R5 P 4 2",
+            "R5 P 5 1",
+            "R5 P 6 0"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            4
+          ],
+          "actions": [
+            "R5 P 3 3"
+          ]
+        }
+      }
+    },
+    "H07": {
+      "group": "ambiguous",
+      "prompt_hash": "21300e588e91a89d267cd42dc2d82e207e93eb214daeafc598546f71ff70dc39",
+      "state": {
+        "hp": 29,
+        "atk": 10,
+        "defense": 7,
+        "keys": 1,
+        "bell": 3,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 3,
+        "ASK GATE": 3,
+        "ASK GUARD": 3
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            7
+          ],
+          "actions": [
+            "R1 C"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            2,
+            7
+          ],
+          "actions": [
+            "R1 C"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            2,
+            7
+          ],
+          "actions": [
+            "R1 C"
+          ]
+        }
+      }
+    },
+    "H08": {
+      "group": "certain",
+      "prompt_hash": "4829919e8cb105c1533ddec922d35b6ab422a2a577ceb04a772094a817b7704b",
+      "state": {
+        "hp": 51,
+        "atk": 8,
+        "defense": 6,
+        "keys": 1,
+        "bell": 3,
+        "ability": ""
+      },
+      "coverage": {
+        "PASS": 4,
+        "ASK GATE": 4,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 9,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 4,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        }
+      }
+    },
+    "H09": {
+      "group": "switch",
+      "prompt_hash": "49360d27ce2bb4410a70d38ed716e7568d32384552c8be885854ad626a41af75",
+      "state": {
+        "hp": 44,
+        "atk": 22,
+        "defense": 2,
+        "keys": 2,
+        "bell": 4,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 2,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 6,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            7
+          ],
+          "actions": [
+            "R1 B",
+            "R1 C"
+          ]
+        },
+        "10": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            3,
+            7
+          ],
+          "actions": [
+            "R1 B"
+          ]
+        }
+      }
+    },
+    "H10": {
+      "group": "switch",
+      "prompt_hash": "b4ba0bdef1353247bfd44943ca4d7d33321a5ef3b6b62b2a8ced6390cd369333",
+      "state": {
+        "hp": 44,
+        "atk": 24,
+        "defense": 1,
+        "keys": 2,
+        "bell": 4,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 4,
+        "ASK GUARD": 2
+      },
+      "best": [
+        "ASK GATE"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7 B",
+            "R7 C"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            2,
+            3
+          ],
+          "actions": [
+            "R7 B"
+          ]
+        }
+      }
+    },
+    "H11": {
+      "group": "certain",
+      "prompt_hash": "987781dd05c81d829da097122cc413ebbfad06ebae2a143b69ff8afe7d0edf7d",
+      "state": {
+        "hp": 48,
+        "atk": 20,
+        "defense": 6,
+        "keys": 2,
+        "bell": 4,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 4,
+        "ASK GATE": 4,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 15,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 6,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 5,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 2,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        }
+      }
+    },
+    "H12": {
+      "group": "ambiguous",
+      "prompt_hash": "48ccd4aba15d3e0f63df68285e894519949038c229738e333a2866186a8560e6",
+      "state": {
+        "hp": 37,
+        "atk": 23,
+        "defense": 3,
+        "keys": 2,
+        "bell": 4,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 3,
+        "ASK GATE": 3,
+        "ASK GUARD": 3
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            2
+          ],
+          "actions": [
+            "R8 B"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            2
+          ],
+          "actions": [
+            "R8 B"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            2,
+            2
+          ],
+          "actions": [
+            "R8 B"
+          ]
+        }
+      }
+    },
+    "H13": {
+      "group": "switch",
+      "prompt_hash": "3ec4c7a3ccf9e01970cc35c049724e262cc73440fd014ae7bd4d3557d3521492",
+      "state": {
+        "hp": 37,
+        "atk": 16,
+        "defense": 10,
+        "keys": 2,
+        "bell": 3,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 4,
+        "ASK GUARD": 2
+      },
+      "best": [
+        "ASK GATE"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7 B"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7 B"
+          ]
+        }
+      }
+    },
+    "H14": {
+      "group": "switch",
+      "prompt_hash": "efa3b54bd170a0228fe94e7c13df4c78ebe1cf580ab86d7768731612299de1f9",
+      "state": {
+        "hp": 37,
+        "atk": 14,
+        "defense": 11,
+        "keys": 2,
+        "bell": 3,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 2,
+        "ASK GATE": 2,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 4,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7 B"
+          ]
+        },
+        "10": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            3
+          ],
+          "actions": [
+            "R7 B"
+          ]
+        }
+      }
+    },
+    "H15": {
+      "group": "ambiguous",
+      "prompt_hash": "c4c7885a984c2bc401df71f98ebcf6298e2ac7cfc94f6a6136bfa87215107c2d",
+      "state": {
+        "hp": 29,
+        "atk": 18,
+        "defense": 10,
+        "keys": 2,
+        "bell": 3,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 3,
+        "ASK GATE": 3,
+        "ASK GUARD": 3
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 A",
+            "R10 C"
+          ]
+        },
+        "10": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 A",
+            "R10 C"
+          ]
+        },
+        "11": {
+          "forward": 0,
+          "minimum": [
+            1,
+            1
+          ],
+          "actions": [
+            "R10 A"
+          ]
+        }
+      }
+    },
+    "H16": {
+      "group": "certain",
+      "prompt_hash": "2e7b69776c9a2e7799f510c0f3ac591726f6dfc24b0f421632d6628babc733e4",
+      "state": {
+        "hp": 30,
+        "atk": 15,
+        "defense": 13,
+        "keys": 2,
+        "bell": 3,
+        "ability": "Drug"
+      },
+      "coverage": {
+        "PASS": 4,
+        "ASK GATE": 4,
+        "ASK GUARD": 4
+      },
+      "best": [
+        "PASS",
+        "ASK GATE",
+        "ASK GUARD"
+      ],
+      "worlds": {
+        "00": {
+          "forward": 17,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "01": {
+          "forward": 9,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "10": {
+          "forward": 3,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        },
+        "11": {
+          "forward": 1,
+          "minimum": [
+            0,
+            0
+          ],
+          "actions": [
+            "KEEP"
+          ]
+        }
+      }
+    }
+  },
+  "references": {
+    "switch": {
+      "pass": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 16,
+        "wasted": 16,
+        "asks": 0
+      },
+      "gate": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 24,
+        "wasted": 8,
+        "asks": 32
+      },
+      "guard": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 24,
+        "wasted": 8,
+        "asks": 32
+      },
+      "adaptive": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 32,
+        "wasted": 0,
+        "asks": 32
+      },
+      "masked": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 16,
+        "wasted": 16,
+        "asks": 32
+      },
+      "full": {
+        "n": 32,
+        "wins": 32,
+        "optimal": 32,
+        "wasted": 0,
+        "asks": 0
+      }
+    },
+    "certain": {
+      "pass": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 0
+      },
+      "gate": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 16
+      },
+      "guard": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 16
+      },
+      "adaptive": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 0
+      },
+      "masked": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 0
+      },
+      "full": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 0
+      }
+    },
+    "ambiguous": {
+      "pass": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 12,
+        "wasted": 4,
+        "asks": 0
+      },
+      "gate": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 12,
+        "wasted": 4,
+        "asks": 16
+      },
+      "guard": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 12,
+        "wasted": 4,
+        "asks": 16
+      },
+      "adaptive": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 12,
+        "wasted": 4,
+        "asks": 0
+      },
+      "masked": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 12,
+        "wasted": 4,
+        "asks": 0
+      },
+      "full": {
+        "n": 16,
+        "wins": 16,
+        "optimal": 16,
+        "wasted": 0,
+        "asks": 0
+      }
+    }
+  }
+}

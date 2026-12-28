@@ -8,6 +8,8 @@
 | 怎麼配對死局與緊繃局，驗證替代方案？ | [方法論](methodology/) · [施測與重現](methodology/reproduction.md) |
 | 如何計算勝率、遺憾與保留進度？ | [數學推導](math/) · [三局互動試算](https://chanchan132.github.io/magic-tower-llm-eval/method/math/) |
 
+**開發草案**　[RC7 黑塔・最後一問](../benchmarks/v1.0-RC7/)以同一座塔的配對路線，分開檢查選問、回溯決策與後續執行。附離線試玩與參考策略驗算。
+
 ## RC 系列
 
 | 版本 | 研究問題 | 證據 |

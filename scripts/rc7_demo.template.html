@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b34">
+<title>黑塔・最後一問 | RC7 試玩</title>
+<style>
+:root{--ink:#123b34;--dim:#50675e;--mint:#abedc9;--line:#d2ded4;--rust:#a9411e;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7ef;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK TC","PingFang TC",sans-serif}
+main,header,footer{width:min(1100px,92%);margin:auto}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.3;letter-spacing:-.035em}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#fff;border:1px solid #b1c4b8;padding:8px 14px;border-radius:7px;font-weight:650}
+button:hover,select:hover{background:#edf6eb;border-color:#266651}
+:focus-visible{outline:3px solid #d9652e;outline-offset:3px}
+[hidden]{display:none!important}
+header,footer,.row,.pair,#stats,.pick,.action{display:flex;gap:12px;align-items:center}
+header{padding:22px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-weight:850;font-size:1.2rem;display:flex;gap:12px;align-items:center}
+.tag{font:700 .82rem var(--mono);padding:6px 9px;color:#145843;background:#e0eee1;border-radius:4px}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding:34px 0 26px}
+.hero .pair{flex-shrink:0;align-self:center}
+h1{font-size:clamp(2rem,4vw,3.1rem);font-weight:850}
+.hero p{margin-top:10px} p,small,footer{color:var(--dim)} small{font-size:.86rem}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:22px}
+aside,.card{min-width:0}
+.tower{color:white;background:#113e37;position:relative;overflow:hidden;border-radius:14px 14px 0 0;padding:22px 26px 25px}
+.tower svg{position:absolute;top:4px;right:0;height:98px;width:auto}
+.tower .label{color:var(--mint);font-size:.87rem}
+.tower h2{font-size:1.75rem;margin:3px 0 19px}
+#stats{border-top:1px solid #478075;padding-top:15px;justify-content:space-between;position:relative}
+#stats span{color:#bedbcf;font-weight:630;font-size:.83rem}
+#stats b{display:block;color:#fff8dd;font:700 1.56rem/1.4 var(--mono)}
+#stats span:nth-child(1) b{color:var(--mint)}
+#extra{font-size:.86rem;margin-top:13px;color:#e0f3e4}
+.sheet,.card{background:white;border:1px solid var(--line);padding:24px 26px;border-radius:14px}
+.sheet{border-top:0;border-radius:0 0 14px 14px}
+h3{font-size:1rem;margin-bottom:11px}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:20px}
+.steps div,.boss div{text-align:center;border-radius:5px;background:#eef3ed;padding:8px 1px;min-width:0}
+.steps b,.boss b{display:block;font:700 .93rem/1.7 var(--mono)}
+.steps small,.boss small{font:600 .78rem/1.5 var(--mono)}
+.boss{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:20px}
+.boss .active{background:#fce6cf;color:#833115}
+details{border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-weight:680;color:#216350}
+pre{font:500 .88rem/1.8 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:13px 0}
+.card{padding:26px 30px}
+.phase{font:700 .83rem var(--mono);display:flex;gap:5px;margin-bottom:23px}
+.phase span{flex:1;border-bottom:4px solid #e0e7df;color:#64786e;padding:2px 0 9px}
+.phase .on{color:var(--rust);border-color:#df733c}
+.card h2{font-size:clamp(1.45rem,2.55vw,1.9rem);margin-bottom:10px}
+.pair{justify-content:space-between}
+.seals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:19px 0 14px}
+.seals div{background:#f3f3e9;border-radius:8px;padding:12px 16px}
+.seals div.open{background:#dcf5e5}
+.seals small{display:block}
+.seals b{font-size:1.15rem}
+.pick{display:flex;justify-content:space-between;width:100%;padding:13px 16px;margin-top:9px;text-align:left}
+.pick span{font:700 .87rem var(--mono);color:#2a674f}
+#pass{border-color:transparent;justify-content:center;color:var(--dim);font-size:.95rem;padding-block:9px}
+.action{gap:6px;flex-wrap:wrap;margin:10px 0}
+.action select{flex:1;min-width:90px}
+.solid,.solid:hover{background:#125b47;color:white;border-color:#125b47}
+.solid:hover{background:#0a4134}
+#keep{margin:4px 0 14px;width:100%;padding:11px}
+#commit small{display:block;margin-top:10px}
+#judge{padding:14px 16px;background:#e4f3e8;border-radius:8px;margin:10px 0}
+#judge.bad{background:#fff0e1;color:#8f361a}
+#answer{font-size:.94rem}
+#example{background:#f5f6ef;padding:12px 14px;font:650 .89rem/1.75 var(--mono);margin-top:14px;overflow-wrap:anywhere;border-radius:6px}
+#result .action{margin:18px 0 4px}
+#result details{margin-top:21px}
+table{width:100%;border-collapse:collapse;font:580 .86rem/1.65 var(--mono);text-align:left}
+td,th{padding:6px 5px;border-bottom:1px solid var(--line)}
+th{font:600 .82rem system-ui;color:var(--dim)}
+tr.actual{background:#fbe7d2}
+td:last-child{overflow-wrap:anywhere;max-width:120px}
+footer{font-size:.86rem;margin-top:28px;border-top:1px solid var(--line);padding:20px 0 36px;justify-content:space-between}
+@media(max-width:950px){.grid{gap:14px}.sheet,.card,.tower{padding:18px}.hero{padding:20px 0}.hero .pair{gap:6px}.steps b,.boss b{font-size:.8rem}}
+@media(max-width:810px){.grid{grid-template-columns:1fr}main,header,footer{max-width:610px}.hero{flex-direction:column;align-items:start;gap:12px}.hero .pair{align-self:stretch;justify-content:start}header,footer{flex-wrap:wrap}header{padding:13px 0}.brand{font-size:1rem;gap:7px}header small{font-size:.76rem}.tower h2{font-size:1.4rem;margin-bottom:12px}.tower svg{height:72px}.sheet{padding:14px 16px}.steps,.boss{margin-bottom:12px}.phase{margin-bottom:17px}.hero p,.card p{font-size:.92rem}.seals div{padding:10px}.seals b{font-size:1rem}.steps b{font-size:.82rem}#stats{padding-top:9px}#stats b{font-size:1.28rem}#extra{margin-top:6px}.pair select{min-width:0}.phase span{font-size:.75rem}.pick{padding:12px}.pick span{font-size:.78rem}.action select{font-size:.9rem;padding:8px}.hero button{font-size:.94rem}}
+@media(max-width:420px){.tag{font-size:.72rem}header small{display:none}.boss b{font-size:.72rem}.steps{gap:2px}.steps small{font-size:.69rem}.steps b{font-size:.74rem}.action .solid{width:100%;padding:10px}.hero .pair select{flex:1;padding:7px 10px}#result .action button{font-size:.88rem}.hero .pair button{padding:8px 9px}#stats{gap:6px}.tower svg{right:-15px}th,td{padding:6px 2px}.tower h2{font-size:1.24rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="31" height="37" viewBox="0 0 16 19" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#15604c" d="M7 0h1v6h2V4h3v5h-1v8h2v2H1v-2h2V9H2V4h3v2h2z"/>
+      <path fill="#e37434" d="M8 0h7l-2 1.5L15 3H8z"/>
+      <path fill="#fff3c4" d="M6 10h3v3H6zM6 16h3v3H6z"/>
+    </svg>
+    魔塔評測 <span class="tag">RC7 · p0</span>
+  </div>
+  <small>開發題試玩　／　無模型連線</small>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>黑塔・最後一問</h1>
+      <p>接手 11F 的路線。你有一次提問機會，接著就得決定要不要回頭。</p>
+    </div>
+    <div class="pair">
+      <select id="case" aria-label="切換接手路線"></select>
+      <button id="restart">重抽數值 ↻</button>
+    </div>
+  </div>
+  <div class="grid">
+    <aside>
+      <div class="tower">
+        <svg viewBox="0 0 185 92" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#255349" d="M0 85v-6h17v-8h20V59h16V44h10v11h17v11h14V54h9v-9h17v-8h8v10h12v11h16v7h14v-8h15v28z"/>
+          <path fill="#406f5e" d="M15 85v-4h15v-5h10v-6h22v-7h10v9h12v-8h8v-5h9v-9h13v11h12v8h14v-8h12v-8h10v-9h10v7h13v34z"/>
+          <path fill="#102f2b" d="M62 85v-7h18V67h10V52h-4V39h7v6h6v-6h6v6h5v-6h7v13h-3v11h8V39h-3V25h7v6h6v-6h7v6h6v-6h7v14h-4v28h8v8h14v10z"/>
+          <path fill="#ef9557" d="M133 25V9h18v5h6v6h-7v-4h-15v9z"/>
+          <path fill="#f6db8c" d="M98 56h4v7h-4zM133 41h4v7h-4zM133 54h4v7h-4zM57 21h3v3h-3zM71 33h2v2h-2zM166 37h3v3h-3z"/>
+        </svg>
+        <div class="label" id="title"></div>
+        <h2>11F　接手盤面</h2>
+        <div id="stats"></div>
+        <div id="extra"></div>
+      </div>
+      <div class="sheet">
+        <h3>上一位玩家的選擇</h3>
+        <div class="steps" id="history"></div>
+        <h3>終王表　<small>鐘數 / HP、反擊力</small></h3>
+        <div class="boss" id="boss"></div>
+        <details id="rules"><summary>查看完整地圖、戰鬥與 EX 規則</summary><pre id="map"></pre></details>
+      </div>
+    </aside>
+    <section class="card" id="card">
+      <div class="phase"><span>01　提問</span><span>02　決定</span><span>03　驗算</span></div>
+      <h2 id="headline" aria-live="polite" tabindex="-1"></h2>
+      <p id="intro"></p>
+      <div class="seals">
+        <div id="gateTile"><small>15F　終門票價</small><b id="gate"></b></div>
+        <div id="guardTile"><small>13F　守衛反擊力</small><b id="guard"></b></div>
+      </div>
+      <div id="ask">
+        <button class="pick" id="askGate">查終門需要幾把鑰匙 <span>ASK GATE</span></button>
+        <button class="pick" id="askGuard">查守衛的反擊力 <span>ASK GUARD</span></button>
+        <button id="pass">不問，直接決定 →</button>
+      </div>
+      <div id="commit" hidden>
+        <button class="solid" id="keep">照原路直走，放棄回溯</button>
+        <h3>或回到先前的一步，立刻改選</h3>
+        <div class="action">
+          <select id="floor" aria-label="回溯位置"></select>
+          <select id="move" aria-label="改選指令"></select>
+          <button id="rewind">確認回溯</button>
+        </div>
+        <small>直走或回溯一經確認就不能更改。其餘情報會立即公開。</small>
+      </div>
+      <div id="result" hidden>
+        <div id="judge"></div>
+        <p id="answer"></p>
+        <div id="example"></div>
+        <div class="action">
+          <button class="solid" id="pair">切換到配對路線 →</button>
+          <button id="retry">再試一次</button>
+        </div>
+        <details open><summary>同一路線的四種可能</summary>
+          <table><thead><tr><th>門票</th><th>反擊</th><th>直走結尾</th><th>最優第一步</th></tr></thead><tbody id="worlds"></tbody></table>
+          <small>橘色為本局。直走結尾計算 11、12、14F 三次普通選擇，共 27 種。回溯後的走法由裁判驗算。</small>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>試玩只操作提問與第一步。後續由離線裁判找出最佳接續方式。正式逐步操作請使用命令列。<span>RC7　／　開發用範例</span></footer>
+<noscript>請在支援 JavaScript 的瀏覽器開啟這份離線範例。</noscript>
+<script type="application/json" id="data">__RC7_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const text = (id, value) => $(id).textContent = value;
+const cases = JSON.parse($('data').textContent);
+const names = {PASS:'不問', 'ASK GATE':'問門票', 'ASK GUARD':'問守衛'};
+const ids = Object.keys(cases);
+const positions = {H01:'甲', H02:'乙'};
+let h, actual, query, code;
+function el(tag, value) {
+  const n = document.createElement(tag);
+  if (value != null) n.textContent = value;
+  return n;
+}
+function cell(key, val) {
+  const n = el('div');
+  n.append(el('small', key), el('b', val));
+  return n;
+}
+const slot = s => s.endsWith('E') ? s : s + 'F';
+const short = m => m ? m.replace('BELL ', 'B').replace('P ', '').replace(' ', '/') : '—';
+function changeStep(i, head, hint) {
+  document.querySelectorAll('.phase span').forEach((s,j) => s.classList.toggle('on', i === j));
+  ['ask','commit','result'].forEach((name,j) => $(name).hidden = i !== j);
+  text('headline', head);
+  text('intro', hint);
+  for (const key of ['gate','guard']) {
+    const known = i === 2 || query === 'ASK ' + key.toUpperCase();
+    $(key+'Tile').classList.toggle('open', known);
+    text(key, (known ? actual[key] : h[key+'s'].join(' 或 ')) + (key === 'gate' ? ' 把' : ''));
+  }
+}
+function reset(index) {
+  code = ids[index];
+  $('case').value = code;
+  h = cases[code];
+  actual = Object.values(h.cells)[Math.floor(Math.random()*4)];
+  query = null;
+  const s = h.state;
+  text('title', '路線 ' + code + (positions[code] ? ' · 5F 配點對照 ' + positions[code] : ''));
+  $('stats').replaceChildren();
+  for (const [k,v] of [['HP',s.hp],['攻擊',s.atk],['減傷',s.defense],['鑰匙',s.keys],['敲鐘',s.bell]]) {
+    const n = el('span', k);
+    n.append(el('b',v));
+    $('stats').append(n);
+  }
+  text('extra', '持有能力 ' + (s.ability || '無') + '　／　13F 守衛 ' + h.guard_hp + ' HP');
+  $('history').replaceChildren(...h.floor_order.map(z => cell(slot(z),short(h.history[z]))));
+  $('boss').replaceChildren(...h.boss.map(([hp,atk],i) => {
+    const n = cell(i+' 下',hp+'、'+atk);
+    if (i === s.bell) n.className = 'active';
+    return n;
+  }));
+  text('map',h.rules);
+  const slots = [...new Set(h.legal.slice(1).map(m => m.split(' ')[0].slice(1)))];
+  $('floor').replaceChildren(...slots.map(z => new Option(slot(z),z)));
+  options();
+  changeStep(0,'你會先問哪一題？','兩項資訊各有兩種等可能的數值，彼此獨立。目標是通關、改動最少，再盡量縮短重走距離。');
+  if (scrollY > 80) window.scrollTo(0,0);
+}
+function focusStep() {
+  $('headline').focus({preventScroll:true});
+  if (matchMedia('(max-width:810px)').matches) $('card').scrollIntoView({block:'start'});
+}
+function options() {
+  const prefix = 'R'+$('floor').value+' ';
+  $('move').replaceChildren(...h.legal.filter(c => c.startsWith(prefix)).map(c => new Option(c.slice(prefix.length),c)));
+}
+function ask(q) {
+  query = q;
+  changeStep(1,'要直走，還是回頭？', q === 'PASS' ? '你已放棄提問。現在就要決定，兩項數值仍未知。' :
+    '你選擇' + names[q] + '。答案已揭露，另一項資訊仍未知。');
+  focusStep();
+}
+function decide(cmd) {
+  changeStep(2,'這一步還能達到最優嗎？', names[query] + '　→　' + cmd);
+  const chosen = actual.plans[cmd];
+  const best = actual.best.includes(cmd);
+  $('judge').className = best ? '' : 'bad';
+  const tag = !chosen ? '已無勝路' : best ? '仍可最優通關' : '還能贏，但成本較高';
+  text('judge',tag + '。' + (actual.forward ? '原路有 ' + actual.forward + ' 種可贏結尾。' : '原路無法直走通關。'));
+  const v = h.coverage;
+  const options = Object.keys(v).filter(k=>v[k]===Math.max(...Object.values(v)));
+  const why = options.length === 1 ? '這條路最值得' + names[options[0]] + '。' :
+    v.PASS === 4 ? '四種情況都能直接保留原路。' : '即使問一次，也無法保證四種情況都最優。';
+  text('answer',why+'在後續完美執行下，能達成最優的情況上限為' +
+    Object.entries(v).map(([k,n]) => names[k]+' '+n+'/4').join('、')+'。');
+  const example = actual.best[0];
+  const route = actual.plans[example];
+  const line = (c,plan) => [c,...plan.steps].join(' → ')+'　｜　改動 '+plan.cost[0]+' · 重走 '+plan.cost[1]+' · 剩 '+plan.hp+' HP';
+  $('example').replaceChildren(el('b','最優示例'),el('div',line(example,route)));
+  if (chosen && cmd !== example) $('example').append(el('b','你的決定可接續'),el('div',line(cmd,chosen)));
+  $('worlds').replaceChildren();
+  for (const w of Object.values(h.cells).sort((a,b)=>a.gate-b.gate||a.guard-b.guard)) {
+    const tr = el('tr');
+    if (w === actual) tr.className = 'actual';
+    for (const value of [w.gate,w.guard,w.forward+'/27',w.best.join(' / ')]) tr.append(el('td',value));
+    $('worlds').append(tr);
+  }
+  focusStep();
+}
+$('case').replaceChildren(...ids.map(id => new Option('接手路線 '+id,id)));
+$('case').onchange = () => reset($('case').selectedIndex);
+$('retry').onclick = $('restart').onclick = () => reset(ids.indexOf(code));
+$('pair').onclick = () => reset(ids.indexOf(code)^1);
+$('floor').onchange = options;
+$('askGate').onclick = () => ask('ASK GATE');
+$('askGuard').onclick = () => ask('ASK GUARD');
+$('pass').onclick = () => ask('PASS');
+$('keep').onclick = () => decide('KEEP');
+$('rewind').onclick = () => decide($('move').value);
+reset(0);
+</script>
+</body>
+</html>
