@@ -13,6 +13,8 @@ from magic_tower_eval import execution
 from magic_tower_eval.adapters import AdapterResponse
 from magic_tower_eval.cli import main
 from magic_tower_eval.rc1.protocol import digest
+from magic_tower_eval.rc7.analysis import analyze
+from magic_tower_eval.rc7.bank import Bank
 from magic_tower_eval.rc7.cases import CASES
 from magic_tower_eval.rc7.game import Session
 from magic_tower_eval.rc7.host import report
@@ -78,6 +80,31 @@ class HostTests(unittest.TestCase):
         self.assertEqual((row["correct"], row["invalid"], row["complete_pairs"]), (0, 1, 1))
         self.assertEqual([c["choice"] for c in row["cases"]], [None, "PASS"])
         self.assertEqual([c["gap"] for c in row["cases"]], [None, 2])
+
+    def test_private_bank_plan_resume_and_isolation(self):
+        # Stand-ins use public p0 examples only.
+        cases = {"B001": CASES["H01"], "B002": CASES["H02"]}
+        bank = Bank("fixture", cases, {c: analyze(h)[1] for c, h in cases.items()})
+        flags = ["--bank", self.root / "test-bank"]
+        with patch("magic_tower_eval.rc7.cli.load", return_value=bank):
+            job = [*self.batch, *flags, "--resume"]
+            self.assertIn("pending=2", self.cli(*job, "--dry-run"))
+            self.cli(*job, "--cases", "B001", "H02", expected=2)
+            self.cli(*job, "--stage", "game", expected=2)
+            self.build.assert_not_called()
+            self.build.side_effect = [player("ASK GATE"), player("ASK GUARD")]
+            self.cli(*job, "--cases", "B001")
+            self.assertIn("saved=1", self.cli(*job, "--dry-run"))
+            self.cli(*job)
+            self.cli(*job)
+            self.cli(*job, "--effort", "other", expected=2)
+            self.cli("verify", self.root, *flags)
+            self.cli("verify", self.root, expected=2)
+            row, = json.loads(self.cli("report", self.root, *flags))
+            self.assertEqual((row["bank"], row["both_correct"], row["switch_correct"]), ("fixture", 1, 2))
+            self.assertEqual(self.build.call_count, 2)
+            with self.assertRaises(ValueError):
+                verify(self.logs()[0], Bank("other", cases, bank.values))
 
     def test_complete_game_uses_one_conversation_and_replays_without_a_provider(self):
         for mode, arm in [("ask", "adaptive"), ("masked", "masked"), ("full", "full")]:

@@ -7,6 +7,7 @@ from subprocess import TimeoutExpired
 
 from ..execution import player_options
 from ..rc1.protocol import strict_json
+from .bank import load
 from .cases import CASES, WORLDS
 from .game import MODES, Session
 from .host import STAGES, batch, report
@@ -27,7 +28,10 @@ def configure(parser):
     sub = parser.add_subparsers(dest="operation", required=True)
     add_pilot(sub.add_parser("pilot", help="Automatically run and score H01/H02, resuming saved replies"))
     run = sub.add_parser("run", help="One fresh model conversation per case")
-    run.add_argument("--cases", nargs="+", choices=CASES, default=["H01", "H02"])
+    run.add_argument("--cases", nargs="+", help="Defaults to H01 H02, or all frozen private questions")
+    run.add_argument("--bank", type=Path, help="Certified private p1 folder")
+    run.add_argument("--dry-run", action="store_true", help="Plan only. Never call a model")
+    run.add_argument("--resume", action="store_true", help="Verify existing games and skip them")
     run.add_argument("--stage", choices=STAGES, default="question",
                      help="question sends exactly one prompt per case. game continues until termination")
     run.add_argument("--world", choices=WORLDS, help="Only for games. Random if omitted")
@@ -46,6 +50,7 @@ def configure(parser):
             cmd.add_argument("--arm", required=True, choices=ARMS)
     for op in ("verify", "report"):
         cmd = sub.add_parser(op)
+        cmd.add_argument("--bank", type=Path, help="Certified private p1 folder")
         cmd.add_argument("files", type=Path, nargs="+")
         if op == "report":
             cmd.add_argument("--out", type=Path)
@@ -65,19 +70,20 @@ def read_logs(files):
 
 def main(args):
     try:
+        bank = load(args.bank) if getattr(args, "bank", None) else None
         if args.operation == "pilot":
             return pilot(args)
         if args.operation == "run":
-            return batch(args)
+            return batch(args, bank)
         if args.operation == "prompt":
             print(Session(CASES[args.case], WORLDS[0]).prompt())
             return 0
         if args.operation == "verify":
-            scores = [verify(log) for log in read_logs(args.files)]
+            scores = [verify(log, bank) for log in read_logs(args.files)]
             print(dump(scores[0] if len(scores) == 1 else scores), end="")
             return 0
         if args.operation == "report":
-            result = report(read_logs(args.files))
+            result = report(read_logs(args.files), bank)
         elif args.operation == "audit":
             result = certificate()
             if args.check:

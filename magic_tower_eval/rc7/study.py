@@ -20,14 +20,16 @@ def record(case, session, *, reference_arm=None):
                 events=session.events, scores=grade(session))
 
 
-def verify(log):
+def verify(log, bank=None):
     """Replay the event stream. Also regenerate any claimed reference policy."""
-    if not isinstance(log, dict) or log.get("version") != VERSION:
+    if not isinstance(log, dict) or log.get("version") != (bank.version if bank else VERSION):
         raise ValueError("Wrong RC7 version")
+    if bank and ("execution" not in log or log.get("bank") != bank.key):
+        raise ValueError("Wrong RC7 bank or missing execution")
     try:
         if "execution" in log:
             from .host import verify_run
-            return verify_run(log)
+            return verify_run(log, bank)
         session = Session(CASES[log["case"]], log["world"], log["mode"])
         for event in log["events"]:
             session.submit(event["command"])
@@ -44,9 +46,12 @@ def verify(log):
 
 def reference(case, world, arm):
     """Construct a design ceiling. Never use these trajectories as model results."""
+    return record(case, simulate(CASES[case], world, arm), reference_arm=arm)
+
+
+def simulate(h, world, arm):
     if arm not in ARMS:
         raise ValueError("Unknown reference")
-    h = CASES[case]
     states, _, best = analyze(h)
     mode = arm if arm in ("masked", "full") else "ask"
     session = Session(h, world, mode)
@@ -70,7 +75,7 @@ def reference(case, world, arm):
     else:
         while session.game.status == "play":
             session.submit(session.legal()[0])
-    return record(case, session, reference_arm=arm)
+    return session
 
 
 def stratum(handoff):

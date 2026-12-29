@@ -85,6 +85,24 @@ class HostTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             records.with_sidecar(game, dict(meta, log_checksum="bad"))
 
+    def test_cumulative_threads_and_incremental_usage(self):
+        turns = [dict(input_tokens=x, reasoning_output_tokens=y)
+                 for x, y in [(10, 100), (20, 350), (35, 350)]]
+        self.assertEqual(execution.conversation_usage("codex_cli", turns), turns[-1])
+        for vendor in ("agy_cli", "claude_code_cli"):
+            self.assertEqual(execution.conversation_usage(vendor, turns),
+                             dict(input_tokens=65, reasoning_output_tokens=800))
+        self.assertEqual(execution.conversation_usage("codex_cli", [*turns, None]), {})
+        self.assertEqual(execution.conversation_usage("codex_cli", [*turns, {"input_tokens": 40}]),
+                         {"input_tokens": 40})
+        turns[-1]["input_tokens"] = 0
+        self.assertEqual(execution.conversation_usage("codex_cli", turns),
+                         {"reasoning_output_tokens": 350})
+        rows = [dict(result="win", policy=None, elapsed_ms=5, tool_counts=[0], usage=t)
+                for t in (turns, turns[:1])]
+        self.assertEqual(execution.stats(("test", "codex_cli", None), rows)["usage"],
+                         {"reasoning_output_tokens": 450})
+
     def test_trials_and_models(self):
         base = rc5.run(self.t, "B", reply=invalid)
         logs = [execution.attach(base, "manual", name, None, trial)
@@ -128,7 +146,7 @@ class HostTests(unittest.TestCase):
             self.assertEqual(row["tool_events"], 0)
             report = json.loads(self.cli(rc, "report", folder))
             group = (report["groups"] if rc == "rc5" else report)[0]
-            self.assertEqual(group["usage"]["input_tokens"], 18)
+            self.assertEqual(group["usage"]["input_tokens"], 6 if provider == "codex_cli" else 18)
             self.assertEqual(group["invalid_end"], 2)
             edited = deepcopy(logs[0])
             edited["execution"]["turns"][0]["elapsed_ms"] += 1

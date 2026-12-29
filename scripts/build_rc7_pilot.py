@@ -10,7 +10,7 @@ MODULES = {
     "": "__init__ adapters engine execution registry schema",
     "rc1": "__init__ cli engine protocol study",
     "rc5": "__init__ engine game oracle",
-    "rc7": "__init__ __main__ analysis cases cli game host pilot study",
+    "rc7": "__init__ __main__ analysis bank cases cli game host pilot study",
 }
 
 ENTRY = """import sys
@@ -101,17 +101,21 @@ def add(archive, name, data, executable=False):
     archive.writestr(info, data, compress_type=ZIP_DEFLATED)
 
 
-def build(target):
+def runtime(entry=ENTRY):
     app = BytesIO()
     with ZipFile(app, "w") as archive:
-        add(archive, "__main__.py", ENTRY)
+        add(archive, "__main__.py", entry)
         for folder, modules in MODULES.items():
             for module in modules.split():
                 name = Path("magic_tower_eval") / folder / (module + ".py")
                 add(archive, name.as_posix(), (ROOT / name).read_bytes())
+    return app.getvalue()
+
+
+def build(target):
     target.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(target, "x") as archive:
-        add(archive, "RC7-Auto/RC7.pyz", app.getvalue())
+        add(archive, "RC7-Auto/RC7.pyz", runtime())
         add(archive, "RC7-Auto/Run-RC7.cmd", WINDOWS.replace("\n", "\r\n"))
         add(archive, "RC7-Auto/Run-RC7.command", UNIX, executable=True)
         add(archive, "RC7-Auto/README.txt", README.encode("utf-8-sig"))

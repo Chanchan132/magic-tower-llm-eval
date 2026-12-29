@@ -8,6 +8,12 @@ Download `demo.html`, open it locally and play H01. After your decision, use the
 
 This is development draft `1.0-RC7-p0`. The cases and their solutions are public. The figures below come from the offline referee. The six published studies retain their 551 records.
 
+## Private p1 study
+
+The [operator protocol and bank digests](p1.md) cover 24 new towers. Each has two matched handoffs with opposite optimal questions and two controls with tied questions. The primary outcome is the number of towers on which both first replies are optimal. The host stores the private bank separately. The H01–H16 exercises below remain public development data.
+
+To recalculate old reports, point `rc7 report` at the original logs. Codex resume counters are cumulative within a game. The report now sums the final counters across games. The agy adapter already writes per-turn deltas. Missing metrics or decreasing Codex counters are omitted. First replies and game scores are unchanged.
+
 ## Run the two-question pilot automatically
 
 From the repository root on a machine signed in to Codex, Antigravity or Claude Code, run the following command. **It uses your CLI account quota.** If multiple clients are installed, select the one to use.

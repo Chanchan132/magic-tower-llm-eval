@@ -130,15 +130,36 @@ def report_score(log, verify):
     return dict(score, policy=log.get("execution", {}).get("tool_policy"), elapsed_ms=ms, tool_counts=counts, usage=usage)
 
 
+def conversation_usage(provider, turns):
+    """Read the stored counters without rewriting the original checksummed logs.
+
+    Codex exec resume reports cumulative counters for one thread. The agy
+    adapter already differences its stream, and Claude reports each call.
+    Omit metrics with missing samples or an ambiguous Codex counter reset.
+    """
+    if not turns or not all(turns):
+        return {}
+    keys = set.intersection(*(set(turn) for turn in turns))
+    totals = {}
+    for field in sorted(keys):
+        samples = [turn[field] for turn in turns]
+        if provider == "codex_cli":
+            if all(a <= b for a, b in zip(samples, samples[1:])):
+                totals[field] = samples[-1]
+        else:
+            totals[field] = sum(samples)
+    return totals
+
+
 def stats(key, rows):
     model, provider, effort = key
     outcomes = Counter(x["result"] for x in rows)
     timed = [x["elapsed_ms"] for x in rows if x["elapsed_ms"] is not None]
     audited = [x["tool_counts"] for x in rows if x["tool_counts"] is not None]
-    usage = [turn for row in rows for turn in (row["usage"] or [])]
+    usage = [conversation_usage(provider, row["usage"]) for row in rows]
     # Only total a metric if the adapter reported it on every turn of every run.
     complete = len(timed) == len(rows)
-    common = set.intersection(*(set(t or {}) for t in usage)) if usage and complete else set()
+    common = set.intersection(*(set(t) for t in usage)) if usage and complete else set()
     return dict(model=model, provider=provider, effort=effort,
                 tool_policy=rows[0]["policy"] if all(r["policy"] == rows[0]["policy"] for r in rows) else None,
                 dead=outcomes["dead"], locked=outcomes["locked"], invalid_end=outcomes["invalid"],
@@ -198,6 +219,9 @@ def play_cases(args, run_one, verify, *, filename=None):
         emit(log, path)
         if any(t["tool_count"] for t in turns):
             raise ValueError("Tool events detected. Audit log saved, batch stopped")
+        if "bank" in log:
+            print(f"[host] {case} saved", flush=True)
+            continue
         detail = (f"HP {scores['hp']}" if "hp" in scores else
                   f"choice={scores['query']} optimal={scores['optimal_question']}")
         print(f"[host] {case} {scores['result']} {detail} invalid={scores['invalid']}", flush=True)
