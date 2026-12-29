@@ -1,6 +1,6 @@
 # 實驗報告與下載
 
-**RC7 p0 公開開發集** · [五模型實測與用量更正](rc7-p0/) · [English](rc7-p0/README.en.md) · [逐題互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [100 筆 CSV](rc7-p0/RC7-100.csv) · [p1 驗收](../benchmarks/v1.0-RC7/p1.md)
+**RC7 p0 公開開發集** · [五模型實測與用量更正](rc7-p0/) · [English](rc7-p0/README.en.md) · [逐題互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [100 筆 CSV](rc7-p0/RC7-100.csv) · [p1 驗收](../benchmarks/v1.0-RC7/p1.md)
 
 [RC6.2 模型能力檔案與失敗分析](../research/methodology/rc62.md) · [English](../research/methodology/rc62.md#english) · [路線實驗室](https://chanchan132.github.io/magic-tower-llm-eval/lab/)
 

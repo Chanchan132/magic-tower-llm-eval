@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC7 · One last question | Magic Tower Eval</title>
+<meta name="description" content="All five models solved every switch case. What did they ask when the choices tied? Explore decisions, timing and token usage for 80 first replies and 20 games.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RC7 · One last question | Magic Tower Eval">
+<meta property="og:description" content="All five models solved every switch case. What did they ask when the choices tied? Explore decisions, timing and token usage for 80 first replies and 20 games.">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+<link rel="stylesheet" href="../../../leaderboard/series.css?v=22fbac129797">
+<link rel="stylesheet" href="../../../rc7/study.css?v=a04ee4ba3ff3">
+<script defer src="../../../site.js?v=8b83c4584985"></script>
+<script defer src="../../../rc7/trials.js?v=578437833ecc"></script>
+<script defer src="../../../rc7/study.js?v=5ab83d788696"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../playground/">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../leaderboard/rc7/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7" id="content">
+<!-- series:start -->
+<nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/" aria-current="page">RC7</a><a href="../compare/">Profiles</a><a href="../../records/rc7/">Records</a></nav>
+<!-- series:end -->
+<div class="r7-head">
+  <p class="kicker">RC7 p0 · Black Tower · Public pilot</p>
+  <h1>One question about the gate or the guard?</h1>
+  <p>All five models chose correctly on the eight switch cases. On the other eight, all three choices tied. Only Neon passed every time.</p>
+  <div class="actions-row">
+    <a class="button-link main" href="../../playground/rc7/">Play both routes →</a>
+    <a class="more" href="../../records/rc7/">Browse all 100 records →</a>
+    <a class="more" href="../../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">Download RC7 CSV</a>
+  </div>
+</div>
+<div class="r7-stats">
+  <div><b>80</b>First replies</div>
+  <div><b>20</b>Full games</div>
+  <div><b>221</b>Submissions</div>
+  <div><b>1</b>Invalid reply</div>
+</div>
+<section id="pilot">
+ <h2>Five models reached the ceiling</h2>
+ <p>Each tower has two routes with opposite best questions. Both must be correct to count the pair. Four more cases always allow forward play, and four remain ambiguous after one answer.</p>
+ <div class="r7-scroll"><table><thead><tr>
+  <th>Model label</th><th>Setting</th><th>Switch cases</th><th>Pairs solved</th><th>Optimal wins</th><th>Median reply (s)</th><th>Median game (s)</th><th>Invalid</th>
+ </tr></thead><tbody id="r7-summary"></tbody></table></div>
+ <p class="r7-note">One trial per condition. Solutions are public, and the full games cover just one tower. This pilot cannot rank model ability. Its records are separate from the 551 archived RC1–RC6 records.</p>
+</section>
+<section id="rc7-explorer">
+ <p class="kicker">16 handoffs</p>
+ <h2>What did each model ask?</h2>
+ <p>Every model spent the most time on H07. Pick a case to see all five replies, or switch the model and measure shown in the bars.</p>
+ <div class="r7-fields">
+  <label>Chart model<select id="chart-model"></select></label>
+  <label>Measure<select id="metric"><option value="ms">First reply (s)</option><option value="tk">Reasoning tokens</option></select></label>
+ </div>
+ <div id="r7-cases" role="group" aria-label="Select a handoff"></div>
+ <div class="r7-panel" aria-live="polite">
+  <div>
+   <h3 id="case-title"></h3><p id="case-info"></p><p id="case-bound"></p>
+   <div class="r7-paths" id="case-paths"></div>
+   <div class="actions-row">
+    <a id="play-case" class="more" href="../../playground/rc7/">Play this case →</a>
+    <a id="case-records" class="more" href="../../records/rc7/">Inspect runs →</a>
+   </div>
+  </div>
+  <div class="r7-scroll"><table><thead><tr><th>Model</th><th>Question</th><th>Seconds</th><th>Reasoning tokens</th></tr></thead><tbody id="case-comparison"></tbody></table></div>
+ </div>
+ <details><summary>Show all 16 cases</summary>
+  <div class="r7-scroll"><table><thead><tr><th>Case</th><th>Type</th><th>Astra</th><th>Sol</th><th>Helium</th><th>Hydrogen</th><th>Neon</th></tr></thead><tbody id="case-matrix"></tbody></table></div>
+ </details>
+</section>
+<section id="usage">
+ <h2>Where did Neon use more reasoning tokens?</h2>
+ <div class="r7-panel">
+  <div>
+   <p>On H04, H07, H12 and H15, one answer cannot guarantee an optimal win. Neon always passed and Hydrogen always asked about the gate. Both choices cover three of four worlds.</p>
+   <p>Neon used 75,855 more reasoning tokens on those four cases and 94 fewer on the other twelve. Both used the same CLI and xhigh setting.</p>
+  </div>
+  <div><h3>Reasoning tokens across 16 first replies</h3><div id="r7-bars"></div></div>
+ </div>
+ <div class="r7-scroll"><table><thead><tr><th>Model</th><th>Reasoning · 16 replies</th><th>Reasoning · 4 games</th><th>Input · 4 games</th><th>Output · 4 games</th><th>Time · 4 games (s)</th></tr></thead><tbody id="r7-tokens"></tbody></table></div>
+ <details><summary>How was usage corrected?</summary>
+  <p>Codex reports cumulative counters on resume. Summing the final values across four games corrects Astra from 10,009 to 1,498 reasoning tokens and Sol from 52,666 to 7,646. The agy adapter already records per-turn increments.</p>
+  <p>Reasoning and output fields can overlap. Avoid adding them or inferring relative costs. Initial prompt hashes match for each case despite differences in reported input tokens. Network and system load also affect timing.</p>
+ </details>
+</section>
+<section id="games">
+ <h2>Five models took the same routes</h2>
+ <p>The accepted moves match in every game. Hydrogen recovered from the only invalid reply on floor 12 of H02 · 10 and still won optimally. Choose a model to inspect its usage and timing.</p>
+ <div class="r7-fields"><label>Game model<select id="game-model"></select></label></div>
+ <div class="r7-scroll"><table><thead><tr><th>Case and world</th><th>Question</th><th>Commitment</th><th>Edits / replay</th><th>HP</th><th>Turns</th><th>First reply (s)</th><th>Game (s)</th><th>Reasoning tokens</th></tr></thead><tbody id="r7-games"></tbody></table></div>
+ <p class="r7-note">World bits indicate gate cost and guard counter, in that order. Zero means low and one means high. The 80 overlapping Beta records count once. No tool events were observed.</p>
+ <details><summary>Show all four accepted sequences</summary><div id="sequences"></div></details>
+</section>
+<section>
+ <h2>Next · Private p1 trials</h2>
+ <p>The 96 handoffs on 24 new towers passed 2,304 reference replays. The strongest tested shortcut scored 34/48. No p1 model results are included.</p>
+ <div class="actions-row"><a class="more" href="../../records/rc7/">Browse all 100 records →</a>
+ <a class="more" href="../../../rc7/downloads/RC7-PlusNeon.zip" download>Public research ZIP</a>
+ <a class="more" href="../../../rc7/downloads/RC7-Auto.zip" download>Two-case launcher (uses model quota)</a></div>
+</section>
+<noscript>Interactive features require JavaScript.</noscript>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

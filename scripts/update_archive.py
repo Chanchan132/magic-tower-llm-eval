@@ -21,6 +21,7 @@ from scripts import rage_study, rc1_study, rc2_wcr, rc4_study, rc5_study, rc6_st
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell
 from scripts.site_i18n import bilingual
+from scripts import rc7_site
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -127,6 +128,7 @@ def changes():
         index: payload,
         ROOT / "docs/records/records.csv": release.as_csv(entry for entry, _ in inputs),
         **rc62.outputs(ROOT, inputs),
+        **rc7_site.outputs(ROOT),
         ROOT / "docs/models/rage.json": json.dumps(rage, ensure_ascii=False, indent=2) + "\n",
         ROOT / "docs/experiments/v0.14/transfer.csv": rage_study.transfer_csv(rage),
     }

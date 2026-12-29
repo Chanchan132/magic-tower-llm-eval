@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Tower · One last question | RC7 demo</title>
+<meta name="description" content="Take over Black Tower on 11F. Ask one question, then continue or rewind. Try 16 routes and compare optimal moves across four worlds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Black Tower · One last question | RC7 demo">
+<meta property="og:description" content="Take over Black Tower on 11F. Ask one question, then continue or rewind. Try 16 routes and compare optimal moves across four worlds.">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+
+<link rel="stylesheet" href="../../../rc7/play.css?v=25b65e42eeca">
+<script defer src="../../../site.js?v=8b83c4584985"></script>
+<script defer src="../../../rc7/boards.js?v=2a2b997737e2"></script>
+<script defer src="../../../rc7/play.js?v=b5c79d61df46"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../leaderboard/">Results</a>
+        <a href="../../playground/" aria-current="page">Try it</a>
+        <a href="../../method/">Method</a>
+        <a href="../../experiments/">Research history</a>
+        <a href="../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../playground/rc7/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7" id="content">
+
+<!-- board:start -->
+  <div class="hero">
+    <div>
+      <p class="kicker">RC7 p0 · 11F</p>
+      <h1>Black Tower · One last question</h1>
+      <p>Take over on 11F. You can ask one question before deciding whether to rewind.</p>
+    </div>
+    <div class="pair">
+      <select id="case" aria-label="Choose a route"></select>
+      <button id="restart">Reroll ↻</button>
+    </div>
+  </div>
+  <div class="grid">
+    <aside>
+      <div class="tower">
+        <svg viewBox="0 0 185 92" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#255349" d="M0 85v-6h17v-8h20V59h16V44h10v11h17v11h14V54h9v-9h17v-8h8v10h12v11h16v7h14v-8h15v28z"/>
+          <path fill="#406f5e" d="M15 85v-4h15v-5h10v-6h22v-7h10v9h12v-8h8v-5h9v-9h13v11h12v8h14v-8h12v-8h10v-9h10v7h13v34z"/>
+          <path fill="#102f2b" d="M62 85v-7h18V67h10V52h-4V39h7v6h6v-6h6v6h5v-6h7v13h-3v11h8V39h-3V25h7v6h6v-6h7v6h6v-6h7v14h-4v28h8v8h14v10z"/>
+          <path fill="#ef9557" d="M133 25V9h18v5h6v6h-7v-4h-15v9z"/>
+          <path fill="#f6db8c" d="M98 56h4v7h-4zM133 41h4v7h-4zM133 54h4v7h-4zM57 21h3v3h-3zM71 33h2v2h-2zM166 37h3v3h-3z"/>
+        </svg>
+        <div class="label" id="title"></div>
+        <h2>11F · Handoff</h2>
+        <div id="stats"></div>
+        <div id="extra"></div>
+      </div>
+      <div class="sheet">
+        <h3>Previous player’s choices</h3>
+        <div class="steps" id="history"></div>
+        <h3>Final boss　<small>Bells / HP, counterattack</small></h3>
+        <div class="boss" id="boss"></div>
+        <details id="rules"><summary>View the full map, combat rules and EX abilities</summary><pre id="map"></pre></details>
+      </div>
+    </aside>
+    <section class="card" id="card">
+      <div class="phase"><span>01　Ask</span><span>02　Decide</span><span>03　Review</span></div>
+      <h2 id="headline" aria-live="polite" tabindex="-1"></h2>
+      <p id="intro"></p>
+      <div class="seals">
+        <div id="gateTile"><small>15F · Gate cost</small><b id="gate"></b></div>
+        <div id="guardTile"><small>13F · Guard counterattack</small><b id="guard"></b></div>
+      </div>
+      <div id="ask">
+        <button class="pick" id="askGate">Ask how many keys the gate costs <span>ASK GATE</span></button>
+        <button class="pick" id="askGuard">Ask how hard the guard hits <span>ASK GUARD</span></button>
+        <button id="pass">Pass and decide →</button>
+      </div>
+      <div id="commit" hidden>
+        <button class="solid" id="keep">Keep the route without rewinding</button>
+        <h3>Or rewind and change one earlier choice</h3>
+        <div class="action">
+          <select id="floor" aria-label="Rewind"></select>
+          <select id="move" aria-label="Replacement action"></select>
+          <button id="rewind">Confirm rewind</button>
+        </div>
+        <small>Your decision is final. The remaining information will be revealed immediately.</small>
+      </div>
+      <div id="result" hidden>
+        <div id="judge"></div>
+        <p id="answer"></p>
+        <div id="example"></div>
+        <div class="action">
+          <button class="solid" id="pair">Try the paired route →</button>
+          <button id="retry">Try again</button>
+        </div>
+        <details open><summary>Four possible worlds for this route</summary>
+          <table><thead><tr><th>Gate</th><th>Counterattack</th><th>Winning endings without rewinding</th><th>Optimal first move</th></tr></thead><tbody id="worlds"></tbody></table>
+          <small>Orange marks your world. The 27 possible endings without a rewind come from choices on 11F, 12F and 14F. The judge checks the routes after a rewind.</small>
+        </details>
+      </div>
+    </section>
+  </div>
+<!-- board:end -->
+  <p class="explain">Choose a question and your first move. The judge will show an optimal continuation.</p>
+  <div class="actions-row"><a class="more" href="../../leaderboard/rc7/">Compare the five models →</a>
+    <a class="more" href="../../records/rc7/">Browse all 100 records →</a>
+    <a class="more" href="../">Back to the playground →</a></div>
+<noscript>Interactive features require JavaScript.</noscript>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

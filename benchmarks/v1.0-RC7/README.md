@@ -10,7 +10,7 @@
 
 ## 五模型公開試測
 
-[直接試玩](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [資料與重播](../../reports/rc7-p0/)
+[直接試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [資料與重播](../../reports/rc7-p0/)
 
 五個模型都完成 4/4 塔雙對，H01、H02 的四場遊戲也都最優通關。Neon 在所有並列題都選擇不問。這批觀測與下方的裁判參考策略分開報告。
 

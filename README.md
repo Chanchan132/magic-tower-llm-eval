@@ -14,9 +14,9 @@
 
 ## RC7 公開預覽 · 只能問一次，該查門票還是守衛？
 
-同一座塔、同樣剩 61 HP，換一個配點就得改問另一件事。[先試玩兩條路線](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html)，或用[自動施測工具](benchmarks/v1.0-RC7/#讓模型自動試跑兩題)讓模型接手。
+同一座塔、同樣剩 61 HP，換一個配點就得改問另一件事。[先試玩兩條路線](https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/)，或用[自動施測工具](benchmarks/v1.0-RC7/#讓模型自動試跑兩題)讓模型接手。
 
-**[五模型互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html)** · [RC7 預發行下載](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 筆 CSV](reports/rc7-p0/RC7-100.csv) · [重播與用量更正](reports/rc7-p0/) · [p1 未公開題庫的驗收結果](benchmarks/v1.0-RC7/p1.md)
+**[五模型互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/)** · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [RC7 預發行下載](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 筆 CSV](reports/rc7-p0/RC7-100.csv) · [重播與用量更正](reports/rc7-p0/) · [p1 未公開題庫的驗收結果](benchmarks/v1.0-RC7/p1.md)
 
 五個模型都答對 8 題反轉題，各自完成 4 場最優通關。只有 Neon 在另外 8 題並列最佳時全部選擇不問。這 80 份首答和 20 場遊戲來自公開開發集，另列於下方六版資料之外。p1 已驗收 24 座新塔，目前只有參考策略結果。
 

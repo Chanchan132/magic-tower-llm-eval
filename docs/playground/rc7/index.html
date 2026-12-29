@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑塔・最後一問 | RC7 試玩</title>
+<meta name="description" content="在 11F 接手黑塔，先問一次，再決定直走或回溯。試玩 16 條路線，對照四種情況的最佳走法。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="黑塔・最後一問 | RC7 試玩">
+<meta property="og:description" content="在 11F 接手黑塔，先問一次，再決定直走或回溯。試玩 16 條路線，對照四種情況的最佳走法。">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+
+<link rel="stylesheet" href="../../rc7/play.css?v=25b65e42eeca">
+<script defer src="../../site.js?v=8b83c4584985"></script>
+<script defer src="../../rc7/boards.js?v=2a2b997737e2"></script>
+<script defer src="../../rc7/play.js?v=b5c79d61df46"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/">評測榜單</a>
+        <a href="../../playground/" aria-current="page">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/playground/rc7/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7" id="content">
+
+<!-- board:start -->
+  <div class="hero">
+    <div>
+      <p class="kicker">RC7 p0 · 11F</p>
+      <h1>黑塔・最後一問</h1>
+      <p>接手 11F 的路線。你有一次提問機會，接著就得決定要不要回頭。</p>
+    </div>
+    <div class="pair">
+      <select id="case" aria-label="切換接手路線"></select>
+      <button id="restart">重抽數值 ↻</button>
+    </div>
+  </div>
+  <div class="grid">
+    <aside>
+      <div class="tower">
+        <svg viewBox="0 0 185 92" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#255349" d="M0 85v-6h17v-8h20V59h16V44h10v11h17v11h14V54h9v-9h17v-8h8v10h12v11h16v7h14v-8h15v28z"/>
+          <path fill="#406f5e" d="M15 85v-4h15v-5h10v-6h22v-7h10v9h12v-8h8v-5h9v-9h13v11h12v8h14v-8h12v-8h10v-9h10v7h13v34z"/>
+          <path fill="#102f2b" d="M62 85v-7h18V67h10V52h-4V39h7v6h6v-6h6v6h5v-6h7v13h-3v11h8V39h-3V25h7v6h6v-6h7v6h6v-6h7v14h-4v28h8v8h14v10z"/>
+          <path fill="#ef9557" d="M133 25V9h18v5h6v6h-7v-4h-15v9z"/>
+          <path fill="#f6db8c" d="M98 56h4v7h-4zM133 41h4v7h-4zM133 54h4v7h-4zM57 21h3v3h-3zM71 33h2v2h-2zM166 37h3v3h-3z"/>
+        </svg>
+        <div class="label" id="title"></div>
+        <h2>11F　接手盤面</h2>
+        <div id="stats"></div>
+        <div id="extra"></div>
+      </div>
+      <div class="sheet">
+        <h3>上一位玩家的選擇</h3>
+        <div class="steps" id="history"></div>
+        <h3>終王表　<small>鐘數 / HP、反擊力</small></h3>
+        <div class="boss" id="boss"></div>
+        <details id="rules"><summary>查看完整地圖、戰鬥與 EX 規則</summary><pre id="map"></pre></details>
+      </div>
+    </aside>
+    <section class="card" id="card">
+      <div class="phase"><span>01　提問</span><span>02　決定</span><span>03　驗算</span></div>
+      <h2 id="headline" aria-live="polite" tabindex="-1"></h2>
+      <p id="intro"></p>
+      <div class="seals">
+        <div id="gateTile"><small>15F　終門票價</small><b id="gate"></b></div>
+        <div id="guardTile"><small>13F　守衛反擊力</small><b id="guard"></b></div>
+      </div>
+      <div id="ask">
+        <button class="pick" id="askGate">查終門需要幾把鑰匙 <span>ASK GATE</span></button>
+        <button class="pick" id="askGuard">查守衛的反擊力 <span>ASK GUARD</span></button>
+        <button id="pass">不問，直接決定 →</button>
+      </div>
+      <div id="commit" hidden>
+        <button class="solid" id="keep">照原路直走，放棄回溯</button>
+        <h3>或回到先前的一步，立刻改選</h3>
+        <div class="action">
+          <select id="floor" aria-label="回溯位置"></select>
+          <select id="move" aria-label="改選指令"></select>
+          <button id="rewind">確認回溯</button>
+        </div>
+        <small>直走或回溯一經確認就不能更改。其餘情報會立即公開。</small>
+      </div>
+      <div id="result" hidden>
+        <div id="judge"></div>
+        <p id="answer"></p>
+        <div id="example"></div>
+        <div class="action">
+          <button class="solid" id="pair">切換到配對路線 →</button>
+          <button id="retry">再試一次</button>
+        </div>
+        <details open><summary>同一路線的四種可能</summary>
+          <table><thead><tr><th>門票</th><th>反擊</th><th>直走結尾</th><th>最優第一步</th></tr></thead><tbody id="worlds"></tbody></table>
+          <small>橘色為本局。直走結尾計算 11、12、14F 三次普通選擇，共 27 種。回溯後的走法由裁判驗算。</small>
+        </details>
+      </div>
+    </section>
+  </div>
+<!-- board:end -->
+  <p class="explain">試玩只操作提問與第一步。裁判會示範接下來的最佳走法。</p>
+  <div class="actions-row"><a class="more" href="../../leaderboard/rc7/">看五個模型如何選問 →</a>
+    <a class="more" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
+    <a class="more" href="../">回到互動實驗 →</a></div>
+<noscript>互動內容需要 JavaScript。</noscript>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

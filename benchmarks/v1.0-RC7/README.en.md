@@ -4,13 +4,13 @@
 
 **You can ask one question before giving up your rewind or spending it. Would you check the key requirement at the final gate or the guard's counterattack on floor 13?**
 
-Download `demo.html`, open it locally and play H01. After your decision, use the green button to switch to H02. The walkthrough lets you ask and commit. It then shows an optimal continuation and all four possible boards. The CLI supports every move. Spoilers follow.
+[Open the English walkthrough](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) and play H01. After your decision, select **Try the paired route** to switch to H02. The walkthrough lets you ask and commit. It then shows an optimal continuation and all four possible boards. The CLI supports every move. Spoilers follow.
 
 This is development draft `1.0-RC7-p0`. The cases and their solutions are public. The figures below come from the offline referee. The six published studies retain their 551 records.
 
 ## Five-model pilot
 
-[Results, corrected usage and replay instructions](../../reports/rc7-p0/README.en.md) · [Interactive report in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html)
+[Results, corrected usage and replay instructions](../../reports/rc7-p0/README.en.md) · [Play both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) · [Interactive report](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/)
 
 All five models solved both switch cases on every tower and finished the four H01/H02 games optimally. Only Neon passed on every tie. Observations from the pilot are separate from the offline referee bounds below.
 

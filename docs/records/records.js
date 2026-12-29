@@ -1,6 +1,12 @@
 // The entire data set is the same versioned CSV that readers can download.
 (() => {
   'use strict';
+  const params = new URLSearchParams(location.search);
+  if (params.get('rc') === '7') {
+    params.delete('rc');
+    location.replace('rc7/' + (params.size ? '?' + params : '') + location.hash);
+    return;
+  }
   const $ = id => document.getElementById(id);
   const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh;
   const fields = ['rc', 'model', 'seed', 'track', 'condition', 'result'];

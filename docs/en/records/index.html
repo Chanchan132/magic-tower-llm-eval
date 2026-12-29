@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Public records | Magic Tower LLM Eval</title>
-  <meta name="description" content="Explore games, diagnoses and simulations from six Magic Tower studies. Filter by model and condition, download the CSV or replay a game.">
+  <meta name="description" content="Explore 100 RC7 pilot records and 551 archived RC1–RC6 records. Filter by model and condition or download CSV files.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Public records | Magic Tower LLM Eval">
   <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
   <link rel="stylesheet" href="../../records/records.css?v=d77c82ff94f6">
   <script defer src="../../site.js?v=8b83c4584985"></script>
-  <script defer src="../../records/records.js?v=c21fb4860b49"></script>
+  <script defer src="../../records/records.js?v=1068a26ba687"></script>
 <!-- locales:start -->
 <link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/records/">
 <link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/records/">
@@ -49,12 +49,13 @@
   <div class="archive-head">
     <div class="container intro">
       <div>
-        <p class="kicker">Magic Tower · RC1–RC6</p>
+        <p class="kicker">Magic Tower · RC1–RC7</p>
         <h1>Public records</h1>
-        <p class="lede">Select a tower to explore a release. Select a model name to see the details of a run.</p>
+        <p class="lede">Filter the 551 archived RC1–RC6 records by tower, or open the separate collection of 100 public RC7 pilot records.</p>
         <div class="actions-row">
-          <a id="full-download" href="../../records/records.csv?v=f6665bc38dc9" class="button-link main" download="magic-tower-rc1-rc6.csv">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Download full CSV</a>
+          <a class="button-link main" href="rc7/">100 RC7 pilot records →</a>
+          <a id="full-download" href="../../records/records.csv?v=f6665bc38dc9" class="button-link" download="magic-tower-rc1-rc6.csv">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Download RC1–RC6 CSV</a>
           <a class="more" href="../contribute/#verify">Verify locally <span aria-hidden="true">→</span></a>
           <a class="more" href="../profiles/">Model profiles</a>
           <a class="more" href="../lab/">Why did the AI lose?</a>
@@ -72,7 +73,7 @@
     </div>
   </div>
   <div class="container archive-body">
-    <noscript><p>Filters require JavaScript. Download the CSV or open the <a href="../leaderboard/">study results</a>.</p></noscript>
+    <noscript><p>Filters require JavaScript. Download the RC1–RC6 CSV or see <a href="../leaderboard/">study results</a>.</p></noscript>
     <p id="loading" role="status" hidden>Loading run data…</p>
     <div id="comparison" hidden>
       <div class="compact">

@@ -71,8 +71,8 @@ def shell(path: Path):
   </div>
 </footer>'''
     sections = {"header": header, "footer": footer}
-    if active == "leaderboard" and len(parts) == 2:
-        versions = [("", "總覽"), *((f"rc{i}", f"RC{i}") for i in range(1, 7)),
+    if len(parts) == 2 and parts[0] == "leaderboard":
+        versions = [("", "總覽"), *((f"rc{i}", f"RC{i}") for i in range(1, 8)),
                     ("compare", "六軸比較")]
         items = []
         for slug, label in versions:
@@ -80,6 +80,8 @@ def shell(path: Path):
             current = ' aria-current="page"' if parts[1] == slug else ""
             items.append(f'<a href="{target}"{current}>{label}</a>')
         query = f"?rc={parts[1][2:]}" if parts[1].startswith("rc") else ""
+        if parts[1] == "rc7":
+            query = "rc7/"
         items.append(f'<a href="../../records/{query}">查紀錄</a>')
         sections["series"] = '<nav class="series" aria-label="RC 版本">' + "".join(items) + "</nav>"
     return sections

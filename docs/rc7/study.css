@@ -1,0 +1,84 @@
+.rc7 { padding-bottom:42px; font-variant-numeric:tabular-nums }
+.r7-head { margin:32px 0 }
+.r7-head:first-child { margin-top:48px }
+.r7-head h1 { font-size:clamp(2rem,4vw,2.85rem); margin:9px 0 14px }
+.rc7 p:not(.kicker) { max-width:54em; color:var(--sub); margin:10px 0; text-wrap:pretty }
+.rc7 .actions-row { margin-top:20px; gap:12px 26px }
+.r7-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:24px 3%; background:var(--deep); color:#f5f5df; border-radius:10px }
+.r7-stats b { display:block; font:700 2rem/1.3 var(--mono); color:#a9efbf }
+.r7-stats div:last-child b { color:#ffb68d }
+.rc7 section { padding:38px 0; border-bottom:1px solid var(--thin) }
+.rc7 h2 { font-size:clamp(1.5rem,2.5vw,2rem); margin:6px 0 16px }
+.rc7 h3 { margin:4px 0 16px; font-size:1.22rem }
+.rc7 .r7-note { font-size:.94rem; border-left:3px solid var(--rust); padding-left:16px }
+.rc7 details { border-top:1px solid var(--thin); margin-top:18px }
+.rc7 summary { font-weight:660; color:var(--teal); padding:14px 0 }
+.r7-scroll { overflow:auto; margin:18px 0; min-width:0 }
+.rc7 table { border-collapse:separate; border-spacing:0; width:100%; white-space:nowrap; font-size:.94rem }
+.rc7 th,.rc7 td { text-align:right; border-bottom:1px solid var(--thin); padding:12px 14px; background:var(--base) }
+.rc7 th { color:white; background:var(--deep); font-weight:600 }
+.rc7 :is(th,td):first-child { position:sticky; left:0; text-align:left }
+.rc7 .accent td { background:var(--soft); color:var(--teal); font-weight:700 }
+.r7-fields { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 18px; margin:22px 0 }
+.r7-fields label { font-size:.88rem; font-weight:670; color:var(--sub) }
+.r7-fields select,.r7-fields button,#r7-cases button { border:1px solid #afc4b9; background:white; border-radius:6px; color:var(--deep) }
+.r7-fields select,.r7-fields button { display:block; font-size:1rem; height:44px; margin-top:4px; padding:0 14px }
+.r7-fields select { min-width:115px }
+#r7-cases { display:grid; grid-template-columns:repeat(8,1fr); gap:8px }
+#r7-cases button { padding:10px 11px; font:1rem/1.5 var(--mono); text-align:left }
+#r7-cases i { display:block; min-width:2px; height:7px; margin:8px 0 6px; background:var(--teal) }
+#r7-cases button:hover,.r7-fields button:hover { background:var(--soft); border-color:var(--teal) }
+#r7-cases button[aria-pressed=true] { background:var(--deep); color:white; border-color:var(--deep) }
+#r7-cases button[aria-pressed=true] i { background:#ffab78 }
+.r7-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; margin:28px 0 16px }
+.r7-panel .r7-scroll { margin:0 }
+.r7-panel code { padding:4px 8px; background:var(--soft); border-radius:4px }
+.r7-paths { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; font-size:.9rem }
+.r7-chip { font-weight:650; font-size:.88rem; padding:2px 8px; background:#edf0ee; border-radius:4px; color:#42504b }
+.r7-chip.guard { color:#874012; background:#ffecdc }
+.r7-chip.gate { color:var(--teal); background:#def1e4 }
+#r7-bars small { display:block; margin:5px 0 16px; color:var(--sub) }
+.r7-meter { margin-top:6px; height:16px; display:flex; background:var(--cream) }
+.r7-meter span { background:var(--rust) }
+.r7-meter span:first-child { background:var(--teal) }
+.r7-counter { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding:14px 16px; color:white; background:var(--deep) }
+.rc7 .r7-record { margin:0; padding:0 14px }
+.r7-record summary { display:grid; grid-template-columns:1fr 1fr 1fr .8fr 1fr 1fr 18px; gap:10px; align-items:center; justify-items:start; font-weight:500; color:var(--deep) }
+.r7-record summary::-webkit-details-marker { display:none }
+.r7-record summary span:last-child { justify-self:end; margin-right:15px }
+.r7-record summary::after { content:"+"; font:700 1.25rem var(--mono); color:var(--teal) }
+.r7-record[open] summary::after { content:"−" }
+.r7-record:hover,.r7-record[open] { background:var(--soft) }
+.r7-record[open] { padding-bottom:22px }
+.r7-record dl { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); margin:0 0 14px; padding:14px 0; border-block:1px solid var(--thin) }
+.r7-record dt,.r7-record small { font-size:.85rem; color:var(--sub) }
+.r7-record dd { margin:0; font-weight:620 }
+.r7-record code,.r7-record small { display:block; overflow-wrap:anywhere }
+.r7-record code { margin:12px 0; font:700 .97rem/1.65 var(--mono) }
+@media(max-width:920px) {
+ .r7-panel { grid-template-columns:minmax(0,1fr); gap:25px }
+ #r7-cases { grid-template-columns:repeat(4,1fr) }
+ .r7-record summary { grid-template-columns:repeat(3,1fr) 15px; gap:5px 10px }
+ .r7-record summary::after { grid-column:4; grid-row:1/3 }
+ .r7-record summary span:last-child { justify-self:start; margin:0 }
+}
+@media(max-width:650px) {
+ .r7-head,.r7-head:first-child { margin:24px 0 }
+ .r7-stats { grid-template-columns:1fr 1fr; padding:18px; font-size:.91rem }
+ .r7-stats b { font-size:1.7rem }
+ .rc7 section { padding:24px 0 }
+ .rc7 th,.rc7 td { padding:10px; font-size:.86rem }
+ .r7-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+ .r7-fields select,.r7-fields button { font-size:.91rem; min-width:0; width:100%; padding:0 7px }
+ #r7-cases { gap:5px }
+ #r7-cases button { min-width:0; padding:9px 4px; font-size:.88rem }
+ .r7-paths { grid-template-columns:1fr }
+ .rc7 .r7-record { padding-inline:6px }
+ .r7-record summary { font-size:.86rem; gap:7px; line-height:1.4 }
+ .r7-chip { font-size:.8rem; padding:3px 5px }
+}
+@media(max-width:390px) {
+ .r7-record summary { grid-template-columns:1fr 1fr 15px }
+ .r7-record summary::after { grid-column:3; grid-row:1/4 }
+ #r7-cases button { font-size:.78rem }
+}

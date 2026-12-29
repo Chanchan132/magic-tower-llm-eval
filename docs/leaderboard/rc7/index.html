@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC7 · 最後一問｜魔塔評測</title>
+<meta name="description" content="五個模型在八題反轉題都滿分，遇到同分時會問什麼？比較 80 份首答和 20 場完整遊戲的策略、時間與用量。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RC7 · 最後一問｜魔塔評測">
+<meta property="og:description" content="五個模型在八題反轉題都滿分，遇到同分時會問什麼？比較 80 份首答和 20 場完整遊戲的策略、時間與用量。">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
+<link rel="stylesheet" href="../series.css?v=22fbac129797">
+<link rel="stylesheet" href="../../rc7/study.css?v=a04ee4ba3ff3">
+<script defer src="../../site.js?v=8b83c4584985"></script>
+<script defer src="../../rc7/trials.js?v=578437833ecc"></script>
+<script defer src="../../rc7/study.js?v=5ab83d788696"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/">
+<link rel="stylesheet" href="../../language.css?v=aeec3dcdedc4">
+<script defer src="../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../">首頁</a>
+        <a href="../../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../../playground/">互動實驗</a>
+        <a href="../../method/">評測方法</a>
+        <a href="../../experiments/">研究歷程</a>
+        <a href="../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../en/leaderboard/rc7/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7" id="content">
+<!-- series:start -->
+<nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/" aria-current="page">RC7</a><a href="../compare/">六軸比較</a><a href="../../records/rc7/">查紀錄</a></nav>
+<!-- series:end -->
+<div class="r7-head">
+  <p class="kicker">RC7 p0 · 黑塔 · 公開試測</p>
+  <h1>只能問一次，該查門票還是守衛？</h1>
+  <p>五個模型都選對了八題反轉題。其餘八題的三種選擇同分，只有 Neon 每次都選擇不問。</p>
+  <div class="actions-row">
+    <a class="button-link main" href="../../playground/rc7/">試玩兩條路線 →</a>
+    <a class="more" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
+    <a class="more" href="../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">下載 RC7 CSV</a>
+  </div>
+</div>
+<div class="r7-stats">
+  <div><b>80</b>獨立首答</div>
+  <div><b>20</b>完整遊戲</div>
+  <div><b>221</b>提交指令</div>
+  <div><b>1</b>無效提交</div>
+</div>
+<section id="pilot">
+ <h2>五個模型，同樣的滿分</h2>
+ <p>每座塔兩條路線的最佳選問恰好相反，兩題都選對才算一塔。另有四題確定能直走、四題問完仍有歧義。</p>
+ <div class="r7-scroll"><table><thead><tr>
+  <th>模型標籤</th><th>設定</th><th>反轉題</th><th>同塔雙對</th><th>最優通關</th><th>首答中位秒</th><th>整局中位秒</th><th>無效</th>
+ </tr></thead><tbody id="r7-summary"></tbody></table></div>
+ <p class="r7-note">每種條件只測一次。題解已公開，所有完整局來自同一座塔。資料不足以排出能力名次。這批紀錄與 RC1–RC6 的 551 份封存資料分開統計。</p>
+</section>
+<section id="rc7-explorer">
+ <p class="kicker">16 條接手路線</p>
+ <h2>每一題，模型問了什麼？</h2>
+ <p>H07 是五個模型各自耗時最長的首答。選一題看五個模型的指令，或切換模型和指標比較下方長條。</p>
+ <div class="r7-fields">
+  <label>圖表模型<select id="chart-model"></select></label>
+  <label>指標<select id="metric"><option value="ms">首答秒數</option><option value="tk">推理用量</option></select></label>
+ </div>
+ <div id="r7-cases" role="group" aria-label="選擇接手題"></div>
+ <div class="r7-panel" aria-live="polite">
+  <div>
+   <h3 id="case-title"></h3><p id="case-info"></p><p id="case-bound"></p>
+   <div class="r7-paths" id="case-paths"></div>
+   <div class="actions-row">
+    <a id="play-case" class="more" href="../../playground/rc7/">試玩這題 →</a>
+    <a id="case-records" class="more" href="../../records/rc7/">逐筆紀錄 →</a>
+   </div>
+  </div>
+  <div class="r7-scroll"><table><thead><tr><th>模型</th><th>選問</th><th>秒</th><th>推理用量</th></tr></thead><tbody id="case-comparison"></tbody></table></div>
+ </div>
+ <details><summary>展開 16 題選問對照</summary>
+  <div class="r7-scroll"><table><thead><tr><th>題號</th><th>題型</th><th>Astra</th><th>Sol</th><th>Helium</th><th>Hydrogen</th><th>Neon</th></tr></thead><tbody id="case-matrix"></tbody></table></div>
+ </details>
+</section>
+<section id="usage">
+ <h2>Neon 多出的推理用量集中在哪裡？</h2>
+ <div class="r7-panel">
+  <div>
+   <p>H04、H07、H12、H15 四題，即使問一次也無法保證最優。Neon 都不問，Hydrogen 都查門票。兩種選擇同樣能覆蓋四個世界中的三個。</p>
+   <p>這四題 Neon 多用 75,855 個推理 tokens，其餘十二題反而少用 94 個。兩者使用相同 CLI 和 xhigh 設定。</p>
+  </div>
+  <div><h3>16 份首答的推理用量</h3><div id="r7-bars"></div></div>
+ </div>
+ <div class="r7-scroll"><table><thead><tr><th>模型</th><th>16 題首答推理量</th><th>4 局推理量</th><th>4 局輸入量</th><th>4 局輸出量</th><th>4 局合計秒</th></tr></thead><tbody id="r7-tokens"></tbody></table></div>
+ <details><summary>用量如何更正？</summary>
+  <p>Codex 續跑會回報對話累計值。逐局取末筆再跨局相加，Astra 四局推理量由 10,009 更正為 1,498，Sol 由 52,666 更正為 7,646。agy 的轉接器已記錄逐回合增量。</p>
+  <p>各家對推理和輸出的計量可能重疊，不宜相加或直接比較費用。相同題號的初始提示摘要相符，但 CLI 回報的輸入量不同。耗時也受網路與系統負載影響。</p>
+ </details>
+</section>
+<section id="games">
+ <h2>同一局，五個模型走出相同路線</h2>
+ <p>每一局的有效指令都一致。唯一無效提交是 Hydrogen 在 H02 · 10 的 12F，修正後仍最優通關。選擇模型查看各局用量與時間。</p>
+ <div class="r7-fields"><label>完整局模型<select id="game-model"></select></label></div>
+ <div class="r7-scroll"><table><thead><tr><th>題號與真值</th><th>選問</th><th>決定</th><th>改動／重走</th><th>餘血</th><th>提交數</th><th>首答秒數</th><th>整局秒數</th><th>推理用量</th></tr></thead><tbody id="r7-games"></tbody></table></div>
+ <p class="r7-note">真值依序代表門票與守衛，0 為低，1 為高。重疊的 80 筆 Beta 紀錄只計一次。未觀測到工具事件。</p>
+ <details><summary>查看四條有效指令序列</summary><div id="sequences"></div></details>
+</section>
+<section>
+ <h2>下一步 · p1 未公開試測</h2>
+ <p>24 座新塔共 96 題，已通過 2,304 場裁判參考重播。簡單策略最高命中 34/48。此處沒有 p1 模型成績。</p>
+ <div class="actions-row"><a class="more" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
+ <a class="more" href="../../rc7/downloads/RC7-PlusNeon.zip" download>公開研究包 ZIP</a>
+ <a class="more" href="../../rc7/downloads/RC7-Auto.zip" download>兩題自動施測工具（使用模型額度）</a></div>
+</section>
+<noscript>互動內容需要 JavaScript。</noscript>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../"><img src="../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -1,6 +1,6 @@
 4b49b5421c7aeb41890af5fd5fc9d69dcbd884a1625f6b643cab1286dabfc31b  docs/rc7/downloads/RC7-Auto.zip
 c28870e6f5bfcedc11366460fff56763a38bf7d4c49e7befad4cdba293c771ad  docs/rc7/downloads/RC7-PlusNeon.zip
 447b40f9f2bfd12eb69a84eea8abd0cf7d869f7747359ae4e8870fa449591742  docs/rc7/downloads/RC7-token-fix.zip
-052bdbad300c23663cee2d42a4983d3fc036ab1df6950da2fad5179200003f9c  docs/rc7/demo.html
-a4537d62c65b4e14896c4720d661878a5c62f8733859feaa7261eb960d281743  docs/rc7/plusneon.html
+ff68a42d3c6743998d4d2559c48992340c48d6052aceedabedaa330fea0c1757  docs/rc7/demo.html
+51c6d0132f845534495796bdeed6be23cd38fa566f35cb16469d377ef90cd8e3  docs/rc7/plusneon.html
 9c452fa5c677270060f48b91b377c92f64fde8dfa745654a104201641a06c9fe  reports/rc7-p0/RC7-100.csv
