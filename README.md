@@ -12,6 +12,14 @@
 
 > 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
+## RC7 公開預覽 · 只能問一次，該查門票還是守衛？
+
+同一座塔、同樣剩 61 HP，換一個配點就得改問另一件事。[先試玩兩條路線](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html)，或用[自動施測工具](benchmarks/v1.0-RC7/#讓模型自動試跑兩題)讓模型接手。
+
+**[五模型互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html)** · [100 筆 CSV](reports/rc7-p0/RC7-100.csv) · [重播與用量更正](reports/rc7-p0/) · [p1 未公開題庫的驗收結果](benchmarks/v1.0-RC7/p1.md)
+
+五個模型都答對 8 題反轉題，各自完成 4 場最優通關。只有 Neon 在另外 8 題並列最佳時全部選擇不問。這 80 份首答和 20 場遊戲來自公開開發集，另列於下方六版資料之外。p1 已驗收 24 座新塔，目前只有參考策略結果。
+
 ## RC6.2 · 4F 救回的勝路，怎麼又在 8F 消失了？
 
 在 [Astra 的 B2 接盤](https://chanchan132.github.io/magic-tower-llm-eval/lab/?run=268&step=11) 裡，模型回到 4F 救回一條勝路，卻在還有 21 HP 時再次失去它。試把 8F 改成 B，再改 10F，看看哪一步讓結局翻轉。
@@ -19,8 +27,6 @@
 **[8 個模型的能力檔案](https://chanchan132.github.io/magic-tower-llm-eval/profiles/)** · [逐步試改 375 局](https://chanchan132.github.io/magic-tower-llm-eval/lab/) · [分母、失敗分類與驗算](research/methodology/rc62.md)
 
 本次沿用六版公開資料。375 局中有 363 局通關、10 局戰敗、2 局因無效指令中止。10 局戰敗裡，4 局回溯後救回勝路又失去，5 局回溯後仍無勝路，1 局沒有回溯。
-
-**開發中 · [RC7 黑塔・最後一問](benchmarks/v1.0-RC7/)**　同樣剩 61 HP，為什麼一條路該查門票，另一條該查守衛？[下載離線試玩頁](benchmarks/v1.0-RC7/demo.html)體驗兩條路線。開發題未列入公開成績。
 
 <a name="目前結果"></a>
 

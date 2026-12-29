@@ -2,11 +2,17 @@
 
 **如果只能查一件事，你會查終門要幾把鑰匙，還是守衛打多痛？**
 
-[下載離線試玩頁](demo.html) · [English](README.en.md) · [16 條接手路線](../../magic_tower_eval/rc7/cases.py) · [逐題驗算表](certificate.json)
+[下載離線試玩頁](../../docs/rc7/demo.html) · [English](README.en.md) · [16 條接手路線](../../magic_tower_eval/rc7/cases.py) · [逐題驗算表](certificate.json)
 
 下載 `demo.html` 後用瀏覽器開啟。先玩 H01，驗算後按「切換到配對路線」玩 H02。試玩頁讓你提問、決定直走或回溯，並顯示最佳接續方式。完整逐步玩法見下方命令列。**以下含解答。**
 
 這是開發草案 `1.0-RC7-p0`，所有題目和解答都已公開。下方的參考數據由離線裁判產生。RC1–RC6 的 551 份紀錄和 RC6.2 的分析維持原樣。
+
+## 五模型公開試測
+
+[直接試玩](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [資料與重播](../../reports/rc7-p0/)
+
+五個模型都完成 4/4 塔雙對，H01、H02 的四場遊戲也都最優通關。Neon 在所有並列題都選擇不問。這批觀測與下方的裁判參考策略分開報告。
 
 ## 未公開的 p1
 

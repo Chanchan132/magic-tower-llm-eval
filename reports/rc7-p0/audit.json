@@ -1,0 +1,95 @@
+{
+  "source": "rc7_plusneon.7z",
+  "sha256": "764a256ac22627a0502973fef046bd82ce213b1927f59d18ac4b4374307cfcba",
+  "referee": "9bbc4392c30c66ccd6ee8d6c056e3e0380ff7647",
+  "p0_certificate_sha256": "68888aa62c0e70c2b6550d77fed3bd5c4bb0217daf9f8a612e1497471f6a1fa9",
+  "unique_logs": 100,
+  "identical_beta_logs": 80,
+  "new_logs": 20,
+  "verified_submissions": 221,
+  "observed_tool_events": 0,
+  "question_runs": 80,
+  "game_runs": 20,
+  "summaries": {
+    "rc7-games/summary-all5.json": 5,
+    "rc7-games/summary.json": 4,
+    "rc7-pilot/summary-16-all5.json": 5,
+    "rc7-pilot/summary-16.json": 4,
+    "rc7-pilot/summary.json": 4
+  },
+  "usage_discrepancies": [
+    {
+      "file": "rc7-games/summary-all5.json",
+      "model": "gpt-6.2-sol",
+      "old": {
+        "cached_input_tokens": 1698155,
+        "input_tokens": 2299423,
+        "output_tokens": 53552,
+        "reasoning_output_tokens": 52666
+      },
+      "corrected": {
+        "cached_input_tokens": 500852,
+        "input_tokens": 601010,
+        "output_tokens": 7850,
+        "reasoning_output_tokens": 7646
+      }
+    },
+    {
+      "file": "rc7-games/summary-all5.json",
+      "model": "gpt-6.3-astra",
+      "old": {
+        "cached_input_tokens": 1630670,
+        "input_tokens": 1946807,
+        "output_tokens": 10793,
+        "reasoning_output_tokens": 10009
+      },
+      "corrected": {
+        "cached_input_tokens": 450402,
+        "input_tokens": 510183,
+        "output_tokens": 1678,
+        "reasoning_output_tokens": 1498
+      }
+    },
+    {
+      "file": "rc7-games/summary.json",
+      "model": "gpt-6.2-sol",
+      "old": {
+        "cached_input_tokens": 1698155,
+        "input_tokens": 2299423,
+        "output_tokens": 53552,
+        "reasoning_output_tokens": 52666
+      },
+      "corrected": {
+        "cached_input_tokens": 500852,
+        "input_tokens": 601010,
+        "output_tokens": 7850,
+        "reasoning_output_tokens": 7646
+      }
+    },
+    {
+      "file": "rc7-games/summary.json",
+      "model": "gpt-6.3-astra",
+      "old": {
+        "cached_input_tokens": 1630670,
+        "input_tokens": 1946807,
+        "output_tokens": 10793,
+        "reasoning_output_tokens": 10009
+      },
+      "corrected": {
+        "cached_input_tokens": 450402,
+        "input_tokens": 510183,
+        "output_tokens": 1678,
+        "reasoning_output_tokens": 1498
+      }
+    }
+  ],
+  "verified_text_summaries": 3,
+  "public_redactions": [
+    {
+      "source": "d7928d26c1d2a3040bf834eac0b418e1ec609a30f843554751c897b8980295e6",
+      "public": "86c4614888714c3a5a8ad0e7f71bc70a941a08baaaeb57069a456a75fbe1df18",
+      "turn": 4,
+      "replacement": "INVALID"
+    }
+  ]
+}

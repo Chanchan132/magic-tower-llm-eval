@@ -6,6 +6,7 @@
 
 | 路徑 | 內容 |
 |---|---|
+| [rc7/demo.html](rc7/demo.html) · [rc7/plusneon.html](rc7/plusneon.html) | RC7 公開預覽。繁中離線試玩與五模型互動報告，開發集與六版成績分開統計。[資料與重播](../reports/rc7-p0/) |
 | [profiles/](profiles/) · [en/profiles/](en/profiles/) | RC6.2 模型能力檔案。依模型、版本與種子瀏覽，分開呈現各任務和條件的分母與逐筆資料 |
 | [lab/](lab/) · [en/lab/](en/lab/) | 375 局的勝路變化與改步試算。從[產生器](../scripts/rc62.py)重建時間軸與 20 種塔盤，詳見[計算與驗證](../research/methodology/rc62.md) |
 | [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC6 獨立頁、[RC6 兩種提問條件各 12 局比較](leaderboard/rc6/#pairs)、Bot 與 EX 平衡試算、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |

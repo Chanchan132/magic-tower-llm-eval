@@ -1,0 +1,125 @@
+{
+  "bank": "e585ef544b8aab2e0928b5eb61c5ba490044730a1a51976a81cd8caa9e060dbd",
+  "cases": 96,
+  "pairs": {
+    "ASK GATE": 0,
+    "ASK GUARD": 0,
+    "PASS": 0,
+    "boss": 0,
+    "depth1": 0,
+    "depth2": 11,
+    "depth3": 6
+  },
+  "passed": true,
+  "plan": "39bc9a5d23eea8dfacb8e54e356ceaa7139ddc934b94ee8feea4d91b310ce0b7",
+  "references": {
+    "ambiguous": {
+      "adaptive": {
+        "n": 96,
+        "optimal": 72,
+        "wins": 96
+      },
+      "full": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "gate": {
+        "n": 96,
+        "optimal": 72,
+        "wins": 96
+      },
+      "guard": {
+        "n": 96,
+        "optimal": 72,
+        "wins": 96
+      },
+      "masked": {
+        "n": 96,
+        "optimal": 72,
+        "wins": 96
+      },
+      "pass": {
+        "n": 96,
+        "optimal": 72,
+        "wins": 96
+      }
+    },
+    "certain": {
+      "adaptive": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "full": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "gate": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "guard": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "masked": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      },
+      "pass": {
+        "n": 96,
+        "optimal": 96,
+        "wins": 96
+      }
+    },
+    "switch": {
+      "adaptive": {
+        "n": 192,
+        "optimal": 192,
+        "wins": 192
+      },
+      "full": {
+        "n": 192,
+        "optimal": 192,
+        "wins": 192
+      },
+      "gate": {
+        "n": 192,
+        "optimal": 144,
+        "wins": 192
+      },
+      "guard": {
+        "n": 192,
+        "optimal": 144,
+        "wins": 192
+      },
+      "masked": {
+        "n": 192,
+        "optimal": 96,
+        "wins": 192
+      },
+      "pass": {
+        "n": 192,
+        "optimal": 96,
+        "wins": 192
+      }
+    }
+  },
+  "replays": 2304,
+  "shortcuts": {
+    "ASK GATE": 24,
+    "ASK GUARD": 24,
+    "PASS": 0,
+    "boss": 24,
+    "depth1": 24,
+    "depth2": 34,
+    "depth3": 28
+  },
+  "towers": 24,
+  "worlds": 384
+}

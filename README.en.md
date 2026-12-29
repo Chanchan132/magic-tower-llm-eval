@@ -12,6 +12,14 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 > For blind play, open the game first. The records and studies below contain solutions.
 
+## RC7 preview · One question about the gate or the guard
+
+Two players start on the same tower with 61 HP. Changing their stat allocation reverses the best question. [Try both routes in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html) or [run the automated pilot](benchmarks/v1.0-RC7/README.en.md#run-the-two-question-pilot-automatically).
+
+**[Five-model results and replay instructions](reports/rc7-p0/README.en.md)** · [Interactive report in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [100 records as CSV](reports/rc7-p0/RC7-100.csv) · [Private p1 audit totals](benchmarks/v1.0-RC7/p1-audit.json)
+
+All five models chose correctly on all eight switch cases and finished four games optimally. Neon alone passed on all eight ties. These 80 first replies and 20 games use the public development set and stay separate from the six archived studies. The 24 new private towers have reference checks only.
+
 ## RC6.2 · Why did a route saved at 4F disappear again at 8F?
 
 In [Astra’s B2 handoff](https://chanchan132.github.io/magic-tower-llm-eval/en/lab/?run=268&step=11), a rewind to 4F restored one winning route. It disappeared again with 21 HP left. Try B at 8F, then change 10F and watch the outcome.
@@ -19,8 +27,6 @@ In [Astra’s B2 handoff](https://chanchan132.github.io/magic-tower-llm-eval/en/
 **[Profiles for eight models](https://chanchan132.github.io/magic-tower-llm-eval/en/profiles/)** · [Explore 375 games](https://chanchan132.github.io/magic-tower-llm-eval/en/lab/) · [Methods and verification](research/methodology/rc62.md#english)
 
 The six studies contain 363 wins, ten losses and two stops at the invalid-input limit. Of the ten losses, four recovered a winning route before losing it again, five still had no route after rewinding and one never rewound.
-
-**In development · [RC7 Black Tower, One Last Question](benchmarks/v1.0-RC7/README.en.md)**　Two players have 61 HP. Why should one ask about the gate and the other ask about the guard? [Download the offline walkthrough](benchmarks/v1.0-RC7/demo.html) in Traditional Chinese. The development cases are separate from published results.
 
 ## Six studies, 551 records
 

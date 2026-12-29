@@ -83,7 +83,7 @@ class DevelopmentDesign(unittest.TestCase):
                 self.assertEqual(before["predictions"][code], after["predictions"][code])
 
     def test_offline_demo_matches_the_referee(self):
-        page = Path(__file__).resolve().parents[1] / "benchmarks/v1.0-RC7/demo.html"
+        page = Path(__file__).resolve().parents[1] / "docs/rc7/demo.html"
         self.assertEqual(render(), page.read_text(encoding="utf-8"))
 
     def test_masked_answer_and_full_disclosure(self):

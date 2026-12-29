@@ -1,0 +1,292 @@
+[
+  {
+    "model": "gpt-6.3-astra",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 203393,
+    "usage": {
+      "cached_input_tokens": 450402,
+      "input_tokens": 510183,
+      "output_tokens": 1678,
+      "reasoning_output_tokens": 1498
+    },
+    "stage": "game",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 4,
+    "invalid": 0,
+    "wins": 4,
+    "optimal": 4,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "cases": [
+      {
+        "case": "H01",
+        "world": "01",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H01",
+        "world": "10",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "01",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "10",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      }
+    ]
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 279973,
+    "usage": {
+      "cached_input_tokens": 500852,
+      "input_tokens": 601010,
+      "output_tokens": 7850,
+      "reasoning_output_tokens": 7646
+    },
+    "stage": "game",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 4,
+    "invalid": 0,
+    "wins": 4,
+    "optimal": 4,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "cases": [
+      {
+        "case": "H01",
+        "world": "01",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H01",
+        "world": "10",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "01",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "10",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      }
+    ]
+  },
+  {
+    "model": "gemini-helium",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 367410,
+    "usage": {
+      "input_tokens": 193810,
+      "output_tokens": 72270,
+      "thinking_tokens": 72204,
+      "total_tokens": 266080
+    },
+    "stage": "game",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 4,
+    "invalid": 0,
+    "wins": 4,
+    "optimal": 4,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "cases": [
+      {
+        "case": "H01",
+        "world": "01",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H01",
+        "world": "10",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "01",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "10",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      }
+    ]
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 516125,
+    "usage": {
+      "input_tokens": 255126,
+      "output_tokens": 99999,
+      "thinking_tokens": 99700,
+      "total_tokens": 355125
+    },
+    "stage": "game",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 4,
+    "invalid": 1,
+    "wins": 4,
+    "optimal": 4,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "cases": [
+      {
+        "case": "H01",
+        "world": "01",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H01",
+        "world": "10",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "01",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "10",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      }
+    ]
+  },
+  {
+    "model": "gemini-4-neon",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 808581,
+    "usage": {
+      "input_tokens": 156611,
+      "output_tokens": 100422,
+      "thinking_tokens": 100294,
+      "total_tokens": 257033
+    },
+    "stage": "game",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 4,
+    "invalid": 0,
+    "wins": 4,
+    "optimal": 4,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "cases": [
+      {
+        "case": "H01",
+        "world": "01",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H01",
+        "world": "10",
+        "choice": "ASK GATE",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "01",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      },
+      {
+        "case": "H02",
+        "world": "10",
+        "choice": "ASK GUARD",
+        "result": "win",
+        "optimal": true
+      }
+    ]
+  }
+]

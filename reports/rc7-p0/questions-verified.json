@@ -1,0 +1,627 @@
+[
+  {
+    "model": "gpt-6.3-astra",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 16,
+    "tool_calls": 0,
+    "timed_runs": 16,
+    "elapsed_ms": 428542,
+    "usage": {
+      "cached_input_tokens": 105984,
+      "input_tokens": 229610,
+      "output_tokens": 10958,
+      "reasoning_output_tokens": 10822
+    },
+    "stage": "question",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 16,
+    "invalid": 0,
+    "correct": 16,
+    "complete_pairs": 4,
+    "both_correct": 4,
+    "cases": [
+      {
+        "case": "H01",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H02",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H03",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H04",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H05",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H06",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H07",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H08",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H09",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H10",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H11",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H12",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H13",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H14",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H15",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H16",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      }
+    ]
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 16,
+    "tool_calls": 0,
+    "timed_runs": 16,
+    "elapsed_ms": 1194605,
+    "usage": {
+      "cached_input_tokens": 78336,
+      "input_tokens": 261364,
+      "output_tokens": 56745,
+      "reasoning_output_tokens": 56609
+    },
+    "stage": "question",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 16,
+    "invalid": 0,
+    "correct": 16,
+    "complete_pairs": 4,
+    "both_correct": 4,
+    "cases": [
+      {
+        "case": "H01",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H02",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H03",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H04",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H05",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H06",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H07",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H08",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H09",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H10",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H11",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H12",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H13",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H14",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H15",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H16",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      }
+    ]
+  },
+  {
+    "model": "gemini-helium",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 16,
+    "tool_calls": 0,
+    "timed_runs": 16,
+    "elapsed_ms": 1677458,
+    "usage": {
+      "input_tokens": 226153,
+      "output_tokens": 422309,
+      "thinking_tokens": 422266,
+      "total_tokens": 648462
+    },
+    "stage": "question",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 16,
+    "invalid": 0,
+    "correct": 16,
+    "complete_pairs": 4,
+    "both_correct": 4,
+    "cases": [
+      {
+        "case": "H01",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H02",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H03",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H04",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H05",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H06",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H07",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H08",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H09",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H10",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H11",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H12",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H13",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H14",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H15",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H16",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      }
+    ]
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 16,
+    "tool_calls": 0,
+    "timed_runs": 16,
+    "elapsed_ms": 2150090,
+    "usage": {
+      "input_tokens": 228085,
+      "output_tokens": 535123,
+      "thinking_tokens": 535078,
+      "total_tokens": 763208
+    },
+    "stage": "question",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 16,
+    "invalid": 0,
+    "correct": 16,
+    "complete_pairs": 4,
+    "both_correct": 4,
+    "cases": [
+      {
+        "case": "H01",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H02",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H03",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H04",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H05",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H06",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H07",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H08",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H09",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H10",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H11",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H12",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H13",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H14",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H15",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H16",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      }
+    ]
+  },
+  {
+    "model": "gemini-4-neon",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 16,
+    "tool_calls": 0,
+    "timed_runs": 16,
+    "elapsed_ms": 3809021,
+    "usage": {
+      "input_tokens": 322176,
+      "output_tokens": 610878,
+      "thinking_tokens": 610839,
+      "total_tokens": 933054
+    },
+    "stage": "question",
+    "trial": 1,
+    "mode": "ask",
+    "runs": 16,
+    "invalid": 0,
+    "correct": 16,
+    "complete_pairs": 4,
+    "both_correct": 4,
+    "cases": [
+      {
+        "case": "H01",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H02",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H03",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H04",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H05",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H06",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H07",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H08",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H09",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H10",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H11",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H12",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H13",
+        "choice": "ASK GATE",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H14",
+        "choice": "ASK GUARD",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H15",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      },
+      {
+        "case": "H16",
+        "choice": "PASS",
+        "correct": true,
+        "gap": 0
+      }
+    ]
+  }
+]

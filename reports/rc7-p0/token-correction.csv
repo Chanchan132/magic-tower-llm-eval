@@ -1,0 +1,17 @@
+﻿模型,CLI,整局數,用量欄位,原總數,修正後,原值除以修正值
+gemini-4-hydrogen,agy_cli,4,input_tokens,255126,255126,1.0
+gemini-4-hydrogen,agy_cli,4,output_tokens,99999,99999,1.0
+gemini-4-hydrogen,agy_cli,4,thinking_tokens,99700,99700,1.0
+gemini-4-hydrogen,agy_cli,4,total_tokens,355125,355125,1.0
+gemini-helium,agy_cli,4,input_tokens,193810,193810,1.0
+gemini-helium,agy_cli,4,output_tokens,72270,72270,1.0
+gemini-helium,agy_cli,4,thinking_tokens,72204,72204,1.0
+gemini-helium,agy_cli,4,total_tokens,266080,266080,1.0
+gpt-6.2-sol,codex_cli,4,cached_input_tokens,1698155,500852,3.3905
+gpt-6.2-sol,codex_cli,4,input_tokens,2299423,601010,3.8259
+gpt-6.2-sol,codex_cli,4,output_tokens,53552,7850,6.8219
+gpt-6.2-sol,codex_cli,4,reasoning_output_tokens,52666,7646,6.888
+gpt-6.3-astra,codex_cli,4,cached_input_tokens,1630670,450402,3.6205
+gpt-6.3-astra,codex_cli,4,input_tokens,1946807,510183,3.8159
+gpt-6.3-astra,codex_cli,4,output_tokens,10793,1678,6.4321
+gpt-6.3-astra,codex_cli,4,reasoning_output_tokens,10009,1498,6.6816
