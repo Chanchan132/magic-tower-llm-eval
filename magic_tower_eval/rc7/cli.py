@@ -65,7 +65,13 @@ def read_logs(files):
         if not paths:
             raise ValueError(f"No RC7 logs in {path}")
         for p in paths:
-            yield strict_json(p.read_text(encoding="utf-8"))
+            value = strict_json(p.read_text(encoding="utf-8"))
+            if isinstance(value, list):
+                if not value:
+                    raise ValueError("Empty RC7 archive")
+                yield from value
+            else:
+                yield value
 
 
 def main(args):

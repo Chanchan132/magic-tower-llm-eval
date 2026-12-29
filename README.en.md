@@ -16,7 +16,7 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 Two players start on the same tower with 61 HP. Changing their stat allocation reverses the best question. [Try both routes in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/demo.html) or [run the automated pilot](benchmarks/v1.0-RC7/README.en.md#run-the-two-question-pilot-automatically).
 
-**[Five-model results and replay instructions](reports/rc7-p0/README.en.md)** · [Interactive report in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [100 records as CSV](reports/rc7-p0/RC7-100.csv) · [Private p1 audit totals](benchmarks/v1.0-RC7/p1-audit.json)
+**[Five-model results and replay instructions](reports/rc7-p0/README.en.md)** · [Interactive report in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc7/plusneon.html) · [RC7 preview downloads](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 records as CSV](reports/rc7-p0/RC7-100.csv) · [Private p1 audit totals](benchmarks/v1.0-RC7/p1-audit.json)
 
 All five models chose correctly on all eight switch cases and finished four games optimally. Neon alone passed on all eight ties. These 80 first replies and 20 games use the public development set and stay separate from the six archived studies. The 24 new private towers have reference checks only.
 

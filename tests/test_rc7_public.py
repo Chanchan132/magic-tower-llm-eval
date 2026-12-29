@@ -5,14 +5,16 @@ import unittest
 
 from magic_tower_eval import execution
 from magic_tower_eval.rc1.protocol import strict_json
+from magic_tower_eval.rc7.cli import read_logs
 from magic_tower_eval.rc7.host import report
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "reports/rc7-p0"
+STUDY = ROOT / "benchmarks/v1.0-RC7/study"
 
 
 def read(name):
-    return strict_json((DATA / name).read_text(encoding="utf-8"))
+    return strict_json((STUDY / name).read_text(encoding="utf-8"))
 
 
 def ordered(rows):
@@ -22,7 +24,7 @@ def ordered(rows):
 
 class PublicPilot(unittest.TestCase):
     def test_replay_and_usage(self):
-        logs = read("runs.json")
+        logs = list(read_logs([STUDY / "runs.json"]))
         audit = read("audit.json")
         self.assertEqual(len(logs), 100)
         self.assertEqual(sum(len(log["records"]) for log in logs), 221)
