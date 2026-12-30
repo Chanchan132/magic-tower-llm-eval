@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RC7 · 最後一問｜魔塔評測</title>
-<meta name="description" content="五個模型在八題反轉題都滿分，遇到同分時會問什麼？比較 80 份首答和 20 場完整遊戲的策略、時間與用量。">
+<title>RC7 · 問了也同分，模型還會問嗎？｜魔塔評測</title>
+<meta name="description" content="比較 p0 與 p1 的 160 份首答。五個模型在確定題只問了 1 次，在歧義題問了 29 次。另看 p0 的 20 場完整遊戲。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RC7 · 最後一問｜魔塔評測">
-<meta property="og:description" content="五個模型在八題反轉題都滿分，遇到同分時會問什麼？比較 80 份首答和 20 場完整遊戲的策略、時間與用量。">
+<meta property="og:title" content="RC7 · 問了也同分，模型還會問嗎？｜魔塔評測">
+<meta property="og:description" content="比較 p0 與 p1 的 160 份首答。五個模型在確定題只問了 1 次，在歧義題問了 29 次。另看 p0 的 20 場完整遊戲。">
 <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
 <meta name="theme-color" content="#123b34">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../site.css?v=346d02c59d2b">
 <link rel="stylesheet" href="../series.css?v=22fbac129797">
 <link rel="stylesheet" href="../../rc7/study.css?v=a04ee4ba3ff3">
+<link rel="stylesheet" href="../../rc7/p1.css?v=00a1e782ff9d">
+<link rel="stylesheet" href="../../rc7/combined.css?v=671659147ca7">
 <script defer src="../../site.js?v=8b83c4584985"></script>
 <script defer src="../../rc7/trials.js?v=578437833ecc"></script>
 <script defer src="../../rc7/study.js?v=5ab83d788696"></script>
@@ -52,25 +54,129 @@
 <!-- series:start -->
 <nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/" aria-current="page">RC7</a><a href="../compare/">六軸比較</a><a href="../../records/rc7/">查紀錄</a></nav>
 <!-- series:end -->
-<div class="r7-head">
-  <p class="kicker">RC7 p0 · 黑塔 · 公開試測</p>
-  <h1>只能問一次，該查門票還是守衛？</h1>
-  <p>五個模型都選對了八題反轉題。其餘八題的三種選擇同分，只有 Neon 每次都選擇不問。</p>
+<div class="rc7-feature">
+ <div>
+  <p class="kicker">RC7 · 黑塔 · p0 + p1</p>
+  <h1>問了也同分，<span class="question-end">模型還會問嗎？</span></h1>
+  <p class="intro">五個模型在八座塔上交出 160 份首答。有唯一最佳選項時，80 次全選對。問與不問同分時，模型在確定題只問了 1 次，在歧義題卻問了 29 次。</p>
   <div class="actions-row">
-    <a class="button-link main" href="p1/">查看 p1 四塔試測 →</a>
-    <a class="more" href="../../playground/rc7/">試玩兩條路線 →</a>
-    <a class="more" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
-    <a class="more" href="../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">下載 RC7 CSV</a>
+   <a class="button-link main" href="../../rc7/research/RC7-p0-p1-study-zh-Hant.pdf" download>下載五頁報告 PDF ↓</a>
+   <a class="more" href="../../rc7/research/RC7-p0-p1-study-zh-Hant.html" download>離線網頁 ↓</a>
+   <a class="more" href="../../playground/rc7/">試玩兩條路線 →</a>
   </div>
+ </div>
+ <figure class="ask-figure">
+  <figcaption><b>兩批合計 · 提問率</b><span><i class="asked"></i>提問</span><span><i></i>不問</span></figcaption>
+<!-- rc7-grid:start -->
+<div class="ask-row"><b>確定題</b><span>1 / 40</span><strong>2.5%</strong><div class="ask-grid" aria-hidden="true"><i class="asked"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ask-row"><b>歧義題</b><span>29 / 40</span><strong>72.5%</strong><div class="ask-grid" aria-hidden="true"><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<!-- rc7-grid:end -->
+  <small>每格是一份首答，依選擇分組。兩類題各 40 份，提問率相差 70 個百分點。</small>
+ </figure>
 </div>
+<nav class="joint-nav" aria-label="RC7 研究章節">
+ <a href="#choices">五模型選擇</a>
+ <a href="#paired">同塔耗時與用量</a>
+ <a href="#pilot">p0 公開試測</a>
+ <a href="#rc7-explorer">逐題比較</a>
+ <a href="#games">20 場完整遊戲</a>
+ <a href="p1/">p1 四塔試測 →</a>
+</nav>
+<section id="choices" class="joint">
+ <h2>同分時，五個模型怎麼選？</h2>
+ <p>確定題的四種情況都能直走。歧義題即使問一次，最多也只能在其中三種情況達成最優。兩類題都是不問、查門票、查守衛三者同分。</p>
+ <fieldset class="chooser">
+  <legend class="sr">選擇比較範圍</legend>
+  <input type="radio" id="both" name="set" checked><label for="both">兩批合計</label>
+  <input type="radio" id="p0" name="set"><label for="p0">p0 公開</label>
+  <input type="radio" id="p1" name="set"><label for="p1">p1 四塔</label>
+  <div class="key"><span class="pass">不問</span><span class="gate">查門票</span><span class="guard">查守衛</span></div>
+  <div class="split columns"><span>模型</span><span>確定題</span><span>歧義題</span></div>
+  <div class="dist both-data">
+<!-- choices-both:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:7"><span class="sr">查門票</span> 7</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span><span class="guard" style="flex:2"><span class="sr">查守衛</span> 2</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">不問</span> 1</span><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:7"><span class="sr">不問</span> 7</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">不問</span> 2</span><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div></div>
+<!-- choices-both:end -->
+   <p>每段數字是選擇次數。八道歧義題中，Neon 全部不問，其他四個模型合計問了 29 次，其中 25 次查門票、4 次查守衛。</p>
+  </div>
+  <div class="dist p0-data">
+<!-- choices-p0:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">不問</span> 1</span><span class="gate" style="flex:2"><span class="sr">查門票</span> 2</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:3"><span class="sr">不問</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div></div>
+<!-- choices-p0:end -->
+   <p>p0 公開開發集共四座塔。確定題只有 Hydrogen 問過一次守衛。歧義題有 15/20 次提問，Neon 四題都不問。</p>
+  </div>
+  <div class="dist p1-data">
+<!-- choices-p1:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">不問</span> 2</span><span class="gate" style="flex:2"><span class="sr">查門票</span> 2</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div></div>
+<!-- choices-p1:end -->
+   <p>p1 取前四座未公開塔。確定題 20 次全不問。歧義題有 14/20 次提問，Helium 比 p0 多問一次，Hydrogen 少問兩次。</p>
+  </div>
+ </fieldset>
+ <p class="r7-note">兩批各 80 份首答。五個模型在 p0、p1 各有四座塔的兩道反轉題都選對。p1 只測了 24 塔中的 4 塔，合併觀察不列入盲測成績。</p>
+ <details><summary>知道模型名字，能多猜中幾次？</summary>
+  <p>用 p0 最常見的選擇回看 p1 平手題。共用「確定就不問，歧義查門票」能對上 33/40 份首答。改用各模型自己的常見選擇能對上 37/40，多出的四次全來自 Neon。這是事後比較，不列入評分。</p>
+  <p>Neon 的選擇符合「提問能提高最優機會才問」，但合法選單也把 PASS 列在第一項。另做順序對照，才能檢查它是否在平手時選了第一項。</p>
+ </details>
+ <div class="actions-row">
+  <a class="more" href="p1/">查看 p1 四塔試測 →</a>
+  <a class="more" href="../../rc7/p1/RC7-all5-by-type.csv?v=4f234a3aeb51" download>兩批分題型 CSV</a>
+ </div>
+</section>
+<section id="paired">
+ <div class="paired-summary">
+  <div>
+   <h2>兩題都不問，歧義題仍花更多時間</h2>
+   <p>同一模型、同一座塔各取一題確定題與歧義題。40 組配對中，每組歧義題都更耗時，回報推理量也更高。</p>
+   <p>只看兩題都不問的 11 組，歧義題的耗時仍有 2.71 倍，推理量為 2.83 倍。其中八組來自 Neon。</p>
+  </div>
+  <div class="paired-values">
+   <div><strong>首答耗時</strong><b>2.62×</b><small>p0 2.86× · p1 2.35×</small></div>
+   <div><strong>回報推理量</strong><b>2.97×</b><small>p0 3.30× · p1 2.91×</small></div>
+  </div>
+ </div>
+ <p class="r7-note">上方倍數固定呈現兩批合計。每組先以歧義題除以確定題，再取中位數。不同介面的推理欄位無法直接換算費用。</p>
+ <details><summary>查看五個模型的配對倍數與首答中位秒數</summary>
+  <div class="r7-scroll" tabindex="0" role="region" aria-label="兩批首答耗時與推理量">
+   <table><thead><tr><th>模型</th><th>耗時倍數</th><th>推理量倍數</th><th>p0 中位秒</th><th>p1 中位秒</th><th>合併中位秒</th></tr></thead><tbody id="paired-rows">
+<!-- paired-rows:start -->
+<tr><td>Astra</td><td>2.32×</td><td>3.75×</td><td>18.1</td><td>14.1</td><td>15.5</td></tr>
+<tr><td>Sol</td><td>3.26×</td><td>3.60×</td><td>42.9</td><td>38.3</td><td>38.7</td></tr>
+<tr><td>Helium</td><td>2.59×</td><td>3.05×</td><td>70.0</td><td>55.5</td><td>59.3</td></tr>
+<tr><td>Hydrogen</td><td>2.35×</td><td>2.78×</td><td>103.5</td><td>88.7</td><td>95.0</td></tr>
+<tr><td>Neon</td><td>2.33×</td><td>2.11×</td><td>171.3</td><td>151.9</td><td>166.8</td></tr>
+<!-- paired-rows:end -->
+   </tbody></table>
+  </div>
+  <p>每個模型各有八組配對。合併中位秒數從每個模型的 32 份首答重算。p1 僅公開彙總，重算配對須使用主持人保存的原始紀錄。</p>
+  <a class="more" href="../../rc7/research/paired.csv?v=e121e29e1bb6" download>下載五模型配對統計 CSV</a>
+ </details>
+</section>
+<section id="pilot">
+ <p class="kicker">RC7 p0 · 黑塔 · 公開試測</p>
+ <h2>公開開發集的 80 份首答與 20 場遊戲</h2>
+ <div class="actions-row">
+  <a class="button-link main" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
+  <a class="more" href="../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">下載 p0 逐筆 CSV</a>
+  <a class="more" href="../../playground/rc7/">試玩兩條路線 →</a>
+ </div>
 <div class="r7-stats">
   <div><b>80</b>獨立首答</div>
   <div><b>20</b>完整遊戲</div>
   <div><b>221</b>提交指令</div>
   <div><b>1</b>無效提交</div>
 </div>
-<section id="pilot">
- <h2>五個模型，同樣的滿分</h2>
+
  <p>每座塔兩條路線的最佳選問恰好相反，兩題都選對才算一塔。另有四題確定能直走、四題問完仍有歧義。</p>
  <div class="r7-scroll"><table><thead><tr>
   <th>模型標籤</th><th>設定</th><th>反轉題</th><th>同塔雙對</th><th>最優通關</th><th>首答中位秒</th><th>整局中位秒</th><th>無效</th>
@@ -125,11 +231,15 @@
  <details><summary>查看四條有效指令序列</summary><div id="sequences"></div></details>
 </section>
 <section>
- <h2>換到未公開的塔，選擇還一樣嗎？</h2>
- <p>p1 已完成 24 塔中的 4 塔。五個模型都答對八題反轉題，只有 Neon 在另外八道平手題全選不問。這批 80 份首答只公開彙總，與本頁 p0 分開計分。</p>
- <a class="more" href="p1/">比較 p0 和 p1 的選問分布 →</a>
- <div class="actions-row"><a class="more" href="../../records/rc7/">查看全部 100 筆紀錄 →</a>
- <a class="more" href="../../rc7/downloads/RC7-PlusNeon.zip" download>公開研究包 ZIP</a>
+ <h2>研究資料與下載</h2>
+ <p>p1 已完成 24 塔中的 4 塔。五個模型都答對八題反轉題，只有 Neon 在另外八道平手題全選不問。這批 80 份首答只公開彙總，與 p0 分開計分。</p>
+ <a class="more" href="p1/">查看 p1 四塔試測 →</a>
+ <div class="actions-row">
+ <a class="more" href="../../rc7/research/RC7-p0-p1-study-zh-Hant.pdf" download>下載五頁報告 PDF ↓</a>
+ <a class="more" href="../../rc7/research/RC7-p0-p1-study-zh-Hant.html" download>離線網頁 ↓</a>
+ <a class="more" href="../../rc7/research/paired.csv?v=e121e29e1bb6" download>下載五模型配對統計 CSV</a>
+ <a class="more" href="../../records/rc7/">p0 公開紀錄 · 100 筆 →</a>
+ <a class="more" href="../../rc7/downloads/RC7-PlusNeon.zip" download>p0 公開研究包 ZIP</a>
  <a class="more" href="../../rc7/downloads/RC7-Auto.zip" download>兩題自動施測工具（使用模型額度）</a></div>
 </section>
 <noscript>互動內容需要 JavaScript。</noscript>

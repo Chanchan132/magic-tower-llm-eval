@@ -1,0 +1,94 @@
+/* The landing page and the RC7 report share the same first-reply chart. */
+.rc7-feature {
+  display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,70px); align-items:center;
+  padding:18px 0 42px; border-bottom:1px solid var(--thin);
+}
+.rc7-feature h1,.rc7-feature h2 {
+  font-size:clamp(2.1rem,3.55vw,3.3rem); line-height:1.23; letter-spacing:-.025em;
+  margin:14px 0 15px; text-wrap:balance;
+}
+.rc7-feature .intro { max-width:34em; font-size:1.04rem; color:var(--sub); text-wrap:pretty }
+.question-end:lang(zh-Hant) { white-space:nowrap }
+.rc7-feature .intro strong { color:var(--teal) }
+.rc7-feature .actions-row { margin-top:23px; gap:14px 22px }
+.rc7-feature .button-link { padding:12px 18px; font-size:.97rem }
+.rc7-feature .more { text-decoration:underline }
+.rc7-feature .kicker { text-transform:none; letter-spacing:.085em }
+.ask-figure {
+  background:var(--deep); color:#fffff3; border-radius:10px; margin:0;
+  padding:clamp(20px,2.4vw,32px); font-variant-numeric:tabular-nums;
+}
+.ask-figure figcaption { display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; color:#e5f4e9 }
+.ask-figure figcaption b { margin-right:auto; font-size:.95rem }
+.ask-figure figcaption span { display:inline-flex; align-items:center; gap:6px; font-size:.85rem }
+.ask-figure i { background:#456e65; border-radius:2px }
+.ask-figure i.asked { background:#a3efb9 }
+.ask-figure figcaption i { height:11px; width:11px; outline:1px solid #ffffff30 }
+.ask-row { display:grid; grid-template-columns:1fr auto auto; gap:7px 15px; margin-top:15px; align-items:center }
+.ask-row span { font:600 .96rem var(--mono); color:#e2f5ea }
+.ask-row strong { font:700 1.4rem var(--mono); color:#b0fac6; letter-spacing:-.04em; text-align:right; min-width:5ch }
+.ask-grid { grid-column:1/-1; display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:4px }
+.ask-grid i { height:clamp(13px,1.3vw,18px) }
+.ask-figure small { display:block; margin-top:19px; border-top:1px solid #ffffff38; padding-top:12px; color:#d4e8df; line-height:1.6 }
+.landing .rc7-feature { padding:30px 0; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+.landing .rc7-feature h2 { font-size:clamp(1.58rem,2.45vw,2.15rem); margin:10px 0 }
+.landing .rc7-feature .intro { font-size:1rem }
+.landing .rc7-feature .actions-row { margin-top:17px }
+.landing .ask-figure { padding:19px 24px }
+.landing .ask-row { margin-top:10px }
+.landing .ask-grid i { height:11px }
+.joint-nav { display:flex; align-items:center; flex-wrap:wrap; gap:10px 26px; border-bottom:1px solid var(--thin); padding:15px 0 }
+.joint-nav a { font-size:.95rem; font-weight:650; text-decoration:none }
+.joint-nav a:hover { text-decoration:underline }
+.joint-nav a:last-child { margin-left:auto }
+.joint .chooser { margin:22px 0 10px }
+.joint .chooser .key { float:right; margin:9px 0 0 }
+.joint .chooser .columns { clear:both; padding-top:20px }
+.joint .chooser .segments { height:29px }
+.joint .chooser .split { grid-template-columns:minmax(115px,1fr) 2.4fr 2.4fr }
+.joint .dist p { padding:8px 0 0 }
+.joint .chooser label:hover { background:#d7e9d9 }
+.joint .chooser input:checked+label { background:var(--deep) }
+.paired-summary { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:6%; align-items:center }
+.paired-values { display:grid; grid-template-columns:1fr 1fr; gap:18px; background:var(--soft); padding:26px; border-radius:9px }
+.paired-values b { display:block; color:var(--teal); font:700 clamp(1.9rem,3.4vw,2.8rem)/1.35 var(--mono); letter-spacing:-.05em }
+.paired-values strong { font-size:.95rem }
+.paired-values small { color:var(--sub); display:block; margin-top:4px }
+#pilot .r7-stats { margin:24px 0 }
+#pilot .kicker { text-transform:none; margin-bottom:10px }
+@media(max-width:930px) {
+  .rc7-feature,.landing .rc7-feature,.paired-summary { grid-template-columns:minmax(0,1fr); gap:22px }
+  .rc7-feature .intro { max-width:none }
+  .joint-nav a:last-child { margin-left:0 }
+  .joint .chooser .key { float:none; margin-top:16px }
+  .joint .chooser .columns { padding-top:10px }
+  .ask-figure { padding:20px 24px }
+}
+@media(max-width:680px) {
+  .rc7-feature,.landing .rc7-feature { padding:6px 0 22px; gap:20px }
+  .landing .rc7-feature { padding-top:22px }
+  .rc7-feature h1 { font-size:clamp(1.88rem,7.8vw,2.35rem); margin:10px 0 }
+  .rc7-feature .intro { font-size:1rem }
+  .rc7-feature .actions-row { gap:10px 16px; margin-top:16px }
+  .rc7-feature .button-link { padding:10px 12px; font-size:.92rem }
+  .ask-figure,.landing .ask-figure { padding:16px }
+  .ask-figure figcaption { gap:4px 12px }
+  .ask-figure figcaption b { font-size:.88rem }
+  .ask-grid { gap:3px }
+  .ask-grid i { height:12px }
+  .ask-row { gap:5px 8px; margin-top:12px }
+  .ask-row strong { font-size:1.2rem }
+  .ask-row span { font-size:.88rem }
+  .ask-figure small { margin-top:14px }
+  .joint-nav { gap:8px 16px }
+  .joint-nav a { font-size:.88rem }
+  .joint .chooser .split { grid-template-columns:minmax(0,1fr) }
+  .joint .chooser .segments { height:26px }
+  .paired-values { padding:18px; gap:10px }
+  .paired-values strong { font-size:.88rem }
+}
+@media print {
+  .ask-figure,.paired-values { print-color-adjust:exact; break-inside:avoid }
+  .joint-nav { display:none }
+}

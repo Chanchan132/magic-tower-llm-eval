@@ -59,8 +59,8 @@ def outputs(root):
             dest / "demo.html": rc7_demo.render(data=boards)}
 
 
-def four_tower_blocks(root):
-    """Render the published aggregates only. No host files are needed for Pages."""
+def _aggregates(root):
+    """Only published counts are needed to rebuild the RC7 charts."""
     folder = root / "docs/rc7/p1"
 
     def read(name):
@@ -72,6 +72,40 @@ def four_tower_blocks(root):
     counts = {(r["階段"], r["模型"], r["題型"]): r for r in groups}
     if len(totals) != 5 or len(groups) != len(counts) or len(counts) != 30:
         raise ValueError("Unexpected four-tower pilot aggregates")
+    return totals, counts
+
+
+def question_grid(root):
+    """One square per first reply, grouped by ask/pass, never in case order."""
+    _, counts = _aggregates(root)
+    rows = []
+    for kind in ("確定", "歧義"):
+        subset = [row for (_, _, group), row in counts.items() if group == kind]
+        n = sum(int(row["首答數"]) for row in subset)
+        asked = sum(int(row["查門票"]) + int(row["查守衛"]) for row in subset)
+        if n != 40 or n != asked + sum(int(row["不問"]) for row in subset):
+            raise ValueError("Invalid RC7 control totals")
+        tiles = '<i class="asked"></i>' * asked + '<i></i>' * (n - asked)
+        rows.append(f'<div class="ask-row"><b>{kind}題</b><span>{asked} / {n}</span>'
+                    f'<strong>{100 * asked / n:.1f}%</strong>'
+                    f'<div class="ask-grid" aria-hidden="true">{tiles}</div></div>')
+    return "\n".join(rows)
+
+
+def paired_rows(root):
+    """Use host-computed paired medians, not ratios of published medians."""
+    rows = []
+    with (root / "docs/rc7/research/paired.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            cells = [row["model"], row["median_time_ratio"] + "×", row["median_reasoning_ratio"] + "×",
+                     row["p0_median_seconds"], row["p1_median_seconds"], row["combined_median_seconds"]]
+            rows.append("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in cells) + "</tr>")
+    return "\n".join(rows)
+
+
+def four_tower_blocks(root):
+    """Render the published aggregates only. No host files are needed for Pages."""
+    totals, counts = _aggregates(root)
 
     def bar(model, kind, phases):
         parts = []

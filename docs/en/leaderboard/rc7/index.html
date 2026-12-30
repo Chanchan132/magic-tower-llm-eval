@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RC7 · One last question | Magic Tower Eval</title>
-<meta name="description" content="All five models solved every switch case. What did they ask when the choices tied? Explore decisions, timing and token usage for 80 first replies and 20 games.">
+<title>RC7 · When the choices tie, who still asks? | Magic Tower</title>
+<meta name="description" content="Across 160 replies in p0 and p1, five models asked once on certain cases and 29 times on ambiguous ones. Explore 20 full games from p0 separately.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RC7 · One last question | Magic Tower Eval">
-<meta property="og:description" content="All five models solved every switch case. What did they ask when the choices tied? Explore decisions, timing and token usage for 80 first replies and 20 games.">
+<meta property="og:title" content="RC7 · When the choices tie, who still asks? | Magic Tower">
+<meta property="og:description" content="Across 160 replies in p0 and p1, five models asked once on certain cases and 29 times on ambiguous ones. Explore 20 full games from p0 separately.">
 <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
 <meta name="theme-color" content="#123b34">
 <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
 <link rel="stylesheet" href="../../../leaderboard/series.css?v=22fbac129797">
 <link rel="stylesheet" href="../../../rc7/study.css?v=a04ee4ba3ff3">
+<link rel="stylesheet" href="../../../rc7/p1.css?v=00a1e782ff9d">
+<link rel="stylesheet" href="../../../rc7/combined.css?v=671659147ca7">
 <script defer src="../../../site.js?v=8b83c4584985"></script>
 <script defer src="../../../rc7/trials.js?v=578437833ecc"></script>
 <script defer src="../../../rc7/study.js?v=5ab83d788696"></script>
@@ -52,25 +54,129 @@
 <!-- series:start -->
 <nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/" aria-current="page">RC7</a><a href="../compare/">Profiles</a><a href="../../records/rc7/">Records</a></nav>
 <!-- series:end -->
-<div class="r7-head">
-  <p class="kicker">RC7 p0 · Black Tower · Public pilot</p>
-  <h1>One question about the gate or the guard?</h1>
-  <p>All five models chose correctly on the eight switch cases. On the other eight, all three choices tied. Only Neon passed every time.</p>
+<div class="rc7-feature">
+ <div>
+  <p class="kicker">RC7 · Black Tower · p0 + p1</p>
+  <h1>When the choices tie,<span class="question-end"> who still asks?</span></h1>
+  <p class="intro">Five models gave 160 first replies on eight towers. They got all 80 switch trials right. When the choices tied, they asked once on certain cases and 29 times on ambiguous ones.</p>
   <div class="actions-row">
-    <a class="button-link main" href="p1/">Four-tower p1 results →</a>
-    <a class="more" href="../../playground/rc7/">Play both routes →</a>
-    <a class="more" href="../../records/rc7/">Browse all 100 records →</a>
-    <a class="more" href="../../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">Download RC7 CSV</a>
+   <a class="button-link main" href="../../../rc7/research/RC7-p0-p1-study-zh-Hant.pdf" download>5-page PDF in Chinese ↓</a>
+   <a class="more" href="../../../rc7/research/RC7-p0-p1-study-zh-Hant.html" download>Offline HTML in Chinese ↓</a>
+   <a class="more" href="../../playground/rc7/">Play both routes →</a>
   </div>
+ </div>
+ <figure class="ask-figure">
+  <figcaption><b>Both sets · Ask rate</b><span><i class="asked"></i>Ask</span><span><i></i>Pass</span></figcaption>
+<!-- rc7-grid:start -->
+<div class="ask-row"><b>Certain</b><span>1 / 40</span><strong>2.5%</strong><div class="ask-grid" aria-hidden="true"><i class="asked"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ask-row"><b>Ambiguous</b><span>29 / 40</span><strong>72.5%</strong><div class="ask-grid" aria-hidden="true"><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i class="asked"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<!-- rc7-grid:end -->
+  <small>Each square is a first reply, grouped by choice. Across 40 replies of each type, the ask rates differ by 70 percentage points.</small>
+ </figure>
 </div>
+<nav class="joint-nav" aria-label="RC7 study sections">
+ <a href="#choices">Model choices</a>
+ <a href="#paired">Paired comparisons</a>
+ <a href="#pilot">p0 public pilot</a>
+ <a href="#rc7-explorer">Compare cases</a>
+ <a href="#games">20 full games</a>
+ <a href="p1/">p1 four-tower pilot →</a>
+</nav>
+<section id="choices" class="joint">
+ <h2>How did the five models break ties?</h2>
+ <p>On certain cases, continuing is optimal in all four worlds. On ambiguous cases, even the best question allows an optimal finish in at most three. Passing, asking about the gate and asking about the guard all tie in each case.</p>
+ <fieldset class="chooser">
+  <legend class="sr">Select the cases to compare</legend>
+  <input type="radio" id="both" name="set" checked><label for="both">Both sets</label>
+  <input type="radio" id="p0" name="set"><label for="p0">p0 public</label>
+  <input type="radio" id="p1" name="set"><label for="p1">p1 pilot</label>
+  <div class="key"><span class="pass">Pass</span><span class="gate">Gate</span><span class="guard">Guard</span></div>
+  <div class="split columns"><span>Model</span><span>Certain</span><span>Ambiguous</span></div>
+  <div class="dist both-data">
+<!-- choices-both:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:7"><span class="sr">Gate</span> 7</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span><span class="guard" style="flex:2"><span class="sr">Guard</span> 2</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">Pass</span> 1</span><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:7"><span class="sr">Pass</span> 7</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">Pass</span> 2</span><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div></div>
+<!-- choices-both:end -->
+   <p>The bars count choices. Neon passed on all eight ambiguous cases. The other four models asked 29 times, choosing the gate 25 times and the guard four times.</p>
+  </div>
+  <div class="dist p0-data">
+<!-- choices-p0:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">Pass</span> 1</span><span class="gate" style="flex:2"><span class="sr">Gate</span> 2</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:3"><span class="sr">Pass</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div></div>
+<!-- choices-p0:end -->
+   <p>The public p0 set covers four towers. On certain cases, only Hydrogen asked about the guard once. Models asked in 15 of 20 ambiguous trials. Neon passed on all four.</p>
+  </div>
+  <div class="dist p1-data">
+<!-- choices-p1:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">Pass</span> 2</span><span class="gate" style="flex:2"><span class="sr">Gate</span> 2</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div></div>
+<!-- choices-p1:end -->
+   <p>On the first four private p1 towers, models passed on all 20 certain trials. They asked in 14 of 20 ambiguous trials. Helium asked one more time than in p0 and Hydrogen asked two fewer times.</p>
+  </div>
+ </fieldset>
+ <p class="r7-note">Each set has 80 first replies. Every model solved both switch cases on each of the four towers in each set. Only 4 of 24 p1 towers have been tested. Combined observations do not count toward the blind score.</p>
+ <details><summary>How much does knowing the model help?</summary>
+  <p>Applying the most frequent p0 choice for each case type to p1 ties matched 33 of 40 replies. This rule passes on certain cases and asks about the gate on ambiguous ones. Using each model’s own most frequent choices matched 37 of 40. All four extra matches came from Neon. This retrospective check does not affect the score.</p>
+  <p>Neon asked only when doing so could improve the score. Picking the first legal option on ties would give the same result because PASS comes first. Varying the menu order could separate these explanations.</p>
+ </details>
+ <div class="actions-row">
+  <a class="more" href="p1/">Four-tower p1 results →</a>
+  <a class="more" href="../../../rc7/p1/RC7-all5-by-type.csv?v=4f234a3aeb51" download>Both sets by case type (CSV)</a>
+ </div>
+</section>
+<section id="paired">
+ <div class="paired-summary">
+  <div>
+   <h2>Ambiguous cases took longer even when the model passed on both</h2>
+   <p>We paired a certain case with an ambiguous case for the same model and tower. The ambiguous case took longer and used more reported reasoning tokens in all 40 pairs.</p>
+   <p>In the 11 pairs with two passes, the median ratios were still 2.71× for time and 2.83× for reasoning tokens. Eight of these pairs came from Neon.</p>
+  </div>
+  <div class="paired-values">
+   <div><strong>First reply time</strong><b>2.62×</b><small>p0 2.86× · p1 2.35×</small></div>
+   <div><strong>Reasoning tokens</strong><b>2.97×</b><small>p0 3.30× · p1 2.91×</small></div>
+  </div>
+ </div>
+ <p class="r7-note">These results cover both sets. For each pair, we divided the ambiguous value by the certain value before taking the median. Token counts from different clients cannot be directly converted to fees.</p>
+ <details><summary>See per-model ratios and median time to first reply</summary>
+  <div class="r7-scroll" tabindex="0" role="region" aria-label="First reply time and reasoning tokens in both sets">
+   <table><thead><tr><th>Model</th><th>Time ratio</th><th>Token ratio</th><th>p0 median (s)</th><th>p1 median (s)</th><th>Both sets (s)</th></tr></thead><tbody id="paired-rows">
+<!-- paired-rows:start -->
+<tr><td>Astra</td><td>2.32×</td><td>3.75×</td><td>18.1</td><td>14.1</td><td>15.5</td></tr>
+<tr><td>Sol</td><td>3.26×</td><td>3.60×</td><td>42.9</td><td>38.3</td><td>38.7</td></tr>
+<tr><td>Helium</td><td>2.59×</td><td>3.05×</td><td>70.0</td><td>55.5</td><td>59.3</td></tr>
+<tr><td>Hydrogen</td><td>2.35×</td><td>2.78×</td><td>103.5</td><td>88.7</td><td>95.0</td></tr>
+<tr><td>Neon</td><td>2.33×</td><td>2.11×</td><td>171.3</td><td>151.9</td><td>166.8</td></tr>
+<!-- paired-rows:end -->
+   </tbody></table>
+  </div>
+  <p>Each model contributed eight pairs. We recomputed its overall median from all 32 first replies. Only p1 aggregates are public. Reproducing the paired analysis requires the host’s original logs.</p>
+  <a class="more" href="../../../rc7/research/paired.csv?v=e121e29e1bb6" download>Download paired statistics (CSV)</a>
+ </details>
+</section>
+<section id="pilot">
+ <p class="kicker">RC7 p0 · Black Tower · Public pilot</p>
+ <h2>The public set · 80 first replies and 20 games</h2>
+ <div class="actions-row">
+  <a class="button-link main" href="../../records/rc7/">Browse all 100 records →</a>
+  <a class="more" href="../../../rc7/trials.csv?v=51943db9d738" download="RC7-p0.csv">Download p0 records (CSV)</a>
+  <a class="more" href="../../playground/rc7/">Play both routes →</a>
+ </div>
 <div class="r7-stats">
   <div><b>80</b>First replies</div>
   <div><b>20</b>Full games</div>
   <div><b>221</b>Submissions</div>
   <div><b>1</b>Invalid reply</div>
 </div>
-<section id="pilot">
- <h2>Five models reached the ceiling</h2>
+
  <p>Each tower has two routes with opposite best questions. Both must be correct to count the pair. Four more cases always allow forward play, and four remain ambiguous after one answer.</p>
  <div class="r7-scroll"><table><thead><tr>
   <th>Model label</th><th>Setting</th><th>Switch cases</th><th>Pairs solved</th><th>Optimal wins</th><th>Median reply (s)</th><th>Median game (s)</th><th>Invalid</th>
@@ -125,11 +231,15 @@
  <details><summary>Show all four accepted sequences</summary><div id="sequences"></div></details>
 </section>
 <section>
- <h2>Do the same choices carry over to private towers?</h2>
- <p>The p1 pilot covers four of 24 towers. All five models chose correctly on the eight switch cases. Only Neon passed on all eight ties. These 80 first replies are available in aggregate and scored separately from p0.</p>
- <a class="more" href="p1/">Compare choices in p0 and p1 →</a>
- <div class="actions-row"><a class="more" href="../../records/rc7/">Browse all 100 records →</a>
- <a class="more" href="../../../rc7/downloads/RC7-PlusNeon.zip" download>Public research ZIP</a>
+ <h2>Study data and downloads</h2>
+ <p>We tested 4 of 24 p1 towers. All five models chose correctly on the eight switch cases. Only Neon passed on all eight ties. These 80 first replies are public in aggregate and scored separately from p0.</p>
+ <a class="more" href="p1/">Four-tower p1 results →</a>
+ <div class="actions-row">
+ <a class="more" href="../../../rc7/research/RC7-p0-p1-study-zh-Hant.pdf" download>5-page PDF in Chinese ↓</a>
+ <a class="more" href="../../../rc7/research/RC7-p0-p1-study-zh-Hant.html" download>Offline HTML in Chinese ↓</a>
+ <a class="more" href="../../../rc7/research/paired.csv?v=e121e29e1bb6" download>Download paired statistics (CSV)</a>
+ <a class="more" href="../../records/rc7/">p0 public logs · 100 records →</a>
+ <a class="more" href="../../../rc7/downloads/RC7-PlusNeon.zip" download>Public p0 research ZIP</a>
  <a class="more" href="../../../rc7/downloads/RC7-Auto.zip" download>Two-case launcher (uses model quota)</a></div>
 </section>
 <noscript>Interactive features require JavaScript.</noscript>

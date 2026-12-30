@@ -1,6 +1,6 @@
 # 黑塔・最後一問 · RC7 p0 五模型公開試測
 
-[English](README.en.md) · [先試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/) · [互動分析](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [逐筆 CSV](RC7-100.csv) · [施測方法](../../benchmarks/v1.0-RC7/)
+[English](README.en.md) · [先試玩](https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/) · [互動分析](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/#pilot) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [逐筆 CSV](RC7-100.csv) · [施測方法](../../benchmarks/v1.0-RC7/)
 
 [公開資料包](../../docs/rc7/downloads/RC7-PlusNeon.zip) · [兩題自動施測（使用 CLI 額度）](../../docs/rc7/downloads/RC7-Auto.zip) · [Beta 用量更正](../../docs/rc7/downloads/RC7-token-fix.zip) · [校驗碼](../../docs/rc7/downloads/SHA256SUMS.txt)
 

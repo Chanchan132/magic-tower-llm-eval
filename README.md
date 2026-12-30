@@ -12,6 +12,12 @@
 
 > 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
+## RC7 · 問了也同分，模型還會問嗎？
+
+**[互動比較兩批首答](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/)** · [五頁研究報告 PDF](docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [配對統計 CSV](docs/rc7/research/paired.csv)
+
+八座塔、五個模型共 160 份首答。反轉題 80 次全選對。三個選項同分時，確定題只問了 1/40 次，歧義題卻問了 29/40 次。兩批分開計分，另列 p0 的 20 場完整遊戲。
+
 ## RC7 p1 · 同樣拿滿分，誰會選擇不問？
 
 **[比較五個模型的選問](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/)** · [四塔驗算摘要](reports/rc7-p1/) · [p1 彙總 CSV](docs/rc7/p1/RC7-p1-all5-verified.csv) · [兩批分題型 CSV](docs/rc7/p1/RC7-all5-by-type.csv)
@@ -22,7 +28,7 @@
 
 同一座塔、同樣剩 61 HP，換一個配點就得改問另一件事。[先試玩兩條路線](https://chanchan132.github.io/magic-tower-llm-eval/playground/rc7/)，或用[自動施測工具](benchmarks/v1.0-RC7/#讓模型自動試跑兩題)讓模型接手。
 
-**[五模型互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/)** · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [RC7 預發行下載](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 筆 CSV](reports/rc7-p0/RC7-100.csv) · [重播與用量更正](reports/rc7-p0/) · [p1 未公開題庫的驗收結果](benchmarks/v1.0-RC7/p1.md)
+**[五模型互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/#pilot)** · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [RC7 預發行下載](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 筆 CSV](reports/rc7-p0/RC7-100.csv) · [重播與用量更正](reports/rc7-p0/) · [p1 未公開題庫的驗收結果](benchmarks/v1.0-RC7/p1.md)
 
 五個模型都答對 8 題反轉題，各自完成 4 場最優通關。只有 Neon 在另外 8 題並列最佳時全部選擇不問。這 80 份首答和 20 場遊戲來自公開開發集，與 p1 及下方六版資料分開計算。
 

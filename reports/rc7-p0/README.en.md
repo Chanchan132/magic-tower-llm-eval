@@ -1,6 +1,6 @@
 # RC7 p0 · One Last Question
 
-[繁體中文](README.md) · [100 records as CSV](RC7-100.csv) · [Protocol and automatic pilot](../../benchmarks/v1.0-RC7/README.en.md) · [Play both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) · [Interactive results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/)
+[繁體中文](README.md) · [100 records as CSV](RC7-100.csv) · [Protocol and automatic pilot](../../benchmarks/v1.0-RC7/README.en.md) · [Play both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) · [Interactive results](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/#pilot) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/)
 
 [Public data ZIP](../../docs/rc7/downloads/RC7-PlusNeon.zip) · [Pilot launcher (uses CLI quota)](../../docs/rc7/downloads/RC7-Auto.zip) · [Beta corrections](../../docs/rc7/downloads/RC7-token-fix.zip) · [Checksums](../../docs/rc7/downloads/SHA256SUMS.txt)
 

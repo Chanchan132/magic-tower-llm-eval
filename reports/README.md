@@ -1,8 +1,12 @@
 # 實驗報告與下載
 
+**RC7 合併研究 · 問了也同分，模型還會問嗎？**　[互動網頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [配對統計 CSV](../docs/rc7/research/paired.csv) · [五頁 PDF](../docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [離線網頁](../docs/rc7/research/RC7-p0-p1-study-zh-Hant.html)
+
+五個模型在 p0 四座公開塔與 p1 前四座未公開塔共答 160 次。確定題只有 1/40 次提問，歧義題有 29/40 次。報告比較同一模型在同一座塔的選擇、耗時與推理用量，另列 p0 的 20 場完整遊戲。兩批的反轉題成績分開保留。
+
 **RC7 p1 四塔試測** · [五模型驗算摘要](rc7-p1/) · [English](rc7-p1/#english) · [比較 p0 與 p1](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/) · [80 份首答彙總 CSV](../docs/rc7/p1/RC7-p1-all5-verified.csv) · [兩批分題型 CSV](../docs/rc7/p1/RC7-all5-by-type.csv)
 
-**RC7 p0 公開開發集** · [五模型實測與用量更正](rc7-p0/) · [English](rc7-p0/README.en.md) · [逐題互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [100 筆 CSV](rc7-p0/RC7-100.csv) · [p1 驗收](../benchmarks/v1.0-RC7/p1.md)
+**RC7 p0 公開開發集** · [五模型實測與用量更正](rc7-p0/) · [English](rc7-p0/README.en.md) · [逐題互動報告](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/#rc7-explorer) · [查閱 100 筆紀錄](https://chanchan132.github.io/magic-tower-llm-eval/records/rc7/) · [100 筆 CSV](rc7-p0/RC7-100.csv) · [p1 驗收](../benchmarks/v1.0-RC7/p1.md)
 
 [RC6.2 模型能力檔案與失敗分析](../research/methodology/rc62.md) · [English](../research/methodology/rc62.md#english) · [路線實驗室](https://chanchan132.github.io/magic-tower-llm-eval/lab/)
 

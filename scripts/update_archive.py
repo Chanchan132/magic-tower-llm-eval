@@ -150,8 +150,15 @@ def changes():
     for path, data in generated.items():
         if not path.exists() or path.read_text(encoding="utf-8") != data:
             yield path, data
+    pilot = rc7_site.four_tower_blocks(ROOT)
+    grid = rc7_site.question_grid(ROOT)
     targets = {
-        "docs/leaderboard/rc7/p1/index.html": rc7_site.four_tower_blocks(ROOT),
+        "docs/index.html": {"rc7-grid": grid},
+        "docs/leaderboard/rc7/index.html": {
+            "rc7-grid": grid, "paired-rows": rc7_site.paired_rows(ROOT),
+            **{key: value for key, value in pilot.items() if key.startswith("choices-")},
+        },
+        "docs/leaderboard/rc7/p1/index.html": pilot,
         "docs/leaderboard/rc6/index.html": {"rc6-pairs": rc6_study.pairs(ROOT), "rc6-costs": rc6_study.costs(ROOT)},
         "docs/leaderboard/rc5/index.html": {"rc5-matrix": matrix},
         "docs/leaderboard/rc4/index.html": {

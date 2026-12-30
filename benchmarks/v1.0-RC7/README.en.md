@@ -10,7 +10,7 @@ This is development draft `1.0-RC7-p0`. The cases and their solutions are public
 
 ## Five-model pilot
 
-[Results, corrected usage and replay instructions](../../reports/rc7-p0/README.en.md) · [Play both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) · [Interactive report](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/)
+[Results, corrected usage and replay instructions](../../reports/rc7-p0/README.en.md) · [Play both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) · [Interactive report](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/#pilot) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/)
 
 All five models solved both switch cases on every tower and finished the four H01/H02 games optimally. Only Neon passed on every tie. Observations from the pilot are separate from the offline referee bounds below.
 

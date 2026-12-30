@@ -6,7 +6,8 @@
 
 | 路徑 | 內容 |
 |---|---|
-| [playground/rc7/](playground/rc7/) · [leaderboard/rc7/](leaderboard/rc7/) · [records/rc7/](records/rc7/) | RC7 p0 雙語試玩、五模型報告與 100 筆試測紀錄。[產生器](../scripts/rc7_site.py) 從公開題庫和重播紀錄輸出網頁資料、[CSV](rc7/trials.csv) 與[繁中離線版](rc7/demo.html)。[原始資料與重播](../reports/rc7-p0/) |
+| [leaderboard/rc7/](leaderboard/rc7/) · [en/leaderboard/rc7/](en/leaderboard/rc7/) | RC7 兩批合併研究。五個模型、八座塔、160 份首答。[五頁報告 PDF](rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [配對統計](rc7/research/paired.csv) · [p1 四塔彙總](leaderboard/rc7/p1/) |
+| [playground/rc7/](playground/rc7/) · [leaderboard/rc7/#pilot](leaderboard/rc7/#pilot) · [records/rc7/](records/rc7/) | RC7 p0 雙語試玩、五模型報告與 100 筆試測紀錄。[產生器](../scripts/rc7_site.py) 從公開題庫和重播紀錄輸出網頁資料、[CSV](rc7/trials.csv) 與[繁中離線版](rc7/demo.html)。[原始資料與重播](../reports/rc7-p0/) |
 | [profiles/](profiles/) · [en/profiles/](en/profiles/) | RC6.2 模型能力檔案。依模型、版本與種子瀏覽，分開呈現各任務和條件的分母與逐筆資料 |
 | [lab/](lab/) · [en/lab/](en/lab/) | 375 局的勝路變化與改步試算。從[產生器](../scripts/rc62.py)重建時間軸與 20 種塔盤，詳見[計算與驗證](../research/methodology/rc62.md) |
 | [leaderboard/](leaderboard/) | 版本總覽、RC1 至 RC7 獨立頁、[RC6 兩種提問條件各 12 局比較](leaderboard/rc6/#pairs)、Bot 與 EX 平衡試算、RC5 資訊敏感度曲線與六軸圖、RC1／RC2 歷史六軸圖 |

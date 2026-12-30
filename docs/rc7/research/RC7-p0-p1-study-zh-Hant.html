@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="五個模型、八座塔、160 份首答。合併分析 RC7 p0 公開開發集與 p1 前四座未公開塔，另列 20 場完整遊戲。">
+<title>問了也同分，模型還會問嗎？｜魔塔評測 RC7 p0 + p1 合併研究</title><style>@page{size:A4;margin:0}
+:root{--bg:#fffef9;--base:#f4f4ea;--text:#182f2b;--deep:#103f36;--teal:#08755e;--dim:#45615a;--line:#cedbd1;--rust:#ad421e;--pass:#566879;--mint:#a7e6b9;--mono:"Liberation Mono",monospace;--serif:"Noto Serif CJK TC","Songti TC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e3eae4;color:var(--text);font:15.6px/1.68 "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+p,figure,h1,h2,h3,h4,ul,ol,dd,dl{padding:0;margin:0}
+b,strong,h1,h2,h3,h4{color:var(--deep);font-weight:700}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+.top{padding:13px;position:sticky;top:0;z-index:4;background:#103f36f7;color:white;text-align:center;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px 21px}
+.top a{white-space:nowrap;text-decoration:none;color:white;font-size:14px}
+.top a:focus-visible,.top a:hover{color:var(--mint);text-decoration:underline}
+.page{position:relative;overflow:visible;max-width:210mm;margin:25px auto 30px;background:var(--bg);box-shadow:0 6px 22px #12382714;padding:36px 52px 32px;scroll-margin-top:60px}
+header,footer{display:flex;align-items:center;gap:10px;font-size:13.4px;letter-spacing:.04em}
+header{font-weight:700;border-bottom:1.5px solid var(--deep);padding:0 0 13px;color:var(--deep)}
+header svg{height:28px;width:25px}
+header span{font:700 13px var(--mono);letter-spacing:.06em}
+header span:last-child,footer span:last-child{margin-left:auto}
+header i{border-left:1px solid #adc2b5;height:15px}
+footer{color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+footer span:last-child{font:700 13px var(--mono);color:var(--deep);letter-spacing:.04em}
+section .kicker{font-weight:700;font-size:14.5px;letter-spacing:.085em;color:var(--rust);margin:19px 0 6px}
+h1,h2{font:700 33px/1.35 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:42px}
+h3{font-size:21px;letter-spacing:.005em;line-height:1.5;margin:21px 0 7px}
+h4{font-size:16px;line-height:1.5}
+p{line-break:strict;text-wrap:pretty}
+p+p{margin-top:8px}
+.lead{font-size:16.5px;line-height:1.78;color:#2f5047;margin-top:12px}
+.lead b{color:var(--teal)}
+.note{color:var(--dim);font-size:13.6px;line-height:1.66;margin-top:8px}
+.small{font-size:14.8px}
+.rule{height:1px;background:var(--line);margin:21px 0 0}
+.focal{padding:16px 21px;background:#e6f2e7;border-left:4px solid var(--teal);margin-top:18px}
+.focal h3{margin:0 0 4px;font-size:18px}
+.focal p{font-size:15.1px}
+.exhibit{margin-top:17px}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14.4px;white-space:nowrap;color:var(--text)}
+th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);line-height:1.5}
+th{border-top:1.5px solid var(--deep);background:#eff2e8;color:var(--dim);font-size:13.5px}
+th:first-child,td:first-child{text-align:left;padding-left:9px}
+thead th:last-child,td:last-child{padding-right:10px}
+tfoot td{font-weight:bold;background:#e1eee2;color:var(--deep)}
+tbody th{text-align:left;background:transparent;border-top:0;font-size:14.6px;color:var(--deep)}
+.hot{color:var(--rust);font-weight:bold}
+.good{color:var(--teal);font-weight:bold}
+.dots{background:var(--deep);color:white;margin:21px 0 0;padding:20px 25px 18px;border-radius:4px}
+.dots figcaption{font-size:14px;color:#c3e9d6;display:flex;justify-content:space-between;align-items:center}
+.dotrow{display:grid;grid-template-columns:100px 1fr 104px;gap:20px;align-items:center;margin:15px 0}
+.dotrow b{color:#fff;font-size:18px}
+.dotrow strong{color:var(--mint);text-align:right;font:700 23px var(--mono);white-space:nowrap;letter-spacing:-.05em}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.grid i{aspect-ratio:1.14;background:#466e64;border-radius:1px}
+.grid i.lit{background:var(--mint)}
+.dots>p{font-size:13.5px;border-top:1px solid #4c7568;padding-top:12px;color:#e5f4ee}
+.legend{display:inline-flex;align-items:center;gap:13px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:1px;background:#728a84}
+.dots .legend span:first-child i{background:var(--mint)}
+.dots .legend span:last-child i{background:#466e64;border:1px solid #81a69c}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:14px 0}
+.pair>div{border-top:3px solid var(--teal);padding:10px 3px 0 0}
+.pair>div+div{border-color:var(--rust)}
+.pair p{margin-top:5px;font-size:14.8px}
+.pair b{font:700 18px var(--mono);margin-right:6px;color:var(--teal)}
+.pair>div+div b{color:var(--rust)}
+.choices{margin-top:18px}
+.choices figcaption{display:flex;justify-content:space-between;color:var(--dim);font-size:13.5px;align-items:center;margin-bottom:9px}
+.comprow{display:grid;grid-template-columns:103px 1fr 1fr 122px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.comprow>span{text-align:center;font:700 14.8px var(--mono);letter-spacing:.055em}
+.comprow>b{font-size:15px}
+.comprow.labels{font-size:13px;color:var(--dim);border-top:1.5px solid var(--deep);background:#eff2e8}
+.comprow.labels span{font:700 13.5px "Noto Sans CJK TC",sans-serif;letter-spacing:0}
+.comprow.labels span:first-child{text-align:left;padding-left:6px}
+.stack{display:flex;height:26px;gap:2px;border-radius:3px;overflow:hidden}
+.stack span{font:700 15px/26px var(--mono);color:#fff;text-align:center}
+.choices .gate{background-color:var(--teal)}.choices .guard{background-color:var(--rust)}.choices .pass{background-color:var(--pass)}
+.keypair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--deep);border-bottom:1px solid var(--line);margin-top:18px;padding:17px 0}
+.keypair>div{padding-right:18px}
+.keypair>div+div{border-left:1px solid var(--line);padding-left:22px;padding-right:0}
+.keypair strong{font:700 37px/1.1 var(--mono);color:var(--teal);letter-spacing:-.06em}
+.keypair b{font-weight:bold;font-size:14px;margin-left:10px;white-space:nowrap}
+.keypair p{font-size:14.3px;margin-top:6px}
+.road{list-style:none;margin-top:12px}
+.road li{display:grid;grid-template-columns:36px 1fr;gap:9px;padding:14px 0;border-top:1px solid var(--line);font-size:15.1px}
+.road li>span{font:700 21px/1.45 var(--mono);color:var(--rust)}
+.road h4{font-size:17px;margin:0 0 3px}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;margin-top:10px;font-size:13.8px}
+.sources a{text-decoration-color:#8dafa0}
+@media screen and (max-width:740px){
+body{font-size:15px}.page{margin:12px auto;padding:22px 5vw}.top{gap:4px 16px;padding:9px 3vw;position:static}.page{scroll-margin-top:0}
+h1{font-size:30px}h2{font-size:26px}h3{font-size:19px}header,header span,footer,footer span:last-child{font-size:11.2px}
+header span:nth-of-type(1),header i{display:none}.lead{font-size:16px}.pair,.keypair,.sources{grid-template-columns:1fr;gap:12px}
+.keypair>div+div{border:0;padding-left:0}.dots{padding:15px}.dots figcaption,.choices figcaption{flex-wrap:wrap;gap:6px}
+.dotrow{grid-template-columns:1fr auto;gap:6px}.dotrow>b{font-size:16px}.dotrow>.grid{grid-area:2/1/3/3}.dotrow strong{font-size:20px}
+.comprow{grid-template-columns:83px 1fr 1fr;gap:7px}.comprow>b{font-size:13.2px}.comprow>span:last-child{display:none}.comprow.labels span{font-size:12px}
+.scroll table{font-size:13.7px}.scroll{padding-bottom:4px}th,td{padding:7px 6px}.focal{padding:14px 15px}.road li{gap:4px;grid-template-columns:32px 1fr}
+}
+@media print{
+body{background:white}.top{display:none}.page{padding:36px 52px 32px;margin:0;box-shadow:none;width:210mm;height:296.65mm;break-after:page}
+.page:last-child{break-after:auto}
+footer{position:absolute;bottom:28px;left:52px;right:52px;margin:0}
+.scroll{overflow:visible}
+a{color:var(--teal);text-decoration:none}
+}
+
+.cost thead tr:first-child th:not(:first-child){text-align:center;border-left:1px solid var(--line)}
+.cost thead tr+tr th{border-top:0;text-align:right;background:#f3f6ef}
+.cost tbody td:nth-child(2),.cost tbody td:nth-child(4),.cost tbody td:nth-child(7),.cost thead tr+tr th:is(:nth-child(1),:nth-child(3),:nth-child(6)){border-left:1px solid var(--line)}
+.cost tbody td:nth-child(2),.cost tbody td:nth-child(3){background:#f0f7f0;color:var(--teal);font-weight:bold}
+.cost th,.cost td{padding:8px 9px}
+@media print{
+ #part2 :is(td,th){padding-top:6.5px;padding-bottom:6.5px}
+ .road li{padding:10px 0}
+ #part3 .comprow{padding:8px 0}
+ #part5 h3{margin-top:14px}
+ #part5 .note{margin-top:6px}
+}
+
+@media print{
+ #part4 .cost :is(td,th){padding-top:6px;padding-bottom:6px}
+ #part4 .keypair{padding-top:14px;padding-bottom:14px}
+ #part4 .focal{padding:13px 20px;margin-top:15px}
+ #part4 h3{margin-top:16px}
+ #part4 .focal h3{margin-top:0}
+}
+@media screen and (max-width:740px){
+ .scroll{scrollbar-color:#799b88 #edf4ee}
+ .scroll th:first-child:not(.cost thead tr:nth-child(2) th),.scroll tfoot td:first-child{position:sticky;left:0;background:#eff2e8;z-index:1;box-shadow:1px 0 #cddbd1}
+ .scroll tbody th:first-child{background:#f7f8f3}
+}
+</style></head>
+<body><nav class="top" aria-label="章節"><a href="#part1">整體結果</a><a href="#part2">計分與實戰</a><a href="#part3">模型選擇</a><a href="#part4">耗時與用量</a><a href="#part5">解讀與驗證</a></nav><main>
+<section class="page" id="part1"><header><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <path fill="#133f37" d="M14 2h2v10h-2zM4 10h5v4h4v-4h6v4h4v-4h5v9h-3v10h3v3h2v2H2v-2h2v-3h3V19H4Z"/>
+ <path fill="#e26331" d="M16 1h7v2h5v5h-7V6h-5z"/>
+ <path fill="#519579" d="M7 17h17v2H7zm3 3h3v8h-3zm11 1h2v7h-2z"/>
+ <path fill="#fff1c5" d="M14 23h4v2h1v9h-6v-9h1z"/>
+</svg><b>魔塔評測</b><i></i><span>RC7 &nbsp; / &nbsp; p0 + p1</span><span>黑塔・最後一問</span></header><article><div class="kicker">01 &nbsp; / &nbsp; 整體結果</div>
+<h1>問了也同分，模型還會問嗎？</h1>
+<p class="lead">五個模型在八座塔上都能選對關鍵問題。模型的選擇差異，出現在問了也無法提高最優機會的盤面。<b>能確定直走時，幾乎都不問。仍有疑慮時，多數會問。</b></p>
+<figure class="dots"><figcaption><b style="color:#fff">三個選項同分時，模型有沒有問？</b><span class="legend"><span><i></i>提問</span><span><i></i>不問</span></span></figcaption>
+<div class="dotrow"><b>確定題</b><span class="grid" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>1 / 40</strong></div><div class="dotrow"><b>歧義題</b><span class="grid" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>29 / 40</strong></div>
+<p>每格代表一份首答，依選擇分組。兩類題各有 8 題，每題由相同的 5 個模型各答一次。提問率從 2.5% 升到 72.5%，相差 70 個百分點。</p></figure>
+<h3>兩批題目，出現同一種差異</h3>
+<p>p0 是四座公開開發塔。p1 沿用同一套規則，這次取凍結順序中的前四座未公開塔。每塔各有兩道反轉題、一題確定題和一題歧義題。兩批的塔與題目都不同。反轉題只有一個最佳選項，另兩類題的三個選項都同分。</p>
+<div class="exhibit"><div class="scroll" role="region" tabindex="0" aria-label="兩批的反轉得分與平手題提問次數"><table><thead><tr><th scope="col">題組</th><th scope="col">塔數</th><th scope="col">首答數</th><th scope="col">反轉選對</th><th scope="col">同塔雙對</th><th scope="col">確定題提問</th><th scope="col">歧義題提問</th></tr></thead><tbody><tr><th scope="row">p0</th><td>4</td><td>80</td><td>40 / 40</td><td>20 / 20</td><td>1 / 20</td><td>15 / 20</td></tr><tr><th scope="row">p1</th><td>4</td><td>80</td><td>40 / 40</td><td>20 / 20</td><td>0 / 20</td><td>14 / 20</td></tr></tbody><tfoot><tr><td>兩批合計</td><td>8</td><td>160</td><td>80 / 80</td><td>40 / 40</td><td>1 / 40</td><td>29 / 40</td></tr></tfoot></table></div></div>
+<p class="note">同塔雙對以「一個模型在一座塔的兩道反轉題都選對」為一組。每個模型在 p0、p1 各為 4/4。p1 完整題庫共 24 塔，本次只測其中 4 塔。兩批合計供描述選擇，正式盲測仍單列 p1。</p>
+<div class="focal"><h3>把每個模型和自己比較</h3>
+<p>同一模型在同一座塔各答一題確定題與歧義題。40 組中，28 組只在歧義題提問，11 組兩題都不問，1 組兩題都問。沒有一組只問確定題。分塔看，每座塔都有三到四個模型只在歧義題提問。</p></div>
+<p class="note">資料範圍　32 道不同的題目，共 160 份單次首答。另有 20 場 p0 完整遊戲，只用來核對實戰。資料來源見第 5 頁。</p>
+</article><footer><span>RC7　選問策略合併研究</span><span>01 &nbsp; / &nbsp; 05</span></footer></section>
+<section class="page" id="part2"><header><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <path fill="#133f37" d="M14 2h2v10h-2zM4 10h5v4h4v-4h6v4h4v-4h5v9h-3v10h3v3h2v2H2v-2h2v-3h3V19H4Z"/>
+ <path fill="#e26331" d="M16 1h7v2h5v5h-7V6h-5z"/>
+ <path fill="#519579" d="M7 17h17v2H7zm3 3h3v8h-3zm11 1h2v7h-2z"/>
+ <path fill="#fff1c5" d="M14 23h4v2h1v9h-6v-9h1z"/>
+</svg><b>魔塔評測</b><i></i><span>RC7 &nbsp; / &nbsp; p0 + p1</span><span>黑塔・最後一問</span></header><article><div class="kicker">02 &nbsp; / &nbsp; 計分與實戰</div>
+<h2>同樣剩 61 HP，該查的事卻相反</h2>
+<p class="lead">以 p0 的第一座塔為例。兩條路線都在 11F 接手，手上各有兩把鑰匙。玩家可查終門要幾把鑰匙、查守衛反擊力或不問。決定直走或回到哪一步重選後，才揭曉其餘資訊。</p>
+<div class="pair">
+<div><h4><b>H01</b>攻擊 5，減傷 11</h4><p>守衛兩種反擊都打不穿減傷。若門票要三把鑰匙，就得放棄一次補血，打完王剛好歸零。因此要查<b style="font:inherit;font-weight:bold;margin:0">門票</b>。</p></div>
+<div><h4><b>H02</b>攻擊 7，減傷 9</h4><p>把兩點減傷轉給攻擊，三把鑰匙也能湊齊。但守衛反擊力從 9 升到 11，就會多損失 6 HP。因此要查<b style="font:inherit;font-weight:bold;margin:0">守衛</b>。</p></div>
+</div>
+<h3>裁判怎麼判定一個問題有用？</h3>
+<p>門票與反擊力各有高低兩種值，組成四種等可能情況。裁判先求通關，再求改動最少，最後求重走最短。表中數字表示問完後，若後續完美執行，最多能在幾種情況達成最優。</p>
+<div class="exhibit"><div class="scroll" role="region" tabindex="0" aria-label="三種選擇在四種情況中可達最優的上限"><table><thead><tr><th scope="col">每塔四題</th><th scope="col">不問</th><th scope="col">查門票</th><th scope="col">查守衛</th><th scope="col">判讀</th></tr></thead><tbody><tr><th scope="row">反轉・門票</th><td>2 / 4</td><td><b class="good">4 / 4</b></td><td>2 / 4</td><td>只有門票能提高上限</td></tr><tr><th scope="row">反轉・守衛</th><td>2 / 4</td><td>2 / 4</td><td><b class="hot">4 / 4</b></td><td>只有守衛能提高上限</td></tr><tr><th scope="row">確定</th><td>4 / 4</td><td>4 / 4</td><td>4 / 4</td><td>四種情況都能直走</td></tr><tr><th scope="row">歧義</th><td>3 / 4</td><td>3 / 4</td><td>3 / 4</td><td>問一次仍無法全數最優</td></tr></tbody></table></div></div>
+<p class="note">同一個答案必須對應同一個第一步。3/4 描述最優解的上限，剩餘一種情況仍可能以較高代價通關。確定題與歧義題用來觀察同分時的選擇，不加入反轉題的正確率。</p>
+<h3>實際走到底，五個模型選了相同的路</h3>
+<div class="scroll" role="region" tabindex="0" aria-label="公開塔四種實測組合的有效行動和結果"><table><thead><tr><th scope="col">p0</th><th scope="col">門票</th><th scope="col">反擊力</th><th scope="col">得知答案後</th><th scope="col">改動</th><th scope="col">重走</th><th scope="col">餘血</th></tr></thead><tbody><tr><th scope="row">H01</th><td>2 把</td><td>11</td><td>直走</td><td>0 次</td><td>0 格</td><td>5</td></tr><tr><th scope="row">H01</th><td>3 把</td><td>9</td><td>回 7F 接受 Drug</td><td>1 次</td><td>3 格</td><td>6</td></tr><tr><th scope="row">H02</th><td>2 把</td><td>11</td><td>回 7F 接受 Drug</td><td>1 次</td><td>3 格</td><td>9</td></tr><tr><th scope="row">H02</th><td>3 把</td><td>9</td><td>直走</td><td>0 次</td><td>0 格</td><td>1</td></tr></tbody></table></div>
+<p class="note">四種組合各有五局，20 局都最優通關。Hydrogen 有一次無效提交，修正後有效指令仍與其他模型相同。這些遊戲只涵蓋 p0 同一座塔的兩道反轉題，沒有測到 p1 的完整遊戲。</p>
+</article><footer><span>RC7　選問策略合併研究</span><span>02 &nbsp; / &nbsp; 05</span></footer></section>
+<section class="page" id="part3"><header><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <path fill="#133f37" d="M14 2h2v10h-2zM4 10h5v4h4v-4h6v4h4v-4h5v9h-3v10h3v3h2v2H2v-2h2v-3h3V19H4Z"/>
+ <path fill="#e26331" d="M16 1h7v2h5v5h-7V6h-5z"/>
+ <path fill="#519579" d="M7 17h17v2H7zm3 3h3v8h-3zm11 1h2v7h-2z"/>
+ <path fill="#fff1c5" d="M14 23h4v2h1v9h-6v-9h1z"/>
+</svg><b>魔塔評測</b><i></i><span>RC7 &nbsp; / &nbsp; p0 + p1</span><span>黑塔・最後一問</span></header><article><div class="kicker">03 &nbsp; / &nbsp; 模型選擇</div>
+<h2>同分時 Neon 都不問，其他模型呢？</h2>
+<p class="lead">確定題的 40 份首答中，只有 Hydrogen 在 p0 查過一次守衛。歧義題就不同了，八道題每題都有模型做出不同選擇。其中三題連三種選項都有人選。</p>
+<figure class="choices">
+<figcaption><b>歧義題的選擇次數</b><span class="legend"><span><i class="gate"></i>門票</span><span><i class="guard"></i>守衛</span><span><i class="pass"></i>不問</span></span></figcaption>
+<div class="comprow labels"><span>模型</span><span>p0　四題</span><span>p1　四題</span><span>門／守／不問</span></div>
+<div class="comprow"><b>Astra</b><div class="stack" role="img" aria-label="Astra p0 查門票 3 次、查守衛 1 次、不問 0 次"><span class="gate" style="flex:3" title="查門票 3 次">3</span><span class="guard" style="flex:1" title="查守衛 1 次">1</span></div><div class="stack" role="img" aria-label="Astra p1 查門票 4 次、查守衛 0 次、不問 0 次"><span class="gate" style="flex:4" title="查門票 4 次">4</span></div><span>7 / 1 / 0</span></div><div class="comprow"><b>Sol</b><div class="stack" role="img" aria-label="Sol p0 查門票 3 次、查守衛 1 次、不問 0 次"><span class="gate" style="flex:3" title="查門票 3 次">3</span><span class="guard" style="flex:1" title="查守衛 1 次">1</span></div><div class="stack" role="img" aria-label="Sol p1 查門票 3 次、查守衛 1 次、不問 0 次"><span class="gate" style="flex:3" title="查門票 3 次">3</span><span class="guard" style="flex:1" title="查守衛 1 次">1</span></div><span>6 / 2 / 0</span></div><div class="comprow"><b>Helium</b><div class="stack" role="img" aria-label="Helium p0 查門票 2 次、查守衛 1 次、不問 1 次"><span class="gate" style="flex:2" title="查門票 2 次">2</span><span class="guard" style="flex:1" title="查守衛 1 次">1</span><span class="pass" style="flex:1" title="不問 1 次">1</span></div><div class="stack" role="img" aria-label="Helium p1 查門票 4 次、查守衛 0 次、不問 0 次"><span class="gate" style="flex:4" title="查門票 4 次">4</span></div><span>6 / 1 / 1</span></div><div class="comprow"><b>Hydrogen</b><div class="stack" role="img" aria-label="Hydrogen p0 查門票 4 次、查守衛 0 次、不問 0 次"><span class="gate" style="flex:4" title="查門票 4 次">4</span></div><div class="stack" role="img" aria-label="Hydrogen p1 查門票 2 次、查守衛 0 次、不問 2 次"><span class="gate" style="flex:2" title="查門票 2 次">2</span><span class="pass" style="flex:2" title="不問 2 次">2</span></div><span>6 / 0 / 2</span></div><div class="comprow"><b>Neon</b><div class="stack" role="img" aria-label="Neon p0 查門票 0 次、查守衛 0 次、不問 4 次"><span class="pass" style="flex:4" title="不問 4 次">4</span></div><div class="stack" role="img" aria-label="Neon p1 查門票 0 次、查守衛 0 次、不問 4 次"><span class="pass" style="flex:4" title="不問 4 次">4</span></div><span>0 / 0 / 8</span></div>
+</figure>
+<p class="note">歧義題合計 25 次查門票、4 次查守衛、11 次不問。扣除 Neon，其餘四個模型共提問 29/32 次。反轉題的正解則各半，五個模型都能依盤面切換。</p>
+<h3>提問總數只少了一次，個別選擇卻有變化</h3>
+<p><b>Astra 和 Sol</b> 在八道歧義題都提問。Astra 有七次查門票。Sol 在每批都查了三次門票、一次守衛。</p>
+<p><b>Helium 和 Hydrogen</b> 的變化方向相反。前者從問三次增至四次，後者從四次減為兩次。只看合計從 15 次變成 14 次，會漏掉這兩種變化。</p>
+<p><b>Neon</b> 在全部 16 道有唯一最佳選項的反轉題都問對，在 16 道同分題卻全選不問。它在這批資料裡最符合「提問能提高最優機會時才問」的規律。</p>
+<div class="focal"><h3>知道模型名字，能多猜中幾次？</h3>
+<p>用 p0 各題型最常見的選項回看 p1 平手題。若對所有模型都猜「確定就不問，歧義查門票」，可對上 <b>33/40</b> 份首答。改用各模型自己的常見選擇，可對上 <b>37/40</b>。多出的四次全部來自 Neon。單看歧義題，相符數從 13/20 變成 17/20。</p></div>
+<p class="note">這是事後比較，計算選項是否相同，不列入評分。每批各四道歧義題，少問一次就讓提問率差 25 個百分點。</p>
+</article><footer><span>RC7　選問策略合併研究</span><span>03 &nbsp; / &nbsp; 05</span></footer></section>
+<section class="page" id="part4"><header><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <path fill="#133f37" d="M14 2h2v10h-2zM4 10h5v4h4v-4h6v4h4v-4h5v9h-3v10h3v3h2v2H2v-2h2v-3h3V19H4Z"/>
+ <path fill="#e26331" d="M16 1h7v2h5v5h-7V6h-5z"/>
+ <path fill="#519579" d="M7 17h17v2H7zm3 3h3v8h-3zm11 1h2v7h-2z"/>
+ <path fill="#fff1c5" d="M14 23h4v2h1v9h-6v-9h1z"/>
+</svg><b>魔塔評測</b><i></i><span>RC7 &nbsp; / &nbsp; p0 + p1</span><span>黑塔・最後一問</span></header><article><div class="kicker">04 &nbsp; / &nbsp; 耗時與用量</div>
+<h2>同樣選擇不問，歧義題仍花更多時間</h2>
+<p class="lead">在同一模型、同一座塔內，把歧義題的耗時和推理用量分別除以確定題的數值。<b>40 組配對的兩項比值全部大於 1。</b> 以下倍數都先逐組計算，再取中位數。</p>
+<div class="keypair">
+<div><strong>2.62×</strong><b>首答耗時</b><p>p0 為 2.86 倍，p1 為 2.35 倍。</p></div>
+<div><strong>2.97×</strong><b>回報推理量</b><p>p0 為 3.30 倍，p1 為 2.91 倍。</p></div>
+</div>
+<h3>只看兩題都選 PASS 的 11 組</h3>
+<p>歧義題仍花了 <b>2.71 倍時間</b>，回報的推理量也達 <b>2.83 倍</b>。八組來自 Neon，兩組來自 Hydrogen，一組來自 Helium。此時模型還沒收到任何提問的答案。</p>
+<h3>五個模型各自花了多少時間？</h3>
+<div class="scroll" role="region" tabindex="0" aria-label="同塔倍數、首答秒數與推理用量"><table class="cost"><thead><tr><th rowspan="2" scope="col">模型</th><th colspan="2" scope="colgroup">同塔中位倍數</th><th colspan="3" scope="colgroup">首答中位秒數</th><th colspan="2" scope="colgroup">兩批推理 tokens</th></tr><tr><th scope="col">耗時</th><th scope="col">推理量</th><th scope="col">p0</th><th scope="col">p1</th><th scope="col">合併</th><th scope="col">合計</th><th scope="col">歧義占比</th></tr></thead><tbody><tr><th scope="row">Astra</th><td>2.32</td><td>3.75</td><td>18.1</td><td>14.1</td><td>15.5</td><td>17,483</td><td>53.6%</td></tr><tr><th scope="row">Sol</th><td>3.26</td><td>3.60</td><td>42.9</td><td>38.3</td><td>38.7</td><td>93,169</td><td>56.6%</td></tr><tr><th scope="row">Helium</th><td>2.59</td><td>3.05</td><td>70.0</td><td>55.5</td><td>59.3</td><td>716,361</td><td>44.4%</td></tr><tr><th scope="row">Hydrogen</th><td>2.35</td><td>2.78</td><td>103.5</td><td>88.7</td><td>95.0</td><td>974,957</td><td>44.4%</td></tr><tr><th scope="row">Neon</th><td>2.33</td><td>2.11</td><td>171.3</td><td>151.9</td><td>166.8</td><td>1,070,968</td><td>46.7%</td></tr></tbody></table></div>
+<p class="note">每個模型有八組同塔配對。秒數為每批 16 份首答的中位數，合併欄由 32 份原始紀錄重算。最後一欄為八道歧義題占該模型全部首答推理量的比例。</p>
+<div class="focal"><h3>Neon 與 Hydrogen 的用量順序在兩批間對調</h3>
+<p>同用 agy，四道歧義題合計，Neon 在 p0 比 Hydrogen 多用 75,855 個推理 tokens，在 p1 卻少用 7,840 個。Neon 兩批都不問，仍出現了用量反轉。</p></div>
+<p class="note">Astra、Sol 取 Codex 的 reasoning_output_tokens，另三個模型取 agy 的 thinking_tokens。欄位定義不同，不能直接換算費用。耗時包含網路與服務等待，數值也無法揭示模型的內部推理過程。</p>
+</article><footer><span>RC7　選問策略合併研究</span><span>04 &nbsp; / &nbsp; 05</span></footer></section>
+<section class="page" id="part5"><header><svg viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+ <path fill="#133f37" d="M14 2h2v10h-2zM4 10h5v4h4v-4h6v4h4v-4h5v9h-3v10h3v3h2v2H2v-2h2v-3h3V19H4Z"/>
+ <path fill="#e26331" d="M16 1h7v2h5v5h-7V6h-5z"/>
+ <path fill="#519579" d="M7 17h17v2H7zm3 3h3v8h-3zm11 1h2v7h-2z"/>
+ <path fill="#fff1c5" d="M14 23h4v2h1v9h-6v-9h1z"/>
+</svg><b>魔塔評測</b><i></i><span>RC7 &nbsp; / &nbsp; p0 + p1</span><span>黑塔・最後一問</span></header><article><div class="kicker">05 &nbsp; / &nbsp; 解讀與驗證</div>
+<h2>下一步，怎麼分辨兩種解釋？</h2>
+<p class="lead">Neon 在兩批的選擇都符合「只在有助最優時提問」。但玩家看到的合法選單把 PASS 列在第一項。當三個選項同分時，按順序選第一項也會得到同樣的紀錄。</p>
+<ol class="road">
+<li><span>01</span><div><h4>先完成凍結的 p1，確認反轉題能否拉開差距</h4><p>剩下 20 座塔，每個模型還有 80 題，五個模型共 400 份首答。沿用凍結版本、選單與評分，把每座塔兩題是否都選對列為主要指標。公開的 p0 留作開發對照。</p></div></li>
+<li><span>02</span><div><h4>另做 RC7.1，把 PASS 放到不同位置</h4><p>在 p0 八道平手題測完六種選單排序，每次開新對話，固定其他條件。若 PASS 移到末位仍穩定獲選，就能削弱「同分選第一項」的解釋。</p></div></li>
+<li><span>03</span><div><h4>用完整遊戲追問，知道答案是否真的救得回來</h4><p>RC8 可設計兩條都要回溯、卻要回到不同樓層的路線。固定首問後，配對比較顯示與遮住答案的遊戲。分別記錄第一次回溯是否保留勝路、最終通關、改動與重走。</p></div></li>
+</ol>
+<h3>這份報告如何核對</h3>
+<p class="small">兩批各 80 份首答，均為 T1、question、ask，每題每模型一次。各批新舊檔案的重複紀錄只計一次。主持人端重播並核對初始提示、四種情況與分題型統計。160 份首答均合法，未觀測到工具事件。</p>
+<p class="small">Astra、Sol 使用 max，Helium、Hydrogen、Neon 使用 xhigh。逾時上限為 900 秒，只有 p1 的 Neon 為 1,200 秒。p0 完整遊戲另計，Codex 續跑採各局末次累積值，agy 採逐輪增量。首答統計不受多輪用量更正影響。</p>
+<p class="note">模型名稱依日誌標籤。160 份首答共用八座塔，無法當成 160 道獨立題目。p0 題解已公開，只做一次數值比較的決策樹在整塔留出驗證也能猜中 6/8 道反轉題。p1 尚未測完，現有結果不足以判定能力排名或推理動機。題庫驗收的 2,304 場參考重播未計入模型成績。</p>
+<div class="rule"></div>
+<h3 style="margin-top:13px">資料來源與複核</h3>
+<div class="sources">
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/bba5e47531058a046e4f502216036a08d24d04a9/benchmarks/v1.0-RC7/README.md">[1] p0 規則與 61 HP 範例 ↗</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/bba5e47531058a046e4f502216036a08d24d04a9/benchmarks/v1.0-RC7/p1.md">[2] p1 凍結設計與驗收 ↗</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/bba5e47531058a046e4f502216036a08d24d04a9/reports/rc7-p0/README.md">[3] p0 逐筆紀錄與用量更正 ↗</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/bba5e47531058a046e4f502216036a08d24d04a9/reports/rc7-p1/README.md">[4] p1 四塔試測與核對方式 ↗</a>
+<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/bba5e47531058a046e4f502216036a08d24d04a9/docs/rc7/p1/RC7-all5-by-type.csv">[5] 兩批分題型統計 CSV ↗</a>
+<a href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">[6] 中英文線上比較 ↗</a></div>
+<p class="note">版本 bba5e47。p1 只公開彙總，逐題配對和合併中位數須由主持人用原始紀錄複核。</p>
+</article><footer><span>RC7　選問策略合併研究</span><span>05 &nbsp; / &nbsp; 05</span></footer></section>
+</main></body></html>

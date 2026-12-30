@@ -12,6 +12,12 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 > For blind play, open the game first. The records and studies below contain solutions.
 
+## RC7 · When the choices tie, who still asks?
+
+**[Explore both sets](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/)** · [Report in Chinese (PDF)](docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [Paired statistics (CSV)](docs/rc7/research/paired.csv)
+
+Across 160 first replies on eight towers, the five models chose correctly on all 80 switch trials. They asked on 1 of 40 certain trials and 29 of 40 ambiguous trials. We compare choices across the two sets and report the 20 full games separately.
+
 ## RC7 p1 · All five scored perfectly. Who chose to pass?
 
 **[Compare five models](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/p1/)** · [Pilot notes](reports/rc7-p1/#english) · [p1 totals (CSV)](docs/rc7/p1/RC7-p1-all5-verified.csv) · [Both sets by case type (CSV)](docs/rc7/p1/RC7-all5-by-type.csv)
@@ -22,7 +28,7 @@ This pilot covers **4 of 24 private towers**. All five models solved all eight s
 
 Two players start on the same tower with 61 HP. Changing their stat allocation reverses the best question. [Try both routes](https://chanchan132.github.io/magic-tower-llm-eval/en/playground/rc7/) or [run the automated pilot](benchmarks/v1.0-RC7/README.en.md#run-the-two-question-pilot-automatically).
 
-**[Five-model results and replay instructions](reports/rc7-p0/README.en.md)** · [Interactive report](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/) · [RC7 preview downloads](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 records as CSV](reports/rc7-p0/RC7-100.csv) · [Private p1 audit totals](benchmarks/v1.0-RC7/p1-audit.json)
+**[Five-model results and replay instructions](reports/rc7-p0/README.en.md)** · [Interactive report](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/#pilot) · [Browse 100 records](https://chanchan132.github.io/magic-tower-llm-eval/en/records/rc7/) · [RC7 preview downloads](https://github.com/Chanchan132/magic-tower-llm-eval/releases/tag/rc7-p0-preview) · [100 records as CSV](reports/rc7-p0/RC7-100.csv) · [Private p1 audit totals](benchmarks/v1.0-RC7/p1-audit.json)
 
 All five models chose correctly on all eight switch cases and finished four games optimally. Neon alone passed on all eight ties. These 80 first replies and 20 games use the public development set and stay separate from p1 and the six archived studies.
 
