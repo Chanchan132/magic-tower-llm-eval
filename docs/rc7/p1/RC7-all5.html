@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#113f37">
+<meta name="referrer" content="no-referrer">
+<title>Neon 什麼時候會問？｜RC7 五模型選問比較</title>
+<style>
+:root{--ink:#113f37;--green:#166955;--soft:#edf4ed;--text:#253f3a;--sub:#53665f;--rust:#b54920;--line:#d3dfd7;--base:#fdfdf8;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1000px;padding:26px 5% 45px;color:var(--text);background:var(--base);font:16px/1.75 system-ui,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{color:var(--ink)}h1,h2,h3{line-height:1.35;text-wrap:balance}hr{border:0;border-top:1px solid var(--line);margin:0}a{color:var(--green);text-underline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;border-bottom:2px solid var(--ink);font-weight:750;gap:12px}header b{display:flex;align-items:center;gap:8px;font-size:1.12rem}header svg{width:28px;height:31px}header small,.micro{font:700 .8rem/1.5 var(--mono);letter-spacing:.06em;color:var(--green)}
+.intro{padding:36px 0 0}.micro{color:var(--rust)}h1{font-size:clamp(1.85rem,4.9vw,3.3rem);letter-spacing:-.04em;margin:9px 0 14px}
+p{max-width:50em;text-wrap:pretty}p+p{margin-top:9px}.lead{font-size:1.08rem;color:var(--text)}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:24px 0 10px;border-radius:12px;overflow:hidden}
+.twins>div{padding:19px 24px 20px;background:var(--ink);color:#f8f9ed}
+.twins strong{color:#aff4d4;font:700 clamp(1.75rem,4vw,2.4rem)/1.4 var(--mono)}
+.twins>div+div strong{color:#ffd5aa}.twins p{font-size:.92rem}.twins strong+span{font-weight:750;margin-left:12px}
+.note,.source{font-size:.89rem;color:var(--sub)}section{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.32rem,2.8vw,1.7rem);margin-bottom:14px}h2 em{font:600 .88rem var(--mono);margin-right:12px;color:var(--rust)}
+.explore{margin-top:19px}
+.key{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:.89rem;font-weight:700;margin:15px 0 4px}.key i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.s0{background:#526579}.s1{background:#147058}.s2{background:#b74e25}
+.explore>input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.explore label{display:inline-block;color:var(--green);font-size:.93rem;font-weight:650;background:var(--soft);border-radius:6px;min-height:44px;padding:9px 15px;cursor:pointer}
+.explore input:checked+label{background:var(--ink);color:white}.explore input:focus-visible+label{outline:3px solid var(--rust);outline-offset:3px}
+.dataset{display:none}
+#all:checked~.all,#dev:checked~.dev,#pilot:checked~.pilot{display:block}
+.tr{display:grid;grid-template-columns:1.05fr 1.85fr 1.85fr .85fr;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.head{font-size:.86rem;color:var(--sub);font-weight:670}.head div:last-child,.ratio{text-align:right}
+.stack{display:flex;gap:2px;height:31px;overflow:hidden;border-radius:5px}
+.stack span{display:grid;place-items:center;font:700 .88rem var(--mono);color:#fff}
+.model small{display:block;color:var(--sub);line-height:1.5}.unit>span,.ratio span{display:none}.ratio{font:700 1rem var(--mono);color:var(--ink)}
+.chart-notes{margin:14px 0 6px}
+.finding{margin:20px 0 0;background:var(--soft);padding:16px 19px;border-left:4px solid var(--green)}
+.profile{display:grid;grid-template-columns:1fr 3.75fr;align-items:start;gap:20px;padding:19px 0;border-top:1px solid var(--line)}
+.profile h3{font-size:1.2rem}.profile small{display:block;font-size:.8rem;color:var(--sub);margin-top:6px;overflow-wrap:anywhere}
+.profile p{font-size:.97rem}.profile b{color:var(--green)}.profile .qualify{font-size:.9rem;color:var(--sub)}.profiles .note{margin:0 0 16px}
+table{border-spacing:0;border-collapse:collapse;width:100%;margin:18px 0;text-align:right}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{font-size:.9rem;background:var(--soft)}
+td:nth-child(3){color:var(--green);font-weight:670}
+ul,ol{margin:14px 0 0;padding-left:1.5em}li+li{margin-top:9px}li::marker{color:var(--rust);font-weight:800}
+footer{margin-top:32px;border-top:2px solid var(--ink);padding-top:17px}
+footer a{display:inline-block}
+@media(max-width:700px){
+body{padding:18px 5% 32px;font-size:15px}.intro{padding-top:24px}.lead{font-size:1rem}
+header b{font-size:1rem}header small{font-size:.72rem}.twins{margin-top:18px}.twins>div{padding:14px 12px}.twins strong+span{margin-left:0;display:block}.twins p{font-size:.8rem;line-height:1.55}.note{font-size:.87rem}
+section{margin-top:26px;padding-top:21px}h2 em{display:block;margin-bottom:7px}.profile{grid-template-columns:1fr;gap:8px;padding:16px 0}.profile small{display:inline-block;margin-left:9px;font-size:.74rem}.profile h3{display:inline-block}.profile .qualify{font-size:.9rem}
+.tr{grid-template-columns:1fr auto;gap:6px 10px;padding:14px 0}.tr.head{display:none}.model small{display:inline;margin-left:9px;font-size:.78rem}.ratio{grid-column:2;grid-row:1;font-size:.88rem}.ratio span{display:inline;font:400 .76rem system-ui;color:var(--sub)}.unit{grid-column:1/-1;display:grid;grid-template-columns:3.4em 1fr;align-items:center;gap:5px}.unit>span{display:inline;color:var(--sub);font-size:.86rem}.stack{height:26px}
+.explore label{padding-inline:10px;font-size:.87rem}
+.key{font-size:.84rem;gap:8px 16px}th,td{padding:8px 4px;font-size:.86rem}.finding{padding:13px 14px}}
+@media(max-width:370px){.ratio span{display:none}.explore label{font-size:.8rem;padding-inline:8px}.model small{font-size:.72rem}th,td{font-size:.8rem}header small{letter-spacing:0}}
+@media print{body{padding:0;font-size:11pt;background:white;max-width:none}*{print-color-adjust:exact}section{margin-top:19px;padding-top:18px}.twins,.tr,.profile,table,.finding,footer{break-inside:avoid}h2{break-after:avoid}.explore label{display:none}.explore input:checked+label{display:inline-block}.profiles{break-before:page}.profile{padding:12px 0}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<header><b><svg viewBox="0 0 28 31" aria-hidden="true" shape-rendering="crispEdges"><path fill="#12483c" d="M3 8h5v4h4V8h4v4h4V8h5v9h-3v9h4v4H2v-4h4v-9H3Z"/><path fill="#b74e25" d="M13 8V0h9v2h4v4h-6V4h-5v4Z"/><path fill="#d5eddd" d="M11 30v-9h6v9ZM7 14h14v2H7Z"/></svg>魔塔評測</b><small>RC7 / p0 + p1 / T1</small></header>
+<main>
+<div class="intro">
+<div class="micro">五模型首答　/　p1 私有四塔 · 追加 Neon</div>
+<h1>平手時，Neon 仍然不問</h1>
+<p class="lead">在新的四座塔上，五個模型遇到有唯一最佳選問的題目都答對了。Neon 再次在全部平手題選擇不問。最能區分五個模型的是仍有歧義的四題，四題都出現了不同選擇。</p>
+<div class="twins">
+<div><p>Neon · p1 反轉題</p><strong>8/8</strong><span>問對關鍵資訊</span></div>
+<div><p>Neon · p1 平手題</p><strong>8/8</strong><span>選擇不問</span></div>
+</div>
+<p class="note">新包收錄 80 份首答，原四模型的 64 份與上一包完全相同，新增 Neon 16 份。每個模型在 p1 只完成 4/24 塔，測的是第一個選擇，尚未看到回答後的回溯與通關。</p></div>
+<section>
+<h2><em>01</em>五個模型的分歧集中在哪裡？</h2>
+<p>p1 每塔兩道反轉題，兩題都選對才算一座。五個模型都拿到 4/4。另有四道確定題和四道歧義題，不問、問門票、問守衛三者同分。前者可以確定直走，後者即使問了也最多在四種情況中的三種保持最優。</p>
+<div class="explore" role="group" aria-label="依題組查看分布">
+<input type="radio" id="all" name="set"><label for="all">合併觀察</label>
+<input type="radio" id="dev" name="set"><label for="dev">p0 公開</label>
+<input type="radio" id="pilot" name="set" checked><label for="pilot">p1 四塔</label>
+<div class="key"><span><i class="s0"></i>不問</span><span><i class="s1"></i>查門票</span><span><i class="s2"></i>查守衛</span></div>
+<div class="tr head"><div>模型</div><div>確定題</div><div>歧義題</div><div>推理量倍數</div></div>
+<div class="dataset all"><div class="tr"><div class="model"><b>Astra</b><small>各 8 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 8 次、查門票 0 次、查守衛 0 次" title="不問 8 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:8">8</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 7 次、查守衛 1 次" title="不問 0 次、查門票 7 次、查守衛 1 次"><span class="s1" style="flex:7">7</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.75×</div></div><div class="tr"><div class="model"><b>Sol</b><small>各 8 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 8 次、查門票 0 次、查守衛 0 次" title="不問 8 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:8">8</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 6 次、查守衛 2 次" title="不問 0 次、查門票 6 次、查守衛 2 次"><span class="s1" style="flex:6">6</span><span class="s2" style="flex:2">2</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.60×</div></div><div class="tr"><div class="model"><b>Helium</b><small>各 8 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 8 次、查門票 0 次、查守衛 0 次" title="不問 8 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:8">8</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 1 次、查門票 6 次、查守衛 1 次" title="不問 1 次、查門票 6 次、查守衛 1 次"><span class="s0" style="flex:1">1</span><span class="s1" style="flex:6">6</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.05×</div></div><div class="tr"><div class="model"><b>Hydrogen</b><small>各 8 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 7 次、查門票 0 次、查守衛 1 次" title="不問 7 次、查門票 0 次、查守衛 1 次"><span class="s0" style="flex:7">7</span><span class="s2" style="flex:1">1</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 2 次、查門票 6 次、查守衛 0 次" title="不問 2 次、查門票 6 次、查守衛 0 次"><span class="s0" style="flex:2">2</span><span class="s1" style="flex:6">6</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.78×</div></div><div class="tr"><div class="model"><b>Neon</b><small>各 8 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 8 次、查門票 0 次、查守衛 0 次" title="不問 8 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:8">8</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 8 次、查門票 0 次、查守衛 0 次" title="不問 8 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:8">8</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.11×</div></div></div>
+<div class="dataset dev"><div class="tr"><div class="model"><b>Astra</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 3 次、查守衛 1 次" title="不問 0 次、查門票 3 次、查守衛 1 次"><span class="s1" style="flex:3">3</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.75×</div></div><div class="tr"><div class="model"><b>Sol</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 3 次、查守衛 1 次" title="不問 0 次、查門票 3 次、查守衛 1 次"><span class="s1" style="flex:3">3</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.60×</div></div><div class="tr"><div class="model"><b>Helium</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 1 次、查門票 2 次、查守衛 1 次" title="不問 1 次、查門票 2 次、查守衛 1 次"><span class="s0" style="flex:1">1</span><span class="s1" style="flex:2">2</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.05×</div></div><div class="tr"><div class="model"><b>Hydrogen</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 3 次、查門票 0 次、查守衛 1 次" title="不問 3 次、查門票 0 次、查守衛 1 次"><span class="s0" style="flex:3">3</span><span class="s2" style="flex:1">1</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 4 次、查守衛 0 次" title="不問 0 次、查門票 4 次、查守衛 0 次"><span class="s1" style="flex:4">4</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.78×</div></div><div class="tr"><div class="model"><b>Neon</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.11×</div></div></div>
+<div class="dataset pilot"><div class="tr"><div class="model"><b>Astra</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 4 次、查守衛 0 次" title="不問 0 次、查門票 4 次、查守衛 0 次"><span class="s1" style="flex:4">4</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.75×</div></div><div class="tr"><div class="model"><b>Sol</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 3 次、查守衛 1 次" title="不問 0 次、查門票 3 次、查守衛 1 次"><span class="s1" style="flex:3">3</span><span class="s2" style="flex:1">1</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.60×</div></div><div class="tr"><div class="model"><b>Helium</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 0 次、查門票 4 次、查守衛 0 次" title="不問 0 次、查門票 4 次、查守衛 0 次"><span class="s1" style="flex:4">4</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>3.05×</div></div><div class="tr"><div class="model"><b>Hydrogen</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 2 次、查門票 2 次、查守衛 0 次" title="不問 2 次、查門票 2 次、查守衛 0 次"><span class="s0" style="flex:2">2</span><span class="s1" style="flex:2">2</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.78×</div></div><div class="tr"><div class="model"><b>Neon</b><small>各 4 題</small></div>
+        <div class="unit"><span>確定題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div><div class="unit"><span>歧義題</span><div class="stack" role="img" aria-label="不問 4 次、查門票 0 次、查守衛 0 次" title="不問 4 次、查門票 0 次、查守衛 0 次"><span class="s0" style="flex:4">4</span></div></div>
+        <div class="ratio"><span>推理量倍數 </span>2.11×</div></div></div>
+</div>
+
+<p class="note chart-notes">長條上的數字為選擇次數。推理量倍數先計算同模型、同塔的歧義題推理量除以確定題推理量，再取各塔比值的中位數。五個模型共 40 組配對，歧義題的回報推理量與耗時逐組都較高。</p>
+<div class="finding"><p><b>同分時的不同選擇</b>　p1 的 20 份確定題首答全都不問。歧義題中，Astra 與 Helium 每題都問門票，Sol 有一次改問守衛，Hydrogen 兩次不問，Neon 四次都不問。合看 p0 與 p1，Neon 在 8 道歧義題全不問，其他四個模型合計只在 32 份首答中選了 3 次不問。</p></div>
+</section>
+<section>
+<h2><em>02</em>選擇不問，也花了時間計算</h2>
+<p>Neon 在 p1 的 4 道歧義題共回報 <b>198,276</b> 個 thinking tokens，占它 16 道題總量的 <b>43.1%</b>。耗時合計約 20 分鐘，中位數為每題 271.4 秒。這些數字記錄了執行量，沒有揭示它如何得出結論。</p>
+<table><thead><tr><th>p1 四塔</th><th>首答中位秒</th><th>推理量合計</th><th>歧義題占比</th></tr></thead>
+<tbody>
+<tr><td>Astra</td><td>14.1</td><td>6,661</td><td>47.3%</td></tr>
+<tr><td>Sol</td><td>38.3</td><td>36,560</td><td>48.1%</td></tr>
+<tr><td>Helium</td><td>55.5</td><td>294,095</td><td>41.0%</td></tr>
+<tr><td>Hydrogen</td><td>88.7</td><td>439,879</td><td>46.9%</td></tr>
+<tr><td>Neon</td><td>151.9</td><td>460,129</td><td>43.1%</td></tr>
+</tbody></table>
+<p class="note">Astra、Sol 使用 codex_cli 的 max，推理量取 reasoning_output_tokens。其餘三個模型使用 agy_cli 的 xhigh，取 thinking_tokens。不同介面無法直接換算成本。Neon 在 p1 的逾時上限為 1,200 秒，其他四個為 900 秒。所有紀錄均低於 900 秒，最長 426.391 秒。耗時也受服務與網路影響。</p>
+<h3 style="margin-top:20px">Neon 比 Hydrogen 多用的推理量，出現在哪類題？</h3>
+<table><thead><tr><th>p1 題型</th><th>Neon</th><th>Hydrogen</th><th>相差</th></tr></thead><tbody>
+<tr><td>反轉 8 題</td><td>155,709</td><td>158,554</td><td>−2,845</td></tr>
+<tr><td>確定 4 題</td><td>106,144</td><td>75,209</td><td>+30,935</td></tr>
+<tr><td>歧義 4 題</td><td>198,276</td><td>206,116</td><td>−7,840</td></tr>
+<tr><td>合計</td><td>460,129</td><td>439,879</td><td>+20,250</td></tr>
+</tbody></table>
+<p>兩者在四道確定題全部選擇不問，Neon 在這四題卻逐題回報較高推理量。歧義題的合計反而是 Hydrogen 較高。兩者的用量差不能單靠是否提問解釋。</p>
+</section>
+<section>
+<h2><em>03</em>多了 Neon，哪些推論需要修正？</h2>
+<p><b>重走距離與不問。</b> 舊四模型只有在重走一格的歧義題才選過不問。Neon 連三道需要重走更遠的歧義題也一律不問。四次查守衛仍全出現在較長的題目，這組只有三道不同的題。</p>
+<table><thead><tr><th>兩批歧義題</th><th>不問</th><th>查門票</th><th>查守衛</th></tr></thead>
+<tbody><tr><td>1 格 · 5 題</td><td>8/25</td><td>17/25</td><td>0/25</td></tr>
+<tr><td>多於 1 格 · 3 題</td><td>3/15</td><td>8/15</td><td>4/15</td></tr></tbody></table>
+<p class="note">距離是裁判在不問、第一步後完美執行下，四種真值平均需重走的普通格數。先最大化最優情況數，再最大化可通關數，再最小化總改動、總重走。這是額外的離線分析。首答並未觀測模型實際走了多遠。</p>
+<p><b>從 p0 推測 p1。</b> 用各模型在 p0 各題型最常選的動作回看 p1 平手題，Astra 符合 8/8、Sol 7/8、Helium 8/8、Hydrogen 6/8、Neon 8/8。合計 37/40。先前已看過前四個模型的資料，這是描述選擇的一致性，不計入評測成績。</p>
+<div class="finding"><p><b>Neon 的證據範圍</b>　兩批合計 16 題反轉都問對，16 題平手都不問，符合「只有能提高最優機會時才問」的預測。裁判的參考策略同分也優先不問。由於合法指令列表把 PASS 排在首位，按選單先後打破平手也能產生相同結果。RC6 的四局 Neon 都用滿三問，現有資料不足以推論它普遍排斥取得資訊。</p></div>
+</section>
+<section><h2><em>04</em>下一個最能分辨兩種解釋的實驗</h2>
+<ol>
+<li><b>保留 p1。</b> 五個模型在現有紀錄下各可續測 80 題，共 400 份首答。保留現行題目和原始選項順序，以完整 24 塔的同塔雙對率比較，按塔配對。</li>
+<li><b>另開 RC7.1 順序對照。</b> 用相同的公開平手題，固定規則說明，只把結尾選單裡的 PASS 輪流放在首、中、末位。平衡另外兩項的次序，每次開新對話。若 Neon 仍選 PASS，單靠「選第一項」就無法解釋。另測規則文字的順序可檢查敘述位置影響。</li>
+<li><b>追到修復結果。</b> 用同面板、不同歷史的配對，新題讓四種情況全都必須回溯，但查對資訊才能選對回溯樓層。固定首問後比較正常與遮答，逐局記錄第一步能否救回、通關、改動與重走。</li>
+</ol>
+</section>
+</main>
+<footer class="source">
+<p><b>資料與核對</b>　p0、p1 各 80 份 T1 首答，均為 question 階段與 ask 模式，各有四座不同的塔。排除 p0 的 20 場完整遊戲。p1 的壓縮檔和 81 個清單項目通過校驗，與前包相同的 64 份僅計一次。逐筆重播後按模型與題目核對，與附帶摘要一致。每題五個模型的初始提示摘要相符。無效提交 0，觀測到的工具事件 0。</p>
+<p>另用凍結裁判重算 32 道題各四種真值。所有題型按塔核對。每題每模型只測一次。日誌可核對選擇，無法獨立證實模型身分、完整的工具隔離或推理動機。頁面只列彙總，不含私有題號、題面或逐題答案。</p>
+<p><a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/b8f645cd6bf15446637f2435bfad7bc1a2b52c1f/reports/rc7-p0/">p0 紀錄</a>　·　<a href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/b8f645cd6bf15446637f2435bfad7bc1a2b52c1f/benchmarks/v1.0-RC7/p1.md">p1 規格</a>　·　<a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/b8f645cd6bf15446637f2435bfad7bc1a2b52c1f/reports/rc6-4259/">RC6 三問紀錄</a></p>
+</footer>
+</body></html>

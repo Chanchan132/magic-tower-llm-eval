@@ -1,5 +1,7 @@
 """Public RC7 Pages data. Keep the development trials out of the six-study archive."""
 import csv
+from decimal import Decimal, ROUND_HALF_UP
+from html import escape
 from io import StringIO
 import json
 
@@ -55,3 +57,49 @@ def outputs(root):
     boards = rc7_demo.boards()
     return {**exports(root), dest / "boards.js": boards,
             dest / "demo.html": rc7_demo.render(data=boards)}
+
+
+def four_tower_blocks(root):
+    """Render the published aggregates only. No host files are needed for Pages."""
+    folder = root / "docs/rc7/p1"
+
+    def read(name):
+        with (folder / name).open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    totals = read("RC7-p1-all5-verified.csv")
+    groups = read("RC7-all5-by-type.csv")
+    counts = {(r["階段"], r["模型"], r["題型"]): r for r in groups}
+    if len(totals) != 5 or len(groups) != len(counts) or len(counts) != 30:
+        raise ValueError("Unexpected four-tower pilot aggregates")
+
+    def bar(model, kind, phases):
+        parts = []
+        for choice, style in (("不問", "pass"), ("查門票", "gate"), ("查守衛", "guard")):
+            n = sum(int(counts[p, model, kind][choice]) for p in phases)
+            if n:
+                parts.append(f'<span class="{style}" style="flex:{n}">'
+                             f'<span class="sr">{choice}</span> {n}</span>')
+        return '<div class="segments">' + "".join(parts) + "</div>"
+
+    def tenth(value):
+        return Decimal(value).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+    blocks = {}
+    for key, phases in (("p1", ("p1",)), ("p0", ("p0",)), ("both", ("p0", "p1"))):
+        rows = []
+        for row in totals:
+            model = row["模型標籤"]
+            label = escape(model.rsplit("-", 1)[-1].title())
+            rows.append(f'<div class="split"><b>{label}</b>'
+                        f'<div><small>確定題</small>{bar(model, "確定", phases)}</div>'
+                        f'<div><small>歧義題</small>{bar(model, "歧義", phases)}</div></div>')
+        blocks["choices-" + key] = "\n".join(rows)
+    rows = []
+    for r in totals:
+        cells = [r["模型標籤"], r["推理設定"], f'{r["反轉答對"]}/{r["反轉題數"]}',
+                 f'{r["雙對塔數"]}/{r["已測塔數"]}', str(tenth(r["中位耗時_秒"])),
+                 f'{int(r["推理_tokens"]):,}', f'{tenth(r["歧義推理占比_百分比"])}%']
+        rows.append("<tr>" + "".join(f"<td>{escape(x)}</td>" for x in cells) + "</tr>")
+    blocks["p1-totals"] = "\n".join(rows)
+    return blocks

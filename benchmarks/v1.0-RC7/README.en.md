@@ -16,6 +16,8 @@ All five models solved both switch cases on every tower and finished the four H0
 
 ## Private p1 study
 
+The [four-tower pilot](../../reports/rc7-p1/#english) summarizes 80 first replies from five models. [Compare tied choices across p0 and p1](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/p1/).
+
 The [operator protocol and bank digests](p1.md) cover 24 new towers. Each has two matched handoffs with opposite optimal questions and two controls with tied questions. The primary outcome is the number of towers on which both first replies are optimal. The host stores the private bank separately. The H01–H16 exercises below remain public development data.
 
 To recalculate old reports, point `rc7 report` at the original logs. Codex resume counters are cumulative within a game. The report now sums the final counters across games. The agy adapter already writes per-turn deltas. Missing metrics or decreasing Codex counters are omitted. First replies and game scores are unchanged.

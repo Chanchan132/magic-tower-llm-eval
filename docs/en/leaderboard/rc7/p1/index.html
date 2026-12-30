@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC7 p1 · Five models, four towers | Magic Tower Eval</title>
+<meta name="description" content="All five models picked the best question on all eight switch cases in four private towers. Explore 80 first replies and see who passed when asking offered no score advantage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RC7 p1 · Five models, four towers | Magic Tower Eval">
+<meta property="og:description" content="All five models picked the best question on all eight switch cases in four private towers. Explore 80 first replies and see who passed when asking offered no score advantage.">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../site.css?v=346d02c59d2b">
+<link rel="stylesheet" href="../../../../rc7/study.css?v=a04ee4ba3ff3">
+<link rel="stylesheet" href="../../../../rc7/p1.css?v=579fdc4d0b66">
+<script defer src="../../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">
+<link rel="stylesheet" href="../../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../../"><img src="../../../../assets/mark.svg" width="32" height="36" alt="">Magic Tower</a>
+    <nav id="sections" aria-label="Main navigation">
+        <a href="../../../">Home</a>
+        <a href="../../../leaderboard/" aria-current="page">Results</a>
+        <a href="../../../playground/">Try it</a>
+        <a href="../../../method/">Method</a>
+        <a href="../../../experiments/">Research history</a>
+        <a href="../../../contribute/">Contribute</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="Language"><a id="language-link" href="../../../../leaderboard/rc7/p1/" lang="zh-Hant" hreflang="zh-Hant" aria-label="繁體中文">繁中</a><span aria-current="true" lang="en">EN</span></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub repository">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7 p1" id="content">
+<nav class="actions-row" aria-label="RC7 studies">
+ <a class="more" href="../../">← Results</a>
+ <a class="more" href="../">p0 public pilot</a>
+ <b aria-current="page">p1 four-tower pilot</b>
+</nav>
+<div class="r7-head">
+ <p class="kicker">RC7 p1 · Black Tower · First replies</p>
+ <h1>All five scored perfectly. Who chose to pass?</h1>
+ <p>All five models chose correctly on all eight switch cases. On the other eight, asking could not improve the chance of an optimal finish. Only Neon passed every time, just as it did on the public set.</p>
+</div>
+<div class="r7-stats">
+ <div><b>4 / 24</b>Towers tested</div>
+ <div><b>80</b>First replies across five models</div>
+ <div><b>4 / 4</b>Both cases correct per model</div>
+ <div><b>0</b>Invalid reply</div>
+</div>
+<section id="choices">
+ <h2>What happens when the options tie?</h2>
+ <p>On certain cases, continuing is optimal in all four worlds. On ambiguous cases, even the best question allows an optimal finish in at most three. All three choices score equally on both types.</p>
+ <fieldset class="chooser">
+  <legend class="sr">Select the cases to compare</legend>
+  <input type="radio" id="p1" name="set" checked><label for="p1">p1 pilot</label>
+  <input type="radio" id="p0" name="set"><label for="p0">p0 public</label>
+  <input type="radio" id="both" name="set"><label for="both">Combined</label>
+  <div class="key"><span class="pass">Pass</span><span class="gate">Gate</span><span class="guard">Guard</span></div>
+  <div class="split columns"><span>Model</span><span>Certain</span><span>Ambiguous</span></div>
+  <div class="dist p1-data">
+<!-- choices-p1:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">Pass</span> 2</span><span class="gate" style="flex:2"><span class="sr">Gate</span> 2</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div></div>
+<!-- choices-p1:end -->
+  </div>
+  <div class="dist p0-data">
+<!-- choices-p0:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">Gate</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">Pass</span> 1</span><span class="gate" style="flex:2"><span class="sr">Gate</span> 2</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:3"><span class="sr">Pass</span> 3</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">Gate</span> 4</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">Pass</span> 4</span></div></div></div>
+<!-- choices-p0:end -->
+  </div>
+  <div class="dist both-data">
+<!-- choices-both:start -->
+<div class="split"><b>Astra</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:7"><span class="sr">Gate</span> 7</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span><span class="guard" style="flex:2"><span class="sr">Guard</span> 2</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">Pass</span> 1</span><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:7"><span class="sr">Pass</span> 7</span><span class="guard" style="flex:1"><span class="sr">Guard</span> 1</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">Pass</span> 2</span><span class="gate" style="flex:6"><span class="sr">Gate</span> 6</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>Certain</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div><div><small>Ambiguous</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">Pass</span> 8</span></div></div></div>
+<!-- choices-both:end -->
+  </div>
+ </fieldset>
+ <p class="r7-note">Bars count choices. Each model saw four certain and four ambiguous cases per set. The combined view compares choices. The two sets are scored separately.</p>
+ <p>All 20 replies on certain p1 cases were passes. The models disagreed on every ambiguous case. Astra and Helium always asked about the gate. Sol asked about the guard once, Hydrogen passed twice and Neon passed four times.</p>
+</section>
+<section id="timing">
+ <h2>How long did it take to pass?</h2>
+ <p>Neon passed on all four ambiguous p1 cases. Its median response time on those cases was 271.4 seconds. They accounted for 198,276 thinking tokens, or 43.1% of its total.</p>
+ <div class="r7-scroll" role="region" aria-label="p1 first replies and usage" tabindex="0">
+ <table><thead><tr><th>Model label</th><th>Setting</th><th>Switch cases</th><th>Pairs solved</th><th>Median reply (s)</th><th>Reasoning tokens</th><th>Share on ambiguous cases</th></tr></thead>
+ <tbody id="totals">
+<!-- p1-totals:start -->
+<tr><td>gpt-6.3-astra</td><td>max</td><td>8/8</td><td>4/4</td><td>14.1</td><td>6,661</td><td>47.3%</td></tr>
+<tr><td>gpt-6.2-sol</td><td>max</td><td>8/8</td><td>4/4</td><td>38.3</td><td>36,560</td><td>48.1%</td></tr>
+<tr><td>gemini-helium</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>55.5</td><td>294,095</td><td>41.0%</td></tr>
+<tr><td>gemini-4-hydrogen</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>88.7</td><td>439,879</td><td>46.9%</td></tr>
+<tr><td>gemini-4-neon</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>151.9</td><td>460,129</td><td>43.1%</td></tr>
+<!-- p1-totals:end -->
+ </tbody></table></div>
+ <p>Neon used 20,250 more thinking tokens than Hydrogen overall on the same agy client. Both passed on every certain case, where Neon used 30,935 more tokens. Neon used 2,845 fewer on switch cases and 7,840 fewer on ambiguous cases.</p>
+ <p class="r7-note">GPT figures use reasoning_output_tokens from Codex. Gemini figures use thinking_tokens from agy. The two counters cannot be compared directly as costs. The timeout was 1,200 seconds for Neon and 900 for the others. The longest reply took 426.4 seconds. Network and service load also affect timing.</p>
+</section>
+<section id="scope">
+ <h2>How much can we infer?</h2>
+ <p>Across both sets Neon chose correctly on 16 switch cases and passed on all 16 ties. This fits a policy of asking only when the answer can improve the chance of an optimal finish. PASS also appears first in the menu. Breaking ties by menu order would produce the same result. A separate study can vary the order to distinguish these explanations.</p>
+ <p>The original four models passed on ambiguous cases only when a repair meant replaying one move. Neon passed even on the three cases with longer repairs. The referee calculated replay distance for an optimal no-question strategy. First replies alone cannot establish actual rewinds, wins or a model ranking.</p>
+ <details><summary>Scoring and verification</summary>
+ <p>The private set contains 96 cases across 24 towers. This pilot used the first four complete towers in the frozen order. Each has two switch cases and two ties. A tower counts only if both switch cases are correct. Each model answered the same 16 prompts once in trial T1, stage question, mode ask.</p>
+ <p>The original 64 logs were identical in both packages and count once. With 16 new Neon replies, the host replayed all 80 logs and checked prompts, the frozen evaluator and the supplied totals. No tool calls were observed. Only aggregates are public to protect future blind trials. The 20 full games from p0 remain in the public pilot.</p>
+ </details>
+ <div class="actions-row">
+  <a class="button-link main" href="../../../../rc7/p1/RC7-p1-all5-verified.csv?v=0950bb1da819" download>Download p1 totals (CSV)</a>
+  <a class="more" href="../../../../rc7/p1/RC7-all5-by-type.csv?v=4f234a3aeb51" download>Both sets by case type (CSV)</a>
+  <a class="more" href="../../../../rc7/p1/RC7-all5.html" download>Offline report in Chinese</a>
+  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc7-p1/">Study notes on GitHub ↗</a>
+ </div>
+ <div class="actions-row"><a class="more" href="../">Back to the public p0 pilot →</a><a class="more" href="../../../playground/rc7/">Play both routes →</a></div>
+</section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../../"><img src="../../../../assets/mark.svg" width="25" height="28" alt="">Magic Tower</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="Further reading">
+      <a href="../../../models/archive/">Score archive</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">Raw logs ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">Feedback ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English README ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body></html>

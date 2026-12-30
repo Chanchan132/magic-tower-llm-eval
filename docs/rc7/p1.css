@@ -1,0 +1,35 @@
+.p1 { max-width:1020px }
+.p1 nav b { color:var(--deep); border-bottom:2px solid var(--teal) }
+.p1 .sr,.chooser input { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.chooser { min-width:0; margin:20px 0; border:none; padding:0 }
+.chooser label { display:inline-block; border-radius:6px; padding:9px 15px; min-height:44px; background:var(--soft); color:var(--teal); font-weight:650; cursor:pointer }
+.chooser input:checked+label { background:var(--deep); color:white }
+.chooser input:focus-visible+label { outline:3px solid var(--rust); outline-offset:2px }
+.dist { display:none }
+#p1:checked~.p1-data,#p0:checked~.p0-data,#both:checked~.both-data { display:block }
+.split { display:grid; grid-template-columns:1fr 2.3fr 2.3fr; align-items:center; gap:18px; border-bottom:1px solid var(--thin); padding:12px 0 }
+.split small { display:none }
+.columns,.chooser .key { font-size:.92rem; font-weight:650 }
+.chooser .key { margin:17px 0 0; display:flex; flex-wrap:wrap; gap:5px 20px }
+.chooser .key span:before { content:""; display:inline-block; background:var(--block); width:12px; height:12px; border-radius:2px; margin-right:6px }
+.chooser .pass { --block:#526579 }
+.chooser .gate { --block:var(--teal) }
+.chooser .guard { --block:#af461e }
+.segments { display:flex; height:32px; border-radius:5px; overflow:hidden; gap:2px }
+.segments>span { display:flex; justify-content:center; align-items:center; color:white; background:var(--block); font:700 .94rem var(--mono) }
+@media(max-width:680px) {
+ .split { grid-template-columns:minmax(0,1fr); gap:6px }
+ .columns { display:none }
+ .split>div { display:grid; grid-template-columns:4em 1fr; align-items:center; gap:4px }
+ .split small { display:block; font-size:.85rem }
+ :lang(en) .split>div { grid-template-columns:5.7em 1fr }
+ .segments { height:26px }
+ .chooser label { padding:10px 8px; font-size:.85rem }
+ .chooser .key { gap:5px 11px; font-size:.86rem }
+ .p1 nav.actions-row { gap:6px 16px }
+ .p1 nav :is(a,b) { font-size:.87rem }
+}
+@media print {
+ .segments>span,.chooser .key span:before,.r7-stats { print-color-adjust:exact }
+ .split,.p1 table { break-inside:avoid }
+}

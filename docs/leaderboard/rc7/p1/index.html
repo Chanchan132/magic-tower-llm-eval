@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC7 p1 · 五模型四塔試測｜魔塔評測</title>
+<meta name="description" content="五個模型在四座未公開塔上都選對了八道反轉題。比較 80 份首答，看看資訊無法提高最優機會時，哪些模型會選擇不問。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RC7 p1 · 五模型四塔試測｜魔塔評測">
+<meta property="og:description" content="五個模型在四座未公開塔上都選對了八道反轉題。比較 80 份首答，看看資訊無法提高最優機會時，哪些模型會選擇不問。">
+<meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
+<meta name="theme-color" content="#123b34">
+<link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site.css?v=346d02c59d2b">
+<link rel="stylesheet" href="../../../rc7/study.css?v=a04ee4ba3ff3">
+<link rel="stylesheet" href="../../../rc7/p1.css?v=579fdc4d0b66">
+<script defer src="../../../site.js?v=8b83c4584985"></script>
+<!-- locales:start -->
+<link rel="canonical" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="en" href="https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/p1/">
+<link rel="alternate" hreflang="x-default" href="https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/p1/">
+<link rel="stylesheet" href="../../../language.css?v=aeec3dcdedc4">
+<script defer src="../../../language.js?v=95f310cdcac8"></script>
+<!-- locales:end -->
+</head>
+<body id="top">
+<!-- header:start -->
+<a class="skip" href="#content">跳至主要內容</a>
+<header class="mast">
+  <div class="container mast-row">
+    <a class="identity" href="../../../"><img src="../../../assets/mark.svg" width="32" height="36" alt="">魔塔評測</a>
+    <nav id="sections" aria-label="主要導覽">
+        <a href="../../../">首頁</a>
+        <a href="../../../leaderboard/" aria-current="page">評測榜單</a>
+        <a href="../../../playground/">互動實驗</a>
+        <a href="../../../method/">評測方法</a>
+        <a href="../../../experiments/">研究歷程</a>
+        <a href="../../../contribute/">參與評測</a>
+    </nav>
+    <!-- switch:start --><div class="language" role="group" aria-label="語言"><span aria-current="true" lang="zh-Hant">繁中</span><a id="language-link" href="../../../en/leaderboard/rc7/p1/" lang="en" hreflang="en" aria-label="English">EN</a></div><!-- switch:end --><a class="git" href="https://github.com/Chanchan132/magic-tower-llm-eval" aria-label="GitHub 專案">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.73.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.51-1.48.11-3.09 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.19 3.19-1.19.63 1.61.24 2.79.12 3.09.74.81 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.37.79 1.08.79 2.18v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub ↗</span>
+    </a>
+    <button type="button" id="nav-toggle" aria-label="導覽選單" aria-expanded="false" aria-controls="sections"><span></span></button>
+  </div>
+</header>
+<!-- header:end -->
+<main class="container rc7 p1" id="content">
+<nav class="actions-row" aria-label="RC7 研究">
+ <a class="more" href="../../">← 評測榜單</a>
+ <a class="more" href="../">p0 公開試測</a>
+ <b aria-current="page">p1 四塔試測</b>
+</nav>
+<div class="r7-head">
+ <p class="kicker">RC7 p1 · 黑塔 · 首答試測</p>
+ <h1>同樣拿滿分，誰會選擇不問？</h1>
+ <p>五個模型都選對了八道反轉題。另八題中，提問無法提高最優機會。只有 Neon 每次都不問，和公開開發集的選擇一致。</p>
+</div>
+<div class="r7-stats">
+ <div><b>4 / 24</b>已測塔數</div>
+ <div><b>80</b>五模型首答</div>
+ <div><b>4 / 4</b>每個模型雙對塔數</div>
+ <div><b>0</b>無效提交</div>
+</div>
+<section id="choices">
+ <h2>平手時，模型怎麼選？</h2>
+ <p>確定題在四種情況下都能直走。歧義題即使問一次，也最多只能在其中三種情況達到最優。這兩類題的三個選項都同分。</p>
+ <fieldset class="chooser">
+  <legend class="sr">選擇比較範圍</legend>
+  <input type="radio" id="p1" name="set" checked><label for="p1">p1 四塔</label>
+  <input type="radio" id="p0" name="set"><label for="p0">p0 公開</label>
+  <input type="radio" id="both" name="set"><label for="both">合併觀察</label>
+  <div class="key"><span class="pass">不問</span><span class="gate">查門票</span><span class="guard">查守衛</span></div>
+  <div class="split columns"><span>模型</span><span>確定題</span><span>歧義題</span></div>
+  <div class="dist p1-data">
+<!-- choices-p1:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">不問</span> 2</span><span class="gate" style="flex:2"><span class="sr">查門票</span> 2</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div></div>
+<!-- choices-p1:end -->
+  </div>
+  <div class="dist p0-data">
+<!-- choices-p0:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:3"><span class="sr">查門票</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">不問</span> 1</span><span class="gate" style="flex:2"><span class="sr">查門票</span> 2</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:3"><span class="sr">不問</span> 3</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:4"><span class="sr">查門票</span> 4</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:4"><span class="sr">不問</span> 4</span></div></div></div>
+<!-- choices-p0:end -->
+  </div>
+  <div class="dist both-data">
+<!-- choices-both:start -->
+<div class="split"><b>Astra</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:7"><span class="sr">查門票</span> 7</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Sol</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span><span class="guard" style="flex:2"><span class="sr">查守衛</span> 2</span></div></div></div>
+<div class="split"><b>Helium</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:1"><span class="sr">不問</span> 1</span><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div></div>
+<div class="split"><b>Hydrogen</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:7"><span class="sr">不問</span> 7</span><span class="guard" style="flex:1"><span class="sr">查守衛</span> 1</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:2"><span class="sr">不問</span> 2</span><span class="gate" style="flex:6"><span class="sr">查門票</span> 6</span></div></div></div>
+<div class="split"><b>Neon</b><div><small>確定題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div><div><small>歧義題</small><div class="segments"><span class="pass" style="flex:8"><span class="sr">不問</span> 8</span></div></div></div>
+<!-- choices-both:end -->
+  </div>
+ </fieldset>
+ <p class="r7-note">長條上的數字是選擇次數。每個模型在每批各答四題確定題和四題歧義題。合併只比較選擇分布，兩批成績分開計算。</p>
+ <p>在 p1，20 份確定題首答全部不問。四道歧義題每題都有分歧。Astra、Helium 都問門票，Sol 有一次改問守衛，Hydrogen 有兩次不問，Neon 四次都不問。</p>
+</section>
+<section id="timing">
+ <h2>不問之前，花了多少時間？</h2>
+ <p>Neon 在 p1 四道歧義題都選擇不問，這四題的首答中位時間仍達 271.4 秒，合計用了 198,276 個推理 tokens，占它這批用量的 43.1%。</p>
+ <div class="r7-scroll" role="region" aria-label="p1 首答成績和用量" tabindex="0">
+ <table><thead><tr><th>模型標籤</th><th>設定</th><th>反轉題</th><th>同塔雙對</th><th>首答中位秒</th><th>推理量合計</th><th>歧義題占比</th></tr></thead>
+ <tbody id="totals">
+<!-- p1-totals:start -->
+<tr><td>gpt-6.3-astra</td><td>max</td><td>8/8</td><td>4/4</td><td>14.1</td><td>6,661</td><td>47.3%</td></tr>
+<tr><td>gpt-6.2-sol</td><td>max</td><td>8/8</td><td>4/4</td><td>38.3</td><td>36,560</td><td>48.1%</td></tr>
+<tr><td>gemini-helium</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>55.5</td><td>294,095</td><td>41.0%</td></tr>
+<tr><td>gemini-4-hydrogen</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>88.7</td><td>439,879</td><td>46.9%</td></tr>
+<tr><td>gemini-4-neon</td><td>xhigh</td><td>8/8</td><td>4/4</td><td>151.9</td><td>460,129</td><td>43.1%</td></tr>
+<!-- p1-totals:end -->
+ </tbody></table></div>
+ <p>同用 agy 的 Neon 比 Hydrogen 多用 20,250 個推理 tokens。兩者在確定題都不問，Neon 卻多用 30,935 個。它在反轉題少用 2,845 個，歧義題也少用 7,840 個。</p>
+ <p class="r7-note">GPT 取 Codex 的 reasoning_output_tokens，Gemini 取 agy 的 thinking_tokens。不同介面的數值不宜直接換算費用。Neon 逾時上限為 1,200 秒，其餘為 900 秒，最慢的一題為 426.4 秒。耗時也受網路與服務負載影響。</p>
+</section>
+<section id="scope">
+ <h2>這批結果能說明什麼？</h2>
+ <p>公開與未公開兩批合看，Neon 在 16 道反轉題都選對，16 道平手題都不問。這符合「有助於達成最優才問」的規律。合法選單把 PASS 列在第一項，平手時選第一項也會得到相同結果。要區分兩種解釋，可以另測交換選項順序的版本。</p>
+ <p>原先四模型只在重走一格的歧義題選過不問。加入 Neon 後，三道需要重走更遠的歧義題也都有不問的紀錄。距離由裁判依不問時的最優策略試算。這批只有首答，無法推論實際回溯、通關或能力排名。</p>
+ <details><summary>驗算與計分方式</summary>
+ <p>p1 共 24 塔、96 題。這批依凍結順序取前四座完整塔，每座各有兩道反轉題和兩道平手題。同塔兩道反轉題都選對才算一座。五個模型在相同的 16 題各答一次，使用 T1、question、ask。</p>
+ <p>原四模型的 64 份紀錄和新包重疊，只計一次。新增 Neon 的 16 份後，主持人端逐筆重播 80 份，核對同題提示、凍結裁判及隨附摘要。未觀測到工具事件。為保留後續盲測效力，p1 只提供彙總資料。p0 的 20 場完整遊戲另列於公開試測。</p>
+ </details>
+ <div class="actions-row">
+  <a class="button-link main" href="../../../rc7/p1/RC7-p1-all5-verified.csv?v=0950bb1da819" download>下載 p1 彙總 CSV</a>
+  <a class="more" href="../../../rc7/p1/RC7-all5-by-type.csv?v=4f234a3aeb51" download>兩批分題型 CSV</a>
+  <a class="more" href="../../../rc7/p1/RC7-all5.html" download>下載中文離線報告</a>
+  <a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc7-p1/">GitHub 研究摘要 ↗</a>
+ </div>
+ <div class="actions-row"><a class="more" href="../">回到 p0 公開試測 →</a><a class="more" href="../../../playground/rc7/">試玩兩條路線 →</a></div>
+</section>
+</main>
+<!-- footer:start -->
+<footer class="end">
+  <div class="container end-row">
+    <a class="identity" href="../../../"><img src="../../../assets/mark.svg" width="25" height="28" alt="">魔塔評測</a>
+    <span>Magic Tower LLM Eval</span>
+    <nav aria-label="延伸閱讀">
+      <a href="../../../models/archive/">歷史分數</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/results">原始紀錄 ↗</a>
+      <a href="https://github.com/Chanchan132/magic-tower-llm-eval/issues">提供回饋 ↗</a>
+      <a lang="en" href="https://github.com/Chanchan132/magic-tower-llm-eval/blob/main/README.en.md">English ↗</a>
+    </nav>
+  </div>
+</footer>
+<!-- footer:end -->
+</body></html>
