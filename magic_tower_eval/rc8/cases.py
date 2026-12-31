@@ -1,4 +1,4 @@
-"""Fixed public RC6 4259 histories. IDs and other cards never enter a prompt."""
+"""Public RC6 4259 histories and shared rule types. IDs and other cards never enter a prompt."""
 from dataclasses import dataclass
 
 from ..rc5.engine import generate
@@ -15,10 +15,27 @@ CARDS = {
 }
 
 
+P1_CARDS = {
+    "preserve": "登頂 → 最終完成委託總數最多 → 其中保住的原有委託最多 → 改動最少 → 重走最短",
+    "economy": "登頂 → 最終完成委託總數最多 → 改動最少 → 其中保住的原有委託最多 → 重走最短",
+}
+
+
+@dataclass(frozen=True)
+class Rules:
+    side: str
+    medicine: int
+    water: int
+
+
+PUBLIC = Rules(SIDE, 30, 8)
+
+
 @dataclass(frozen=True)
 class Case:
     card: str
     opening: tuple = ()
+    rules: Rules = PUBLIC
 
     @property
     def track(self):

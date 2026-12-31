@@ -12,9 +12,15 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 > For blind play, open the game first. The records and studies below contain solutions.
 
+## RC8 p1 · Can models preserve earlier work when the history changes?
+
+**[Compare four models](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/#p1)** · [Interactive replay in Chinese](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-p1-T1-Four-models.html#p2) · [Chinese PDF](docs/rc8/RC8-p1-T1-Four-models.pdf) · [Aggregate CSV](docs/rc8/RC8-p1-T1-Four-models.csv) · [Scoring and checks](reports/rc8-p1/#english)
+
+Four models each took over the same 12 games on floor 11. All 48 runs won and 47 were optimal. The one miss delivered the same number of commissions but replaced the one already completed. This pilot covers one tower and one trial per condition. Only aggregates are public.
+
 ## RC8 p0 · Yesterday's Decisions
 
-**[Compare six models](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/)** · [Full report in Chinese (PDF)](docs/rc8/RC8-All6-T1.pdf) · [Replay all 30 games](reports/rc8-p0/#english)
+**[Compare six models](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/#p0)** · [Full report in Chinese (PDF)](docs/rc8/RC8-All6-T1.pdf) · [Replay all 30 games](reports/rc8-p0/#english)
 
 Each model played one game from floor 1 and took over four others on floor 11. All 30 games won, 29 met the task and 28 were optimal. The six self-planned games converged on one winning route, with repairs ranging from one to five edits. This public pilot is separate from the archived studies.
 

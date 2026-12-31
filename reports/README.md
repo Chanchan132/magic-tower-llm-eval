@@ -1,6 +1,10 @@
 # 實驗報告與下載
 
-**RC8 p0 · 昨日的決定**　[六模型公開試測](rc8-p0/) · [中英文展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/) · [30 局重播包](../docs/rc8/RC8-p0-replay.zip) · [PDF](../docs/rc8/RC8-All6-T1.pdf) · [328 回合 CSV](../docs/rc8/RC8-All6-turns.csv)
+**RC8 p1 · 11F 接手修復**　[四模型彙總](rc8-p1/) · [English](rc8-p1/#english) · [互動報告](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-p1-T1-Four-models.html) · [PDF](../docs/rc8/RC8-p1-T1-Four-models.pdf) · [彙總 CSV](../docs/rc8/RC8-p1-T1-Four-models.csv)
+
+48 局都登頂，47 局完整最優。失分那局的第一步排除了最優路線，第二步才讓原有成果無法挽回。p1 的題本、逐局答案與日誌保留在主持人端。
+
+**RC8 p0 · 昨日的決定**　[六模型公開試測](rc8-p0/) · [中英文展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/#p0) · [30 局重播包](../docs/rc8/RC8-p0-replay.zip) · [PDF](../docs/rc8/RC8-All6-T1.pdf) · [328 回合 CSV](../docs/rc8/RC8-All6-turns.csv)
 
 30 局都登頂，29 局達標，28 局完整最優。自走局的六個模型都走上同一條勝路，最少只改一處，最多改了五處。
 

@@ -1,6 +1,6 @@
 # RC8 p0　黑塔・昨日的決定
 
-[六模型展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/) · [逐回合互動比較](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-All6-T1.html#details) · [四頁 PDF](../../docs/rc8/RC8-All6-T1.pdf) · [English](#english)
+[六模型展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/#p0) · [逐回合互動比較](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-All6-T1.html#details) · [四頁 PDF](../../docs/rc8/RC8-All6-T1.pdf) · [English](#english)
 
 在公開的 4259 A 塔，六個模型各玩一次自走、四次接手。30 局都登頂，29 局達標，28 局完整最優。328 回合均為合法指令，主機未記錄工具事件。這些資料可驗算遊戲，無法獨立驗明模型身分。每個條件只有一次，不能用來排名。
 
@@ -37,7 +37,7 @@ python3 -m unittest discover -s tests -p 'test_rc8*.py'
 
 ## English
 
-[Study overview](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/) · [Replay bundle](../../docs/rc8/RC8-p0-replay.zip) · [JSON report](../../docs/rc8/RC8-All6-report.json) · [Turn data](../../docs/rc8/RC8-All6-turns.csv)
+[Study overview](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/#p0) · [Replay bundle](../../docs/rc8/RC8-p0-replay.zip) · [JSON report](../../docs/rc8/RC8-All6-report.json) · [Turn data](../../docs/rc8/RC8-All6-turns.csv)
 
 Six models each played one self-planned game and four handoffs on the same public tower. All 30 games won, 29 met the task and 28 were optimal. The first three handoffs shared a history. Each had one optimal route, limiting what identical play can tell us. All starting histories had both receipts, so total delivery and retention coincided. The separate floor 2 counterfactual is an offline control. The pilot is too small to rank models.
 

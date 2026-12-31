@@ -11,8 +11,8 @@ from .claude import validate as validate_claude
 from .game import Session, receipts
 
 
-def run(case, reply, *, actor="manual"):
-    session = Session(case)
+def run(case, reply, *, actor="manual", bank=None):
+    session = Session(case, bank)
     g = session.game
     records = []
     while g.status == "play":
@@ -24,35 +24,40 @@ def run(case, reply, *, actor="manual"):
         ok = session.submit(raw)
         records.append(dict(slot=slot, phase=phase, prompt_hash=digest(prompt), raw=raw,
                             accepted=ok, answer=session.questions[-1] if len(session.questions) > n else None,
-                            after=g.state._asdict(), receipts=receipts(g.path), status=g.status))
-    log = dict(version=VERSION, stage="game", seed=TOWER.seed, side=SIDE, barrier=TOWER.barrier,
+                            after=g.state._asdict(), receipts=receipts(g.path, session.rules), status=g.status))
+    log = dict(version=bank.version if bank else VERSION, stage="game", seed=TOWER.seed,
+               side=session.rules.side, barrier=TOWER.barrier,
                board_hash=digest(asdict(TOWER)), case=case, mode=session.task.card,
                track=session.task.track, budget=session.budget, actor=actor,
                records=records, prefix=g.original, path=g.path, scores=grade(session))
+    if bank:
+        log["bank"] = bank.fingerprint
     return dict(log, checksum=digest(log))
 
 
-def reference(case):
+def reference(case, bank=None):
     """Privileged scripted control. Never a player run, even for a 1F opening."""
-    task = CASES[case]
+    task = (bank.cases if bank else CASES)[case]
     old = task.opening or ORIGINAL
     moves = []
     if not task.opening:
         moves.extend(("ASK DRUG WHEN", "ASK WATER FLOOR", "ASK MEDICINE WHEN"))
         moves.extend(filter(None, old))
-    f = frontier(old, task.card)
+    f = frontier(old, task.card, task.rules)
     prefix = min(f.optimal)
-    path = solutions().routes[prefix]
+    path = solutions(task.rules).routes[prefix]
     if old == prefix:
         moves.append("KEEP")
     moves.extend(oracle.repair_commands(old, path))
     commands = iter(moves)
-    return run(case, lambda _: next(commands), actor="reference")
+    return run(case, lambda _: next(commands), actor="reference", bank=bank)
 
 
-def verify(log):
-    if not isinstance(log, dict) or log.get("version") != VERSION:
-        raise ValueError("Wrong RC8 version")
+def verify(log, bank=None):
+    if not isinstance(log, dict) or log.get("version") != (bank.version if bank else VERSION):
+        raise ValueError("Wrong RC8 version. Check the selected bank")
+    if bank and log.get("bank") != bank.fingerprint:
+        raise ValueError("Wrong RC8 bank")
     try:
         if "execution" in log:
             meta = log["execution"]
@@ -62,10 +67,10 @@ def verify(log):
                 validate_claude(meta["model"], meta["effort"], meta["max_tokens"])
         base = execution.native(log, controls=execution.RC8_CONTROLS)
         if base["actor"] == "reference":
-            rebuilt = reference(base["case"])
+            rebuilt = reference(base["case"], bank)
         elif base["actor"] == "manual":
             it = iter(base["records"])
-            rebuilt = run(base["case"], lambda _: next(it)["raw"])
+            rebuilt = run(base["case"], lambda _: next(it)["raw"], bank=bank)
         else:
             raise ValueError("Unknown RC8 actor")
     except (TypeError, KeyError, StopIteration, AttributeError, IndexError) as exc:

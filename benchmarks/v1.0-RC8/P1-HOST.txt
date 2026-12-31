@@ -1,0 +1,68 @@
+RC8 p1　黑塔・昨日的決定　｜　私有施測包
+版本 1.0-RC8-p1　每個模型 12 局，全部從 11F 接手，逐回合玩到結局。
+
+一、三步開測
+
+1. 在主持人電腦完整解壓縮，保留同一資料夾內所有檔案。需要 Python 3.11 以上，無需安裝套件。
+   請勿把此包、題庫、程式、逐局日誌或設計稿傳給受測模型。程式只送出當局可見盤面。
+2. Windows 雙擊下列 .cmd。macOS 可雙擊同名 .command，或在終端機執行 sh Run-RC8.command。
+   Check-RC8    離線核對題庫、12 個初始畫面及參考重播。成功時顯示 cases 為 12，不需帳號。
+   Run-RC8      使用已安裝、已登入的 Codex、Antigravity 或 Claude Code CLI。
+   Claude-API   使用 Anthropic API。金鑰限隱藏輸入或環境變數 ANTHROPIC_API_KEY。
+   Linux 可在解壓目錄執行 python3 -I -X utf8 RC8.pyz，Claude API 請在最後加上 claude。
+3. 選模型，再選範圍。1 試跑一局（預設），2 完整十二局，3 核心八局，4 控制四局。
+   確認每個模型的 pending 待跑數與 saved 已存數。輸入 RUN 才開始送題，直接按 Enter 可取消。
+   試跑是完整題序的第一局。相同設定改選完整十二局時會先驗算，再補餘下十一局。
+
+二、模型與費用
+
+CLI 選單的第 1 項使用 CLI 預設模型。第 2 項依序跑 Astra、Sol、Hydrogen、Helium。
+第 3 項另外加上 Neon。這些沿用 p0 的型號與推理設定。請先確認帳號仍可使用畫面列出的模型。
+如要指定模型，編輯 players.txt，每行填 CLI、模型名稱、推理設定。啟用任何一行後即以該檔為準。
+使用 default 會將身分記為 default，正式比較請指定型號。換模型時請勿沿用同一個 default。
+CLI 各自使用自己的帳號。請關閉跨局記憶、工具和搜尋。部分 CLI 無法完全停用網路搜尋。
+程式會稽核回報的工具事件，偵測到使用工具時保留日誌並停止計分。
+
+Claude API 會先向 api.anthropic.com 查詢可用型號。可選編號或輸入完整模型 ID。
+若要跟 p0 的 Opus 條件對照，請在模型支援時選 max，單回合 max_tokens 填 65536。
+留白使用模型預設推理、8192 輸出上限。達到輸出上限會停止，本局未存，請確認額度和設定。
+每局多次呼叫，歷史對話也計入輸入。輸出上限只限制單次請求，無法限制整批費用。
+每回合預設逾時 1800 秒。連線中斷不會自動重送。切勿將金鑰寫入 players.txt 或日誌。
+
+三、續跑與回收
+
+已完成的對局會即時存到 results/logs。重新啟動並沿用模型、介面、effort、試次及 API 上限，
+程式先逐局重播，只補缺局。未完成的一局會從頭跑，可能再計費。更改上限或試次會另開一批。
+同一批請只開一個程序。若有驗算錯誤請保留原檔，先查明原因。
+results/RC8-p1-T1-*.txt 為彙總成績，不含題號與原始作答。
+results/RC8-p1-T1-*.zip 為這次所選範圍的主持人結果包。內含逐局原始回覆、用量、判分及校驗清單。
+請只在可信任的主持人之間傳遞完整 ZIP。程式不會上傳結果。重播驗證只能核對內容一致性。
+分批跑完後可用下方 report results/logs 一次合併。請勿把試跑 ZIP 和含該局的完整 ZIP 重複計入。
+
+四、怎麼讀成績
+
+核心八局是四組各兩局的對照，控制四局檢查保留原路和主動重修。每個模型的同一試次使用相同題序，
+配對的兩局分開出現。每局重開對話。原先的決策由主持人提供，無法用來歸因模型過去的錯誤。
+登頂、任務達標、完整最優分開統計。達標要求登頂並達成任務卡第 2、3 項的最優條件。
+完整最優要求全卡順位。兩局都最優才算配對成功，缺局的組別暫不列入配對分母。
+首步仍可最優、後續失去最優分開統計。三次無效中止會計入已測局數。共用地圖的開發測試不宜用於排名。
+
+五、命令列
+
+在解壓目錄執行，Windows 可將 python3 換為 py -3。以下核對與預演均不呼叫模型。
+python3 -I -X utf8 RC8.pyz audit
+python3 -I -X utf8 RC8.pyz pilot --player codex_cli default --player agy_cli default --scope full --dry-run
+python3 -I -X utf8 RC8.pyz pilot --player anthropic claude-opus-5-6 max --max-tokens 65536 --scope full --dry-run
+
+直接執行 pilot 會立即施測，會消耗額度。以 --scope smoke、core、controls、full 切換範圍。
+python3 -I -X utf8 RC8.pyz pilot --player codex_cli gpt-6.3-astra max --trial 1 --scope smoke
+python3 -I -X utf8 RC8.pyz pilot --player codex_cli gpt-6.3-astra max --trial 1 --scope full
+python3 -I -X utf8 RC8.pyz claude --trial 1
+
+離線重播與報表。可將 results/logs 換成單一結果 ZIP 路徑。詳細 JSON 含逐題資訊，請保密。
+python3 -I -X utf8 RC8.pyz verify results/logs --out verified.json
+python3 -I -X utf8 RC8.pyz report results/logs --summary
+python3 -I -X utf8 RC8.pyz report results/logs --out report.json
+
+若使用已整合 p1 的原始碼，請把 RC8.pyz 改成 -m magic_tower_eval rc8，移除 -I，
+並在子命令後加上 --bank 指向此包的 bank.json。未指定題本的原始碼預設沿用 p0。

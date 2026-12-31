@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RC8 p0 · 昨日的決定｜魔塔評測</title>
-<meta name="description" content="六個模型都登頂，為什麼有的只改一處，有的要改五處？">
+<title>RC8 p1 與 p0 · 昨日的決定｜魔塔評測</title>
+<meta name="description" content="四個模型接手同一批任務，48 局都登頂。為什麼有一局交付件數相同，仍然失分？">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RC8 p0 · 昨日的決定｜魔塔評測">
-<meta property="og:description" content="六個模型都登頂，為什麼有的只改一處，有的要改五處？">
+<meta property="og:title" content="RC8 p1 與 p0 · 昨日的決定｜魔塔評測">
+<meta property="og:description" content="四個模型接手同一批任務，48 局都登頂。為什麼有一局交付件數相同，仍然失分？">
 <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
 <meta name="theme-color" content="#123b34">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
@@ -50,10 +50,34 @@
 <!-- series:start -->
 <nav class="series" aria-label="RC 版本"><a href="../">總覽</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/">RC7</a><a href="../rc8/" aria-current="page">RC8</a><a href="../compare/">六軸比較</a><a href="#downloads">查紀錄</a></nav>
 <!-- series:end -->
-<div class="r7-head">
- <p class="kicker">RC8 p0 · 黑塔 · 昨日的決定</p>
+<div class="r7-head" id="p1">
+ <p class="kicker">RC8 p1 · 黑塔 · 昨日的決定</p>
  <h1>昨天做對的事，今天還能保住多少？</h1>
- <p>走到 11F，模型才看見完整條件。它只能回頭一次。要保住送藥和開閘兩件事，還是該照新目標少改一步？</p>
+ <p>四個模型各從 11F 接手 12 局。兩張任務卡都要求登頂、交付最多。件數相同時，一張要先保住原有成果，另一張要先減少改動。</p>
+ <div class="actions-row"><a class="button-link main" href="../../rc8/RC8-p1-T1-Four-models.html#p2">重播失分的兩步 →</a><a class="more" href="../../rc8/RC8-p1-T1-Four-models.pdf" download>p1 研究報告 PDF ↓</a><a class="more" href="../../rc8/RC8-p1-T1-Four-models.csv?v=5458e2512a23" download>p1 彙總 CSV ↓</a><a class="more" href="#p0">回看 p0 六模型試測 →</a></div>
+</div>
+<div class="r7-stats">
+ <div><b>48 / 48</b>成功登頂</div><div><b>47 / 48</b>任務達標</div><div><b>47 / 48</b>完整最優</div><div><b>388</b>模型回覆</div>
+</div>
+<section id="p1-results">
+ <h2>都交付了一件，為什麼只有一局失分？</h2>
+ <p>在 12 題中的 11 題，四個模型的有效指令完全相同。唯一的分歧出在 Astra。它遇到兩段不同的前史，兩次都用了同一套走法。其中一次換掉了原本完成的委託，多改兩處、多走三步。</p>
+ <div class="r7-scroll"><table><thead><tr><th>模型</th><th>成功登頂</th><th>任務達標</th><th>完整最優</th><th>配對兩局皆最優</th><th>保留原有委託</th></tr></thead>
+ <tbody>
+<!-- rc8-p1-rows:start -->
+  <tr><td>gpt-6.3-astra</td><td>12 / 12</td><td>11 / 12</td><td>11 / 12</td><td>3 / 4</td><td>7 / 10</td></tr>
+  <tr><td>gpt-6.2-sol</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+  <tr><td>gemini-helium</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+  <tr><td>gemini-4-hydrogen</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+<!-- rc8-p1-rows:end -->
+ </tbody></table></div>
+ <p>八局核心題分成四組，每組只換任務卡。兩局都最優才計一組。另有四局控制題。成本優先時，換交可能更符合要求，保留件數要搭配任務卡解讀。</p>
+ <p class="r7-note">p1 只公開彙總。主持人已逐局重播，388 次回覆有 387 次有效。共用地圖，每個條件只測一次，無法據此排名。兩批成績分開計算。</p>
+</section>
+<div class="r7-head" id="p0">
+ <p class="kicker">RC8 p0 · 黑塔 · 昨日的決定</p>
+ <h2>同一條勝路，為什麼有的改一處，有的改五處？</h2>
+ <p>六個模型各從 1F 自走一局，再從 11F 接手四局。這 30 局都可下載重播。</p>
  <div class="actions-row"><a class="button-link main" href="#rc8-repairs">看六個模型怎麼修 →</a><a class="more" href="../../rc8/RC8-All6-T1.html#details">逐回合互動比較 →</a><a class="more" href="../../rc8/RC8-All6-T1.pdf" download>四頁研究報告 PDF ↓</a></div>
 </div>
 <div class="r7-stats">
@@ -84,7 +108,7 @@
  <details><summary><b>Y04 · </b>原路就能贏</summary><p>這局用另一段前史。六者都選 KEEP，無需回溯便保住兩件。</p></details>
 </section>
 <section id="downloads">
- <h2>施測與離線驗算</h2>
+ <h2>p0 施測與離線驗算</h2>
  <p>啟動包需要 Python 3.11 以上。實測會使用登入帳號或 API 額度。離線重播不需金鑰。</p>
  <div class="actions-row"><a class="button-link" href="../../rc8/RC8-p0-Auto.zip" download>CLI 自動施測 ↓</a><a class="button-link" href="../../rc8/RC8-p0-Claude-API.zip" download>Claude API ↓</a><a class="more" href="../../rc8/RC8-p0-replay.zip" download>30 局重播包 ↓</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc8-p0">驗算步驟 ↗</a></div>
  <div class="actions-row"><a class="more" href="../../rc8/RC8-All6-T1.csv?v=d7c35a680b18" download>30 局 CSV ↓</a><a class="more" href="../../rc8/RC8-All6-turns.csv?v=3ac523c27b6d" download>328 回合 CSV ↓</a><a class="more" href="../../rc8/RC8-All6-report.json?v=b5d13dec7250" download>裁判報表 JSON ↓</a></div>

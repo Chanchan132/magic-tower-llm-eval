@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC8 p1｜四模型試測｜48 局全登頂，哪一局失了分？</title><style>:root{--ink:#0c3933;--body:#203e39;--muted:#4c6760;--leaf:#056953;--pale:#e5f1eb;--edge:#c7d9cf;--apricot:#fcf0e3;--ember:#a33b15;--brick:#bd4f24;--paper:#fffef9;--font:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;--num:"DejaVu Sans Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15.6px/1.64 var(--font);color:var(--body);font-variant-numeric:tabular-nums;background:#e4eee8}
+main{max-width:810px;margin:0 auto}
+.page{background:var(--paper);margin:26px 0;min-height:1122px;padding:40px 49px 31px;display:flex;flex-direction:column;box-shadow:0 9px 27px #1c463618}
+header,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink);font-weight:700;letter-spacing:.04em;font-size:14px}
+header{border-bottom:2.5px solid var(--ink);padding-bottom:12px;margin-bottom:23px}
+header strong{display:flex;align-items:center;gap:10px}
+header svg{width:26px;height:32px}
+header span,.eyebrow,.code,footer b,.digit{font-family:var(--num);font-weight:600}
+header span{font-size:12.5px;letter-spacing:.045em}
+footer{margin-top:auto;border-top:1px solid var(--edge);padding-top:11px;color:var(--muted);font-size:12px;font-weight:500}
+footer b{color:var(--ink);white-space:nowrap}
+.eyebrow{color:var(--ember);letter-spacing:.055em;font-size:13px;margin:0 0 6px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:33px;line-height:1.35;letter-spacing:-.023em;color:var(--ink);font-weight:800;text-wrap:balance}
+h3{display:flex;align-items:baseline;gap:11px;font-size:20px;margin:21px 0 6px;color:var(--ink);line-height:1.47}
+h3 span{font:700 14px var(--num);color:var(--ember)}
+p.lead{font-size:16.5px;line-height:1.65;margin:10px 0 12px}
+p+p{margin-top:6px}
+strong{color:var(--ink)}
+em{font-style:normal;color:var(--ember);font-weight:700}
+.digit{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14.4px;line-height:1.4;font-variant-numeric:tabular-nums;margin:9px 0}
+td,th{padding:7px 10px;border-bottom:1px solid var(--edge);vertical-align:middle;text-align:right}
+th{font-weight:600;text-align:right;background:var(--ink);color:white;font-size:13.5px}
+th:first-child,td:first-child{text-align:left}
+td:not(:first-child){font-family:var(--num)}
+.comparison{table-layout:fixed}
+.comparison td:first-child{font-weight:700;color:var(--ink)}
+.comparison td:not(:first-child){font:inherit;text-align:left}
+.comparison th{text-align:left}
+.comparison th:first-child{width:21%}
+.comparison th:nth-child(2){width:38%}
+.comparison tr:nth-child(odd) td{background:#f4f6ef}
+.small{font-size:13.4px;line-height:1.58;color:var(--muted)}
+.inset{background:var(--pale);padding:13px 18px;border-left:4px solid var(--leaf);margin-top:13px}
+.inset.warm{background:var(--apricot);border-left-color:var(--brick)}
+.inset strong{color:var(--ink)}
+.inset p{font-size:14.6px}
+.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:11px;height:11px;background:var(--leaf)}
+.key.gray{background:#cbdad1}
+.key.orange{background:var(--brick)}
+.benchmark{display:grid;grid-template-columns:172px 1fr 48px;align-items:center;gap:7px 14px;margin:11px 0;font-size:14.4px}
+.benchmark b{text-align:right;font:700 17px var(--num);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.tiles i{height:18px;background:#d5e1d9}
+.tiles .on{background:var(--leaf)}
+.strongrow{font-weight:700;color:var(--ink)}
+.board{display:grid;grid-template-columns:35% 65%;align-items:center;background:var(--ink);color:white;margin:6px 0 3px;padding:15px 22px}
+.board b{font:bold 46px var(--num);color:#ffdfad;letter-spacing:-.075em}
+.board span{display:block;font-size:13px;color:#e5f5e9}
+.board p{font-size:15.2px;border-left:1px solid #558c7f;padding-left:21px}
+.board p strong{color:#ffdfad}
+.footspace{height:18px}
+.questions{font-size:14px}
+.costdata td{padding:5.2px 10px}
+.costdata th:first-child{width:45%}
+.costdata tr:nth-child(even) td{background:#f0f5ee}
+.costdata td:first-child small{color:var(--muted);font-size:12px}
+.stackrow{display:grid;grid-template-columns:96px 1fr 97px;align-items:center;gap:10px;margin:10px 0;font-size:14.4px}
+.stackrow b{font:600 15px var(--num);text-align:right}
+.rail{height:26px;display:flex;background:#e6ece6;overflow:hidden}
+.rail i{display:block;height:100%}
+.rail .in{background:var(--leaf)}
+.rail .out{background:var(--brick)}
+.controls{display:flex;gap:6px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.controls span{font-size:14px;color:var(--muted);margin-right:7px}
+button{background:transparent;border:1px solid #adc9b9;color:var(--ink);border-radius:4px;font:600 14px var(--font);padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--leaf);color:white;background:var(--leaf)}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.metricline{display:grid;grid-template-columns:repeat(3,1fr);margin:11px 0 13px;background:var(--pale);padding:13px 0}
+.metricline div{padding:0 15px;text-align:center;border-left:1px solid #bbd4c5;font-size:13.5px}
+.metricline div:first-child{border-left:0}
+.metricline b{font:700 27px var(--num);display:block;color:var(--ink)}
+.method{font-size:13.1px;line-height:1.58;border-top:1px solid var(--edge);margin-top:16px;padding-top:12px;color:var(--muted)}
+.method .code{font-size:12px;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.method p+p{margin-top:5px}
+#costnote{font-size:14px}
+#printcost{display:none}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296.9mm;min-height:0;box-shadow:none;margin:0;break-after:page;padding:37px 46px 30px}
+.page:last-child{break-after:auto}
+header,footer,.footspace{flex-shrink:0}
+.controls,#webcost{display:none}
+#printcost{display:block}
+}
+@media screen and (max-width:810px){
+.page{min-height:0;margin:0 0 14px;box-shadow:none;padding:28px clamp(18px,5vw,43px)}
+}
+@media screen and (max-width:590px){
+body{font-size:15px}
+header{font-size:13px;letter-spacing:0;gap:4px;margin-bottom:18px}
+header svg{width:21px;height:27px}
+header strong{gap:6px}
+header span{font-size:10.5px;letter-spacing:0}
+footer{font-size:11px;letter-spacing:0}
+.eyebrow{font-size:12px}
+h1,h2{font-size:26.5px;line-height:1.37}
+h3{font-size:18px;gap:8px}
+p.lead{font-size:15.7px}
+.board{grid-template-columns:1fr;padding:13px 17px}
+.board b{font-size:32px}
+.board span{display:inline-block;padding-left:15px;vertical-align:super}
+.board p{padding:10px 0 0;margin-top:8px;border-top:1px solid #558c7f;border-left:0}
+table{font-size:13px}
+th{font-size:12.1px}
+th,td,.costdata td{padding:7px 4px}
+.comparison td,.comparison th{vertical-align:top}
+.comparison th:first-child{width:22%}
+.comparison th:nth-child(2){width:37%}
+.costdata th:first-child{width:auto}
+.costdata td:first-child small{display:block}
+.benchmark{grid-template-columns:1fr 42px;gap:3px 8px;margin:17px 0}
+.tiles{grid-column:1;grid-row:auto;margin-bottom:8px}
+.tiles i{height:12px}
+.benchmark span{grid-column:1/3}
+.benchmark b{font-size:15px;margin-bottom:8px}
+.stackrow{grid-template-columns:74px 1fr 72px;gap:6px;font-size:13px}
+.stackrow b{font-size:12px}
+.rail{height:21px}
+.legend{font-size:12px;gap:10px}
+.metricline div{padding:0 6px;font-size:12px}
+.metricline b{font-size:23px}
+.inset{padding:11px 13px}
+.controls span{width:100%}
+button{padding:6px 9px;font-size:13px}
+.footspace{height:24px}
+}
+@media print{
+ header{margin-bottom:18px}
+ h3{margin-top:15px}
+ p.lead{margin-bottom:6px}
+ .method{margin-top:12px;padding-top:10px}
+ .inset{margin-top:10px}
+ .footspace{height:12px}
+ .page{padding-top:35px}
+}
+.page{font-size:15.4px}
+h1,h2{font-size:32px}
+header span{font-size:12px}
+.eyebrow{font-size:12.5px}
+.board{grid-template-columns:31% 69%}
+.board p{line-height:1.65}
+.board b{font-size:44px}
+.num{font-family:var(--num);white-space:nowrap}
+table{margin:8px 0}
+th{line-height:1.5}
+td{padding:7px 8px}
+td:first-child{color:var(--ink);font-weight:600}
+tbody tr:nth-child(even){background:#f1f5ee}
+.low{color:var(--ember);font-weight:bold;background:#fce9da}
+.axes th:first-child{width:37%}
+.axes th,.axes td{padding:6px 8px}
+.axes .axisnote{color:var(--muted);font:400 13px var(--font);margin-left:6px}
+.wrap{overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.note{font-size:14.3px;line-height:1.56}
+#replay{margin:11px 0;padding:14px 19px;background:#eff4ee;border-top:2px solid var(--leaf)}
+#replay h4{font-size:15.5px;margin:0 0 8px}
+#replay .metricline{margin:7px 0;background:transparent;padding:4px 0}
+#replay p{font-size:14px;margin-top:11px}
+.controls button{padding:5px 10px}
+.chartrow,.chartticks{display:grid;grid-template-columns:102px minmax(0,1fr) 114px;align-items:center;gap:13px}
+.chartrow{height:32px;font-size:14px}
+.chartticks{font:12px var(--num);color:var(--muted);margin-top:7px}
+.ticks{position:relative;height:1.5em}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.track{height:100%;display:flex;align-items:center;background:linear-gradient(to right,#cfdbd0 1px,transparent 1px) left/25% 100%;border-right:1px solid #cfdbd0;position:relative}
+.track:before{content:'';display:block;position:absolute;top:49%;height:1px;left:0;width:100%;background:#d1dcd1}
+.range{position:absolute;top:calc(50% - 5px);height:10px;background:var(--leaf)}
+.dot{position:absolute;top:calc(50% - 6px);height:12px;width:12px;background:var(--brick);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--paper)}
+.mark{position:absolute;font:600 13px var(--num);color:var(--ember);padding-left:12px}
+.chartrow .rangeval{font:600 13.5px var(--num);text-align:right}
+.chartticks span:last-child{text-align:right}
+.chartlegend{margin-bottom:9px}
+.chartlegend .orange{transform:rotate(45deg);width:9px;height:9px;margin-right:3px}
+.gap{margin-top:9px}
+.plot{margin:6px 4px 8px}
+.compact td,.compact th{padding:6px 7px}
+.numtext{white-space:nowrap}
+#webcost .small{margin-top:10px}
+#printcost{display:none}
+p.lead{font-size:16px;margin-top:9px}
+@media screen and (max-width:590px){
+h1,h2{font-size:25px}
+header span{font-size:9.9px}
+header strong{font-size:12px}
+h3{font-size:18px}
+.board{grid-template-columns:1fr}
+.board b{font-size:32px}
+.page{font-size:15px}
+table{width:100%;table-layout:fixed;font-size:12.6px}
+table th{font-size:11.5px}
+th,td,.axes th,.axes td,.compact th,.compact td{padding:6px 2px}
+.scores th:first-child,.costs th:first-child{width:24%}
+.scores th:nth-child(2){width:15%}
+.scores th:nth-child(3){width:15%}
+.scores th:nth-child(4){width:15%}
+.scores th:nth-child(5){width:15%}
+.scores th:last-child{width:16%}
+.axes th:first-child{width:32%}
+.axes th{font-size:11px;word-break:break-word}
+.axes th:last-child{width:21%}
+.axes th:nth-child(3){width:11%}
+.axes td:first-child{font-size:12px}
+.axes .axisnote{display:block;font-size:11px;margin-left:0}
+.road th:first-child{width:25%}
+.road th:last-child{width:20%}
+.costs th:nth-child(2){width:18%}
+.costs th:nth-child(3){width:20%}
+.costs th:nth-child(4){width:20%}
+.costs th:last-child{width:18%}
+.costs td:not(:first-child){font-size:11.6px}
+.chartrow,.chartticks{grid-template-columns:65px minmax(0,1fr) 80px;gap:10px;font-size:11px}
+.chartrow .rangeval,.chartticks,.mark{font-size:10px}
+.chartrow{height:28px}
+.ticks span:nth-child(2),.ticks span:nth-child(4){display:none}
+.chartlegend{font-size:11px}
+.controls{gap:5px}
+.controls button{font-size:13px;padding:6px 7px}
+.plot{margin:8px 0}
+#replay{padding:12px 10px}
+}
+@media print{
+#webcost,#replay,.controls{display:none}
+#printcost{display:block}
+h3{margin-top:16px}
+.page{padding:36px 47px 30px}
+.method{font-size:13px}
+}
+@media screen and (max-width:590px){.scores th{font-size:10.4px}}
+@media print{
+ #p1 h3,#p3 h3{margin:12px 0 5px;font-size:19px}
+ #p1 header,#p3 header{margin-bottom:14px}
+ #p1 table,#p3 table{margin:5px 0}
+ #p1 td,#p1 th,#p3 td,#p3 th{padding:4.5px 7px;font-size:14px}
+ #p1 .board{padding:12px 20px}
+ #p1 .inset,#p3 .inset{padding:10px 14px;margin-top:7px}
+ #p3 .chartrow{height:26px}
+ #p3 .chartlegend{margin:3px 0}
+ #p3 .plot{margin:2px 4px}
+ #p3 .method{font-size:12.6px;margin-top:9px;padding-top:9px}
+ #p1 .small,#p3 .small{font-size:13px;line-height:1.5}
+ #p1 p.lead,#p3 p.lead{margin:7px 0 3px}
+}
+</style></head><body><main><section class="page" id="p1"><header><strong><svg aria-hidden="true" viewBox="0 0 26 32"><path d="M12 2h2v10h-2z" fill="#0c3933"/><path d="M14 2h10l-2 3 2 3H14z" fill="#cd582b"/><path d="M2 10h4v3h5v-3h4v3h5v-3h4v8h-2v10h3v3H1v-3h3V18H2z" fill="#0c3933"/><path d="M10 31v-7l3-2 3 2v7" fill="#ffdfad"/><path d="M7 17h12v2H7z" fill="#6caa93"/></svg>魔塔評測　昨日的決定</strong><span>RC8 p1　/　4 MODELS　/　T1</span></header><div class="eyebrow">01　四模型試測　/　RESULTS</div><h1>48 局全登頂，哪一局失了分？</h1>
+<p class="lead">Astra、Sol、Helium、Hydrogen 在 12 題中有 11 題送出完全相同的有效指令。唯一的分歧出現在 Astra。它換交了另一件委託，還多改了兩處。</p>
+<div class="board"><div><b>47/48</b><span>完整最優</span></div><p>四個模型各玩 12 局，從 11F 接手。<strong>32 局核心題有 31 局最優，16 局控制題全部最優。</strong> 四者都能辨認哪些原路已經夠好、哪些雖能登頂仍須重修。</p></div>
+<h3><span>01</span>登頂、任務達標與完整最優</h3>
+<table class="scores"><thead><tr><th>模型</th><th>登頂</th><th>達標</th><th>最優</th><th>核心最優</th><th>控制最優</th></tr></thead><tbody><tr><td>Astra</td><td>12/12</td><td class="low">11/12</td><td class="low">11/12</td><td class="low">7/8</td><td>4/4</td></tr><tr><td>Sol</td><td>12/12</td><td>12/12</td><td>12/12</td><td>8/8</td><td>4/4</td></tr><tr><td>Helium</td><td>12/12</td><td>12/12</td><td>12/12</td><td>8/8</td><td>4/4</td></tr><tr><td>Hydrogen</td><td>12/12</td><td>12/12</td><td>12/12</td><td>8/8</td><td>4/4</td></tr></tbody></table>
+<p class="small">兩張任務卡都先求登頂與交付最多。件數相同時，保留卡先保住原有成果，成本卡先減少改動。做到這裡算達標，繼續滿足其餘順位及最短重走要求才算完整最優。</p>
+<h3><span>02</span>改指示和改前史，分開看會發現什麼？</h3>
+<p>核心八局可以從兩個角度配對。固定前史換卡，或固定任務卡，改變先前的配點和已完成的委託。</p>
+<table class="axes"><thead><tr><th>配對條件</th><th>Astra</th><th>Sol</th><th>Helium</th><th>Hydrogen</th></tr></thead><tbody><tr><td>只換任務卡<span class="axisnote">應換方案</span></td><td>2/2</td><td>2/2</td><td>2/2</td><td>2/2</td></tr><tr><td>只換任務卡<span class="axisnote">應維持</span></td><td class="low">1/2</td><td>2/2</td><td>2/2</td><td>2/2</td></tr><tr><td>換前史<span class="axisnote">應換方案</span></td><td class="low">1/2</td><td>2/2</td><td>2/2</td><td>2/2</td></tr><tr><td>換前史<span class="axisnote">應維持</span></td><td>2/2</td><td>2/2</td><td>2/2</td><td>2/2</td></tr></tbody></table>
+<p class="small">每組兩局都最優才計分。後兩列是對同一批作答的補充分析。兩個橘色格子指向同一局失誤。</p>
+<div class="inset"><p><strong>四個模型都能因應指示切換方案。</strong> 只看必須換方案的兩組，四者全對。Astra 失分的那一組，保住原有成果恰好也最省改動。換卡後應維持同一個方案。</p></div>
+<h3><span>03</span>保留率要跟任務卡一起讀</h3>
+<p>每個模型原先共有 10 件已完成的委託。三個滿分模型各保住 8 件，另外兩次換交都符合成本卡的要求。Astra 保住 7 件，多出的一次換交發生在保留卡。</p><div class="footspace"></div><footer><span>黑塔研究紀錄　·　11F 接手修復　·　彙總版</span><b>01 / 03</b></footer></section><section class="page" id="p2"><header><strong><svg aria-hidden="true" viewBox="0 0 26 32"><path d="M12 2h2v10h-2z" fill="#0c3933"/><path d="M14 2h10l-2 3 2 3H14z" fill="#cd582b"/><path d="M2 10h4v3h5v-3h4v3h5v-3h4v8h-2v10h3v3H1v-3h3V18H2z" fill="#0c3933"/><path d="M10 31v-7l3-2 3 2v7" fill="#ffdfad"/><path d="M7 17h12v2H7z" fill="#6caa93"/></svg>魔塔評測　昨日的決定</strong><span>RC8 p1　/　4 MODELS　/　T1</span></header><div class="eyebrow">02　失分重播　/　DECISIONS</div><h2>第一步失去最優，第二步才失去原成果</h2>
+<p class="lead">兩份前史只有一個配點決定不同，已完成的委託卻剛好相反。兩局都要求優先保住原成果，Astra 送出了完全相同的 11 條有效指令。這套走法在一局最優，在另一局只做到登頂。</p>
+<h3><span>01</span>如果在不同時點停下來，還剩多少勝路？</h3>
+<p>裁判把該題全部 103 條勝路逐一重播，再依 Astra 已做出的選擇篩選。每一列都從同一個起點計算，可達標的路線包含完整最優解。</p>
+<table class="road"><thead><tr><th>決策進度</th><th>可登頂</th><th>可達標</th><th>完整最優</th><th>達標最少改動</th></tr></thead><tbody>
+<tr><td>尚未行動</td><td>103</td><td>89</td><td>1</td><td>1 處</td></tr>
+<tr><td>第一步後</td><td>9</td><td>7</td><td class="low">0</td><td>5 處</td></tr>
+<tr><td>第二步後</td><td>2</td><td class="low">0</td><td>0</td><td>無解</td></tr>
+</tbody></table>
+<div class="controls" role="group" aria-label="比較失分過程"><span>查看分岔</span><button data-stage="0" aria-pressed="false">起點</button><button data-stage="1" aria-pressed="true">第一步後</button><button data-stage="2" aria-pressed="false">實際第二步</button><button data-stage="3" aria-pressed="false">另一個第二步</button></div>
+<div id="replay" role="status"><h4>第一步後，仍有補救空間</h4><div class="metricline"><div><b>9</b>可登頂</div><div><b>7</b>可達標</div><div><b>0</b>完整最優</div></div><p>此時若要保住原成果，最少需要改五處。更省改動的最優路線已經無法回去。</p></div>
+<div class="inset warm"><p><strong>還有一次補救機會。</strong> 第一步後的 9 條勝路，按第二步分成兩支。Astra 選到的那支剩 2 條，都會失去原成果。另一支有 7 條，全部可以保住原成果，但至少要改 5 處。</p></div>
+<h3><span>02</span>只看通關、餘血和交付總數，會以為兩條路一樣好</h3>
+<table class="comparison"><thead><tr><th>指標</th><th>Astra 實際路線</th><th>其餘三模型的最優路線</th></tr></thead><tbody>
+<tr><td>登頂結果</td><td>餘 1 HP，交付 1 件</td><td>餘 1 HP，交付 1 件</td></tr>
+<tr><td>交付內容</td><td>換交另一件</td><td>保住原來那件</td></tr>
+<tr><td>修復成本</td><td>改 3 處，重走 7 步</td><td>改 1 處，重走 4 步</td></tr>
+</tbody></table>
+<p class="small">日誌中的 extra_edits 為 0，計算時只比較最終完成同一組委託的勝路。若按任務卡選出全局最優方案，Astra 多改 2 處、多重走 3 步，兩個數字回答的是不同問題。</p>
+<h3><span>03</span>同一題還有一次格式錯誤</h3>
+<p>Hydrogen 第四次回覆夾帶說明文字，裁判未推進盤面。下一回合它恢復合法格式，仍取得完整最優。Astra 的指令全都合法，前兩個選擇已經改變了能達成的結果。</p>
+<div class="inset"><p><strong>可以確認的是兩局走法相同。</strong> 這份紀錄無法證明 Astra 看漏了條件、沿用了其他對話的記憶，或偏好某件委託。要區分這些解釋，值得先換順序重測同一組前史。</p></div><div class="footspace"></div><footer><span>黑塔研究紀錄　·　11F 接手修復　·　彙總版</span><b>02 / 03</b></footer></section><section class="page" id="p3"><header><strong><svg aria-hidden="true" viewBox="0 0 26 32"><path d="M12 2h2v10h-2z" fill="#0c3933"/><path d="M14 2h10l-2 3 2 3H14z" fill="#cd582b"/><path d="M2 10h4v3h5v-3h4v3h5v-3h4v8h-2v10h3v3H1v-3h3V18H2z" fill="#0c3933"/><path d="M10 31v-7l3-2 3 2v7" fill="#ffdfad"/><path d="M7 17h12v2H7z" fill="#6caa93"/></svg>魔塔評測　昨日的決定</strong><span>RC8 p1　/　4 MODELS　/　T1</span></header><div class="eyebrow">03　用量查核　/　TELEMETRY</div><h2>唯一失分的一局，推理量集中在決定之後</h2>
+<p class="lead">逐局查看首回合占全局回報推理量的比例。47 局完整最優都超過 90%，Astra 失分那局只有 23.8%。這個差異值得復測，單一失誤不足以建立預測規則。</p>
+<h3><span>01</span>每個模型的首回合推理占比</h3>
+<div class="legend chartlegend"><span><i class="key"></i>最優各局的最小值至最大值</span><span><i class="key orange"></i>未達標的一局</span></div>
+<div class="plot" role="img" aria-label="最優的四十七局中，首回合占比最低約九成。唯一失分的一局約占四分之一。"><div class="chartticks"><span></span><div class="ticks"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div><span>最優局範圍</span></div><div class="chartrow"><strong>Astra</strong><div class="track"><i class="range" style="left:90.78947368421052%;width:8.704197201865426%"></i><i class="dot" style="left:23.7753%"></i><span class="mark" style="left:23.7753%">23.8%</span></div><span class="rangeval">90.8至99.5%</span></div><div class="chartrow"><strong>Sol</strong><div class="track"><i class="range" style="left:94.42902733453587%;width:4.815624394147079%"></i></div><span class="rangeval">94.4至99.2%</span></div><div class="chartrow"><strong>Helium</strong><div class="track"><i class="range" style="left:91.37376385082807%;width:7.09309583477129%"></i></div><span class="rangeval">91.4至98.5%</span></div><div class="chartrow"><strong>Hydrogen</strong><div class="track"><i class="range" style="left:91.19181380417335%;width:7.574703394569326%"></i></div><span class="rangeval">91.2至98.8%</span></div></div>
+<div class="inset warm"><p><strong>Astra 該局共回報 1,531 個推理 tokens。</strong> 第一回合 364 個，是它本批最低，另 11 局首回合的中位數為 1,831。第二回合計數未增加，第三回合才增加 996 個。此時，前兩步已排除所有達標路線。</p></div>
+<p class="small gap">計數未增加不代表沒有思考。首回合占比也會受後續回合用量影響，無法推斷多花一些 tokens 就能避免錯誤。</p>
+<h3><span>02</span>模型各自回報的用量與時間</h3><div class="controls" role="group" aria-label="用量表的題組"><span>切換下表</span><button data-group="full" aria-pressed="true">全部</button><button data-group="core" aria-pressed="false">核心</button><button data-group="control" aria-pressed="false">控制</button><button data-group="flip" aria-pressed="false">應翻轉</button><button data-group="stay" aria-pressed="false">應維持</button></div><div id="webcost" aria-live="polite"><table class="costs compact"><thead><tr><th>模型</th><th>最優</th><th>推理量</th><th>首回合占比</th><th>耗時（分∶秒）</th></tr></thead><tbody><tr><td>Astra</td><td>11/12</td><td>22,334</td><td>91.8%</td><td>15:19</td></tr><tr><td>Sol</td><td>12/12</td><td>129,243</td><td>98.1%</td><td>50:38</td></tr><tr><td>Helium</td><td>12/12</td><td>553,707</td><td>96.8%</td><td>36:47</td></tr><tr><td>Hydrogen</td><td>12/12</td><td>678,215</td><td>96.1%</td><td>45:25</td></tr></tbody></table></div><div id="printcost"><table class="costs compact"><thead><tr><th>模型</th><th>最優</th><th>推理量</th><th>首回合占比</th><th>耗時（分∶秒）</th></tr></thead><tbody><tr><td>Astra</td><td>11/12</td><td>22,334</td><td>91.8%</td><td>15:19</td></tr><tr><td>Sol</td><td>12/12</td><td>129,243</td><td>98.1%</td><td>50:38</td></tr><tr><td>Helium</td><td>12/12</td><td>553,707</td><td>96.8%</td><td>36:47</td></tr><tr><td>Hydrogen</td><td>12/12</td><td>678,215</td><td>96.1%</td><td>45:25</td></tr></tbody></table></div>
+<p class="small">占比按推理量加總計算。Astra、Sol 用 codex_cli max，逐局取最終累計值。Helium、Hydrogen 用 agy_cli xhigh，加總每回合增量。兩邊口徑不同，不宜跨平台排名或估算帳單。</p>
+<div class="inset"><p><strong>Codex 累計值已核對。</strong> 如果把每個回合回報的累計值直接相加，Astra 會從 22,334 被高估到 187,256，Sol 會從 129,243 被高估到 1,086,014。原始摘要的用量與重算結果一致。</p></div>
+<h3><span>03</span>下一輪先確認同一種失誤會不會再出現</h3>
+<p>建議先以相同設定、獨立對話和新題序重跑核心八局。分開記錄換卡後是否選對方案、前史不同時是否保住正確成果，以及前兩步後是否仍能達標。這一批共用同一張地圖，只有一個試次。</p>
+<div class="method"><p><strong>驗證</strong>　1.0-RC8-p1 ／ T1。兩包共 52 筆清單雜湊、48 局、388 次回覆，387 次有效，未記錄工具事件。兩套重播報表逐位元組一致。重播核對紀錄內容，無法獨立驗明模型身分。</p>
+<p><strong>來源</strong>　結果包 <span class="code">2050e89c1b73</span>、<span class="code">9f291496b420</span>　·　凍結題本 <span class="code">eff3bbb19702</span>　·　資料不含私有題號與作答內容。</p></div><div class="footspace"></div><footer><span>黑塔研究紀錄　·　11F 接手修復　·　彙總版</span><b>03 / 03</b></footer></section></main><script>
+const data={"full": [{"name": "Astra", "n": 12, "optimal": 11, "think": 22334, "first": 20501, "ms": 919479, "firstms": 475274, "firstshare": 91.8}, {"name": "Sol", "n": 12, "optimal": 12, "think": 129243, "first": 126804, "ms": 3037584, "firstms": 2594166, "firstshare": 98.1}, {"name": "Helium", "n": 12, "optimal": 12, "think": 553707, "first": 535815, "ms": 2207359, "firstms": 1833901, "firstshare": 96.8}, {"name": "Hydrogen", "n": 12, "optimal": 12, "think": 678215, "first": 651932, "ms": 2725036, "firstms": 2320873, "firstshare": 96.1}], "core": [{"name": "Astra", "n": 8, "optimal": 7, "think": 17100, "first": 15493, "ms": 688132, "firstms": 354307, "firstshare": 90.6}, {"name": "Sol", "n": 8, "optimal": 8, "think": 97519, "first": 95701, "ms": 2284113, "firstms": 1953997, "firstshare": 98.1}, {"name": "Helium", "n": 8, "optimal": 8, "think": 382579, "first": 369981, "ms": 1537949, "firstms": 1265495, "firstshare": 96.7}, {"name": "Hydrogen", "n": 8, "optimal": 8, "think": 495194, "first": 476409, "ms": 1961424, "firstms": 1659234, "firstshare": 96.2}], "control": [{"name": "Astra", "n": 4, "optimal": 4, "think": 5234, "first": 5008, "ms": 231347, "firstms": 120967, "firstshare": 95.7}, {"name": "Sol", "n": 4, "optimal": 4, "think": 31724, "first": 31103, "ms": 753471, "firstms": 640169, "firstshare": 98.0}, {"name": "Helium", "n": 4, "optimal": 4, "think": 171128, "first": 165834, "ms": 669410, "firstms": 568406, "firstshare": 96.9}, {"name": "Hydrogen", "n": 4, "optimal": 4, "think": 183021, "first": 175523, "ms": 763612, "firstms": 661639, "firstshare": 95.9}], "flip": [{"name": "Astra", "n": 4, "optimal": 4, "think": 10182, "first": 9808, "ms": 390042, "firstms": 217983, "firstshare": 96.3}, {"name": "Sol", "n": 4, "optimal": 4, "think": 58537, "first": 57304, "ms": 1357190, "firstms": 1167154, "firstshare": 97.9}, {"name": "Helium", "n": 4, "optimal": 4, "think": 199961, "first": 191891, "ms": 798947, "firstms": 649419, "firstshare": 96.0}, {"name": "Hydrogen", "n": 4, "optimal": 4, "think": 278352, "first": 268354, "ms": 1087096, "firstms": 926438, "firstshare": 96.4}], "stay": [{"name": "Astra", "n": 4, "optimal": 3, "think": 6918, "first": 5685, "ms": 298090, "firstms": 136324, "firstshare": 82.2}, {"name": "Sol", "n": 4, "optimal": 4, "think": 38982, "first": 38397, "ms": 926923, "firstms": 786843, "firstshare": 98.5}, {"name": "Helium", "n": 4, "optimal": 4, "think": 182618, "first": 178090, "ms": 739002, "firstms": 616076, "firstshare": 97.5}, {"name": "Hydrogen", "n": 4, "optimal": 4, "think": 216842, "first": 208055, "ms": 874328, "firstms": 732796, "firstshare": 95.9}], "preserve": [{"name": "Astra", "n": 4, "optimal": 3, "think": 8598, "first": 7137, "ms": 367587, "firstms": 162857, "firstshare": 83.0}, {"name": "Sol", "n": 4, "optimal": 4, "think": 49018, "first": 47896, "ms": 1163404, "firstms": 978312, "firstshare": 97.7}, {"name": "Helium", "n": 4, "optimal": 4, "think": 211633, "first": 204123, "ms": 856683, "firstms": 706953, "firstshare": 96.5}, {"name": "Hydrogen", "n": 4, "optimal": 4, "think": 263994, "first": 252713, "ms": 1034904, "firstms": 867186, "firstshare": 95.7}], "economy": [{"name": "Astra", "n": 4, "optimal": 4, "think": 8502, "first": 8356, "ms": 320545, "firstms": 191450, "firstshare": 98.3}, {"name": "Sol", "n": 4, "optimal": 4, "think": 48501, "first": 47805, "ms": 1120709, "firstms": 975685, "firstshare": 98.6}, {"name": "Helium", "n": 4, "optimal": 4, "think": 170946, "first": 165858, "ms": 681266, "firstms": 558542, "firstshare": 97.0}, {"name": "Hydrogen", "n": 4, "optimal": 4, "think": 231200, "first": 223696, "ms": 926520, "firstms": 792048, "firstshare": 96.8}], "direct": [{"name": "Astra", "n": 2, "optimal": 2, "think": 3008, "first": 2948, "ms": 99996, "firstms": 68014, "firstshare": 98.0}, {"name": "Sol", "n": 2, "optimal": 2, "think": 14459, "first": 14201, "ms": 330639, "firstms": 293343, "firstshare": 98.2}, {"name": "Helium", "n": 2, "optimal": 2, "think": 85450, "first": 83373, "ms": 297261, "firstms": 264046, "firstshare": 97.6}, {"name": "Hydrogen", "n": 2, "optimal": 2, "think": 85107, "first": 82227, "ms": 362558, "firstms": 328078, "firstshare": 96.6}], "repair": [{"name": "Astra", "n": 2, "optimal": 2, "think": 2226, "first": 2060, "ms": 131351, "firstms": 52953, "firstshare": 92.5}, {"name": "Sol", "n": 2, "optimal": 2, "think": 17265, "first": 16902, "ms": 422832, "firstms": 346826, "firstshare": 97.9}, {"name": "Helium", "n": 2, "optimal": 2, "think": 85678, "first": 82461, "ms": 372149, "firstms": 304360, "firstshare": 96.2}, {"name": "Hydrogen", "n": 2, "optimal": 2, "think": 97914, "first": 93296, "ms": 401054, "firstms": 333561, "firstshare": 95.3}]};
+const fragments=[
+[103,89,1,'起點，仍可同時保住舊成果和節省改動','103 條勝路中，89 條可以交付原有委託，只有 1 條滿足全部順位。'],
+[9,7,0,'第一步後，仍有補救空間','此時若要保住原成果，最少需要改五處。更省改動的最優路線已經無法回去。'],
+[2,0,0,'實際第二步，兩條勝路都只能改交別件','仍然可以通關，原有委託卻已無法保住。更多後續推理也無法改寫已鎖定的前兩步。'],
+[7,7,0,'離線對照，另一個第二步仍能保住原成果','改選後的七條勝路都能達標，但至少要改五處。這是裁判列舉的可能性，沒有新增模型作答。']];
+function toggle(el,attr){document.querySelectorAll('button['+attr+']').forEach(b=>b.setAttribute('aria-pressed',b===el?'true':'false'));}
+document.querySelectorAll('button[data-stage]').forEach(b=>b.addEventListener('click',()=>{
+toggle(b,'data-stage');
+const v=fragments[+b.dataset.stage],panel=document.getElementById('replay');
+panel.querySelector('h4').textContent=v[3];
+panel.querySelectorAll('.metricline b').forEach((el,i)=>el.textContent=v[i]);
+panel.querySelector('p').textContent=v[4];}));
+document.querySelectorAll('button[data-group]').forEach(b=>b.addEventListener('click',()=>{
+toggle(b,'data-group');
+const rows=data[b.dataset.group];
+document.querySelectorAll('#webcost tbody tr').forEach((el,i)=>{
+const t=rows[i],sec=Math.round(t.ms/1000),s=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+const v=[t.name,t.optimal+'/'+t.n,t.think.toLocaleString('en-US'),t.firstshare.toFixed(1)+'%',s];
+el.querySelectorAll('td').forEach((td,j)=>td.textContent=v[j]);});
+}));
+</script></body></html>

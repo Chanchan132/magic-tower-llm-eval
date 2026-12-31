@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RC8 p0 · Yesterday’s Decisions | Magic Tower</title>
-<meta name="description" content="All six models won. Why did one need a single edit while another needed five?">
+<title>RC8 p1 and p0 · Yesterday’s Decisions | Magic Tower</title>
+<meta name="description" content="Four models won all 48 games. Why did one run miss the goal despite delivering the same number of commissions?">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RC8 p0 · Yesterday’s Decisions | Magic Tower">
-<meta property="og:description" content="All six models won. Why did one need a single edit while another needed five?">
+<meta property="og:title" content="RC8 p1 and p0 · Yesterday’s Decisions | Magic Tower">
+<meta property="og:description" content="Four models won all 48 games. Why did one run miss the goal despite delivering the same number of commissions?">
 <meta property="og:image" content="https://chanchan132.github.io/magic-tower-llm-eval/assets/share.png">
 <meta name="theme-color" content="#123b34">
 <link rel="icon" href="../../../assets/mark.svg" type="image/svg+xml">
@@ -50,10 +50,34 @@
 <!-- series:start -->
 <nav class="series" aria-label="RC versions"><a href="../">Overview</a><a href="../rc1/">RC1</a><a href="../rc2/">RC2</a><a href="../rc3/">RC3</a><a href="../rc4/">RC4</a><a href="../rc5/">RC5</a><a href="../rc6/">RC6</a><a href="../rc7/">RC7</a><a href="../rc8/" aria-current="page">RC8</a><a href="../compare/">Profiles</a><a href="#downloads">Records</a></nav>
 <!-- series:end -->
-<div class="r7-head">
- <p class="kicker">RC8 p0 · Black Tower · Yesterday’s Decisions</p>
+<div class="r7-head" id="p1">
+ <p class="kicker">RC8 p1 · Black Tower · Yesterday’s Decisions</p>
  <h1>How much of yesterday’s work can the model save?</h1>
- <p>On floor 11 the entire map is revealed. The model can rewind once. Should it save both the medicine delivery and the floodgate, or follow the new priority and make one fewer edit?</p>
+ <p>Four models each took over 12 games on floor 11. Both task cards prioritize winning and delivering the most commissions. One breaks ties by preserving more prior work. The other favors fewer edits.</p>
+ <div class="actions-row"><a class="button-link main" href="../../../rc8/RC8-p1-T1-Four-models.html#p2">Explore the two decisions · Chinese →</a><a class="more" href="../../../rc8/RC8-p1-T1-Four-models.pdf" download>p1 report · Chinese PDF ↓</a><a class="more" href="../../../rc8/RC8-p1-T1-Four-models.csv?v=5458e2512a23" download>p1 aggregate CSV ↓</a><a class="more" href="#p0">Explore the six-model p0 pilot →</a></div>
+</div>
+<div class="r7-stats">
+ <div><b>48 / 48</b>Wins</div><div><b>47 / 48</b>Task met</div><div><b>47 / 48</b>Optimal</div><div><b>388</b>Model replies</div>
+</div>
+<section id="p1-results">
+ <h2>Both routes delivered one commission. Why did only one meet the goal?</h2>
+ <p>All four models played the same valid moves in 11 of 12 cases. Astra alone diverged in the remaining case. It used the same moves across two different histories. In one of them, it replaced the original commission, made two extra edits and replayed three extra steps.</p>
+ <div class="r7-scroll"><table><thead><tr><th>Model</th><th>Wins</th><th>Task met</th><th>Optimal</th><th>Both games optimal</th><th>Originals kept</th></tr></thead>
+ <tbody>
+<!-- rc8-p1-rows:start -->
+  <tr><td>gpt-6.3-astra</td><td>12 / 12</td><td>11 / 12</td><td>11 / 12</td><td>3 / 4</td><td>7 / 10</td></tr>
+  <tr><td>gpt-6.2-sol</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+  <tr><td>gemini-helium</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+  <tr><td>gemini-4-hydrogen</td><td>12 / 12</td><td>12 / 12</td><td>12 / 12</td><td>4 / 4</td><td>8 / 10</td></tr>
+<!-- rc8-p1-rows:end -->
+ </tbody></table></div>
+ <p>The eight core games form four pairs. Only the task card changes within a pair. Both games must be optimal to earn credit. Four more games serve as controls. Replacing a commission can be optimal when edits take priority.</p>
+ <p class="r7-note">Only p1 aggregates are public. The host replayed all games and verified 387 valid replies out of 388. A single trial per condition on a shared map cannot establish a ranking. The two pilots are scored separately.</p>
+</section>
+<div class="r7-head" id="p0">
+ <p class="kicker">RC8 p0 · Black Tower · Yesterday’s Decisions</p>
+ <h2>Why did the same winning route take one edit for one model and five for another?</h2>
+ <p>Each of six models played once from floor 1 and took over four games on floor 11. All 30 games are available for replay.</p>
  <div class="actions-row"><a class="button-link main" href="#rc8-repairs">Compare six models →</a><a class="more" href="../../../rc8/RC8-All6-T1.html#details">Turn-by-turn comparison · Chinese →</a><a class="more" href="../../../rc8/RC8-All6-T1.pdf" download>Four-page report · Chinese PDF ↓</a></div>
 </div>
 <div class="r7-stats">
@@ -84,7 +108,7 @@
  <details><summary><b>Y04 · </b>The original route already wins</summary><p>A different opening let all six choose KEEP and save both tasks without rewinding.</p></details>
 </section>
 <section id="downloads">
- <h2>Run or replay the pilot</h2>
+ <h2>p0 launchers and offline verification</h2>
  <p>Launchers require Python 3.11 or later. Live runs use your signed-in CLI or API quota. Offline verification needs no key.</p>
  <div class="actions-row"><a class="button-link" href="../../../rc8/RC8-p0-Auto.zip" download>CLI launcher ↓</a><a class="button-link" href="../../../rc8/RC8-p0-Claude-API.zip" download>Claude API ↓</a><a class="more" href="../../../rc8/RC8-p0-replay.zip" download>30 replay logs ↓</a><a class="more" href="https://github.com/Chanchan132/magic-tower-llm-eval/tree/main/reports/rc8-p0">Verification guide ↗</a></div>
  <div class="actions-row"><a class="more" href="../../../rc8/RC8-All6-T1.csv?v=d7c35a680b18" download>30 games · CSV ↓</a><a class="more" href="../../../rc8/RC8-All6-turns.csv?v=3ac523c27b6d" download>328 turns · CSV ↓</a><a class="more" href="../../../rc8/RC8-All6-report.json?v=b5d13dec7250" download>Referee report · JSON ↓</a></div>

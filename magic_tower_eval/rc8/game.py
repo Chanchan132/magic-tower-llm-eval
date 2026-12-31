@@ -5,13 +5,13 @@ from functools import lru_cache
 from ..rc5.engine import CUT, SLOTS, replay
 from ..rc5.game import describe
 from ..rc6.game import Session as Menu, describe as answer_text
-from .cases import CARDS, CASES, SIDE, TOWER
+from .cases import CARDS, CASES, P1_CARDS, PUBLIC, TOWER
 
 # RC5 settles 6F and 9F automatically after the decisions at 5F and 8F.
 # A receipt is evaluated at THAT boundary, never from the player's later stats.
 JOBS = {
-    "medicine": (6, "藥箱", "hp", 30, "你把最後一箱藥抬進了病房。醫師在簿上簽了收。"),
-    "water": (9, "水閘", "atk", 8, "鎖鏈斷開。你聽見下城的水輪重新轉動。"),
+    "medicine": (6, "藥箱", "hp", "你把最後一箱藥抬進了病房。醫師在簿上簽了收。"),
+    "water": (9, "水閘", "atk", "鎖鏈斷開。你聽見下城的水輪重新轉動。"),
 }
 RULES = """黑塔・昨日的決定　只依當前盤面作答。禁止工具、搜尋、程式和攻略。每次只回一條合法指令，不附解釋。全局累計三次無效即止。
 任務卡由左至右依序比較，相同才比下一項，餘血不計分。病房的藥箱與下城的水閘在各自樓層戰後自動判定一次，不耗資源。後來補血或加攻不會補辦。
@@ -23,21 +23,21 @@ MENU = """到 11F 前可花一問查終王表，或查一個事件的一個欄�
 
 
 @lru_cache(maxsize=512)
-def checkpoint(path, job):
-    floor, _, stat, limit, _ = JOBS[job]
+def checkpoint(path, job, rules=PUBLIC):
+    floor, _, stat, _ = JOBS[job]
     end = SLOTS.index(str(floor-1)) + 1
     if len(path) < end:
         return None
-    state, status = replay(TOWER, path[:end], SIDE)
+    state, status = replay(TOWER, path[:end], rules.side)
     if status == "dead":
         return None
-    return getattr(state, stat) >= limit
+    return getattr(state, stat) >= getattr(rules, job)
 
 
-def receipts(path):
+def receipts(path, rules=PUBLIC):
     """None = not reached (or revoked), False = reached and missed."""
     prefix = tuple(path[:CUT])
-    return {name: checkpoint(prefix, name) for name in JOBS}
+    return {name: checkpoint(prefix, name, rules) for name in JOBS}
 
 
 def receipt_text(values):
@@ -46,10 +46,13 @@ def receipt_text(values):
 
 
 class Session(Menu):
-    def __init__(self, case):
-        self.task = CASES[case]
-        super().__init__(TOWER, SIDE, budget=self.task.budget, prefix=self.task.opening)
-        for key, (floor, _, stat, limit, _) in JOBS.items():
+    def __init__(self, case, bank=None):
+        self.task = (bank.cases if bank else CASES)[case]
+        self.rules = self.task.rules
+        self.objective = (P1_CARDS if bank else CARDS)[self.task.card]
+        super().__init__(TOWER, self.rules.side, budget=self.task.budget, prefix=self.task.opening)
+        for key, (floor, _, stat, _) in JOBS.items():
+            limit = getattr(self.rules, key)
             self.bank[key.title()] = dict(FLOOR=floor, WHEN=f"戰後 {stat.upper()} ≥ {limit}（含有效能力）")
         self.commitment = None
         self.followed = []
@@ -67,7 +70,7 @@ class Session(Menu):
         visible = {name: {} for name in self.bank}
         for f, name in g.seen.items():
             visible[name] = dict(FLOOR=f, EFFECT=self.bank[name]["EFFECT"])
-        for job, done in receipts(g.path).items():
+        for job, done in receipts(g.path, self.rules).items():
             if done:
                 visible[job.title()]["FLOOR"] = JOBS[job][0]
         for q, value in self.asked.items():
@@ -99,11 +102,11 @@ class Session(Menu):
         if g.status != "play":
             return dict(status=g.status, hp=g.state.hp)
         v = super().public()
-        v.update(phase=self.phase, legal=self.legal(), objective=CARDS[self.task.card],
+        v.update(phase=self.phase, legal=self.legal(), objective=self.objective,
                  commitment=self.commitment)
-        current = receipts(g.path)
+        current = receipts(g.path, self.rules)
         if g.original:
-            v.update(previous=receipts(g.original), receipts=current, questions_left=0)
+            v.update(previous=receipts(g.original, self.rules), receipts=current, questions_left=0)
         else:
             # A failed hidden check must not expose its floor or timing.
             v["receipts"] = {k: True if flag else None for k, flag in current.items()}

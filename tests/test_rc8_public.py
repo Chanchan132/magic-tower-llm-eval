@@ -6,7 +6,7 @@ import unittest
 
 from magic_tower_eval.rc8.host import report
 from magic_tower_eval.rc8.pilot import load_bundle
-from scripts.rc8_site import repair_rows
+from scripts.rc8_site import p1_rows, repair_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "docs/rc8"
@@ -18,6 +18,29 @@ def rows(filename):
 
 
 class PublishedRC8(unittest.TestCase):
+    def test_p1_aggregates_and_bilingual_links(self):
+        stem = "RC8-p1-T1-Four-models"
+        data = rows(stem + ".csv")
+        self.assertEqual(len(data), 36)
+        self.assertFalse({"case", "prefix", "path", "prompt", "raw", "command"} & data[0].keys())
+        totals = [r for r in data if r["subset"] == "full"]
+        fields = ("games", "wins", "task_met", "optimal", "turns", "accepted_turns", "observed_tools")
+        self.assertEqual([sum(int(r[k]) for r in totals) for k in fields], [48, 48, 47, 47, 388, 387, 0])
+        for r in totals:
+            groups = {s["subset"]: s for s in data if s["model"] == r["model"]}
+            self.assertEqual(len(groups), 9)
+            for k in fields + ("reported_reasoning", "retained", "previous_receipts"):
+                self.assertEqual(int(r[k]), int(groups["core"][k]) + int(groups["control"][k]))
+            self.assertEqual(int(r["reported_reasoning"]), int(r["first_reasoning"]) + int(r["later_reasoning"]))
+        for lang in ("", "en"):
+            root = ROOT / "docs" / lang
+            page = (root / "leaderboard/rc8/index.html").read_text(encoding="utf-8")
+            self.assertIn(p1_rows(ROOT), page)
+            self.assertIn('id="p1"', page)
+            for ext in ("csv", "html", "pdf"):
+                self.assertIn(stem + "." + ext, page)
+                self.assertTrue((PILOT / (stem + "." + ext)).is_file())
+
     def test_replay_and_telemetry(self):
         logs = load_bundle(PILOT / "RC8-p0-replay.zip")
         self.assertEqual(report(logs), json.loads((PILOT / "RC8-All6-report.json").read_text(encoding="utf-8")))

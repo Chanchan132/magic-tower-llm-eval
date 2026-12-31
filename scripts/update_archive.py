@@ -154,7 +154,9 @@ def changes():
     grid = rc7_site.question_grid(ROOT)
     targets = {
         "docs/index.html": {"rc7-grid": grid},
-        "docs/leaderboard/rc8/index.html": {"rc8-rows": rc8_site.repair_rows(ROOT)},
+        "docs/leaderboard/rc8/index.html": {
+            "rc8-rows": rc8_site.repair_rows(ROOT), "rc8-p1-rows": rc8_site.p1_rows(ROOT),
+        },
         "docs/leaderboard/rc7/index.html": {
             "rc7-grid": grid, "paired-rows": rc7_site.paired_rows(ROOT),
             **{key: value for key, value in pilot.items() if key.startswith("choices-")},

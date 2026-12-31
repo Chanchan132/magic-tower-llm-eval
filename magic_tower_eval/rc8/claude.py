@@ -142,7 +142,9 @@ def choose_model(key):
 def wizard(args):
     from .pilot import pilot
 
-    print("RC8 p0　黑塔・昨日的決定　｜　Claude API")
+    bank = getattr(args, "bank", None)
+    version = "p1" if bank else "p0"
+    print(f"RC8 {version}　黑塔・昨日的決定　｜　Claude API")
     print("將向 api.anthropic.com 查詢模型。輸入 RUN 後才會送出遊戲題目，逐回合計費。")
     key = key_from_user(interactive=True)
     if not key:
@@ -150,18 +152,25 @@ def wizard(args):
     model = choose_model(key)
     if not model:
         return 0
-    print("1　只試 Y04（預設）　　2　完整五局　　3　Y01、Y02、Y03")
-    which = input("施測範圍　").strip() or "1"
-    cases = {"1": ["Y04"], "2": None, "3": ["Y01", "Y02", "Y03"]}
-    if which not in cases:
-        raise ValueError("施測範圍請填 1、2 或 3。")
+    if bank:
+        from .pilot import choose_scope
+        selected = bank.order(args.trial, choose_scope())
+    else:
+        print("1　只試 Y04（預設）　　2　完整五局　　3　Y01、Y02、Y03")
+        which = input("施測範圍　").strip() or "1"
+        cases = {"1": ["Y04"], "2": None, "3": ["Y01", "Y02", "Y03"]}
+        if which not in cases:
+            raise ValueError("施測範圍請填 1、2 或 3。")
+        selected = cases[which]
     effort = input("推理設定，Enter 採模型預設。支援時可填 adaptive 或 low / medium / high / xhigh / max　").strip() or None
+    if bank:
+        print("若沿用 p0 高推理設定，請確認模型額度並填入 65536。")
     raw = input(f"單回合 max_tokens，Enter 採 {DEFAULT_LIMIT}　").strip()
     if raw and not raw.isdecimal():
         raise ValueError("輸出上限請填正整數。")
     cap = int(raw or DEFAULT_LIMIT)
     validate(model, effort, cap)
-    job = Namespace(auto=False, player=[["anthropic", model]], cases=cases[which],
+    job = Namespace(auto=False, player=[["anthropic", model]], cases=selected, bank=bank,
                     trial=args.trial, timeout=args.timeout, effort=effort, max_tokens=cap,
                     out=args.out, dry_run=True)
     pilot(job)

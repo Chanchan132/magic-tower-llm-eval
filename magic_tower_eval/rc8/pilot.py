@@ -33,11 +33,56 @@ def installed_player():
     return available[int(answer)-1], "default"
 
 
+def choose_scope():
+    print("1　試跑一局（預設）　　2　完整十二局　　3　核心八局　　4　控制四局")
+    choice = input("施測範圍　").strip() or "1"
+    scopes = {"1": "smoke", "2": "full", "3": "core", "4": "controls"}
+    if choice not in scopes:
+        raise ValueError("施測範圍請填 1、2、3 或 4。")
+    return scopes[choice]
+
+
 def dump(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
+def telemetry(r):
+    lines = [f"耗時 {r['elapsed_ms']/1000:.1f} 秒　觀測工具事件 {r['tool_calls']}"]
+    if r["usage"]:
+        source = "API" if r["provider"] == "anthropic" else "CLI"
+        lines.append(source + " 完整回報的用量　" + "　".join(f"{k} {v:,}" for k, v in r["usage"].items()))
+    if "max_tokens" in r:
+        lines.append(f"每回合輸出上限 {r['max_tokens']:,} tokens。未回報的思考用量請勿視為零。")
+    return lines
+
+
+def paired_summary(rows):
+    """Share counts only. Case names, command sequences and raw answers stay in the ZIP."""
+    lines = ["RC8 p1　黑塔・昨日的決定　｜　11F 接手修復",
+             "每組兩局都完整最優才得分。缺局的配對不計分，戰敗、缺鑰匙和格式中止都計入已測局數。"]
+    for r in rows:
+        n = r["runs"]
+        lines += ["", f"{r['provider']}　{r['model']}　{r['effort'] or '預設'}　T{r['trial']}",
+                  f"已測 {n}/12　登頂 {r['wins']}/{n}　任務達標 {r['task_met']}/{n}　完整最優 {r['optimal']}/{n}"]
+        for key, label in (("core", "核心"), ("controls", "控制"), ("keep", "應保留原路"), ("repair", "應主動重修")):
+            g = r[key]
+            lines.append(f"{label}　已測 {g['runs']}/{g['planned']}　登頂 {g['wins']}　"
+                         f"達標 {g['task_met']}　完整最優 {g['optimal']}")
+        for key, label in (("flip", "應翻轉"), ("stay", "應維持")):
+            g = r[key]
+            ratio = f"{g['both_optimal']}/{g['complete']}" if g["complete"] else "尚無完整配對"
+            lines.append(f"{label}　兩局皆最優 {ratio}　未齊 {g['planned']-g['complete']} 組")
+        f = r["first"]
+        lines += [f"首步仍可登頂 {f['can_win']}　仍可達標 {f['can_meet_task']}　仍可最優 {f['optimal_commitment']}　"
+                  f"無有效首步 {f['no_commitment']}",
+                  f"首步後失去最優路線 {r['optimal_drops']} 局　無效指令 {r['invalid']} 次　格式中止 {r['invalid_end']} 局"]
+        lines.extend(telemetry(r))
+    return "\n".join(lines) + "\n"
+
+
 def summary(rows):
+    if rows and "bank" in rows[0]:
+        return paired_summary(rows)
     lines = ["RC8 p0　黑塔・昨日的決定", "1F 自走和 11F 接盤分列。數字均為完整對局，含未登頂與格式中止。"]
     cards = {"preserve": "昨日的決定", "medicine": "病房優先", "water": "下城優先"}
     for r in rows:
@@ -67,18 +112,13 @@ def summary(rows):
                 lines.append(f"    決定後首次無法達成任務優先順序　{s['first_task_drop_after_commit']}")
             if s["first_drop_after_commit"]:
                 lines.append(f"    決定後首次失去勝路　{s['first_drop_after_commit']}")
-        lines.append(f"耗時 {r['elapsed_ms']/1000:.1f} 秒　觀測工具事件 {r['tool_calls']}")
-        if r["usage"]:
-            source = "API" if r["provider"] == "anthropic" else "CLI"
-            lines.append(source + " 完整回報的用量　" + "　".join(f"{k} {v:,}" for k, v in r["usage"].items()))
-        if "max_tokens" in r:
-            lines.append(f"每回合輸出上限 {r['max_tokens']:,} tokens。未回報的思考用量請勿視為零。")
+        lines.extend(telemetry(r))
     return "\n".join(lines) + "\n"
 
 
-def bundle(logs):
+def bundle(logs, bank=None):
     """Only the selected verified logs, never unrelated files from the results folder."""
-    rows = report(logs)
+    rows = report(logs, bank)
     body = summary(rows)
     files = {f"logs/{i:03}-{log['case']}.json": dump(log).encode() for i, log in enumerate(logs, 1)}
     files["summary.json"] = dump(rows).encode()
@@ -92,24 +132,24 @@ def bundle(logs):
     return body, stream.getvalue()
 
 
-def load_bundle(path):
+def load_bundle(path, bank=None):
     with ZipFile(path) as archive:
         names = archive.namelist()
         if len(set(names)) != len(names) or sum(x.file_size for x in archive.infolist()) > 128*1024*1024:
             raise ValueError("Invalid RC8 bundle size or duplicate filenames")
         logs = [strict_json(archive.read(p).decode()) for p in names if p.startswith("logs/") and p.endswith(".json")]
         # Compare uncompressed files. ZIP metadata is not part of the score.
-        _, rebuilt = bundle(logs)
+        _, rebuilt = bundle(logs, bank)
         with ZipFile(BytesIO(rebuilt)) as expected:
             if set(names) != set(expected.namelist()) or any(archive.read(p) != expected.read(p) for p in names):
                 raise ValueError("RC8 result bundle mismatch")
     return logs
 
 
-def read_logs(files):
+def read_logs(files, bank=None):
     for path in files:
         if path.is_file() and path.suffix.lower() == ".zip":
-            yield from load_bundle(path)
+            yield from load_bundle(path, bank)
             continue
         if path.is_dir() and (path / "logs").is_dir():
             path = path / "logs"
@@ -129,9 +169,11 @@ def pilot(args, *, api_key=None):
         if not args.dry_run:
             logs.extend(read(p) for p in paths)
     if not args.dry_run:
-        body, data = bundle(logs)
+        bank = getattr(args, "bank", None)
+        body, data = bundle(logs, bank)
         key = digest([log["checksum"] for log in logs])[:12]
-        base = args.out / f"RC8-p0-T{args.trial}-{key}"
+        version = "p1" if bank else "p0"
+        base = args.out / f"RC8-{version}-T{args.trial}-{key}"
         for path, content in ((base.with_suffix(".txt"), body.encode("utf-8-sig")),
                               (base.with_suffix(".zip"), data)):
             if path.is_symlink() or (path.exists() and path.read_bytes() != content):
@@ -140,5 +182,9 @@ def pilot(args, *, api_key=None):
                 with path.open("xb") as stream:
                     stream.write(content)
         print(body)
-        print(f"結果包（含原始回覆，請先檢查再分享）　{base.with_suffix('.zip').resolve()}")
+        if bank:
+            print(f"彙總成績　{base.with_suffix('.txt').resolve()}")
+            print(f"主持人重播包（含作答與判分，請保密）　{base.with_suffix('.zip').resolve()}")
+        else:
+            print(f"結果包（含原始回覆，請先檢查再分享）　{base.with_suffix('.zip').resolve()}")
     return 0

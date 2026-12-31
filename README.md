@@ -12,9 +12,15 @@
 
 > 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
+## RC8 p1 · 換了前史，還能保住原本的成果嗎？
+
+**[四模型試測](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/#p1)** · [互動重播](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-p1-T1-Four-models.html#p2) · [研究報告 PDF](docs/rc8/RC8-p1-T1-Four-models.pdf) · [彙總 CSV](docs/rc8/RC8-p1-T1-Four-models.csv) · [計分與查核](reports/rc8-p1/)
+
+四個模型各從 11F 接手同一批 12 題。48 局都登頂，47 局完整最優。唯一失分那局也交付了一件委託，卻換掉了原先完成的那件。這是單塔、單次試測，僅公開彙總資料。
+
 ## RC8 p0 · 黑塔・昨日的決定
 
-**[看六個模型怎麼修](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/)** · [逐回合比較](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-All6-T1.html#details) · [研究報告 PDF](docs/rc8/RC8-All6-T1.pdf) · [30 局重播與驗算](reports/rc8-p0/)
+**[看六個模型怎麼修](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/#p0)** · [逐回合比較](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-All6-T1.html#details) · [研究報告 PDF](docs/rc8/RC8-All6-T1.pdf) · [30 局重播與驗算](reports/rc8-p0/)
 
 六個模型各自走一局、接手四局。30 局都登頂，29 局達標，28 局完整最優。自走局最後都走上同一條勝路，修復成本卻從 1 處到 5 處。這是公開單塔試測，與正式歸檔分開計算。
 

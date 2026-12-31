@@ -23,3 +23,6 @@ desktop.ini
 /runs/
 /private/
 **/host/
+RC8-p1-Host/
+RC8-p1-*.zip
+p1-*-T*.json

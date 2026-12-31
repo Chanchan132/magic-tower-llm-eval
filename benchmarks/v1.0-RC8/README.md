@@ -8,6 +8,20 @@
 
 [六模型結果與重播](../../reports/rc8-p0/) · [CLI 自動施測包](../../docs/rc8/RC8-p0-Auto.zip) · [Claude API 施測包](../../docs/rc8/RC8-p0-Claude-API.zip)
 
+## p1 主持人版
+
+[四模型試測與計分](../../reports/rc8-p1/) · [主持人操作說明](P1-HOST.txt)
+
+p1 從 11F 接手，包含四組換卡對照與四局控制題。公開倉庫提供裁判與施測工具，凍結題本由主持人另行保管。下列命令需要本機的 `private/RC8-p1/bank.json`，只進行核對、預演和打包，不會呼叫模型。
+
+```sh
+python3 -m magic_tower_eval rc8 audit --bank private/RC8-p1/bank.json
+python3 -m magic_tower_eval rc8 pilot --bank private/RC8-p1/bank.json --player codex_cli default --scope full --dry-run
+python3 -m scripts.build_rc8_p1 --bank private/RC8-p1/bank.json --out private/RC8-p1-Host.zip
+```
+
+打包結果包含私有題本。請將施測包、結果 ZIP 和逐局日誌留在主持人端。原始碼未指定 `--bank` 時維持 p0，以下均為 p0 說明。
+
 ## 自動施測
 
 **Claude API**　執行 `python3 -m magic_tower_eval rc8 claude`，依提示在本機隱藏輸入 Anthropic 金鑰，選擇帳戶可用的模型與試測範圍。也可用 `python3 -m scripts.build_rc8_pilot --claude-api --out RC8-p0-Claude-API.zip` 製作獨立啟動包。詳見 [API 施測與費用說明](CLAUDE-API.txt)。舊版施測包不接受直接 API 紀錄，請使用新版驗算。

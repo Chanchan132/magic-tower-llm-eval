@@ -11,7 +11,7 @@ MODULES = {
     "rc1": "__init__ cli engine protocol study",
     "rc5": "__init__ engine game oracle",
     "rc6": "__init__ game",
-    "rc8": "__init__ analysis cases claude cli game host pilot study",
+    "rc8": "__init__ analysis bank cases claude cli game host pilot study",
 }
 
 ENTRY = r'''import sys
