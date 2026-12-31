@@ -15,7 +15,8 @@ class ReleasePages(unittest.TestCase):
         for lang in ("", "en"):
             root = ROOT / "docs" / lang
             home = (root / "index.html").read_text(encoding="utf-8")
-            self.assertIn("RC1–RC7", home)
+            self.assertIn("RC1–RC8", home)
+            self.assertIn('href="./leaderboard/rc8/"', home)
             self.assertNotIn("(Chinese)", home)
             self.assertIn('href="./playground/rc7/"', home)
             self.assertIn('href="./leaderboard/rc7/"', home)
@@ -54,7 +55,7 @@ class ReleasePages(unittest.TestCase):
     def test_series_navigation_and_data_ownership(self):
         markers = {"rc1": 'id="models"', "rc2": 'id="wcr"', "rc3": 'class="long-fights"',
                    "rc4": 'id="rc4-tables"', "rc5": 'id="plan-3"', "rc6": 'id="drug-fork"',
-                   "rc7": 'id="rc7-explorer"', "compare": 'id="radar-ui"'}
+                   "rc7": 'id="rc7-explorer"', "rc8": 'id="rc8-repairs"', "compare": 'id="radar-ui"'}
         for lang in ("", "en"):
             board = ROOT / "docs" / lang / "leaderboard"
             hub = (board / "index.html").read_text(encoding="utf-8")

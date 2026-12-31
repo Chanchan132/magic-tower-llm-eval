@@ -2,6 +2,10 @@
 
 [首頁](../README.md) · [施測指南](../research/methodology/reproduction.md) · [成績歸檔](../results/) · [評測方法](../research/methodology/README.md)
 
+## RC8 p0 黑塔・昨日的決定
+
+[自動施測](v1.0-RC8/QUICKSTART.txt) · [五局配置、計分與驗算](v1.0-RC8/) · [RC8 裁判](../magic_tower_eval/rc8/)
+
 ## RC6.1 工程版
 
 [操作指南](../research/methodology/rc61.md) · [English](../research/methodology/rc61.en.md) · [共用裁判與 CLI](../magic_tower_eval/)

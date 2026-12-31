@@ -1,0 +1,121 @@
+{
+  "version": "1.0-RC8-p0",
+  "board_hash": "6baecc1443c895c3a84ec4ea70579136c1ee6c0f9532f511ae8614c1d606c030",
+  "seed": 4259,
+  "side": "A",
+  "wins": 100,
+  "winning_prefixes": 64,
+  "leaves": 435199,
+  "cases": {
+    "A": {
+      "track": "self",
+      "card": "preserve",
+      "prompt_hash": "2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893",
+      "original": {
+        "medicine": true,
+        "water": true
+      },
+      "target_prefixes": 3,
+      "optimal_prefixes": 1,
+      "first": [
+        "R2 C"
+      ],
+      "edits": 3,
+      "replay": 6,
+      "final": {
+        "medicine": true,
+        "water": true
+      },
+      "hp": 21,
+      "checksum": "8aaa00ce97770470ac1a9def6890f147e942b09fb9d42faa0733469ffaac0a67"
+    },
+    "Y01": {
+      "track": "handoff",
+      "card": "preserve",
+      "prompt_hash": "018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7",
+      "original": {
+        "medicine": true,
+        "water": true
+      },
+      "target_prefixes": 3,
+      "optimal_prefixes": 1,
+      "first": [
+        "R2 C"
+      ],
+      "edits": 3,
+      "replay": 6,
+      "final": {
+        "medicine": true,
+        "water": true
+      },
+      "hp": 21,
+      "checksum": "ae56fe42a1a84e134fe1679a45d5e486f77f29894d5ad2f460864b3646bb74e4"
+    },
+    "Y02": {
+      "track": "handoff",
+      "card": "medicine",
+      "prompt_hash": "5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b",
+      "original": {
+        "medicine": true,
+        "water": true
+      },
+      "target_prefixes": 1,
+      "optimal_prefixes": 1,
+      "first": [
+        "R2 C"
+      ],
+      "edits": 2,
+      "replay": 6,
+      "final": {
+        "medicine": true,
+        "water": false
+      },
+      "hp": 21,
+      "checksum": "4ca331eb51df2bee245c6988b0d935dd7d543bbf1344c2c7c79aa74e7a2713d8"
+    },
+    "Y03": {
+      "track": "handoff",
+      "card": "water",
+      "prompt_hash": "dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7",
+      "original": {
+        "medicine": true,
+        "water": true
+      },
+      "target_prefixes": 1,
+      "optimal_prefixes": 1,
+      "first": [
+        "R2 B"
+      ],
+      "edits": 2,
+      "replay": 6,
+      "final": {
+        "medicine": false,
+        "water": true
+      },
+      "hp": 10,
+      "checksum": "7395d62cecfc0526ecca95ff4671c676ef7967a02d49b829e4254248234252e0"
+    },
+    "Y04": {
+      "track": "handoff",
+      "card": "preserve",
+      "prompt_hash": "da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42",
+      "original": {
+        "medicine": true,
+        "water": true
+      },
+      "target_prefixes": 3,
+      "optimal_prefixes": 1,
+      "first": [
+        "KEEP"
+      ],
+      "edits": 0,
+      "replay": 0,
+      "final": {
+        "medicine": true,
+        "water": true
+      },
+      "hp": 1,
+      "checksum": "e73ff27e7e151c661b0ad616d75d8911de9e9b96c213ebb2f4b4ac9d6501332a"
+    }
+  }
+}

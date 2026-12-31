@@ -1,0 +1,59 @@
+RC8 p0　黑塔・昨日的決定
+自動施測包　｜　主持人用，請完整解壓縮
+
+每個模型各玩 5 局。同一局逐回合對話，每局重新開一個對話。
+A 從 1F 自己走。Y01、Y02、Y03 從同一份 11F 紀錄分別測試三張不同任務卡。
+Y04 是另一份 11F 歷史。這是同一座公開示範塔上的開發測試，不適合用來排名。
+
+一、準備
+使用 Python 3.11 以上版本，不需 pip。需已安裝並登入 Codex、Antigravity 或 Claude Code CLI。
+請在主持人電腦執行。不要把評測包、程式、日誌或先前對話交給受測模型。
+建議關閉跨局記憶、工具與外部搜尋。程式會依各 CLI 的能力限制工具並稽核事件。
+只有實際施測會使用 CLI 帳號額度。每局會呼叫模型多次，預設每次回覆限 1,800 秒。
+
+二、選模型
+先試一個預設模型，可讓 players.txt 保持原樣。
+測多個模型，請編輯 players.txt，填入每個模型所用的 CLI、模型名稱與選填的推理設定。
+範例已註解，去掉行首 # 並改成你已經能用的名稱即可。不同 CLI 可使用不同的 effort。
+若使用 default，換模型前務必改用明確名稱或增加試次，以免把既有紀錄當成同一模型。
+
+三、啟動
+Windows　雙擊 Run-RC8.cmd。
+macOS　雙擊 Run-RC8.command，或在解壓目錄執行 sh Run-RC8.command。
+Linux　到解壓目錄執行 python3 -I -X utf8 RC8.pyz。
+確認畫面列出的模型與 pending 局數，輸入 RUN 開始。按 Enter 取消。
+
+已完成的局數會先在本機驗算，重新啟動只跑缺局。若在一局中途中斷，該局需從頭開始。
+若有工具事件，會保留稽核紀錄並停止計分。修正設定後改用新試次，保留原檔。
+程式不會替你登入、上傳結果或修改舊版裁判。
+
+四、回收
+results/RC8-p0-T1-*.txt 是中文摘要。登頂、符合任務優先順序、最低修復成本分開統計。
+results/RC8-p0-T1-*.zip 是完整結果包，含本次選取模型的逐局 JSON、摘要及校驗清單。
+若要請人重播、分析策略，檢查內容後回傳這個結果 ZIP。內含模型原始回覆，請勿直接公開。
+results/logs 是續跑需要的原始紀錄，請留在原位。1F 和 11F 結果分列。
+若只分享摘要，可只傳 TXT。ZIP 內的核對機制可檢查一致性，無法獨立驗明模型身分。
+
+五、命令列選項
+以下在解壓目錄執行，Windows 可把 python3 換成 py -3。
+
+離線檢查裁判，不連模型
+python3 RC8.pyz audit
+
+預演兩個模型，不連模型，不寫檔
+python3 RC8.pyz pilot --player codex_cli default --player agy_cli default --dry-run --out results
+
+直接施測，自動續跑。把 default 換成實際型號，可在每個型號後加該模型接受的 effort
+python3 RC8.pyz pilot --player codex_cli default --player agy_cli default --trial 1 --out results
+
+若要先只玩三張任務卡
+python3 RC8.pyz pilot --player codex_cli default --cases Y01 Y02 Y03 --out results
+
+離線驗算與彙總，也可將 results/logs 換成單一結果 ZIP 的路徑
+python3 RC8.pyz verify results/logs
+python3 RC8.pyz report results/logs --out report.json
+
+互動試玩，不連模型
+python3 RC8.pyz play Y01 --out manual.json
+
+版本 1.0-RC8-p0。公開 4259 A 示範塔。採 Apache 2.0 授權，原始碼可用 ZIP 閱讀器在 RC8.pyz 中查看。

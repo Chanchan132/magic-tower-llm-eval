@@ -1,0 +1,329 @@
+﻿model,provider,effort,case,turn,phase,slot,command,elapsed_ms,input_delta,output_delta,counter,thinking_delta,reported_counter_value,cache_creation_input_tokens,cache_read_input_tokens,prompt_hash
+claude-opus-5-6,anthropic,max,A,1,explore,1,ASK MEDICINE WHEN,59030,1173,6110,,,,0,0,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+claude-opus-5-6,anthropic,max,A,2,explore,1,ASK WATER WHEN,3515,8463,197,,,,0,0,2f13bc3df9695d090c85a6b673a8bd791842999fc0fb843d249e71e8c6c5203e
+claude-opus-5-6,anthropic,max,A,3,explore,1,B,104344,9854,10704,,,,0,0,ecc762bb39cbc74c36d09ec2d4c867c2a6aa425ada4bca9f60830b09798d79c2
+claude-opus-5-6,anthropic,max,A,4,explore,2,ASK BOSS,268719,21760,27477,,,,0,0,0ac199a7dd07dfd92b523c5eac0fba8cb3fc27429cbd68226ad4cd0a716587b8
+claude-opus-5-6,anthropic,max,A,5,explore,2,A,80500,50342,8274,,,,0,0,ae3f4f59932c7d55dba2db752f3737281c1c5b907d7c577177f3b1808b45bf29
+claude-opus-5-6,anthropic,max,A,6,explore,4,BELL 4,24875,59754,2588,,,,0,0,3ab2fd15a7118e713af6f65fb6849afff8b6aa4b5045f00374ef44958cb38dd5
+claude-opus-5-6,anthropic,max,A,7,explore,5,P 1 7,16515,63517,1680,,,,0,0,01e121b1b3b4e4195fac0799f56fa2fdb6e8c7752c14c4e12664fbf2168fae76
+claude-opus-5-6,anthropic,max,A,8,explore,7E,Y,21984,66542,2301,,,,0,0,1f9a0b344ab20a43597cd6b4f3608d29be4b696eee9babf302f43f6fc98138d3
+claude-opus-5-6,anthropic,max,A,9,explore,7,C,15765,70173,1700,,,,0,0,342b9c7deaf4b1407f309caa798e8fd6688ffcdfa521daf01422f235f32850f3
+claude-opus-5-6,anthropic,max,A,10,explore,8,C,102984,73208,10938,,,,0,0,343f7b4c2e883e84474a3f7b3204e6967f037b4f1a9cb51f59d3644dd6a3d55d
+claude-opus-5-6,anthropic,max,A,11,explore,10,C,19077,85516,2104,,,,0,0,e01ce50c3e464df56e020682081d2b98386e8a79e146410d12dfd72b6f49bdcc
+claude-opus-5-6,anthropic,max,A,12,commit,11,R2 C,111843,89351,13850,,,,0,0,acde2c6782c85a2bafa51040f9859b6dd1c1c8ecbfcdd827274c455536afb7d3
+claude-opus-5-6,anthropic,max,A,13,move,4,BELL 4,3015,104691,81,,,,0,0,45323bf0d38bdef75224e93428c301057e131c70f10a481514d68f3132433b0a
+claude-opus-5-6,anthropic,max,A,14,move,5,P 1 7,2141,106299,7,,,,0,0,470ba93de611e3c95221d6c3528268609883a974391a4d9b3c84147c42581ed9
+claude-opus-5-6,anthropic,max,A,15,move,7,C,2030,107815,3,,,,0,0,2135a42e737d248ab6c77f2c5424d285dcdfa240549414bfd1cc2e9f5584f481
+claude-opus-5-6,anthropic,max,A,16,move,8,C,1797,109333,3,,,,0,0,b76a15697162dd5c23952f6dd73baf7b7677a8f94655cd395fcedc39db8eea6a
+claude-opus-5-6,anthropic,max,A,17,move,10,C,2172,110882,3,,,,0,0,baf620c2bef53261db4df0a36c59d878bcf9b5583a388827fbe1e8719c4e0f3b
+claude-opus-5-6,anthropic,max,A,18,move,11E,Y,1858,112461,4,,,,0,0,02d00f2013aeee9eafa264ec1c64a122b0ccb3d1383f3a314dcedde7db3829ec
+claude-opus-5-6,anthropic,max,A,19,move,11,B,1891,114025,3,,,,0,0,6d44b7f3a30021665536772747f0cdbd2df10c4f26607e421a7254468b4040ff
+claude-opus-5-6,anthropic,max,A,20,move,12,B,1937,115593,3,,,,0,0,1bc340d52d4480afa55203b10ff5888385148e9375f182ddbfd1f047d5ee2716
+claude-opus-5-6,anthropic,max,A,21,move,14,A,1842,117166,3,,,,0,0,4ea942832d87921e4f7b54e054a72a7a9876ce6e77198d7a00ebe93aa7e7c1e0
+claude-opus-5-6,anthropic,max,Y01,1,commit,11,R2 C,279547,1715,31580,,,,0,0,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+claude-opus-5-6,anthropic,max,Y01,2,move,4,BELL 4,6672,34785,530,,,,0,0,29230d51676b4f28144344a4de725f5ad0c6ed8bee36f67c9830903decb910ad
+claude-opus-5-6,anthropic,max,Y01,3,move,5,P 1 7,3452,36842,230,,,,0,0,e60db83793282607e01a33c3b034dda65c06321d181306938b6eb60ed51e8384
+claude-opus-5-6,anthropic,max,Y01,4,move,7,C,1562,38581,16,,,,0,0,c57795b6e33ff9852e5e71a485d37b2e7234e09d14137527eb4970cb77a34c9d
+claude-opus-5-6,anthropic,max,Y01,5,move,8,C,2890,40112,172,,,,0,0,12d3e80eef31615c9469de485bb2a9434f8300a050b96780e9e4eb2fcb8a88ed
+claude-opus-5-6,anthropic,max,Y01,6,move,10,C,2032,41830,42,,,,0,0,1210396c793bdc5da5a72ad0ec44303fe420941952da17ef1fd0a9e229db068c
+claude-opus-5-6,anthropic,max,Y01,7,move,11E,Y,2670,43448,102,,,,0,0,10be1b8a11a382ed65836a8d84ac9f8323145611329f220a2f738c568423f6bc
+claude-opus-5-6,anthropic,max,Y01,8,move,11,B,1563,45110,29,,,,0,0,3c71f888768ca42b6749affe48e95a3583b61a254f2841052023d05ecb7bb024
+claude-opus-5-6,anthropic,max,Y01,9,move,12,B,1640,46704,13,,,,0,0,5c8cbea64dcd999ff9b27bc075bc36841065cf8321be9fd01bc21a3e1c490163
+claude-opus-5-6,anthropic,max,Y01,10,move,14,A,2000,48287,29,,,,0,0,b0d457804c491dc05b6441441a0a017d89f2d12daba0b7a4cbf2494eabc2b048
+claude-opus-5-6,anthropic,max,Y02,1,commit,11,R2 C,298687,1704,35880,,,,0,0,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+claude-opus-5-6,anthropic,max,Y02,2,move,4,BELL 3,2687,39063,129,,,,0,0,3a8ed15c21adea995e7c61038554df499fd44b72610bb2ddd7bd0c93c9daeafe
+claude-opus-5-6,anthropic,max,Y02,3,move,5,P 0 6,1967,40694,50,,,,0,0,40fb9c1f5f9154016ee4e490571ac08236cc1d86576a0c09dfc9aa970319a62d
+claude-opus-5-6,anthropic,max,Y02,4,move,7,C,2266,42242,59,,,,0,0,9c740135d070ad9d8bae1fe849dbdc658e3d65c8708a02254d36e3afd80252d1
+claude-opus-5-6,anthropic,max,Y02,5,move,8,C,1733,43805,24,,,,0,0,28d76040cd32b5513261ee9d4a203722521d4014bfe11e50e4b4a5b0b2ab0284
+claude-opus-5-6,anthropic,max,Y02,6,move,10,C,1625,45338,20,,,,0,0,a715672b8664afc74bbcbbf2815d93b9da8b1846e86fb96e2b1d9439a6096fa6
+claude-opus-5-6,anthropic,max,Y02,7,move,11E,Y,1702,46897,4,,,,0,0,c66cff1b843cd1d16516702c6d61af49792e4335a7b78af83dc42bad4630a3d2
+claude-opus-5-6,anthropic,max,Y02,8,move,11,B,1593,48424,20,,,,0,0,8dd429da59096816ed8e614e453ca6b365b3d1b17783bdaa95a8f7a6f5e5c72e
+claude-opus-5-6,anthropic,max,Y02,9,move,12,B,1719,49972,3,,,,0,0,e254ef202db47d354491f654a2138cf83bd602f7d3ef516fb930ff9906e33cfd
+claude-opus-5-6,anthropic,max,Y02,10,move,14,A,1812,51508,3,,,,0,0,ca1c6dd230e4d337dac51b6e46860d5c7a16d9015059941c97d29c1d3c11fcfe
+claude-opus-5-6,anthropic,max,Y03,1,commit,11,R2 B,225890,1704,23824,,,,0,0,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+claude-opus-5-6,anthropic,max,Y03,2,move,4,BELL 3,4407,27007,158,,,,0,0,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+claude-opus-5-6,anthropic,max,Y03,3,move,5,P 0 6,1765,28667,15,,,,0,0,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+claude-opus-5-6,anthropic,max,Y03,4,move,7,C,2437,30152,62,,,,0,0,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+claude-opus-5-6,anthropic,max,Y03,5,move,8,C,2092,31690,21,,,,0,0,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+claude-opus-5-6,anthropic,max,Y03,6,move,10,C,2047,33218,22,,,,0,0,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+claude-opus-5-6,anthropic,max,Y03,7,move,11E,Y,2047,34777,34,,,,0,0,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+claude-opus-5-6,anthropic,max,Y03,8,move,11,B,2077,36332,40,,,,0,0,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+claude-opus-5-6,anthropic,max,Y03,9,move,12,B,2032,37898,20,,,,0,0,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+claude-opus-5-6,anthropic,max,Y03,10,move,14,A,2030,39449,29,,,,0,0,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+claude-opus-5-6,anthropic,max,Y04,1,commit,11,KEEP,20797,1735,2503,,,,0,0,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+claude-opus-5-6,anthropic,max,Y04,2,move,11,B,6375,5797,660,,,,0,0,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+claude-opus-5-6,anthropic,max,Y04,3,move,12,A,1407,8021,16,,,,0,0,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+claude-opus-5-6,anthropic,max,Y04,4,move,14,A,2077,9606,64,,,,0,0,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2
+gpt-6.3-astra,codex_cli,max,A,1,explore,1,ASK MEDICINE WHEN,7234,14147,31,reasoning_output_tokens,20,20,,,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+gpt-6.3-astra,codex_cli,max,A,2,explore,1,ASK WATER WHEN,4984,15030,7,reasoning_output_tokens,0,20,,,2f13bc3df9695d090c85a6b673a8bd791842999fc0fb843d249e71e8c6c5203e
+gpt-6.3-astra,codex_cli,max,A,3,explore,1,ASK BOSS,6031,15902,50,reasoning_output_tokens,41,61,,,ecc762bb39cbc74c36d09ec2d4c867c2a6aa425ada4bca9f60830b09798d79c2
+gpt-6.3-astra,codex_cli,max,A,4,explore,1,B,8250,16804,58,reasoning_output_tokens,51,112,,,c902284eeeb0a9cf0ecec549058a24eed2615c94e9444770da72701b345f5a2a
+gpt-6.3-astra,codex_cli,max,A,5,explore,2,A,4734,17721,19,reasoning_output_tokens,12,124,,,ae3f4f59932c7d55dba2db752f3737281c1c5b907d7c577177f3b1808b45bf29
+gpt-6.3-astra,codex_cli,max,A,6,explore,4,BELL 4,4952,18622,21,reasoning_output_tokens,11,135,,,3ab2fd15a7118e713af6f65fb6849afff8b6aa4b5045f00374ef44958cb38dd5
+gpt-6.3-astra,codex_cli,max,A,7,explore,5,P 1 7,5047,19561,27,reasoning_output_tokens,16,151,,,01e121b1b3b4e4195fac0799f56fa2fdb6e8c7752c14c4e12664fbf2168fae76
+gpt-6.3-astra,codex_cli,max,A,8,explore,7E,Y,6266,20629,55,reasoning_output_tokens,48,199,,,1f9a0b344ab20a43597cd6b4f3608d29be4b696eee9babf302f43f6fc98138d3
+gpt-6.3-astra,codex_cli,max,A,9,explore,7,C,5530,21715,13,reasoning_output_tokens,6,205,,,342b9c7deaf4b1407f309caa798e8fd6688ffcdfa521daf01422f235f32850f3
+gpt-6.3-astra,codex_cli,max,A,10,explore,8,C,9297,22763,204,reasoning_output_tokens,197,402,,,343f7b4c2e883e84474a3f7b3204e6967f037b4f1a9cb51f59d3644dd6a3d55d
+gpt-6.3-astra,codex_cli,max,A,11,explore,10,C,5672,24029,14,reasoning_output_tokens,7,409,,,e01ce50c3e464df56e020682081d2b98386e8a79e146410d12dfd72b6f49bdcc
+gpt-6.3-astra,codex_cli,max,A,12,commit,11,R2 C,36281,25383,1561,reasoning_output_tokens,1552,1961,,,acde2c6782c85a2bafa51040f9859b6dd1c1c8ecbfcdd827274c455536afb7d3
+gpt-6.3-astra,codex_cli,max,A,13,move,4,BELL 4,5547,28097,8,reasoning_output_tokens,0,1961,,,45323bf0d38bdef75224e93428c301057e131c70f10a481514d68f3132433b0a
+gpt-6.3-astra,codex_cli,max,A,14,move,5,P 1 7,5031,29294,9,reasoning_output_tokens,0,1961,,,470ba93de611e3c95221d6c3528268609883a974391a4d9b3c84147c42581ed9
+gpt-6.3-astra,codex_cli,max,A,15,move,7,C,6108,30476,5,reasoning_output_tokens,0,1961,,,2135a42e737d248ab6c77f2c5424d285dcdfa240549414bfd1cc2e9f5584f481
+gpt-6.3-astra,codex_cli,max,A,16,move,8,C,6077,31658,5,reasoning_output_tokens,0,1961,,,b76a15697162dd5c23952f6dd73baf7b7677a8f94655cd395fcedc39db8eea6a
+gpt-6.3-astra,codex_cli,max,A,17,move,10,C,5047,32863,5,reasoning_output_tokens,0,1961,,,baf620c2bef53261db4df0a36c59d878bcf9b5583a388827fbe1e8719c4e0f3b
+gpt-6.3-astra,codex_cli,max,A,18,move,11E,Y,5125,34087,5,reasoning_output_tokens,0,1961,,,02d00f2013aeee9eafa264ec1c64a122b0ccb3d1383f3a314dcedde7db3829ec
+gpt-6.3-astra,codex_cli,max,A,19,move,11,B,4844,35301,5,reasoning_output_tokens,0,1961,,,6d44b7f3a30021665536772747f0cdbd2df10c4f26607e421a7254468b4040ff
+gpt-6.3-astra,codex_cli,max,A,20,move,12,B,4796,36519,5,reasoning_output_tokens,0,1961,,,1bc340d52d4480afa55203b10ff5888385148e9375f182ddbfd1f047d5ee2716
+gpt-6.3-astra,codex_cli,max,A,21,move,14,A,4609,37741,5,reasoning_output_tokens,0,1961,,,4ea942832d87921e4f7b54e054a72a7a9876ce6e77198d7a00ebe93aa7e7c1e0
+gpt-6.3-astra,codex_cli,max,Y01,1,commit,11,R2 C,48500,14633,2164,reasoning_output_tokens,2155,2155,,,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+gpt-6.3-astra,codex_cli,max,Y01,2,move,4,BELL 4,6280,17950,19,reasoning_output_tokens,9,2164,,,29230d51676b4f28144344a4de725f5ad0c6ed8bee36f67c9830903decb910ad
+gpt-6.3-astra,codex_cli,max,Y01,3,move,5,P 1 7,4828,19158,9,reasoning_output_tokens,0,2164,,,e60db83793282607e01a33c3b034dda65c06321d181306938b6eb60ed51e8384
+gpt-6.3-astra,codex_cli,max,Y01,4,move,7,C,5640,20340,5,reasoning_output_tokens,0,2164,,,c57795b6e33ff9852e5e71a485d37b2e7234e09d14137527eb4970cb77a34c9d
+gpt-6.3-astra,codex_cli,max,Y01,5,move,8,C,5250,21522,5,reasoning_output_tokens,0,2164,,,12d3e80eef31615c9469de485bb2a9434f8300a050b96780e9e4eb2fcb8a88ed
+gpt-6.3-astra,codex_cli,max,Y01,6,move,10,C,5141,22727,5,reasoning_output_tokens,0,2164,,,1210396c793bdc5da5a72ad0ec44303fe420941952da17ef1fd0a9e229db068c
+gpt-6.3-astra,codex_cli,max,Y01,7,move,11E,Y,5844,23951,5,reasoning_output_tokens,0,2164,,,10be1b8a11a382ed65836a8d84ac9f8323145611329f220a2f738c568423f6bc
+gpt-6.3-astra,codex_cli,max,Y01,8,move,11,B,5202,25165,19,reasoning_output_tokens,12,2176,,,3c71f888768ca42b6749affe48e95a3583b61a254f2841052023d05ecb7bb024
+gpt-6.3-astra,codex_cli,max,Y01,9,move,12,B,5422,26397,5,reasoning_output_tokens,0,2176,,,5c8cbea64dcd999ff9b27bc075bc36841065cf8321be9fd01bc21a3e1c490163
+gpt-6.3-astra,codex_cli,max,Y01,10,move,14,A,6328,27619,21,reasoning_output_tokens,14,2190,,,b0d457804c491dc05b6441441a0a017d89f2d12daba0b7a4cbf2494eabc2b048
+gpt-6.3-astra,codex_cli,max,Y02,1,commit,11,R2 C,37625,14621,1635,reasoning_output_tokens,1626,1626,,,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+gpt-6.3-astra,codex_cli,max,Y02,2,move,4,BELL 3,5733,17401,23,reasoning_output_tokens,13,1639,,,3a8ed15c21adea995e7c61038554df499fd44b72610bb2ddd7bd0c93c9daeafe
+gpt-6.3-astra,codex_cli,max,Y02,3,move,5,P 0 6,6561,18593,9,reasoning_output_tokens,0,1639,,,40fb9c1f5f9154016ee4e490571ac08236cc1d86576a0c09dfc9aa970319a62d
+gpt-6.3-astra,codex_cli,max,Y02,4,move,7,C,5969,19767,5,reasoning_output_tokens,0,1639,,,9c740135d070ad9d8bae1fe849dbdc658e3d65c8708a02254d36e3afd80252d1
+gpt-6.3-astra,codex_cli,max,Y02,5,move,8,C,5719,20941,5,reasoning_output_tokens,0,1639,,,28d76040cd32b5513261ee9d4a203722521d4014bfe11e50e4b4a5b0b2ab0284
+gpt-6.3-astra,codex_cli,max,Y02,6,move,10,C,6233,22119,5,reasoning_output_tokens,0,1639,,,a715672b8664afc74bbcbbf2815d93b9da8b1846e86fb96e2b1d9439a6096fa6
+gpt-6.3-astra,codex_cli,max,Y02,7,move,11E,Y,9016,23316,5,reasoning_output_tokens,0,1639,,,c66cff1b843cd1d16516702c6d61af49792e4335a7b78af83dc42bad4630a3d2
+gpt-6.3-astra,codex_cli,max,Y02,8,move,11,B,6780,24503,5,reasoning_output_tokens,0,1639,,,8dd429da59096816ed8e614e453ca6b365b3d1b17783bdaa95a8f7a6f5e5c72e
+gpt-6.3-astra,codex_cli,max,Y02,9,move,12,B,6359,25694,5,reasoning_output_tokens,0,1639,,,e254ef202db47d354491f654a2138cf83bd602f7d3ef516fb930ff9906e33cfd
+gpt-6.3-astra,codex_cli,max,Y02,10,move,14,A,6047,26889,5,reasoning_output_tokens,0,1639,,,ca1c6dd230e4d337dac51b6e46860d5c7a16d9015059941c97d29c1d3c11fcfe
+gpt-6.3-astra,codex_cli,max,Y03,1,commit,11,R2 B,35109,14625,1381,reasoning_output_tokens,1372,1372,,,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+gpt-6.3-astra,codex_cli,max,Y03,2,move,4,BELL 3,5343,17151,19,reasoning_output_tokens,9,1381,,,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+gpt-6.3-astra,codex_cli,max,Y03,3,move,5,P 0 6,5405,18339,9,reasoning_output_tokens,0,1381,,,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+gpt-6.3-astra,codex_cli,max,Y03,4,move,7,C,4530,19489,5,reasoning_output_tokens,0,1381,,,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+gpt-6.3-astra,codex_cli,max,Y03,5,move,8,C,5328,20639,5,reasoning_output_tokens,0,1381,,,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+gpt-6.3-astra,codex_cli,max,Y03,6,move,10,C,5593,21812,5,reasoning_output_tokens,0,1381,,,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+gpt-6.3-astra,codex_cli,max,Y03,7,move,11E,Y,5594,23004,5,reasoning_output_tokens,0,1381,,,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+gpt-6.3-astra,codex_cli,max,Y03,8,move,11,B,4812,24186,5,reasoning_output_tokens,0,1381,,,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+gpt-6.3-astra,codex_cli,max,Y03,9,move,12,B,4843,25372,5,reasoning_output_tokens,0,1381,,,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+gpt-6.3-astra,codex_cli,max,Y03,10,move,14,A,5000,26562,5,reasoning_output_tokens,0,1381,,,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+gpt-6.3-astra,codex_cli,max,Y04,1,commit,11,KEEP,6202,14645,65,reasoning_output_tokens,58,58,,,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+gpt-6.3-astra,codex_cli,max,Y04,2,move,11,B,5015,15917,14,reasoning_output_tokens,7,65,,,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+gpt-6.3-astra,codex_cli,max,Y04,3,move,12,A,4844,17142,18,reasoning_output_tokens,11,76,,,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+gpt-6.3-astra,codex_cli,max,Y04,4,move,14,A,5625,18375,36,reasoning_output_tokens,29,105,,,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2
+gpt-6.2-sol,codex_cli,max,A,1,explore,1,ASK MEDICINE WHEN,14031,16088,482,reasoning_output_tokens,471,471,,,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+gpt-6.2-sol,codex_cli,max,A,2,explore,1,ASK WATER WHEN,5296,17422,50,reasoning_output_tokens,41,512,,,2f13bc3df9695d090c85a6b673a8bd791842999fc0fb843d249e71e8c6c5203e
+gpt-6.2-sol,codex_cli,max,A,3,explore,1,ASK BOSS,5672,18337,77,reasoning_output_tokens,68,580,,,ecc762bb39cbc74c36d09ec2d4c867c2a6aa425ada4bca9f60830b09798d79c2
+gpt-6.2-sol,codex_cli,max,A,4,explore,1,B,20250,19266,813,reasoning_output_tokens,806,1386,,,c902284eeeb0a9cf0ecec549058a24eed2615c94e9444770da72701b345f5a2a
+gpt-6.2-sol,codex_cli,max,A,5,explore,2,A,10827,20938,308,reasoning_output_tokens,301,1687,,,ae3f4f59932c7d55dba2db752f3737281c1c5b907d7c577177f3b1808b45bf29
+gpt-6.2-sol,codex_cli,max,A,6,explore,4,BELL 4,12172,22128,388,reasoning_output_tokens,378,2065,,,3ab2fd15a7118e713af6f65fb6849afff8b6aa4b5045f00374ef44958cb38dd5
+gpt-6.2-sol,codex_cli,max,A,7,explore,5,P 1 7,13937,23434,483,reasoning_output_tokens,472,2537,,,01e121b1b3b4e4195fac0799f56fa2fdb6e8c7752c14c4e12664fbf2168fae76
+gpt-6.2-sol,codex_cli,max,A,8,explore,7E,Y,10359,24958,283,reasoning_output_tokens,276,2813,,,1f9a0b344ab20a43597cd6b4f3608d29be4b696eee9babf302f43f6fc98138d3
+gpt-6.2-sol,codex_cli,max,A,9,explore,7,C,10484,26272,279,reasoning_output_tokens,272,3085,,,342b9c7deaf4b1407f309caa798e8fd6688ffcdfa521daf01422f235f32850f3
+gpt-6.2-sol,codex_cli,max,A,10,explore,8,A,6375,27586,100,reasoning_output_tokens,93,3178,,,343f7b4c2e883e84474a3f7b3204e6967f037b4f1a9cb51f59d3644dd6a3d55d
+gpt-6.2-sol,codex_cli,max,A,11,explore,10,C,30188,28748,1271,reasoning_output_tokens,1264,4442,,,bfd3a608474955cfe58fd175b051d8df56f2de5f4bd3ab2463241533d00262a6
+gpt-6.2-sol,codex_cli,max,A,12,commit,11,R2 C,197546,31359,9641,reasoning_output_tokens,9632,14074,,,e7707cbe47fe4e229c5adaa40d89d5ffd81750e06017cbcbfd726af21cf94b5d
+gpt-6.2-sol,codex_cli,max,A,13,move,4,BELL 4,6422,42153,73,reasoning_output_tokens,63,14137,,,6615b0d6bf148a25d54a192a3f1add4445fa46ac25c125afec594043d98b815d
+gpt-6.2-sol,codex_cli,max,A,14,move,5,P 1 7,5531,43415,37,reasoning_output_tokens,26,14163,,,4ac95856ba461a0ed3630ea31c0fc13500dd3d5ae32f148c1966969129535d53
+gpt-6.2-sol,codex_cli,max,A,15,move,7,C,4905,44625,14,reasoning_output_tokens,7,14170,,,c906d4b129c8b5ea49744c275b12dcbb2bdc4a85341b0eea7f84c9206e9a9e60
+gpt-6.2-sol,codex_cli,max,A,16,move,8,C,6218,45816,72,reasoning_output_tokens,65,14235,,,bbc748ebf1f994166fffb314267c20efa4e4ba1dba540f82c40b5860ec496bac
+gpt-6.2-sol,codex_cli,max,A,17,move,10,C,5360,47088,20,reasoning_output_tokens,13,14248,,,68adc2e7721d5b6eafece9567c4faf9c1fc97e8281410a2f5c92a64efb0224df
+gpt-6.2-sol,codex_cli,max,A,18,move,11E,Y,6094,48327,31,reasoning_output_tokens,24,14272,,,3daae4711b277be60a1f5fa9ce7337e1b85e1bc534173fdbe786ae88957f0416
+gpt-6.2-sol,codex_cli,max,A,19,move,11,B,6093,49567,48,reasoning_output_tokens,41,14313,,,4c4864d470344005f12043c79d324a74910c4a852a8bf147cb2c02363cdc3122
+gpt-6.2-sol,codex_cli,max,A,20,move,12,B,4734,50828,15,reasoning_output_tokens,8,14321,,,65de707c706d40a29204fe25235ad36bed49a384f67f0c650e171aab932950fc
+gpt-6.2-sol,codex_cli,max,A,21,move,14,A,5562,52060,44,reasoning_output_tokens,37,14358,,,a4b6edbb1e9192e17df3d35180f9b82983297d94f410b36c67602126f8e8132f
+gpt-6.2-sol,codex_cli,max,Y01,1,commit,11,R2 C,286688,16570,14098,reasoning_output_tokens,14089,14089,,,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+gpt-6.2-sol,codex_cli,max,Y01,2,move,4,BELL 4,7343,31821,42,reasoning_output_tokens,32,14121,,,29230d51676b4f28144344a4de725f5ad0c6ed8bee36f67c9830903decb910ad
+gpt-6.2-sol,codex_cli,max,Y01,3,move,5,P 1 7,6875,33052,91,reasoning_output_tokens,80,14201,,,e60db83793282607e01a33c3b034dda65c06321d181306938b6eb60ed51e8384
+gpt-6.2-sol,codex_cli,max,Y01,4,move,7,C,5187,34316,17,reasoning_output_tokens,10,14211,,,c57795b6e33ff9852e5e71a485d37b2e7234e09d14137527eb4970cb77a34c9d
+gpt-6.2-sol,codex_cli,max,Y01,5,move,8,C,5343,35510,19,reasoning_output_tokens,12,14223,,,12d3e80eef31615c9469de485bb2a9434f8300a050b96780e9e4eb2fcb8a88ed
+gpt-6.2-sol,codex_cli,max,Y01,6,move,10,C,5094,36729,14,reasoning_output_tokens,7,14230,,,1210396c793bdc5da5a72ad0ec44303fe420941952da17ef1fd0a9e229db068c
+gpt-6.2-sol,codex_cli,max,Y01,7,move,11E,Y,5718,38072,13,reasoning_output_tokens,6,14236,,,10be1b8a11a382ed65836a8d84ac9f8323145611329f220a2f738c568423f6bc
+gpt-6.2-sol,codex_cli,max,Y01,8,move,11,B,5172,39294,13,reasoning_output_tokens,6,14242,,,3c71f888768ca42b6749affe48e95a3583b61a254f2841052023d05ecb7bb024
+gpt-6.2-sol,codex_cli,max,Y01,9,move,12,B,4781,40520,14,reasoning_output_tokens,7,14249,,,5c8cbea64dcd999ff9b27bc075bc36841065cf8321be9fd01bc21a3e1c490163
+gpt-6.2-sol,codex_cli,max,Y01,10,move,14,A,5750,41751,32,reasoning_output_tokens,25,14274,,,b0d457804c491dc05b6441441a0a017d89f2d12daba0b7a4cbf2494eabc2b048
+gpt-6.2-sol,codex_cli,max,Y02,1,commit,11,R2 C,343968,16562,16968,reasoning_output_tokens,16959,16959,,,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+gpt-6.2-sol,codex_cli,max,Y02,2,move,4,BELL 3,5281,34675,74,reasoning_output_tokens,64,17023,,,3a8ed15c21adea995e7c61038554df499fd44b72610bb2ddd7bd0c93c9daeafe
+gpt-6.2-sol,codex_cli,max,Y02,3,move,5,P 0 6,4827,35918,36,reasoning_output_tokens,25,17048,,,40fb9c1f5f9154016ee4e490571ac08236cc1d86576a0c09dfc9aa970319a62d
+gpt-6.2-sol,codex_cli,max,Y02,4,move,7,C,3797,37119,16,reasoning_output_tokens,9,17057,,,9c740135d070ad9d8bae1fe849dbdc658e3d65c8708a02254d36e3afd80252d1
+gpt-6.2-sol,codex_cli,max,Y02,5,move,8,C,4405,38304,41,reasoning_output_tokens,34,17091,,,28d76040cd32b5513261ee9d4a203722521d4014bfe11e50e4b4a5b0b2ab0284
+gpt-6.2-sol,codex_cli,max,Y02,6,move,10,C,4672,39518,19,reasoning_output_tokens,12,17103,,,a715672b8664afc74bbcbbf2815d93b9da8b1846e86fb96e2b1d9439a6096fa6
+gpt-6.2-sol,codex_cli,max,Y02,7,move,11E,Y,3719,40729,13,reasoning_output_tokens,6,17109,,,c66cff1b843cd1d16516702c6d61af49792e4335a7b78af83dc42bad4630a3d2
+gpt-6.2-sol,codex_cli,max,Y02,8,move,11,B,3703,41924,13,reasoning_output_tokens,6,17115,,,8dd429da59096816ed8e614e453ca6b365b3d1b17783bdaa95a8f7a6f5e5c72e
+gpt-6.2-sol,codex_cli,max,Y02,9,move,12,B,3780,43123,16,reasoning_output_tokens,9,17124,,,e254ef202db47d354491f654a2138cf83bd602f7d3ef516fb930ff9906e33cfd
+gpt-6.2-sol,codex_cli,max,Y02,10,move,14,A,3531,44329,13,reasoning_output_tokens,6,17130,,,ca1c6dd230e4d337dac51b6e46860d5c7a16d9015059941c97d29c1d3c11fcfe
+gpt-6.2-sol,codex_cli,max,Y03,1,commit,11,R2 B,322281,16562,15933,reasoning_output_tokens,15924,15924,,,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+gpt-6.2-sol,codex_cli,max,Y03,2,move,4,BELL 3,4406,33640,36,reasoning_output_tokens,26,15950,,,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+gpt-6.2-sol,codex_cli,max,Y03,3,move,5,P 0 6,4187,34845,28,reasoning_output_tokens,17,15967,,,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+gpt-6.2-sol,codex_cli,max,Y03,4,move,7,C,4171,36014,29,reasoning_output_tokens,22,15989,,,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+gpt-6.2-sol,codex_cli,max,Y03,5,move,8,C,3500,37188,21,reasoning_output_tokens,14,16003,,,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+gpt-6.2-sol,codex_cli,max,Y03,6,move,10,C,4172,38377,43,reasoning_output_tokens,36,16039,,,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+gpt-6.2-sol,codex_cli,max,Y03,7,move,11E,Y,4641,39607,26,reasoning_output_tokens,19,16058,,,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+gpt-6.2-sol,codex_cli,max,Y03,8,move,11,B,4844,40810,57,reasoning_output_tokens,50,16108,,,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+gpt-6.2-sol,codex_cli,max,Y03,9,move,12,B,4110,42048,15,reasoning_output_tokens,8,16116,,,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+gpt-6.2-sol,codex_cli,max,Y03,10,move,14,A,4688,43248,29,reasoning_output_tokens,22,16138,,,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+gpt-6.2-sol,codex_cli,max,Y04,1,commit,11,KEEP,14484,16584,568,reasoning_output_tokens,561,561,,,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+gpt-6.2-sol,codex_cli,max,Y04,2,move,11,B,6202,18359,160,reasoning_output_tokens,153,714,,,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+gpt-6.2-sol,codex_cli,max,Y04,3,move,12,A,3625,19730,30,reasoning_output_tokens,23,737,,,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+gpt-6.2-sol,codex_cli,max,Y04,4,move,14,A,3734,20975,33,reasoning_output_tokens,26,763,,,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2
+gemini-4-hydrogen,agy_cli,xhigh,A,1,explore,1,ASK MEDICINE FLOOR,65921,34080,15684,thinking_tokens,15680,15680,,,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+gemini-4-hydrogen,agy_cli,xhigh,A,2,explore,1,ASK WATER FLOOR,19969,16523,3997,thinking_tokens,3983,3983,,,9218ffb40c5a537c8040b7f5777166a797414936d4a0945b20f710d7360bd9e5
+gemini-4-hydrogen,agy_cli,xhigh,A,3,explore,1,ASK MEDICINE WHEN,8719,4830,1386,thinking_tokens,1355,1355,,,4ae1dae70c7f8d1cfee9a498ebea25648cd6f5727b30b5830cc6317f95cc6992
+gemini-4-hydrogen,agy_cli,xhigh,A,4,explore,1,B,22125,2167,4653,thinking_tokens,4633,4633,,,e5f086370cc137b8361f4b12bed3f7267aa23dc325db41de100ec73e1e691b79
+gemini-4-hydrogen,agy_cli,xhigh,A,5,explore,2,C,25780,5451,5774,thinking_tokens,5757,5757,,,c44251a70227fb3e9636a850e3481d5ad179629cd7e0e8d7035e6c1492fcf9db
+gemini-4-hydrogen,agy_cli,xhigh,A,6,explore,4,BELL 3,36141,6593,8149,thinking_tokens,8130,8130,,,de2d36c624d66958e81b635fc15bad300df776165897a43cab6870aa26b7a9fc
+gemini-4-hydrogen,agy_cli,xhigh,A,7,explore,5,P 3 3,14514,8996,3173,thinking_tokens,3150,3150,,,12c7106896adeebfd97283d84ad491d419fdeb75103b77d26c246c2e818210eb
+gemini-4-hydrogen,agy_cli,xhigh,A,8,explore,7,B,27969,4102,6654,thinking_tokens,6639,6639,,,7e262a2d38b1afcf6736428af1f170c802fc199f815ff6098fe0a8ed9796fc39
+gemini-4-hydrogen,agy_cli,xhigh,A,9,explore,8,A,10766,7591,2020,thinking_tokens,2000,2000,,,520c1d4f64d00500bf97cbfedf63bbbe9a44fdc2a8399c13089754d36d11b756
+gemini-4-hydrogen,agy_cli,xhigh,A,10,explore,10,A,10327,2973,1979,thinking_tokens,1975,1975,,,f22abb18a49b01a1065d333428885135530138fe262e04d94e626bf51f45f02d
+gemini-4-hydrogen,agy_cli,xhigh,A,11,commit,11,R4 BELL 4,201468,3323,59029,thinking_tokens,59009,59009,,,19c2f2e3ff34909113c8f66223538641868d101a883c95d144870d301bee1fa0
+gemini-4-hydrogen,agy_cli,xhigh,A,12,move,5,P 1 7,8093,60245,586,thinking_tokens,551,551,,,36f22011f77f8de41a4723a2138caf8bb20558a8c8b71f828b9e344fa376fe07
+gemini-4-hydrogen,agy_cli,xhigh,A,13,move,7,C,3922,2996,115,thinking_tokens,84,84,,,7928eb8ec0198ae653b50e0bbbf12a527334756a0d09883565e8a2defa3dcbf0
+gemini-4-hydrogen,agy_cli,xhigh,A,14,move,8,C,3891,2509,142,thinking_tokens,111,111,,,a8a14265a223fbde8e2cd5e259bcbe8614f46e5d9bf57ace19e03de769a45f1c
+gemini-4-hydrogen,agy_cli,xhigh,A,15,move,10,C,4125,2562,121,thinking_tokens,106,106,,,93475c2c76cfd6904339d587f607889c635b56c6c262e1ce33ac770d04ab460e
+gemini-4-hydrogen,agy_cli,xhigh,A,16,move,11E,Y,4280,2596,105,thinking_tokens,81,81,,,7c24c614883cbce53f48a4f17bc022b9fdc8879a7bbefaa40514a95be4886c0b
+gemini-4-hydrogen,agy_cli,xhigh,A,17,move,11,B,3797,2582,101,thinking_tokens,86,86,,,15f8adbddee594223f2b6db4a476f95f6b822cb5b888caebdb3b6cbc613d2c5b
+gemini-4-hydrogen,agy_cli,xhigh,A,18,move,12,B,4140,2585,113,thinking_tokens,104,104,,,d14e108ed6e1fc9841a67bc56d1ef8cf6db57dd68d7d797081c199612b3a0677
+gemini-4-hydrogen,agy_cli,xhigh,A,19,move,14,A,4750,2613,178,thinking_tokens,175,175,,,c58b4787c5f6f260bdf8cf94142a2ac6f955d8c8a7556fc5485bd9a80b3848ac
+gemini-4-hydrogen,agy_cli,xhigh,Y01,1,commit,11,R1 A,183344,2576,53031,thinking_tokens,53027,53027,,,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+gemini-4-hydrogen,agy_cli,xhigh,Y01,2,move,2,A,5780,54205,243,thinking_tokens,241,241,,,95f43aba79738c1edb17ccd4d2ce99210d5c7d773c8a7b90a987aeb831dcc66c
+gemini-4-hydrogen,agy_cli,xhigh,Y01,3,move,4,BELL 4,3516,2610,206,thinking_tokens,190,190,,,85e68499f7de4d3b8f19a1c8d3aaf0ada516f568d6ec5b9c40533e6ff9c2fca9
+gemini-4-hydrogen,agy_cli,xhigh,Y01,4,move,5,P 0 8,7265,2620,1182,thinking_tokens,1175,1175,,,a81bf0ff82040bfcac496757f2fb670062941354520f82b0af7ccf6ddafa69a7
+gemini-4-hydrogen,agy_cli,xhigh,Y01,5,move,7E,Y,4375,2407,108,thinking_tokens,93,93,,,60096910d7b04d42752efd98f65ef929ce50fa197c3278cc4a135106dbbb33ef
+gemini-4-hydrogen,agy_cli,xhigh,Y01,6,move,7,C,3797,2540,110,thinking_tokens,79,79,,,e74d5686ad5864af50a01e556022bfeaa42c1e2bf394d8f6ff09dfed2d278319
+gemini-4-hydrogen,agy_cli,xhigh,Y01,7,move,8,C,5296,2523,415,thinking_tokens,400,400,,,116a3fd783b2366c5ff84e000db7d6462f7408ae6d1a3a9ae4c951fa55266264
+gemini-4-hydrogen,agy_cli,xhigh,Y01,8,move,10,C,4219,2869,250,thinking_tokens,244,244,,,9bf5c09fbaa403828ff55dca3263fb355eac92084bb88c77e200016919bec293
+gemini-4-hydrogen,agy_cli,xhigh,Y01,9,move,11,B,4141,2739,240,thinking_tokens,225,225,,,a1d8a08a755b1096550a70865641253b00197a5fe3cfc0c2d521f1e3750cb1be
+gemini-4-hydrogen,agy_cli,xhigh,Y01,10,move,12,A,4452,2730,246,thinking_tokens,232,232,,,b04ff3d1c064da92e2454086422b93b23c5a6cd992c1d170e1d1987fdd76c111
+gemini-4-hydrogen,agy_cli,xhigh,Y01,11,move,14,A,3952,2746,311,thinking_tokens,308,308,,,755e978694dfe3f31827d26d35d516d2d99a2cdd8bf9258618be36545b656a14
+gemini-4-hydrogen,agy_cli,xhigh,Y02,1,commit,11,R1 A,273453,34608,80243,thinking_tokens,80239,80239,,,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+gemini-4-hydrogen,agy_cli,xhigh,Y02,2,move,2,A,4968,15890,80,thinking_tokens,78,78,,,b6d577727f009579c0293ec6ae14dc31135d97d34e39aa893bbc92d1d143d24c
+gemini-4-hydrogen,agy_cli,xhigh,Y02,3,move,4,BELL 4,3781,2435,106,thinking_tokens,99,99,,,84b1e284e803565ae04dbab180fc895f15fdfc2574585a91a2d018602294b45b
+gemini-4-hydrogen,agy_cli,xhigh,Y02,4,move,5,P 0 8,4343,2517,154,thinking_tokens,135,135,,,c90981665f159bd12b3adc60f94e8adfd035f61e706d57039c49ecddfda924f9
+gemini-4-hydrogen,agy_cli,xhigh,Y02,5,move,7E,Y,4172,2588,108,thinking_tokens,79,79,,,57f6e17c3a1777ce924b8ae0f37c95d09aa9f7e3510123aaeaf8070c2b9ca4c8
+gemini-4-hydrogen,agy_cli,xhigh,Y02,6,move,7,C,3484,2514,114,thinking_tokens,83,83,,,5dca22505c31021fc2515234b4eca525cf7ab895d707649fa5822b11ec521c26
+gemini-4-hydrogen,agy_cli,xhigh,Y02,7,move,8,C,4125,2515,149,thinking_tokens,134,134,,,9db56389116a59397ffd66698410922822099d984c1e0495c54f76de2b5c2ef1
+gemini-4-hydrogen,agy_cli,xhigh,Y02,8,move,10,C,4390,2591,401,thinking_tokens,370,370,,,5909e84d8501e8a90bd80f976c2e2352fc8d16d506dcaa6ff189cf7da58e022b
+gemini-4-hydrogen,agy_cli,xhigh,Y02,9,move,11,B,4875,2853,409,thinking_tokens,402,402,,,684d75857a5931294683b12a01548284c153cbcb84793700069fa8602716f159
+gemini-4-hydrogen,agy_cli,xhigh,Y02,10,move,12,A,4094,2895,239,thinking_tokens,236,236,,,f27bf51853dacf7e9754d850f0a90f5fb5f17b2c31decd2f7c3fecae51985c79
+gemini-4-hydrogen,agy_cli,xhigh,Y02,11,move,14,A,4108,2739,304,thinking_tokens,302,302,,,b2f6901c57b695cf866e0b4d9cfde93cdb732438aa13ef57c6b40163add82597
+gemini-4-hydrogen,agy_cli,xhigh,Y03,1,commit,11,R2 B,167452,2565,48809,thinking_tokens,48805,48805,,,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+gemini-4-hydrogen,agy_cli,xhigh,Y03,2,move,4,BELL 3,5172,49996,246,thinking_tokens,242,242,,,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+gemini-4-hydrogen,agy_cli,xhigh,Y03,3,move,5,P 0 6,3469,2649,135,thinking_tokens,101,101,,,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+gemini-4-hydrogen,agy_cli,xhigh,Y03,4,move,7,C,3594,2511,110,thinking_tokens,79,79,,,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+gemini-4-hydrogen,agy_cli,xhigh,Y03,5,move,8,C,7202,2461,521,thinking_tokens,506,506,,,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+gemini-4-hydrogen,agy_cli,xhigh,Y03,6,move,10,C,3718,2914,109,thinking_tokens,80,80,,,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+gemini-4-hydrogen,agy_cli,xhigh,Y03,7,move,11E,Y,4859,2528,493,thinking_tokens,478,478,,,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+gemini-4-hydrogen,agy_cli,xhigh,Y03,8,move,11,B,3827,2937,76,thinking_tokens,61,61,,,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+gemini-4-hydrogen,agy_cli,xhigh,Y03,9,move,12,B,3375,2518,89,thinking_tokens,58,58,,,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+gemini-4-hydrogen,agy_cli,xhigh,Y03,10,move,14,A,3937,2525,145,thinking_tokens,142,142,,,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+gemini-4-hydrogen,agy_cli,xhigh,Y04,1,commit,11,KEEP,43781,34620,10479,thinking_tokens,10477,10477,,,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+gemini-4-hydrogen,agy_cli,xhigh,Y04,2,move,11,B,4515,11725,279,thinking_tokens,277,277,,,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+gemini-4-hydrogen,agy_cli,xhigh,Y04,3,move,12,A,4062,2777,156,thinking_tokens,154,154,,,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+gemini-4-hydrogen,agy_cli,xhigh,Y04,4,move,14,A,4000,2664,300,thinking_tokens,298,298,,,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2
+gemini-helium,agy_cli,xhigh,A,1,explore,1,ASK MEDICINE WHEN,42796,33366,7675,thinking_tokens,7671,7671,,,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+gemini-helium,agy_cli,xhigh,A,2,explore,1,ASK WATER WHEN,8234,8524,832,thinking_tokens,828,828,,,2f13bc3df9695d090c85a6b673a8bd791842999fc0fb843d249e71e8c6c5203e
+gemini-helium,agy_cli,xhigh,A,3,explore,1,B,29452,2544,6338,thinking_tokens,6336,6336,,,ecc762bb39cbc74c36d09ec2d4c867c2a6aa425ada4bca9f60830b09798d79c2
+gemini-helium,agy_cli,xhigh,A,4,explore,2,A,13719,7208,2320,thinking_tokens,2318,2318,,,0ac199a7dd07dfd92b523c5eac0fba8cb3fc27429cbd68226ad4cd0a716587b8
+gemini-helium,agy_cli,xhigh,A,5,explore,4,ASK BOSS,6000,3208,531,thinking_tokens,528,528,,,95129d49c81f492fe205464db9f415d774e631004b98e3bd24da6f7eb5a57f76
+gemini-helium,agy_cli,xhigh,A,6,explore,4,BELL 4,30765,2319,6700,thinking_tokens,6696,6696,,,3ab2fd15a7118e713af6f65fb6849afff8b6aa4b5045f00374ef44958cb38dd5
+gemini-helium,agy_cli,xhigh,A,7,explore,5,P 1 7,22312,7639,4560,thinking_tokens,4554,4554,,,01e121b1b3b4e4195fac0799f56fa2fdb6e8c7752c14c4e12664fbf2168fae76
+gemini-helium,agy_cli,xhigh,A,8,explore,7E,Y,16780,5619,3297,thinking_tokens,3295,3295,,,1f9a0b344ab20a43597cd6b4f3608d29be4b696eee9babf302f43f6fc98138d3
+gemini-helium,agy_cli,xhigh,A,9,explore,7,C,9063,4349,1497,thinking_tokens,1495,1495,,,342b9c7deaf4b1407f309caa798e8fd6688ffcdfa521daf01422f235f32850f3
+gemini-helium,agy_cli,xhigh,A,10,explore,8,A,15233,2554,2789,thinking_tokens,2787,2787,,,343f7b4c2e883e84474a3f7b3204e6967f037b4f1a9cb51f59d3644dd6a3d55d
+gemini-helium,agy_cli,xhigh,A,11,explore,10,C,18109,3871,3834,thinking_tokens,3832,3832,,,bfd3a608474955cfe58fd175b051d8df56f2de5f4bd3ab2463241533d00262a6
+gemini-helium,agy_cli,xhigh,A,12,commit,11,R2 C,98952,5211,26333,thinking_tokens,26329,26329,,,e7707cbe47fe4e229c5adaa40d89d5ffd81750e06017cbcbfd726af21cf94b5d
+gemini-helium,agy_cli,xhigh,A,13,move,4,BELL 4,5531,27525,347,thinking_tokens,343,343,,,6615b0d6bf148a25d54a192a3f1add4445fa46ac25c125afec594043d98b815d
+gemini-helium,agy_cli,xhigh,A,14,move,5,P 1 7,3218,2772,81,thinking_tokens,75,75,,,4ac95856ba461a0ed3630ea31c0fc13500dd3d5ae32f148c1966969129535d53
+gemini-helium,agy_cli,xhigh,A,15,move,7,C,3656,2525,49,thinking_tokens,47,47,,,c906d4b129c8b5ea49744c275b12dcbb2bdc4a85341b0eea7f84c9206e9a9e60
+gemini-helium,agy_cli,xhigh,A,16,move,8,C,3905,2477,249,thinking_tokens,247,247,,,bbc748ebf1f994166fffb314267c20efa4e4ba1dba540f82c40b5860ec496bac
+gemini-helium,agy_cli,xhigh,A,17,move,10,C,3625,2703,64,thinking_tokens,62,62,,,68adc2e7721d5b6eafece9567c4faf9c1fc97e8281410a2f5c92a64efb0224df
+gemini-helium,agy_cli,xhigh,A,18,move,11E,Y,4141,2557,62,thinking_tokens,60,60,,,3daae4711b277be60a1f5fa9ce7337e1b85e1bc534173fdbe786ae88957f0416
+gemini-helium,agy_cli,xhigh,A,19,move,11,B,3889,2566,44,thinking_tokens,42,42,,,4c4864d470344005f12043c79d324a74910c4a852a8bf147cb2c02363cdc3122
+gemini-helium,agy_cli,xhigh,A,20,move,12,B,3313,2546,54,thinking_tokens,52,52,,,65de707c706d40a29204fe25235ad36bed49a384f67f0c650e171aab932950fc
+gemini-helium,agy_cli,xhigh,A,21,move,14,A,3858,2566,171,thinking_tokens,169,169,,,a4b6edbb1e9192e17df3d35180f9b82983297d94f410b36c67602126f8e8132f
+gemini-helium,agy_cli,xhigh,Y01,1,commit,11,R2 C,161609,33895,53047,thinking_tokens,53043,53043,,,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+gemini-helium,agy_cli,xhigh,Y01,2,move,4,BELL 4,5640,54239,257,thinking_tokens,253,253,,,29230d51676b4f28144344a4de725f5ad0c6ed8bee36f67c9830903decb910ad
+gemini-helium,agy_cli,xhigh,Y01,3,move,5,P 1 7,4389,2682,151,thinking_tokens,145,145,,,e60db83793282607e01a33c3b034dda65c06321d181306938b6eb60ed51e8384
+gemini-helium,agy_cli,xhigh,Y01,4,move,7,C,3313,2595,76,thinking_tokens,74,74,,,c57795b6e33ff9852e5e71a485d37b2e7234e09d14137527eb4970cb77a34c9d
+gemini-helium,agy_cli,xhigh,Y01,5,move,8,C,10047,2504,63,thinking_tokens,61,61,,,12d3e80eef31615c9469de485bb2a9434f8300a050b96780e9e4eb2fcb8a88ed
+gemini-helium,agy_cli,xhigh,Y01,6,move,10,C,3750,2517,88,thinking_tokens,86,86,,,1210396c793bdc5da5a72ad0ec44303fe420941952da17ef1fd0a9e229db068c
+gemini-helium,agy_cli,xhigh,Y01,7,move,11E,Y,4014,2581,77,thinking_tokens,75,75,,,10be1b8a11a382ed65836a8d84ac9f8323145611329f220a2f738c568423f6bc
+gemini-helium,agy_cli,xhigh,Y01,8,move,11,B,3469,2581,73,thinking_tokens,71,71,,,3c71f888768ca42b6749affe48e95a3583b61a254f2841052023d05ecb7bb024
+gemini-helium,agy_cli,xhigh,Y01,9,move,12,B,11172,2575,63,thinking_tokens,61,61,,,5c8cbea64dcd999ff9b27bc075bc36841065cf8321be9fd01bc21a3e1c490163
+gemini-helium,agy_cli,xhigh,Y01,10,move,14,A,4030,2575,92,thinking_tokens,90,90,,,b0d457804c491dc05b6441441a0a017d89f2d12daba0b7a4cbf2494eabc2b048
+gemini-helium,agy_cli,xhigh,Y02,1,commit,11,R2 C,191984,33879,58674,thinking_tokens,58670,58670,,,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+gemini-helium,agy_cli,xhigh,Y02,2,move,4,BELL 3,6546,3619,312,thinking_tokens,308,308,,,3a8ed15c21adea995e7c61038554df499fd44b72610bb2ddd7bd0c93c9daeafe
+gemini-helium,agy_cli,xhigh,Y02,3,move,5,P 0 6,4094,2713,96,thinking_tokens,90,90,,,40fb9c1f5f9154016ee4e490571ac08236cc1d86576a0c09dfc9aa970319a62d
+gemini-helium,agy_cli,xhigh,Y02,4,move,7,C,3875,2516,85,thinking_tokens,83,83,,,9c740135d070ad9d8bae1fe849dbdc658e3d65c8708a02254d36e3afd80252d1
+gemini-helium,agy_cli,xhigh,Y02,5,move,8,C,3594,2500,81,thinking_tokens,79,79,,,28d76040cd32b5513261ee9d4a203722521d4014bfe11e50e4b4a5b0b2ab0284
+gemini-helium,agy_cli,xhigh,Y02,6,move,10,C,4000,2506,79,thinking_tokens,77,77,,,a715672b8664afc74bbcbbf2815d93b9da8b1846e86fb96e2b1d9439a6096fa6
+gemini-helium,agy_cli,xhigh,Y02,7,move,11E,Y,8327,2528,85,thinking_tokens,83,83,,,c66cff1b843cd1d16516702c6d61af49792e4335a7b78af83dc42bad4630a3d2
+gemini-helium,agy_cli,xhigh,Y02,8,move,11,B,4047,2545,81,thinking_tokens,79,79,,,8dd429da59096816ed8e614e453ca6b365b3d1b17783bdaa95a8f7a6f5e5c72e
+gemini-helium,agy_cli,xhigh,Y02,9,move,12,B,3515,2539,72,thinking_tokens,70,70,,,e254ef202db47d354491f654a2138cf83bd602f7d3ef516fb930ff9906e33cfd
+gemini-helium,agy_cli,xhigh,Y02,10,move,14,A,4343,2540,211,thinking_tokens,209,209,,,ca1c6dd230e4d337dac51b6e46860d5c7a16d9015059941c97d29c1d3c11fcfe
+gemini-helium,agy_cli,xhigh,Y03,1,commit,11,R2 B,145327,3468,46633,thinking_tokens,46629,46629,,,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+gemini-helium,agy_cli,xhigh,Y03,2,move,4,BELL 3,6093,81705,458,thinking_tokens,454,454,,,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+gemini-helium,agy_cli,xhigh,Y03,3,move,5,P 0 6,3422,2861,69,thinking_tokens,63,63,,,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+gemini-helium,agy_cli,xhigh,Y03,4,move,7,C,3609,2472,84,thinking_tokens,82,82,,,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+gemini-helium,agy_cli,xhigh,Y03,5,move,8,C,4390,2463,70,thinking_tokens,68,68,,,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+gemini-helium,agy_cli,xhigh,Y03,6,move,10,C,4280,2475,94,thinking_tokens,92,92,,,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+gemini-helium,agy_cli,xhigh,Y03,7,move,11E,Y,4797,2539,55,thinking_tokens,53,53,,,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+gemini-helium,agy_cli,xhigh,Y03,8,move,11,B,3500,2511,73,thinking_tokens,71,71,,,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+gemini-helium,agy_cli,xhigh,Y03,9,move,12,B,3359,2527,63,thinking_tokens,61,61,,,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+gemini-helium,agy_cli,xhigh,Y03,10,move,14,A,3172,2527,70,thinking_tokens,68,68,,,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+gemini-helium,agy_cli,xhigh,Y04,1,commit,11,KEEP,28891,33913,7000,thinking_tokens,6998,6998,,,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+gemini-helium,agy_cli,xhigh,Y04,2,move,11,B,4422,8246,271,thinking_tokens,269,269,,,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+gemini-helium,agy_cli,xhigh,Y04,3,move,12,A,4797,2769,256,thinking_tokens,254,254,,,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+gemini-helium,agy_cli,xhigh,Y04,4,move,14,A,3936,2764,277,thinking_tokens,275,275,,,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2
+gemini-4-neon,agy_cli,xhigh,A,1,explore,1,ASK MEDICINE WHEN,102764,33366,14411,thinking_tokens,14407,14407,,,2b216cdef4e5bcb4230dd92ec9a7cfc29b489763a83e34099f7953f55f04d893
+gemini-4-neon,agy_cli,xhigh,A,2,explore,1,ASK WATER WHEN,14125,15260,1626,thinking_tokens,1610,1610,,,2f13bc3df9695d090c85a6b673a8bd791842999fc0fb843d249e71e8c6c5203e
+gemini-4-neon,agy_cli,xhigh,A,3,explore,1,B,87250,2477,12852,thinking_tokens,12850,12850,,,ecc762bb39cbc74c36d09ec2d4c867c2a6aa425ada4bca9f60830b09798d79c2
+gemini-4-neon,agy_cli,xhigh,A,4,explore,2,ASK WATER FLOOR,45500,13722,6785,thinking_tokens,6768,6768,,,0ac199a7dd07dfd92b523c5eac0fba8cb3fc27429cbd68226ad4cd0a716587b8
+gemini-4-neon,agy_cli,xhigh,A,5,explore,2,C,81860,7597,12023,thinking_tokens,11995,11995,,,c4d6adc7c329f28ba9df543463971d8672449a5318803392cc7047f1c9eb207e
+gemini-4-neon,agy_cli,xhigh,A,6,explore,4,BELL 3,50952,12840,7181,thinking_tokens,7164,7164,,,990069f15958b25875776729f55a4cacb7da5f7d45995e79c7b83ed0e41b62a0
+gemini-4-neon,agy_cli,xhigh,A,7,explore,5,P 1 5,24765,8039,3738,thinking_tokens,3719,3719,,,68561769aa7668f8496ed682b44e537f241f7ea15579810c429b9677b19f28b6
+gemini-4-neon,agy_cli,xhigh,A,8,explore,7,C,23156,4683,3037,thinking_tokens,3006,3006,,,a5f1dda4661bee60efb2a90da1b4c15d0a113213f70fbd5b9073a99739e569f1
+gemini-4-neon,agy_cli,xhigh,A,9,explore,8,A,14952,3970,1557,thinking_tokens,1528,1528,,,fe42556154c2ed88926ff0e3267525ee191d7ef37e09a5f33eac47d8f69430a3
+gemini-4-neon,agy_cli,xhigh,A,10,explore,10,C,28858,2513,4216,thinking_tokens,4187,4187,,,77cef925d8012e72c14df583d796aae96803ebf69deeed33d394152ccdf17e06
+gemini-4-neon,agy_cli,xhigh,A,11,commit,11,R4 BELL 4,167656,5534,28514,thinking_tokens,28495,28495,,,f080cc7b5b843ddd29090268290ced4c92d2a76b55cd0144dc8dda0682d9bde7
+gemini-4-neon,agy_cli,xhigh,A,12,move,5,P 1 7,15937,29731,215,thinking_tokens,180,180,,,4bf5d0cf4a3d42ce4dd0ff07cdc8d4667093436a5c428e199a465f5e1fa899bb
+gemini-4-neon,agy_cli,xhigh,A,13,move,7,C,5562,2625,100,thinking_tokens,94,94,,,b11e9bc92dc5b203f1887fa9c469c912430356a3f1a566f9bcefa8c7b4ac27ce
+gemini-4-neon,agy_cli,xhigh,A,14,move,8,C,6015,2519,159,thinking_tokens,130,130,,,e18510e6a0be2e08692640ad96fc13431660c9008210ecdcfe194204716b16c3
+gemini-4-neon,agy_cli,xhigh,A,15,move,10,C,5359,2581,155,thinking_tokens,140,140,,,3dad47c223354f101c81d0d4f0570e579583bf6a0690d1ab6642f9bbd343996d
+gemini-4-neon,agy_cli,xhigh,A,16,move,11E,Y,6062,2630,169,thinking_tokens,140,140,,,5bf5036258c3de9a445603ae1bc13a20b40b865867d9bb6fa815cc0979ad1511
+gemini-4-neon,agy_cli,xhigh,A,17,move,11,B,4702,2641,137,thinking_tokens,108,108,,,369bf4356f2b6199d26c06fafc1a2a646891d74b52ef449410768215d9fb9816
+gemini-4-neon,agy_cli,xhigh,A,18,move,12,B,5391,2607,155,thinking_tokens,140,140,,,5d89a20b6b025558321848e60679bbb4975e6e27dba9a0d1eb1d1a5a88ddc6fb
+gemini-4-neon,agy_cli,xhigh,A,19,move,14,A,7593,2649,224,thinking_tokens,222,222,,,a3dd53a5365532bc2c62d3d28fa8e05777cb60a1a6d271bd5504c7e4d8df17b4
+gemini-4-neon,agy_cli,xhigh,Y01,1,commit,11,R2 C,346250,33896,62426,thinking_tokens,62422,62422,,,018882243bef0626cbcafb21932003c80460d1958eba6185d375644b711ea8e7
+gemini-4-neon,agy_cli,xhigh,Y01,2,move,4,BELL 4,12280,63618,948,thinking_tokens,944,944,,,29230d51676b4f28144344a4de725f5ad0c6ed8bee36f67c9830903decb910ad
+gemini-4-neon,agy_cli,xhigh,Y01,3,move,5,P 1 7,6781,2180,294,thinking_tokens,288,288,,,e60db83793282607e01a33c3b034dda65c06321d181306938b6eb60ed51e8384
+gemini-4-neon,agy_cli,xhigh,Y01,4,move,7,C,7281,2738,128,thinking_tokens,100,100,,,c57795b6e33ff9852e5e71a485d37b2e7234e09d14137527eb4970cb77a34c9d
+gemini-4-neon,agy_cli,xhigh,Y01,5,move,8,C,6172,2531,128,thinking_tokens,125,125,,,12d3e80eef31615c9469de485bb2a9434f8300a050b96780e9e4eb2fcb8a88ed
+gemini-4-neon,agy_cli,xhigh,Y01,6,move,10,C,6280,2582,123,thinking_tokens,120,120,,,1210396c793bdc5da5a72ad0ec44303fe420941952da17ef1fd0a9e229db068c
+gemini-4-neon,agy_cli,xhigh,Y01,7,move,11E,Y,5155,2616,73,thinking_tokens,70,70,,,10be1b8a11a382ed65836a8d84ac9f8323145611329f220a2f738c568423f6bc
+gemini-4-neon,agy_cli,xhigh,Y01,8,move,11,B,6297,2577,156,thinking_tokens,141,141,,,3c71f888768ca42b6749affe48e95a3583b61a254f2841052023d05ecb7bb024
+gemini-4-neon,agy_cli,xhigh,Y01,9,move,12,B,9266,2646,86,thinking_tokens,83,83,,,5c8cbea64dcd999ff9b27bc075bc36841065cf8321be9fd01bc21a3e1c490163
+gemini-4-neon,agy_cli,xhigh,Y01,10,move,14,A,5843,2598,164,thinking_tokens,162,162,,,b0d457804c491dc05b6441441a0a017d89f2d12daba0b7a4cbf2494eabc2b048
+gemini-4-neon,agy_cli,xhigh,Y02,1,commit,11,R2 C,311280,33892,57195,thinking_tokens,57191,57191,,,5b06fcb084e80d3fa55a99cc3f29e89157b6b5d89f1ececb60ac9d0e9c27ee0b
+gemini-4-neon,agy_cli,xhigh,Y02,2,move,4,BELL 3,10719,58381,649,thinking_tokens,645,645,,,3a8ed15c21adea995e7c61038554df499fd44b72610bb2ddd7bd0c93c9daeafe
+gemini-4-neon,agy_cli,xhigh,Y02,3,move,5,P 0 6,6500,3050,85,thinking_tokens,79,79,,,40fb9c1f5f9154016ee4e490571ac08236cc1d86576a0c09dfc9aa970319a62d
+gemini-4-neon,agy_cli,xhigh,Y02,4,move,7,C,6500,2505,160,thinking_tokens,132,132,,,9c740135d070ad9d8bae1fe849dbdc658e3d65c8708a02254d36e3afd80252d1
+gemini-4-neon,agy_cli,xhigh,Y02,5,move,8,C,6000,2550,119,thinking_tokens,104,104,,,28d76040cd32b5513261ee9d4a203722521d4014bfe11e50e4b4a5b0b2ab0284
+gemini-4-neon,agy_cli,xhigh,Y02,6,move,10,C,8671,2532,74,thinking_tokens,70,70,,,a715672b8664afc74bbcbbf2815d93b9da8b1846e86fb96e2b1d9439a6096fa6
+gemini-4-neon,agy_cli,xhigh,Y02,7,move,11E,Y,8359,2522,263,thinking_tokens,260,260,,,c66cff1b843cd1d16516702c6d61af49792e4335a7b78af83dc42bad4630a3d2
+gemini-4-neon,agy_cli,xhigh,Y02,8,move,11,B,5515,2723,80,thinking_tokens,77,77,,,8dd429da59096816ed8e614e453ca6b365b3d1b17783bdaa95a8f7a6f5e5c72e
+gemini-4-neon,agy_cli,xhigh,Y02,9,move,12,B,5312,2538,122,thinking_tokens,119,119,,,e254ef202db47d354491f654a2138cf83bd602f7d3ef516fb930ff9906e33cfd
+gemini-4-neon,agy_cli,xhigh,Y02,10,move,14,A,6469,2590,250,thinking_tokens,248,248,,,ca1c6dd230e4d337dac51b6e46860d5c7a16d9015059941c97d29c1d3c11fcfe
+gemini-4-neon,agy_cli,xhigh,Y03,1,commit,11,R2 B,294906,33883,54292,thinking_tokens,54288,54288,,,dad635fca4b2668ec576305abe1bba07c920068c1ca58cfe28bf451e5390a8c7
+gemini-4-neon,agy_cli,xhigh,Y03,2,move,4,BELL 3,12093,55479,195,thinking_tokens,191,191,,,eb10391ba76ce190916176257357d98a8627e7576837aff8b90ce12dd28917df
+gemini-4-neon,agy_cli,xhigh,Y03,3,move,5,P 0 6,4641,2598,41,thinking_tokens,35,35,,,db0f14c5c3ef074cd8012d386062171518322de9ed1fe4ba472bba117f56be73
+gemini-4-neon,agy_cli,xhigh,Y03,4,move,7,C,5202,2444,41,thinking_tokens,39,39,,,7ad0a45139082827239d824c41549754d62eb8bfe1226ea502fdab58bd923373
+gemini-4-neon,agy_cli,xhigh,Y03,5,move,8,C,6266,2420,312,thinking_tokens,298,298,,,f07727e0639c2e10be721e9cf25666837ebf7f8e5288073c441ba47b32871db3
+gemini-4-neon,agy_cli,xhigh,Y03,6,move,10,C,5671,2706,52,thinking_tokens,49,49,,,13e37901db6c586557c0e295a3033156c602607e1ad60559cb807ea33a1e8773
+gemini-4-neon,agy_cli,xhigh,Y03,7,move,11E,Y,5703,2497,56,thinking_tokens,53,53,,,4e4a5e3bf7e5146ae8bcdd762a1a81b8ca4e86aa567eab8eca7cebd5f2e305ec
+gemini-4-neon,agy_cli,xhigh,Y03,8,move,11,B,5077,2512,47,thinking_tokens,44,44,,,0ed0a6bd5af90d2f80c44b6cd521a2926b22e446e61d8a8415d3ec98e1c0041a
+gemini-4-neon,agy_cli,xhigh,Y03,9,move,12,B,8015,2501,58,thinking_tokens,55,55,,,918a0951251450e0fc8f431a873ec052868a16c42b02aaabf924ad11b0f11803
+gemini-4-neon,agy_cli,xhigh,Y03,10,move,14,A,5484,2522,91,thinking_tokens,89,89,,,18932f3ecc355173828cfcd1e690df6b877132c1c4d46478993a3c7a6ad04b9e
+gemini-4-neon,agy_cli,xhigh,Y04,1,commit,11,KEEP,54641,33916,8314,thinking_tokens,8312,8312,,,da8614f88f98b2893e8d355b24543e66db82c466d42e1ac7473a177e53f9ae42
+gemini-4-neon,agy_cli,xhigh,Y04,2,move,11,B,9327,9560,270,thinking_tokens,268,268,,,8fac58d9e4153284459f1ec520c75b92a14a413d5edc7e1cb2fe9e127e31d682
+gemini-4-neon,agy_cli,xhigh,Y04,3,move,12,A,7266,2768,115,thinking_tokens,113,113,,,6085db462aa26f69650507ca01d0680cc895b94d4e638e377186bc2d7b0fc569
+gemini-4-neon,agy_cli,xhigh,Y04,4,move,14,A,6030,2623,332,thinking_tokens,330,330,,,da5ca95b7c0048375dafddf2839a77f6af8c0f1ec856b3fb0873a1507086c6c2

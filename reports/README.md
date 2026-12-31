@@ -1,5 +1,9 @@
 # 實驗報告與下載
 
+**RC8 p0 · 昨日的決定**　[六模型公開試測](rc8-p0/) · [中英文展示頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/) · [30 局重播包](../docs/rc8/RC8-p0-replay.zip) · [PDF](../docs/rc8/RC8-All6-T1.pdf) · [328 回合 CSV](../docs/rc8/RC8-All6-turns.csv)
+
+30 局都登頂，29 局達標，28 局完整最優。自走局的六個模型都走上同一條勝路，最少只改一處，最多改了五處。
+
 **RC7 合併研究 · 問了也同分，模型還會問嗎？**　[互動網頁](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/) · [配對統計 CSV](../docs/rc7/research/paired.csv) · [五頁 PDF](../docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [離線網頁](../docs/rc7/research/RC7-p0-p1-study-zh-Hant.html)
 
 五個模型在 p0 四座公開塔與 p1 前四座未公開塔共答 160 次。確定題只有 1/40 次提問，歧義題有 29/40 次。報告比較同一模型在同一座塔的選擇、耗時與推理用量，另列 p0 的 20 場完整遊戲。兩批的反轉題成績分開保留。

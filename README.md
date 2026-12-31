@@ -12,6 +12,16 @@
 
 > 若要盲玩，請先開試玩頁。下方分析和紀錄含解答。
 
+## RC8 p0 · 黑塔・昨日的決定
+
+**[看六個模型怎麼修](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc8/)** · [逐回合比較](https://chanchan132.github.io/magic-tower-llm-eval/rc8/RC8-All6-T1.html#details) · [研究報告 PDF](docs/rc8/RC8-All6-T1.pdf) · [30 局重播與驗算](reports/rc8-p0/)
+
+六個模型各自走一局、接手四局。30 局都登頂，29 局達標，28 局完整最優。自走局最後都走上同一條勝路，修復成本卻從 1 處到 5 處。這是公開單塔試測，與正式歸檔分開計算。
+
+[自動施測說明](benchmarks/v1.0-RC8/QUICKSTART.txt) · [五局設計與裁判驗算](benchmarks/v1.0-RC8/)
+
+[CLI 自動施測包](docs/rc8/RC8-p0-Auto.zip) · [Claude API 施測包](docs/rc8/RC8-p0-Claude-API.zip)
+
 ## RC7 · 問了也同分，模型還會問嗎？
 
 **[互動比較兩批首答](https://chanchan132.github.io/magic-tower-llm-eval/leaderboard/rc7/)** · [五頁研究報告 PDF](docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [配對統計 CSV](docs/rc7/research/paired.csv)

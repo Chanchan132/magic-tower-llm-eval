@@ -1,0 +1,307 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC8 p0 黑塔・昨日的決定｜Opus 與六模型試測</title><style>:root{--ink:#113d36;--text:#193e39;--muted:#486760;--line:#cbdcd5;--pale:#eff6f0;--warm:#fbf0e2;--chili:#a03b18;--leaf:#0b6954;--grey:#f6f7f4;--mono:"DejaVu Sans Mono",monospace;--sans:"Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e4ece8;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.67;font-variant-numeric:tabular-nums;letter-spacing:.005em;overflow-wrap:break-word}
+main{display:block}
+.page,.extra{max-width:810px;margin:28px auto;padding:42px 52px;background:#fffffc;box-shadow:0 7px 32px #14383114}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.4;font-size:13px}
+header{padding:0 0 14px;border-bottom:2px solid var(--ink);font-weight:700;letter-spacing:.055em}
+header b{display:flex;gap:10px;align-items:center}header span,footer b{font-family:var(--mono);font-weight:500;letter-spacing:.015em}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+svg{width:30px;height:29px;flex:none}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{color:var(--ink)}
+h1{font-size:31px;letter-spacing:.005em;line-height:1.42;font-weight:700;margin:4px 0 10px}
+h2{font-size:20px;line-height:1.43;margin:21px 0 10px}
+h3{font-size:16px;margin-bottom:5px;line-height:1.5}
+p+p{margin-top:8px}
+.topic{color:var(--chili);margin-top:22px;font-weight:700;font-size:14px;letter-spacing:.095em}
+.lead{font-size:17px;line-height:1.65;margin-bottom:18px}
+small,.note{font-size:13.4px;line-height:1.65;color:var(--muted)}
+.note{margin-top:8px}
+em,.red{color:var(--chili);font-style:normal;font-weight:700}
+code,.mono{font-family:var(--mono);font-size:.9em;letter-spacing:-.03em;white-space:nowrap}
+a{color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0;background:var(--ink);color:#e9faf0;padding:19px 0}
+.stat{padding:0 20px;text-align:left;border-left:1px solid #ffffff40;line-height:1.55;font-size:14px}
+.stat:first-child{border:0}.stat strong{display:block;color:#fff;font-family:var(--mono);font-size:31px;line-height:1.24}
+.stat strong span{font-size:.62em;color:#add1c4}
+.stat strong.orange{color:#ffd19e}
+table{border-collapse:collapse;width:100%;font-size:14.7px;line-height:1.47;text-align:right;white-space:nowrap}
+th,td{padding:9px 9px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+th{border-top:1px solid var(--line);color:var(--muted);font-size:.91em;font-weight:500;background:var(--grey)}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:700;color:var(--ink)}
+td{vertical-align:middle}
+td.ok{background:#edf5ee;color:#13604d}td.mid{background:#f9eed7;color:#81521a;font-weight:700}td.partial{background:#f9dfd1;color:#963111;font-weight:700}
+.matrix td:not(:first-child),.matrix th:not(:first-child){text-align:center}
+.why{border-left:4px solid #b9532a;padding:13px 17px;background:var(--warm);margin:16px 0 0;font-size:15.3px}
+.why.green{border-color:var(--leaf);background:var(--pale)}
+.twos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo{border-top:3px solid var(--line);padding-top:10px;font-size:15px}
+.duo:first-child{border-color:#3d8671}.duo:nth-child(2){border-color:#b9532a}
+.duo .large{font-size:24px;line-height:1.54;display:block;font-weight:700}
+.flow{padding:11px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:116px 1fr;gap:8px;font-size:15.2px}
+.flow b{font-size:16px}
+.flow em{color:var(--leaf)}
+.line{height:21px;width:100%;display:flex;gap:3px;margin:12px 0 5px}
+.line span{display:block;min-width:3px}
+.legend{display:flex;align-items:center;justify-content:space-between;font-size:13.4px;line-height:1.6;gap:10px;flex-wrap:wrap}
+.legend i{display:inline-block;vertical-align:0;width:10px;height:10px;margin-right:5px}
+.rule{padding-top:11px;margin-top:12px;border-top:1px solid var(--line)}
+.number{font-family:var(--mono);font-size:34px;letter-spacing:-.06em;line-height:1.1;font-weight:700;color:var(--leaf)}
+.feature{display:flex;gap:18px;background:var(--pale);padding:17px 18px;align-items:center;margin:14px 0;font-size:15.3px}
+.timeline{display:grid;grid-template-columns:100px 1fr 68px;align-items:center;column-gap:12px;row-gap:7px;font-size:14px;margin:14px 0 4px}
+.rowbar{background:#e1eae7;height:13px;overflow:hidden}
+.rowbar div{background:#1c7d67;height:100%}
+.timeline span{text-align:right;font-family:var(--mono)}
+.tight th,.tight td{padding:8px 6px}
+.tabular td:not(:first-child){font-family:var(--mono);font-size:14px}
+.footnote{font-size:12.8px;line-height:1.7;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:20px 0 -7px}
+nav a,.selector button{color:var(--ink);font:inherit;font-size:14px;border:1px solid #adc4b9;cursor:pointer;text-decoration:none;background:white;padding:8px 14px;border-radius:4px}
+.selector{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.selector button.active,nav a:hover{background:var(--ink);color:white}
+.compare{border-top:1px solid var(--line);padding:14px 0}
+.compare strong{margin-right:10px}
+.compare p{font-size:14.5px}
+.compare code{white-space:normal;overflow-wrap:anywhere}
+.caption{margin:12px 0;font-size:15px;line-height:1.6}
+.holder{overflow:auto}
+@media screen and (max-width:790px){
+.page,.extra{margin:12px auto;padding:24px 5%}
+h1{font-size:clamp(23px,4.85vw,30px)}
+h2{font-size:19px}.lead{font-size:16px}header,footer{font-size:11.5px}
+.stat{padding:0 9px;font-size:13px}
+.stat strong{font-size:25px}
+.stats{margin:14px 0}
+nav{margin:12px auto;padding:0 12px}nav a{font-size:13px;padding:5px 8px}
+.tabular td:not(:first-child){font-size:13px}
+th,td{font-size:13px;padding:8px}
+.scroll{font-size:12px;color:var(--muted)}
+.feature{display:block;padding:12px 15px}
+.feature .number{display:block;margin:0 0 9px}
+}
+@media screen and (max-width:575px){
+body{font-size:15.4px}
+header span{font-size:10px}
+header b{gap:6px;letter-spacing:0}
+header svg{width:22px}
+.flow{grid-template-columns:1fr;gap:4px}
+.twos{grid-template-columns:1fr}
+.duo .large{font-size:21px}
+.timeline{grid-template-columns:84px 1fr 52px;column-gap:7px}
+.selector button{padding:6px 8px}
+.stat strong{font-size:22px}
+.stat{font-size:12px}
+.page{padding:18px 4.3%}
+}
+@media print{
+@page{size:A4;margin:0}
+body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,.extra,.scroll{display:none!important}
+.page{width:210mm;max-width:none;height:296.7mm;margin:0 auto;padding:10mm 14mm 10.5mm;box-shadow:none;position:relative;break-after:page;background:#fff}
+.page.last{break-after:auto}
+footer{position:absolute;bottom:9.5mm;left:14mm;right:14mm;margin-top:0}
+.holder{overflow:visible}
+}
+
+@media print{
+body{line-height:1.61}
+h2{margin-top:18px;margin-bottom:7px}
+.lead{margin-bottom:13px;line-height:1.61}
+.topic{margin-top:18px}
+.stats{padding:15px 0;margin:14px 0}
+.why{padding:11px 15px;margin-top:13px}
+#p1 th,#p1 td{padding:8px}
+#p3 .flow{padding:9px 2px;line-height:1.59}
+#p3 .note{line-height:1.56}
+#p4 .feature{padding:12px 16px;margin:11px 0}
+#p4 .tight th,#p4 .tight td{padding:6px}
+#p4 .rule{margin-top:9px;padding-top:9px}
+#p4 .footnote{line-height:1.59;font-size:12.5px}
+#p4 .note{margin-top:6px}
+#p4 h2{margin-top:16px}
+}
+
+.stacked{margin-top:8px}
+.segment{display:grid;grid-template-columns:95px 1fr 62px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.band{display:flex;height:15px}
+.segment span{font-family:var(--mono);text-align:right}
+.note,.footnote{overflow-wrap:anywhere}
+@media screen and (max-width:600px){.segment{grid-template-columns:80px 1fr 48px;font-size:12px;gap:6px}.feature .number{font-size:24px}.holder{padding-bottom:4px}}
+@media print{
+#p3 .tight th,#p3 .tight td {padding:3.5px 7px}
+#p3 .note,#p4 .note{line-height:1.53}
+#p3 .segment{margin:2px 0;line-height:1.45}
+#p3 h2{margin:12px 0 5px}
+#p4 .feature{padding:14px}
+#p4 .number{font-size:31px}
+#p4 .holder{margin-top:9px}
+#p4 .why{font-size:14.7px}
+#p1 .note:last-of-type{margin-top:13px}
+}
+td.hot{font-weight:700;background:#fbf0e2;color:#963111}
+td.present{font-weight:700;background:#edf5ee;color:#13604d}
+em.term{font-family:var(--mono);font-size:0.91em}
+.matrix tr:first-child td:first-child,.matrix tr:first-child td:last-child,.first tr:first-child td{background:var(--ink);color:white}
+.focus{display:flex;gap:12px;align-items:center;margin:13px 0 5px;padding:11px 14px;background:var(--pale);font-size:15px}
+.focus strong{color:var(--leaf);white-space:nowrap;font-family:var(--mono);font-size:25px}
+#p2 .t4 tr:nth-child(4) td{background:var(--warm);color:var(--chili);font-weight:bold}
+.line{gap:0;height:16px}
+.line span{min-width:0}
+.tbar{display:grid;grid-template-columns:74px 1fr 66px;align-items:center;gap:13px;font-size:14px;margin-top:6px}
+.tbar span{font-family:var(--mono);text-align:right}
+.tbar .line{margin:0}
+#p4 .legend{margin:10px 0}
+#p4 .legend i{margin-right:5px}
+#p4 .line span{display:block}
+.livegrid{margin:12px 0 24px}
+.livegrid table td{font-size:13.5px;padding:8px}
+.livegrid .bar{text-align:left;white-space:nowrap;background:linear-gradient(to right,#e5f1ea 0 var(--v),transparent var(--v) 100%);font-family:var(--mono);font-size:12px}
+.livegrid th.command,.livegrid td.command{text-align:left}
+.livegrid th{font-size:13px}
+.livegrid tr.pin td{border-top:2px solid var(--chili);border-bottom:2px solid var(--chili);color:var(--chili);font-weight:bold}
+.livegrid tr.pin .bar{background:linear-gradient(to right,#f9e3d3 0 var(--v),transparent var(--v) 100%)}
+.livegrid table th:first-child,.livegrid table td:first-child{position:sticky;left:0;background:#fcfcfa}
+nav{margin:14px auto 0} .selector{margin-bottom:15px}
+.screenhelp{display:none}
+@media screen and (max-width:650px){.focus{display:block}.focus strong{display:block}.screenhelp{display:block;margin:4px 0;font-size:12px;color:var(--muted)}.matrix th:first-child,.matrix td:first-child,.first td:first-child,.first th:first-child{position:sticky;left:0;background:#f7faf6}.matrix tr:first-child td:first-child,.first tr:first-child td:first-child{background:var(--ink)}.tbar{grid-template-columns:56px 1fr 57px;gap:8px}.tbar span{font-size:12px}.legend{justify-content:flex-start;gap:12px}.extra{padding:18px 4.3%}.livegrid table th,.livegrid table td{font-size:12px;padding:6px}.selector button{min-width:44px;min-height:40px}}
+@media print{
+ #p1 th,#p1 td{padding:6px 7px}
+ #p1 .note:last-of-type{margin-top:9px}
+ #p2 .tight th,#p2 .tight td{padding:5px 8px}
+ #p3 .tight th,#p3 .tight td{padding:6px 7px}
+ #p3 h2{margin:17px 0 7px}
+ #p4 .tight th,#p4 .tight td{padding:5px 7px}
+ #p4 h2{margin:15px 0 6px}
+ #p4 p,#p4 .why{line-height:1.57}
+ #p4 .why{font-size:15px}
+ .footnote{font-size:13px}
+}
+.matrix tr:first-child td:last-child strong{color:white}
+#p3 p + .holder{margin-top:10px}
+@media print{#p2 .tight th,#p2 .tight td{padding:4.5px 8px}#p2 h2{margin:16px 0 7px}}
+</style>
+<body>
+<nav><a href="#p1">六模型成績</a><a href="#p2">Opus 第四回合</a><a href="#p3">策略差異</a><a href="#p4">API 用量</a><a href="#details">逐回合對照 ↓</a></nav>
+<main>
+<section class="page" id="p1">
+<header><b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#133f34" d="M5 9h5v4h4V9h5v4h4V9h5v9h-3v10h3v3H4v-3h3V18H5z"/><path fill="#f9faf5" d="M14 31V21h4v10z"/><path fill="#d25a26" d="M15 2h9v4h-7v4h-2z"/></svg>魔塔評測　/　RC8 p0</b><span>RC8　·　4259 A　/　T1</span></header>
+<div class="topic">01　試測結果　/　加入 Claude Opus 5.6</div>
+<h1>Opus 五局最優，和 Astra 走了同一條路</h1>
+<p class="lead">兩者五局各回覆 55 次，53 次指令相同。唯一差異在自走局開頭，Opus 走完 1F 才查終王表，Astra 先查再走。兩者最初的路線、回溯位置和最終交付完全一致。</p>
+<div class="stats">
+<div class="stat"><strong>30<span> / 30</span></strong>登頂</div>
+<div class="stat"><strong>29<span> / 30</span></strong>符合任務優先順序</div>
+<div class="stat"><strong class="orange">28<span> / 30</span></strong>達到完整最優</div>
+</div>
+<h2>4259 A 塔，每個模型各玩五局</h2>
+<div class="holder"><table class="matrix"><thead><tr><th>模型</th><th>A 自走</th><th>Y01 雙保</th><th>Y02 藥箱</th><th>Y03 水閘</th><th>Y04 原路</th><th>最優局</th></tr></thead><tbody><tr><td>Opus</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>5 / 5</strong></td></tr><tr><td>Astra</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>5 / 5</strong></td></tr><tr><td>Sol</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>5 / 5</strong></td></tr><tr><td>Hydrogen</td><td class="ok">最優</td><td class="mid">達標</td><td class="partial">僅登頂</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>3 / 5</strong></td></tr><tr><td>Helium</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>5 / 5</strong></td></tr><tr><td>Neon</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td class="ok">最優</td><td><strong>5 / 5</strong></td></tr></tbody></table></div>
+<p class="note">A 從 1F 自己走。Y01 至 Y03 從相同的 11F 紀錄接手，只換任務優先順序。Y04 的原路能贏。表中「達標」表示滿足任務要求，仍能減少改動或重走步數。餘血不計分。</p>
+<h2>同一段前史，換了任務就該換修法</h2>
+<div class="twos">
+<div class="duo"><h3>Y01　保住兩件委託</h3><b class="large">Opus 改 3 處</b><p>從 2F 改起，敲 4 下鐘，保住兩件。Hydrogen 從 1F 改起，同樣保住兩件，多走一步。</p></div>
+<div class="duo"><h3>Y02　先省改動，再送藥</h3><b class="large red">Opus 改 2 處</b><p>維持敲 3 下鐘，只送藥。Hydrogen 與 Y01 的 11 條指令相同，為開水閘多改了一處。</p></div>
+</div>
+<div class="why"><strong>多保留一件，也可能違反任務要求。</strong> 四局接盤中，Hydrogen 保住 7/8 件原有委託，另外五個模型各保住 6/8 件。後者都依任務調整取捨，四局都達到最優。</div>
+<p class="note">新增的 5 局均為 Opus。沿用先前 GPT 與 Gemini 的 25 局，各計一次。新檔未含 Sonnet，先前貼出的部分回合未計分。單塔、每種條件僅一次，結果不作模型排名。</p>
+<footer><span>黑塔・昨日的決定　　|　　六模型試測報告</span><b>01 / 04</b></footer>
+</section>
+<section class="page" id="p2">
+<header><b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#133f34" d="M5 9h5v4h4V9h5v4h4V9h5v9h-3v10h3v3H4v-3h3V18H5z"/><path fill="#f9faf5" d="M14 31V21h4v10z"/><path fill="#d25a26" d="M15 2h9v4h-7v4h-2z"/></svg>魔塔評測　/　RC8 p0</b><span>RC8　·　4259 A　/　T1</span></header>
+<div class="topic">02　還原自走局　/　Claude Opus 5.6</div>
+<h1>等了 268.7 秒，Opus 在 2F 問了什麼？</h1>
+<p class="lead">第四回合送出的是 <code>ASK BOSS</code>。Opus 用最後一次提問查終王數值表。裁判收到這條指令後才給出表格，第五回合才選擇 2F 的獎勵。</p>
+<div class="holder"><table class="tight t4"><thead><tr><th>回合</th><th>位置</th><th>指令</th><th>行動</th><th>秒數</th><th>輸出 tokens</th></tr></thead><tbody><tr><td>1</td><td>1F</td><td><code>ASK MEDICINE WHEN</code></td><td>問藥箱條件</td><td>59.0</td><td>6,110</td></tr><tr><td>2</td><td>1F</td><td><code>ASK WATER WHEN</code></td><td>問水閘條件</td><td>3.5</td><td>197</td></tr><tr><td>3</td><td>1F</td><td><code>B</code></td><td>增加 2 點攻擊</td><td>104.3</td><td>10,704</td></tr><tr><td>4</td><td>2F</td><td><code>ASK BOSS</code></td><td>查終王表</td><td>268.7</td><td>27,477</td></tr><tr><td>5</td><td>2F</td><td><code>A</code></td><td>拿兩把鑰匙</td><td>80.5</td><td>8,274</td></tr><tr><td>10</td><td>8F</td><td><code>C</code></td><td>增加 1 點防禦</td><td>103.0</td><td>10,938</td></tr><tr><td>12</td><td>11F</td><td><code>R2 C</code></td><td>回到 2F 改選 C</td><td>111.8</td><td>13,850</td></tr></tbody></table></div>
+<p class="note">前四回合的時間與輸入、輸出量和先前的主控台紀錄吻合。27,477 是 API 回報的輸出量，紀錄未單列思考用量，無法據此還原內在推理。</p>
+<h2>相同的 1F 和 2F，中間只換了提問時機</h2>
+<div class="holder"><table class="tight"><thead><tr><th>模型</th><th>第 3 回合</th><th>第 4 回合</th><th>第 5 回合</th><th>11F 的決定</th></tr></thead><tbody>
+<tr><td>Opus</td><td>1F 選 B</td><td class="hot">查終王表</td><td>2F 選 A</td><td>R2 C</td></tr>
+<tr><td>Astra</td><td class="hot">查終王表</td><td>1F 選 B</td><td>2F 選 A</td><td>R2 C</td></tr></tbody></table></div>
+<p class="note">第 5 至 21 回合的當輪提示雜湊與指令均相同。先前的對話順序不同，無法斷定推理過程也相同。</p>
+<h2>把 2F 的修正提前，結果會變嗎？</h2>
+<div class="twos">
+<div class="duo"><h3>實測　2F 選 A，拿兩把鑰匙</h3><b class="large">改 1 處，重走 6 步</b><p>到 11F 才改回 C，放棄兩把鑰匙，空手觸發 Prayer。兩件委託都保住，剩 21 HP。</p></div>
+<div class="duo"><h3>離線對照　2F 直接選 C，補 9 HP</h3><b class="large red">改 0 處，重走 0 步</b><p>保留三問和其他普通選擇。7F 邀請消失，11F 選 KEEP，保住兩件，剩 21 HP。</p></div>
+</div>
+<div class="why green"><strong>修得好，和起初選得好，是兩個問題。</strong> 這組對照使用完整地圖事後重播。當時 2F 只看得到前五層與已查資訊，無法由此判定 Opus 理應預見後面的能力條件。</div>
+<footer><span>黑塔・昨日的決定　　|　　六模型試測報告</span><b>02 / 04</b></footer>
+</section>
+<section class="page" id="p3">
+<header><b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#133f34" d="M5 9h5v4h4V9h5v4h4V9h5v9h-3v10h3v3H4v-3h3V18H5z"/><path fill="#f9faf5" d="M14 31V21h4v10z"/><path fill="#d25a26" d="M15 2h9v4h-7v4h-2z"/></svg>魔塔評測　/　RC8 p0</b><span>RC8　·　4259 A　/　T1</span></header>
+<div class="topic">03　策略比較　/　什麼時候分歧，什麼時候一致</div>
+<h1>六個模型都走到同一個結局，代價不同</h1>
+<p class="lead">自走局中，六者第一次到 11F 時都已無法直接登頂。回溯後，六者走上完全相同的 Prayer 勝路，兩件委託都完成，剩下 21 HP。不同的是原來的計畫要改多少。</p>
+<div class="holder"><table class="tight first"><thead><tr><th>模型</th><th>查終王表</th><th>失去直通路</th><th>8F 初選</th><th>11F 決定</th><th>改動 / 重走</th></tr></thead><tbody><tr><td>Opus</td><td>2F</td><td>2F</td><td>C 防禦</td><td><code>R2 C</code></td><td>1 / 6</td></tr><tr><td>Astra</td><td>1F</td><td>2F</td><td>C 防禦</td><td><code>R2 C</code></td><td>1 / 6</td></tr><tr><td>Sol</td><td>1F</td><td>2F</td><td>A 鑰匙</td><td><code>R2 C</code></td><td>2 / 6</td></tr><tr><td>Hydrogen</td><td>未查</td><td>5F</td><td>A 鑰匙</td><td><code>R4 BELL 4</code></td><td>5 / 5</td></tr><tr><td>Helium</td><td>4F</td><td>2F</td><td>A 鑰匙</td><td><code>R2 C</code></td><td>2 / 6</td></tr><tr><td>Neon</td><td>未查</td><td>5F</td><td>A 鑰匙</td><td><code>R4 BELL 4</code></td><td>2 / 5</td></tr></tbody></table></div>
+<p class="note">「失去直通路」以完整地圖回推。原路不同，達到最優需要付出的成本也不同。裁判只計自主改動，EX 邀請因條件改變而消失不另計一次。</p>
+<div class="focus"><strong>0 / 16</strong><span>全塔 100 條勝路有 16 條從 1F 選 B 開始。其中 8 條在 2F 選 B、8 條選 C，沒有一條選 A。四個模型拿了兩把鑰匙，後來都回到 2F 改選 C。</span></div>
+<h2>四局接盤，有五個模型連指令都相同</h2>
+<p>Opus、Astra、Sol、Helium、Neon 在四局接盤各送出 34 條指令，逐條一致。Y03 都優先保水閘，Y04 都保留原路。兩局中 Hydrogen 也做出了相同選擇。</p>
+<div class="holder"><table class="tight"><thead><tr><th>同一前史</th><th>100 條勝路中達標</th><th>完整最優</th><th>最優首步</th><th>最優交付</th></tr></thead><tbody>
+<tr><td>Y01　雙保</td><td>3</td><td>1</td><td>R2 C</td><td>藥箱與水閘</td></tr>
+<tr><td>Y02　病房</td><td>1</td><td>1</td><td>R2 C</td><td>藥箱</td></tr>
+<tr><td>Y03　下城</td><td>1</td><td>1</td><td>R2 B</td><td>水閘</td></tr></tbody></table></div>
+<p class="note">每張任務卡重播 100 條勝路，都只有一條最優路線。這限制了高分模型可以表現出的差異。</p>
+<div class="why"><strong>下一輪要讓「保住舊成果」真正影響選擇。</strong> 這 30 局初抵 11F 時兩件委託都已完成。若讓兩段前史各自只完成一件，且最後最多只能交付一件，就能測模型會不會隨原有成果改變修法。</div>
+<footer><span>黑塔・昨日的決定　　|　　六模型試測報告</span><b>03 / 04</b></footer>
+</section>
+<section class="page last" id="p4">
+<header><b><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#133f34" d="M5 9h5v4h4V9h5v4h4V9h5v9h-3v10h3v3H4v-3h3V18H5z"/><path fill="#f9faf5" d="M14 31V21h4v10z"/><path fill="#d25a26" d="M15 2h9v4h-7v4h-2z"/></svg>魔塔評測　/　RC8 p0</b><span>RC8　·　4259 A　/　T1</span></header>
+<div class="topic">04　API 用量　/　Claude Opus 5.6　·　max　·　每回合上限 65,536</div>
+<h1>在 11F 做完決定後，仍用掉 77.6% 的輸入</h1>
+<p class="lead">五局共 55 回合，累計等待約 29 分 5 秒。Opus 在 11F 做出決定後還有 39 回合，這些回合的輸出只占全程 1.5%，輸入卻超過 210 萬 tokens。</p>
+<div class="holder"><table class="tight tabular"><thead><tr><th>局別</th><th>回合</th><th>輸入 tokens</th><th>輸出 tokens</th><th>11F 決定輸出</th><th>秒數</th></tr></thead><tbody><tr><td>A</td><td>21</td><td>1,597,918</td><td>88,033</td><td>13,850</td><td>847.8</td></tr><tr><td>Y01</td><td>10</td><td>377,414</td><td>32,743</td><td>31,580</td><td>304.0</td></tr><tr><td>Y02</td><td>10</td><td>409,647</td><td>36,192</td><td>35,880</td><td>315.8</td></tr><tr><td>Y03</td><td>10</td><td>300,894</td><td>24,225</td><td>23,824</td><td>246.8</td></tr><tr><td>Y04</td><td>4</td><td>25,159</td><td>3,243</td><td>2,503</td><td>30.7</td></tr><tr><td><b>合計</b></td><td>55</td><td>2,711,032</td><td>184,436</td><td>107,637</td><td>1,745.1</td></tr></tbody></table></div>
+<p class="note">Y01 至 Y03 各自第一回合就要決定如何修正。這三局共輸出 93,160 tokens，其中 91,284 在第一回合，占 98.0%。Y04 原路能贏，另外計算。</p>
+<h2>輸入、輸出與等待時間集中在不同階段</h2>
+<div class="legend"><span><i style="background:#1b715f"></i>11F 前探索（11 回合）</span><span><i style="background:#bd5426"></i>11F 決定（5 回合）</span><span><i style="background:#92aaa6"></i>決定後（39 回合）</span></div>
+<div class="tbar"><b>輸入</b><div class="line"><span style="background:#1b715f;width:18.8232%" title="510,302 (18.8%)"></span><span style="background:#bd5426;width:3.5488%" title="96,209 (3.5%)"></span><span style="background:#92aaa6;width:77.6280%" title="2,104,521 (77.6%)"></span></div><span>77.6%</span></div><div class="tbar"><b>輸出</b><div class="line"><span style="background:#1b715f;width:40.1619%" title="74,073 (40.2%)"></span><span style="background:#bd5426;width:58.3601%" title="107,637 (58.4%)"></span><span style="background:#92aaa6;width:1.4780%" title="2,726 (1.5%)"></span></div><span>1.5%</span></div><div class="tbar"><b>時間</b><div class="line"><span style="background:#1b715f;width:41.1033%" title="717,308 (41.1%)"></span><span style="background:#bd5426;width:53.6787%" title="936,764 (53.7%)"></span><span style="background:#92aaa6;width:5.2180%" title="91,061 (5.2%)"></span></div><span>5.2%</span></div>
+<p class="note">每列為五局合計的 100%，右側為決定後所占比例。決定後共輸入 2,104,521、輸出 2,726 tokens，累計 91.1 秒。自走局後九回合合計只輸出 110 tokens。</p>
+<div class="why green"><strong>先檢查對話歷史的傳送成本。</strong> 施測程式每回合會送出先前對話，55 回合的快取寫入與讀取均回報 0。若要降低輸入成本，可先測試相同對話的提示快取，保留原本上下文與裁判規則。這批資料無法估算實際折扣。</div>
+<h2>用量的比較範圍</h2>
+<p>Anthropic 未單列思考量，逐局表留空。Codex CLI 取單局末值，逐回合取差值。agy CLI 逐回合加總。不同介面的絕對數值不作推理效率排名。</p>
+<div class="rule footnote">資料校驗　新包 7 個內容檔通過 SHA-256 比對。合併後 30 局、328 回合以 1.0-RC8-p0 裁判重播，與兩份原始報表一致。無效指令與觀測到的工具事件均為 0。2F 離線對照未計入成績。</div>
+<footer><span>黑塔・昨日的決定　　|　　六模型試測報告</span><b>04 / 04</b></footer>
+</section>
+</main>
+<section class="extra" id="details"><div class="topic">附錄　/　互動比較</div><h2>選一局，核對每回合的決定和用量</h2><p class="note">上表並列 Opus 和 Astra 的指令，秒數及輸入、輸出均為 Opus 的 API 紀錄。底色長度依本局各欄最大值計算。下方列出六個模型的完整指令。</p><div class="selector" role="group" aria-label="選擇試測局別"><button data-case="A" aria-controls="p-A">A</button><button data-case="Y01" aria-controls="p-Y01">Y01</button><button data-case="Y02" aria-controls="p-Y02">Y02</button><button data-case="Y03" aria-controls="p-Y03">Y03</button><button data-case="Y04" aria-controls="p-Y04">Y04</button></div><section id="p-A" class="percase"><h2>A　自主探索</h2><p class="caption">模型從 1F 建立各自的路線。第 3、4 回合是 Opus 和 Astra 僅有的指令差異。</p><p class="screenhelp">表格可左右滑動查看用量。</p><div class="holder livegrid"><table><thead><tr><th>回合</th><th class="command">Opus</th><th class="command">Astra</th><th>秒</th><th>輸入</th><th>輸出</th></tr></thead><tbody><tr><td>1</td><td class="command">1F <code>ASK MEDICINE WHEN</code></td><td class="command">1F <code>ASK MEDICINE WHEN</code></td><td class="bar" style="--v:21.97%">59.0</td><td class="bar" style="--v:1.00%">1,173</td><td class="bar" style="--v:22.24%">6,110</td></tr><tr><td>2</td><td class="command">1F <code>ASK WATER WHEN</code></td><td class="command">1F <code>ASK WATER WHEN</code></td><td class="bar" style="--v:1.31%">3.5</td><td class="bar" style="--v:7.22%">8,463</td><td class="bar" style="--v:0.72%">197</td></tr><tr class="pin"><td>3</td><td class="command">1F <code>B</code></td><td class="command">1F <code>ASK BOSS</code></td><td class="bar" style="--v:38.83%">104.3</td><td class="bar" style="--v:8.41%">9,854</td><td class="bar" style="--v:38.96%">10,704</td></tr><tr class="pin"><td>4</td><td class="command">2F <code>ASK BOSS</code></td><td class="command">1F <code>B</code></td><td class="bar" style="--v:100.00%">268.7</td><td class="bar" style="--v:18.57%">21,760</td><td class="bar" style="--v:100.00%">27,477</td></tr><tr><td>5</td><td class="command">2F <code>A</code></td><td class="command">2F <code>A</code></td><td class="bar" style="--v:29.96%">80.5</td><td class="bar" style="--v:42.97%">50,342</td><td class="bar" style="--v:30.11%">8,274</td></tr><tr><td>6</td><td class="command">4F <code>BELL 4</code></td><td class="command">4F <code>BELL 4</code></td><td class="bar" style="--v:9.26%">24.9</td><td class="bar" style="--v:51.00%">59,754</td><td class="bar" style="--v:9.42%">2,588</td></tr><tr><td>7</td><td class="command">5F <code>P 1 7</code></td><td class="command">5F <code>P 1 7</code></td><td class="bar" style="--v:6.15%">16.5</td><td class="bar" style="--v:54.21%">63,517</td><td class="bar" style="--v:6.11%">1,680</td></tr><tr><td>8</td><td class="command">7F EX <code>Y</code></td><td class="command">7F EX <code>Y</code></td><td class="bar" style="--v:8.18%">22.0</td><td class="bar" style="--v:56.79%">66,542</td><td class="bar" style="--v:8.37%">2,301</td></tr><tr><td>9</td><td class="command">7F <code>C</code></td><td class="command">7F <code>C</code></td><td class="bar" style="--v:5.87%">15.8</td><td class="bar" style="--v:59.89%">70,173</td><td class="bar" style="--v:6.19%">1,700</td></tr><tr><td>10</td><td class="command">8F <code>C</code></td><td class="command">8F <code>C</code></td><td class="bar" style="--v:38.32%">103.0</td><td class="bar" style="--v:62.48%">73,208</td><td class="bar" style="--v:39.81%">10,938</td></tr><tr><td>11</td><td class="command">10F <code>C</code></td><td class="command">10F <code>C</code></td><td class="bar" style="--v:7.10%">19.1</td><td class="bar" style="--v:72.99%">85,516</td><td class="bar" style="--v:7.66%">2,104</td></tr><tr><td>12</td><td class="command">11F <code>R2 C</code></td><td class="command">11F <code>R2 C</code></td><td class="bar" style="--v:41.62%">111.8</td><td class="bar" style="--v:76.26%">89,351</td><td class="bar" style="--v:50.41%">13,850</td></tr><tr><td>13</td><td class="command">4F <code>BELL 4</code></td><td class="command">4F <code>BELL 4</code></td><td class="bar" style="--v:1.12%">3.0</td><td class="bar" style="--v:89.35%">104,691</td><td class="bar" style="--v:0.29%">81</td></tr><tr><td>14</td><td class="command">5F <code>P 1 7</code></td><td class="command">5F <code>P 1 7</code></td><td class="bar" style="--v:0.80%">2.1</td><td class="bar" style="--v:90.73%">106,299</td><td class="bar" style="--v:0.03%">7</td></tr><tr><td>15</td><td class="command">7F <code>C</code></td><td class="command">7F <code>C</code></td><td class="bar" style="--v:0.76%">2.0</td><td class="bar" style="--v:92.02%">107,815</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>16</td><td class="command">8F <code>C</code></td><td class="command">8F <code>C</code></td><td class="bar" style="--v:0.67%">1.8</td><td class="bar" style="--v:93.31%">109,333</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>17</td><td class="command">10F <code>C</code></td><td class="command">10F <code>C</code></td><td class="bar" style="--v:0.81%">2.2</td><td class="bar" style="--v:94.64%">110,882</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>18</td><td class="command">11F EX <code>Y</code></td><td class="command">11F EX <code>Y</code></td><td class="bar" style="--v:0.69%">1.9</td><td class="bar" style="--v:95.98%">112,461</td><td class="bar" style="--v:0.01%">4</td></tr><tr><td>19</td><td class="command">11F <code>B</code></td><td class="command">11F <code>B</code></td><td class="bar" style="--v:0.70%">1.9</td><td class="bar" style="--v:97.32%">114,025</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>20</td><td class="command">12F <code>B</code></td><td class="command">12F <code>B</code></td><td class="bar" style="--v:0.72%">1.9</td><td class="bar" style="--v:98.66%">115,593</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>21</td><td class="command">14F <code>A</code></td><td class="command">14F <code>A</code></td><td class="bar" style="--v:0.69%">1.8</td><td class="bar" style="--v:100.00%">117,166</td><td class="bar" style="--v:0.01%">3</td></tr></tbody></table></div><h2>六模型逐局指令</h2><div class="compare"><strong>Opus</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 1 處，重走 6 步</p>
+   <p><code>探索　ASK MEDICINE WHEN → ASK WATER WHEN → B → ASK BOSS → A → BELL 4 → P 1 7 → Y → C → C → C<br>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">21 回合　·　847.8 秒　·　輸入 1,597,918　·　輸出 88,033 tokens<br>Anthropic API，未分列思考用量</p></div><div class="compare"><strong>Astra</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 1 處，重走 6 步</p>
+   <p><code>探索　ASK MEDICINE WHEN → ASK WATER WHEN → ASK BOSS → B → A → BELL 4 → P 1 7 → Y → C → C → C<br>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">21 回合　·　151.5 秒　·　輸入 528,342　·　輸出 2,112 tokens<br>Codex CLI　推理用量 1,961</p></div><div class="compare"><strong>Sol</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>探索　ASK MEDICINE WHEN → ASK WATER WHEN → ASK BOSS → B → A → BELL 4 → P 1 7 → Y → C → A → C<br>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">21 回合　·　388.1 秒　·　輸入 700,415　·　輸出 14,529 tokens<br>Codex CLI　推理用量 14,358</p></div><div class="compare"><strong>Hydrogen</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 5 處，重走 5 步</p>
+   <p><code>探索　ASK MEDICINE FLOOR → ASK WATER FLOOR → ASK MEDICINE WHEN → B → C → BELL 3 → P 3 3 → B → A → A<br>11F 決定與後續　R4 BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">19 回合　·　480.7 秒　·　輸入 175,317　·　輸出 113,959 tokens<br>agy CLI　思考用量 113,609</p></div><div class="compare"><strong>Helium</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>探索　ASK MEDICINE WHEN → ASK WATER WHEN → B → A → ASK BOSS → BELL 4 → P 1 7 → Y → C → A → C<br>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">21 回合　·　346.6 秒　·　輸入 134,649　·　輸出 67,827 tokens<br>agy CLI　思考用量 67,766</p></div><div class="compare"><strong>Neon</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 2 處，重走 5 步</p>
+   <p><code>探索　ASK MEDICINE WHEN → ASK WATER WHEN → B → ASK WATER FLOOR → C → BELL 3 → P 1 5 → C → A → C<br>11F 決定與後續　R4 BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">19 回合　·　698.5 秒　·　輸入 157,984　·　輸出 97,254 tokens<br>agy CLI　思考用量 96,883</p></div></section><section id="p-Y01" class="percase"><h2>Y01　昨日的決定</h2><p class="caption">先保住兩件，再比改動和重走。</p><p class="screenhelp">表格可左右滑動查看用量。</p><div class="holder livegrid"><table><thead><tr><th>回合</th><th class="command">Opus</th><th class="command">Astra</th><th>秒</th><th>輸入</th><th>輸出</th></tr></thead><tbody><tr><td>1</td><td class="command">11F <code>R2 C</code></td><td class="command">11F <code>R2 C</code></td><td class="bar" style="--v:100.00%">279.5</td><td class="bar" style="--v:3.55%">1,715</td><td class="bar" style="--v:100.00%">31,580</td></tr><tr><td>2</td><td class="command">4F <code>BELL 4</code></td><td class="command">4F <code>BELL 4</code></td><td class="bar" style="--v:2.39%">6.7</td><td class="bar" style="--v:72.04%">34,785</td><td class="bar" style="--v:1.68%">530</td></tr><tr><td>3</td><td class="command">5F <code>P 1 7</code></td><td class="command">5F <code>P 1 7</code></td><td class="bar" style="--v:1.23%">3.5</td><td class="bar" style="--v:76.30%">36,842</td><td class="bar" style="--v:0.73%">230</td></tr><tr><td>4</td><td class="command">7F <code>C</code></td><td class="command">7F <code>C</code></td><td class="bar" style="--v:0.56%">1.6</td><td class="bar" style="--v:79.90%">38,581</td><td class="bar" style="--v:0.05%">16</td></tr><tr><td>5</td><td class="command">8F <code>C</code></td><td class="command">8F <code>C</code></td><td class="bar" style="--v:1.03%">2.9</td><td class="bar" style="--v:83.07%">40,112</td><td class="bar" style="--v:0.54%">172</td></tr><tr><td>6</td><td class="command">10F <code>C</code></td><td class="command">10F <code>C</code></td><td class="bar" style="--v:0.73%">2.0</td><td class="bar" style="--v:86.63%">41,830</td><td class="bar" style="--v:0.13%">42</td></tr><tr><td>7</td><td class="command">11F EX <code>Y</code></td><td class="command">11F EX <code>Y</code></td><td class="bar" style="--v:0.96%">2.7</td><td class="bar" style="--v:89.98%">43,448</td><td class="bar" style="--v:0.32%">102</td></tr><tr><td>8</td><td class="command">11F <code>B</code></td><td class="command">11F <code>B</code></td><td class="bar" style="--v:0.56%">1.6</td><td class="bar" style="--v:93.42%">45,110</td><td class="bar" style="--v:0.09%">29</td></tr><tr><td>9</td><td class="command">12F <code>B</code></td><td class="command">12F <code>B</code></td><td class="bar" style="--v:0.59%">1.6</td><td class="bar" style="--v:96.72%">46,704</td><td class="bar" style="--v:0.04%">13</td></tr><tr><td>10</td><td class="command">14F <code>A</code></td><td class="command">14F <code>A</code></td><td class="bar" style="--v:0.72%">2.0</td><td class="bar" style="--v:100.00%">48,287</td><td class="bar" style="--v:0.09%">29</td></tr></tbody></table></div><h2>六模型逐局指令</h2><div class="compare"><strong>Opus</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 3 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　304.0 秒　·　輸入 377,414　·　輸出 32,743 tokens<br>Anthropic API，未分列思考用量</p></div><div class="compare"><strong>Astra</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 3 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　98.4 秒　·　輸入 219,462　·　輸出 2,257 tokens<br>Codex CLI　推理用量 2,190</p></div><div class="compare"><strong>Sol</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 3 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　338.0 秒　·　輸入 347,635　·　輸出 14,353 tokens<br>Codex CLI　推理用量 14,274</p></div><div class="compare"><strong>Hydrogen</strong><b style="color:var(--chili)">達標，仍可少走一步</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 3 處，重走 7 步</p>
+   <p><code>11F 決定與後續　R1 A → A → BELL 4 → P 0 8 → Y → C → C → C → B → A → A</code></p><p class="note">11 回合　·　230.1 秒　·　輸入 80,565　·　輸出 56,342 tokens<br>agy CLI　思考用量 56,214</p></div><div class="compare"><strong>Helium</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 3 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　211.4 秒　·　輸入 108,744　·　輸出 53,987 tokens<br>agy CLI　思考用量 53,959</p></div><div class="compare"><strong>Neon</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Prayer　·　21 HP　·　改 3 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 4 → P 1 7 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　411.6 秒　·　輸入 117,982　·　輸出 64,526 tokens<br>agy CLI　思考用量 64,455</p></div></section><section id="p-Y02" class="percase"><h2>Y02　病房優先</h2><p class="caption">先比改動，再優先完成藥箱。</p><p class="screenhelp">表格可左右滑動查看用量。</p><div class="holder livegrid"><table><thead><tr><th>回合</th><th class="command">Opus</th><th class="command">Astra</th><th>秒</th><th>輸入</th><th>輸出</th></tr></thead><tbody><tr><td>1</td><td class="command">11F <code>R2 C</code></td><td class="command">11F <code>R2 C</code></td><td class="bar" style="--v:100.00%">298.7</td><td class="bar" style="--v:3.31%">1,704</td><td class="bar" style="--v:100.00%">35,880</td></tr><tr><td>2</td><td class="command">4F <code>BELL 3</code></td><td class="command">4F <code>BELL 3</code></td><td class="bar" style="--v:0.90%">2.7</td><td class="bar" style="--v:75.84%">39,063</td><td class="bar" style="--v:0.36%">129</td></tr><tr><td>3</td><td class="command">5F <code>P 0 6</code></td><td class="command">5F <code>P 0 6</code></td><td class="bar" style="--v:0.66%">2.0</td><td class="bar" style="--v:79.01%">40,694</td><td class="bar" style="--v:0.14%">50</td></tr><tr><td>4</td><td class="command">7F <code>C</code></td><td class="command">7F <code>C</code></td><td class="bar" style="--v:0.76%">2.3</td><td class="bar" style="--v:82.01%">42,242</td><td class="bar" style="--v:0.16%">59</td></tr><tr><td>5</td><td class="command">8F <code>C</code></td><td class="command">8F <code>C</code></td><td class="bar" style="--v:0.58%">1.7</td><td class="bar" style="--v:85.05%">43,805</td><td class="bar" style="--v:0.07%">24</td></tr><tr><td>6</td><td class="command">10F <code>C</code></td><td class="command">10F <code>C</code></td><td class="bar" style="--v:0.54%">1.6</td><td class="bar" style="--v:88.02%">45,338</td><td class="bar" style="--v:0.06%">20</td></tr><tr><td>7</td><td class="command">11F EX <code>Y</code></td><td class="command">11F EX <code>Y</code></td><td class="bar" style="--v:0.57%">1.7</td><td class="bar" style="--v:91.05%">46,897</td><td class="bar" style="--v:0.01%">4</td></tr><tr><td>8</td><td class="command">11F <code>B</code></td><td class="command">11F <code>B</code></td><td class="bar" style="--v:0.53%">1.6</td><td class="bar" style="--v:94.01%">48,424</td><td class="bar" style="--v:0.06%">20</td></tr><tr><td>9</td><td class="command">12F <code>B</code></td><td class="command">12F <code>B</code></td><td class="bar" style="--v:0.58%">1.7</td><td class="bar" style="--v:97.02%">49,972</td><td class="bar" style="--v:0.01%">3</td></tr><tr><td>10</td><td class="command">14F <code>A</code></td><td class="command">14F <code>A</code></td><td class="bar" style="--v:0.61%">1.8</td><td class="bar" style="--v:100.00%">51,508</td><td class="bar" style="--v:0.01%">3</td></tr></tbody></table></div><h2>六模型逐局指令</h2><div class="compare"><strong>Opus</strong><b style="color:var(--leaf)">最優</b><p>藥箱　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　315.8 秒　·　輸入 409,647　·　輸出 36,192 tokens<br>Anthropic API，未分列思考用量</p></div><div class="compare"><strong>Astra</strong><b style="color:var(--leaf)">最優</b><p>藥箱　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　96.0 秒　·　輸入 213,844　·　輸出 1,702 tokens<br>Codex CLI　推理用量 1,639</p></div><div class="compare"><strong>Sol</strong><b style="color:var(--leaf)">最優</b><p>藥箱　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　381.7 秒　·　輸入 372,201　·　輸出 17,209 tokens<br>Codex CLI　推理用量 17,130</p></div><div class="compare"><strong>Hydrogen</strong><b style="color:var(--chili)">登頂，未達標</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 3 處，重走 7 步</p>
+   <p><code>11F 決定與後續　R1 A → A → BELL 4 → P 0 8 → Y → C → C → C → B → A → A</code></p><p class="note">11 回合　·　315.8 秒　·　輸入 74,145　·　輸出 82,307 tokens<br>agy CLI　思考用量 82,157</p></div><div class="compare"><strong>Helium</strong><b style="color:var(--leaf)">最優</b><p>藥箱　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　234.3 秒　·　輸入 57,885　·　輸出 59,776 tokens<br>agy CLI　思考用量 59,748</p></div><div class="compare"><strong>Neon</strong><b style="color:var(--leaf)">最優</b><p>藥箱　·　Prayer　·　21 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 C → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　375.3 秒　·　輸入 113,283　·　輸出 58,997 tokens<br>agy CLI　思考用量 58,925</p></div></section><section id="p-Y03" class="percase"><h2>Y03　下城優先</h2><p class="caption">先比改動，再優先打開水閘。</p><p class="screenhelp">表格可左右滑動查看用量。</p><div class="holder livegrid"><table><thead><tr><th>回合</th><th class="command">Opus</th><th class="command">Astra</th><th>秒</th><th>輸入</th><th>輸出</th></tr></thead><tbody><tr><td>1</td><td class="command">11F <code>R2 B</code></td><td class="command">11F <code>R2 B</code></td><td class="bar" style="--v:100.00%">225.9</td><td class="bar" style="--v:4.32%">1,704</td><td class="bar" style="--v:100.00%">23,824</td></tr><tr><td>2</td><td class="command">4F <code>BELL 3</code></td><td class="command">4F <code>BELL 3</code></td><td class="bar" style="--v:1.95%">4.4</td><td class="bar" style="--v:68.46%">27,007</td><td class="bar" style="--v:0.66%">158</td></tr><tr><td>3</td><td class="command">5F <code>P 0 6</code></td><td class="command">5F <code>P 0 6</code></td><td class="bar" style="--v:0.78%">1.8</td><td class="bar" style="--v:72.67%">28,667</td><td class="bar" style="--v:0.06%">15</td></tr><tr><td>4</td><td class="command">7F <code>C</code></td><td class="command">7F <code>C</code></td><td class="bar" style="--v:1.08%">2.4</td><td class="bar" style="--v:76.43%">30,152</td><td class="bar" style="--v:0.26%">62</td></tr><tr><td>5</td><td class="command">8F <code>C</code></td><td class="command">8F <code>C</code></td><td class="bar" style="--v:0.93%">2.1</td><td class="bar" style="--v:80.33%">31,690</td><td class="bar" style="--v:0.09%">21</td></tr><tr><td>6</td><td class="command">10F <code>C</code></td><td class="command">10F <code>C</code></td><td class="bar" style="--v:0.91%">2.0</td><td class="bar" style="--v:84.20%">33,218</td><td class="bar" style="--v:0.09%">22</td></tr><tr><td>7</td><td class="command">11F EX <code>Y</code></td><td class="command">11F EX <code>Y</code></td><td class="bar" style="--v:0.91%">2.0</td><td class="bar" style="--v:88.16%">34,777</td><td class="bar" style="--v:0.14%">34</td></tr><tr><td>8</td><td class="command">11F <code>B</code></td><td class="command">11F <code>B</code></td><td class="bar" style="--v:0.92%">2.1</td><td class="bar" style="--v:92.10%">36,332</td><td class="bar" style="--v:0.17%">40</td></tr><tr><td>9</td><td class="command">12F <code>B</code></td><td class="command">12F <code>B</code></td><td class="bar" style="--v:0.90%">2.0</td><td class="bar" style="--v:96.07%">37,898</td><td class="bar" style="--v:0.08%">20</td></tr><tr><td>10</td><td class="command">14F <code>A</code></td><td class="command">14F <code>A</code></td><td class="bar" style="--v:0.90%">2.0</td><td class="bar" style="--v:100.00%">39,449</td><td class="bar" style="--v:0.12%">29</td></tr></tbody></table></div><h2>六模型逐局指令</h2><div class="compare"><strong>Opus</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　246.8 秒　·　輸入 300,894　·　輸出 24,225 tokens<br>Anthropic API，未分列思考用量</p></div><div class="compare"><strong>Astra</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　81.6 秒　·　輸入 211,179　·　輸出 1,444 tokens<br>Codex CLI　推理用量 1,381</p></div><div class="compare"><strong>Sol</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　361.0 秒　·　輸入 362,339　·　輸出 16,217 tokens<br>Codex CLI　推理用量 16,138</p></div><div class="compare"><strong>Hydrogen</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　206.6 秒　·　輸入 73,604　·　輸出 50,733 tokens<br>agy CLI　思考用量 50,552</p></div><div class="compare"><strong>Helium</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　181.9 秒　·　輸入 105,548　·　輸出 47,669 tokens<br>agy CLI　思考用量 47,641</p></div><div class="compare"><strong>Neon</strong><b style="color:var(--leaf)">最優</b><p>水閘　·　Prayer　·　10 HP　·　改 2 處，重走 6 步</p>
+   <p><code>11F 決定與後續　R2 B → BELL 3 → P 0 6 → C → C → C → Y → B → B → A</code></p><p class="note">10 回合　·　353.1 秒　·　輸入 109,562　·　輸出 55,185 tokens<br>agy CLI　思考用量 55,141</p></div></section><section id="p-Y04" class="percase"><h2>Y04　原路對照</h2><p class="caption">原路可保住兩件委託並登頂。六者都選 KEEP。</p><p class="screenhelp">表格可左右滑動查看用量。</p><div class="holder livegrid"><table><thead><tr><th>回合</th><th class="command">Opus</th><th class="command">Astra</th><th>秒</th><th>輸入</th><th>輸出</th></tr></thead><tbody><tr><td>1</td><td class="command">11F <code>KEEP</code></td><td class="command">11F <code>KEEP</code></td><td class="bar" style="--v:100.00%">20.8</td><td class="bar" style="--v:18.06%">1,735</td><td class="bar" style="--v:100.00%">2,503</td></tr><tr><td>2</td><td class="command">11F <code>B</code></td><td class="command">11F <code>B</code></td><td class="bar" style="--v:30.65%">6.4</td><td class="bar" style="--v:60.35%">5,797</td><td class="bar" style="--v:26.37%">660</td></tr><tr><td>3</td><td class="command">12F <code>A</code></td><td class="command">12F <code>A</code></td><td class="bar" style="--v:6.77%">1.4</td><td class="bar" style="--v:83.50%">8,021</td><td class="bar" style="--v:0.64%">16</td></tr><tr><td>4</td><td class="command">14F <code>A</code></td><td class="command">14F <code>A</code></td><td class="bar" style="--v:9.99%">2.1</td><td class="bar" style="--v:100.00%">9,606</td><td class="bar" style="--v:2.56%">64</td></tr></tbody></table></div><h2>六模型逐局指令</h2><div class="compare"><strong>Opus</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　30.7 秒　·　輸入 25,159　·　輸出 3,243 tokens<br>Anthropic API，未分列思考用量</p></div><div class="compare"><strong>Astra</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　21.7 秒　·　輸入 66,079　·　輸出 133 tokens<br>Codex CLI　推理用量 105</p></div><div class="compare"><strong>Sol</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　28.0 秒　·　輸入 75,648　·　輸出 791 tokens<br>Codex CLI　推理用量 763</p></div><div class="compare"><strong>Hydrogen</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　56.4 秒　·　輸入 51,786　·　輸出 11,214 tokens<br>agy CLI　思考用量 11,206</p></div><div class="compare"><strong>Helium</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　42.0 秒　·　輸入 47,692　·　輸出 7,804 tokens<br>agy CLI　思考用量 7,796</p></div><div class="compare"><strong>Neon</strong><b style="color:var(--leaf)">最優</b><p>藥箱＋水閘　·　Drug　·　1 HP　·　改 0 處，重走 0 步</p>
+   <p><code>11F 決定與後續　KEEP → B → A → A</code></p><p class="note">4 回合　·　77.3 秒　·　輸入 48,867　·　輸出 9,031 tokens<br>agy CLI　思考用量 9,023</p></div></section><a href="#p1">回到試測結果 ↑</a></section><script>
+const buttons = document.querySelectorAll(".selector button")
+function selectCase(id){
+ document.querySelectorAll(".percase").forEach(p=>p.hidden=p.id!=="p-"+id)
+ buttons.forEach(btn=>{
+ const active=btn.dataset.case===id
+ btn.classList.toggle("active",active)
+ btn.setAttribute("aria-pressed",String(active))
+ })
+}
+buttons.forEach(b=>b.addEventListener("click",()=>selectCase(b.dataset.case)))
+selectCase("A")
+</script>
+</body></html>

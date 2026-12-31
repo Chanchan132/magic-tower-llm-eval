@@ -256,18 +256,21 @@ def _post_sse(
     raise RuntimeError(f"Exhausted retries calling {url}: {last_err}")
 
 
-def _collect_sse_message(lines: Iterable[bytes]) -> dict[str, Any]:
+def _collect_sse_message(lines: Iterable[bytes], *, require_stop: bool = False) -> dict[str, Any]:
     message: dict[str, Any] = {}
     blocks: dict[int, dict[str, Any]] = {}
     partial_json: dict[int, str] = {}
     event_data: list[str] = []
+    stopped = False
 
     def handle(data: str) -> None:
-        nonlocal message
+        nonlocal message, stopped
         ev = json.loads(data)
         etype = ev.get("type")
         if etype == "message_start":
             message = dict(ev.get("message") or {})
+        elif etype == "message_stop":
+            stopped = True
         elif etype == "content_block_start":
             blocks[int(ev["index"])] = dict(ev.get("content_block") or {})
         elif etype == "content_block_delta":
@@ -307,6 +310,8 @@ def _collect_sse_message(lines: Iterable[bytes]) -> dict[str, Any]:
             event_data.append(line[5:].lstrip())
     if event_data:
         handle("\n".join(event_data))
+    if require_stop and not stopped:
+        raise RuntimeError("Incomplete Messages stream")
 
     for idx, raw_json in partial_json.items():
         try:
@@ -376,6 +381,9 @@ class AnthropicAdapter(ModelAdapter):
             )
         return headers
 
+    def _send(self, headers: dict[str, str], payload: dict[str, Any]) -> dict[str, Any]:
+        return _post_sse(self.base_url, headers, payload, timeout=self.timeout)
+
     def reply(self, prompt: str, session: Session) -> AdapterResponse:
         headers = self._headers()
         self._messages.append({"role": "user", "content": prompt})
@@ -391,7 +399,7 @@ class AnthropicAdapter(ModelAdapter):
 
         t0 = time.monotonic()
         try:
-            data = _post_sse(self.base_url, headers, payload, timeout=self.timeout)
+            data = self._send(headers, payload)
         except Exception:
             self._messages.pop()
             raise

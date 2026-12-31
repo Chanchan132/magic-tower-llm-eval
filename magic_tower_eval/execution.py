@@ -1,4 +1,4 @@
-"""Model CLI host for RC5–RC7. No host fields enter the player observation."""
+"""Model host for RC5–RC8. No host fields enter the player observation."""
 from collections import Counter
 from math import isfinite
 from pathlib import Path
@@ -11,6 +11,8 @@ CONTROLS = {
     "agy_cli": "permissions-deny+event-audit;search_web-not-blocked",
     "claude_code_cli": "empty-tool-list+isolated-settings+event-audit",
 }
+# Only RC8 opts into direct API runs. Keep legacy providers and envelopes stable.
+RC8_CONTROLS = {**CONTROLS, "anthropic": "messages-api+no-tools+event-audit"}
 # Only numeric usage metrics. Never copy tool arguments, paths or session IDs.
 USAGE_KEYS = {
     "input_tokens", "output_tokens", "reasoning_tokens", "reasoning_output_tokens",
@@ -31,12 +33,12 @@ def usage_metrics(raw):
                                and isfinite(value) and value >= 0))} or None
 
 
-def player_options(parser):
-    parser.add_argument("--provider", choices=tuple(CONTROLS))
+def player_options(parser, *, controls=CONTROLS):
+    parser.add_argument("--provider", choices=tuple(controls))
     parser.add_argument("--model", "--label")
     parser.add_argument("--effort", "--reasoning-effort")
     parser.add_argument("--trial", type=int, default=1)
-    parser.add_argument("--timeout", type=int, default=1800, help="CLI timeout per reply, seconds")
+    parser.add_argument("--timeout", type=int, default=1800, help="Timeout per reply, seconds")
 
 
 def add_run(commands, main, cases, modes, default, rc):
@@ -53,16 +55,18 @@ def add_run(commands, main, cases, modes, default, rc):
     player_options(p)
 
 
-def attach(log, provider, model, effort, trial, turns=None, timeout=None, source="host"):
+def attach(log, provider, model, effort, trial, turns=None, timeout=None, source="host", *, max_tokens=None):
     meta = dict(schema_version=SCHEMA, source=source, provider=provider, model=model, effort=effort,
-                trial=trial, timeout_s=timeout, tool_policy=CONTROLS.get(provider) if source == "host" else None,
+                trial=trial, timeout_s=timeout, tool_policy=RC8_CONTROLS.get(provider) if source == "host" else None,
                 turns=turns, game_checksum=log["checksum"])
+    if provider == "anthropic":
+        meta["max_tokens"] = max_tokens
     result = dict(log, execution=meta)
     del result["checksum"]
     return dict(result, checksum=digest(result))
 
 
-def native(log):
+def native(log, *, controls=CONTROLS):
     """Validate the optional envelope before checking the unmodified native checksum."""
     if "execution" not in log:
         return log
@@ -77,12 +81,12 @@ def native(log):
             or (provider is None) != (source == "public-4259")
             or not isinstance(model, str) or not model.strip()
             or (effort is not None and (not isinstance(effort, str) or not effort.strip()))
-            or provider not in (*CONTROLS, "manual", None)
+            or provider not in (*controls, "manual", None)
             or not (valid_trial or (provider is None and trial is None))
             or log.get("actor", "manual") != "manual" or log.get("bot") is not None
             or log.get("label", model) != model or log.get("trial", trial) != trial):
         raise ValueError("Bad player identity")
-    if provider in CONTROLS:
+    if provider in controls:
         valid_timeout = timeout is None if source == "legacy-sidecar" else number(timeout) and timeout > 0
         if not valid_timeout or not isinstance(turns, list) or len(turns) != len(log["records"]):
             raise ValueError("Incomplete execution metadata")
@@ -94,7 +98,8 @@ def native(log):
                 raise ValueError("Invalid turn telemetry")
     elif turns is not None or timeout is not None:
         raise ValueError("Unexpected provider telemetry")
-    expected = attach(base, provider, model, effort, trial, turns, timeout, source)
+    expected = attach(base, provider, model, effort, trial, turns, timeout, source,
+                      max_tokens=meta.get("max_tokens"))
     if log["checksum"] != expected["checksum"] or digest(meta) != digest(expected["execution"]):
         raise ValueError("Execution digest or fields mismatch")
     return base
@@ -168,7 +173,7 @@ def stats(key, rows):
                 usage={k: sum(t[k] for t in usage) for k in sorted(common)} or None)
 
 
-def play_cases(args, run_one, verify, *, filename=None):
+def play_cases(args, run_one, verify, *, filename=None, adapter_factory=None):
     """One adapter per case. Validate the complete output plan before any calls."""
     from .adapters import build_adapter
     from .rc1.cli import emit
@@ -193,7 +198,10 @@ def play_cases(args, run_one, verify, *, filename=None):
     for case, path in zip(cases, paths):
         turns = []
         adapter = None
-        if args.provider:
+        if adapter_factory is not None:
+            print(f"[host] {case}", flush=True)
+            adapter = adapter_factory()
+        elif args.provider:
             adapter = build_adapter(args.provider, model, reasoning_effort=args.effort,
                                     timeout=args.timeout)
 
@@ -214,7 +222,8 @@ def play_cases(args, run_one, verify, *, filename=None):
             if adapter is not None:
                 adapter.close()
         log = attach(game, args.provider or "manual", model, args.effort, args.trial,
-                     turns if args.provider else None, args.timeout if args.provider else None)
+                     turns if args.provider else None, args.timeout if args.provider else None,
+                     max_tokens=getattr(args, "max_tokens", None))
         scores = verify(log)
         emit(log, path)
         if any(t["tool_count"] for t in turns):

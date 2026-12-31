@@ -21,7 +21,7 @@ from scripts import rage_study, rc1_study, rc2_wcr, rc4_study, rc5_study, rc6_st
 from scripts.study_analysis import as_csv, spotlight, transfer_table, transfers
 from scripts.site_components import shell
 from scripts.site_i18n import bilingual
-from scripts import rc7_site
+from scripts import rc7_site, rc8_site
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -154,6 +154,7 @@ def changes():
     grid = rc7_site.question_grid(ROOT)
     targets = {
         "docs/index.html": {"rc7-grid": grid},
+        "docs/leaderboard/rc8/index.html": {"rc8-rows": rc8_site.repair_rows(ROOT)},
         "docs/leaderboard/rc7/index.html": {
             "rc7-grid": grid, "paired-rows": rc7_site.paired_rows(ROOT),
             **{key: value for key, value in pilot.items() if key.startswith("choices-")},

@@ -12,6 +12,16 @@ Magic Tower LLM Eval tests planning and revision. A player submits one action pe
 
 > For blind play, open the game first. The records and studies below contain solutions.
 
+## RC8 p0 · Yesterday's Decisions
+
+**[Compare six models](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc8/)** · [Full report in Chinese (PDF)](docs/rc8/RC8-All6-T1.pdf) · [Replay all 30 games](reports/rc8-p0/#english)
+
+Each model played one game from floor 1 and took over four others on floor 11. All 30 games won, 29 met the task and 28 were optimal. The six self-planned games converged on one winning route, with repairs ranging from one to five edits. This public pilot is separate from the archived studies.
+
+[Automatic pilot guide (Chinese)](benchmarks/v1.0-RC8/QUICKSTART.txt) · [Cases and referee checks (Chinese)](benchmarks/v1.0-RC8/)
+
+[CLI launcher](docs/rc8/RC8-p0-Auto.zip) · [Claude API launcher](docs/rc8/RC8-p0-Claude-API.zip)
+
 ## RC7 · When the choices tie, who still asks?
 
 **[Explore both sets](https://chanchan132.github.io/magic-tower-llm-eval/en/leaderboard/rc7/)** · [Report in Chinese (PDF)](docs/rc7/research/RC7-p0-p1-study-zh-Hant.pdf) · [Paired statistics (CSV)](docs/rc7/research/paired.csv)

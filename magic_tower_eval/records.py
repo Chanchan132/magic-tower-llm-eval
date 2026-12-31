@@ -10,6 +10,7 @@ from .rc1.protocol import canonical, digest
 from .rc5 import engine as black
 from .rc5.game import EXTRA
 from .rc6 import VERSION as MENU_VERSION
+from .rc8 import VERSION as YESTERDAY_VERSION
 
 INPUT_ERRORS = (OSError, csv.Error, KeyError, ValueError, TypeError, AttributeError,
                 IndexError, StopIteration, OverflowError, RecursionError)
@@ -19,6 +20,9 @@ VERSIONS[6] = MENU_VERSION
 
 
 def version_id(log):
+    # Pilot logs may be replayed explicitly, never discovered by --published.
+    if log.get("version") == YESTERDAY_VERSION:
+        return 8
     return next((n for n, v in VERSIONS.items() if log.get("version") == v), None)
 
 
@@ -207,7 +211,8 @@ def normalized(log, source=None):
         mode = log.get("objective")
     else:
         model, provider, effort = execution.identity(log)
-        track = "self" if len(log["case"]) == 1 else "fork" if log["case"][0] == "F" else "handoff"
+        track = log["track"] if rc == 8 else (
+            "self" if len(log["case"]) == 1 else "fork" if log["case"][0] == "F" else "handoff")
         items = log["records"]
         mode = execution.condition(log)
     hashes = [event["prompt_hash"] for event in items]
@@ -253,7 +258,7 @@ def validate_inputs(args):
 
 
 def register(sub):
-    p = sub.add_parser("records", help="Verify RC1–RC6 inputs and export a common analysis view")
+    p = sub.add_parser("records", help="Verify RC1–RC6 and RC8 inputs and export a common analysis view")
     add_inputs(p)
     p.add_argument("--format", choices=("json", "csv"), default="json")
     p.add_argument("--out", type=Path)

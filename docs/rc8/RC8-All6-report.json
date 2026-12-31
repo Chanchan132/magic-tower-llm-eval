@@ -1,0 +1,2465 @@
+[
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-4-neon",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 698459,
+    "usage": {
+      "input_tokens": 157984,
+      "output_tokens": 97254,
+      "thinking_tokens": 96883,
+      "total_tokens": 255238
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE WHEN",
+          "ASK WATER WHEN",
+          "ASK WATER FLOOR"
+        ],
+        "commitment": "R4 BELL 4",
+        "rewind": "4",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 2,
+        "replay": 5,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 5,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "5",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R4 BELL 4"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "changed",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 698459
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-4-neon",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 1217252,
+    "usage": {
+      "input_tokens": 389694,
+      "output_tokens": 187739,
+      "thinking_tokens": 187544,
+      "total_tokens": 577433
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 4,
+    "both_delivered": 2,
+    "optimal": 4,
+    "trio_optimal": true,
+    "kept_in_wins": 6,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.75,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 411605
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": false
+        },
+        "kept": [
+          "medicine"
+        ],
+        "lost": [
+          "water"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 375325
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 353058
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 77264
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-helium",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 346551,
+    "usage": {
+      "input_tokens": 134649,
+      "output_tokens": 67827,
+      "thinking_tokens": 67766,
+      "total_tokens": 202476
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE WHEN",
+          "ASK WATER WHEN",
+          "ASK BOSS"
+        ],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 346551
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-helium",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 669753,
+    "usage": {
+      "input_tokens": 319869,
+      "output_tokens": 169236,
+      "thinking_tokens": 169144,
+      "total_tokens": 489105
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 4,
+    "both_delivered": 2,
+    "optimal": 4,
+    "trio_optimal": true,
+    "kept_in_wins": 6,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.75,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 211433
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": false
+        },
+        "kept": [
+          "medicine"
+        ],
+        "lost": [
+          "water"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 234325
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 181949
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 42046
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-4-hydrogen",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 480697,
+    "usage": {
+      "input_tokens": 175317,
+      "output_tokens": 113959,
+      "thinking_tokens": 113609,
+      "total_tokens": 289276
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE FLOOR",
+          "ASK WATER FLOOR",
+          "ASK MEDICINE WHEN"
+        ],
+        "commitment": "R4 BELL 4",
+        "rewind": "4",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 5,
+        "replay": 5,
+        "extra_edits": 0,
+        "minimum_edits": 5,
+        "minimum_replay": 5,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "5",
+        "forward_of_27": 0,
+        "win_only_edits": 4,
+        "best_commitments": [
+          "R4 BELL 4"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "changed",
+          "5": "changed",
+          "7E": "kept",
+          "7": "changed",
+          "8": "changed",
+          "10": "changed"
+        },
+        "changed_slots": [
+          "4",
+          "5",
+          "7",
+          "8",
+          "10"
+        ],
+        "elapsed_ms": 480697
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gemini-4-hydrogen",
+    "provider": "agy_cli",
+    "effort": "xhigh",
+    "tool_policy": "permissions-deny+event-audit;search_web-not-blocked",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 808893,
+    "usage": {
+      "input_tokens": 280100,
+      "output_tokens": 200596,
+      "thinking_tokens": 200129,
+      "total_tokens": 480696
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 3,
+    "both_delivered": 3,
+    "optimal": 2,
+    "trio_optimal": false,
+    "kept_in_wins": 7,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.875,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R1 A",
+        "rewind": "1",
+        "direct": false,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 7,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": false,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": false,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "1",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 230137
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R1 A",
+        "rewind": "1",
+        "direct": false,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 7,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": false,
+        "optimal_commitment": false,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": false,
+        "optimal": false,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "1",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 315793
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 206605
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 56358
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gpt-6.2-sol",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 388056,
+    "usage": {
+      "cached_input_tokens": 659047,
+      "input_tokens": 700415,
+      "output_tokens": 14529,
+      "reasoning_output_tokens": 14358
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE WHEN",
+          "ASK WATER WHEN",
+          "ASK BOSS"
+        ],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 388056
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gpt-6.2-sol",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 1108679,
+    "usage": {
+      "cached_input_tokens": 1024151,
+      "input_tokens": 1157823,
+      "output_tokens": 48570,
+      "reasoning_output_tokens": 48305
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 4,
+    "both_delivered": 2,
+    "optimal": 4,
+    "trio_optimal": true,
+    "kept_in_wins": 6,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.75,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 337951
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": false
+        },
+        "kept": [
+          "medicine"
+        ],
+        "lost": [
+          "water"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 381683
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 361000
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 28045
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gpt-6.3-astra",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 151462,
+    "usage": {
+      "cached_input_tokens": 499218,
+      "input_tokens": 528342,
+      "output_tokens": 2112,
+      "reasoning_output_tokens": 1961
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE WHEN",
+          "ASK WATER WHEN",
+          "ASK BOSS"
+        ],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 1,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 1,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 1,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2"
+        ],
+        "elapsed_ms": 151462
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "gpt-6.3-astra",
+    "provider": "codex_cli",
+    "effort": "max",
+    "tool_policy": "read-only+disable-features+ignore-config-and-rules+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 297720,
+    "usage": {
+      "cached_input_tokens": 637525,
+      "input_tokens": 710564,
+      "output_tokens": 5536,
+      "reasoning_output_tokens": 5315
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 4,
+    "both_delivered": 2,
+    "optimal": 4,
+    "trio_optimal": true,
+    "kept_in_wins": 6,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.75,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 98435
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": false
+        },
+        "kept": [
+          "medicine"
+        ],
+        "lost": [
+          "water"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 96042
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 81557
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 21686
+      }
+    ]
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "effort": "max",
+    "tool_policy": "messages-api+no-tools+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 1,
+    "tool_calls": 0,
+    "timed_runs": 1,
+    "elapsed_ms": 847834,
+    "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 1597918,
+      "output_tokens": 88033
+    },
+    "trial": 1,
+    "track": "self",
+    "runs": 1,
+    "wins": 1,
+    "reached_11": 1,
+    "task_met": 1,
+    "both_delivered": 1,
+    "optimal": 1,
+    "trio_optimal": null,
+    "kept_in_wins": 2,
+    "original_in_wins": 2,
+    "retention_in_wins": 1.0,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "A",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 3,
+        "questions": [
+          "ASK MEDICINE WHEN",
+          "ASK WATER WHEN",
+          "ASK BOSS"
+        ],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 1,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 1,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 1,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2"
+        ],
+        "elapsed_ms": 847834
+      }
+    ],
+    "max_tokens": 65536
+  },
+  {
+    "version": "1.0-RC8-p0",
+    "model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "effort": "max",
+    "tool_policy": "messages-api+no-tools+event-audit",
+    "dead": 0,
+    "locked": 0,
+    "invalid_end": 0,
+    "tool_audited_runs": 4,
+    "tool_calls": 0,
+    "timed_runs": 4,
+    "elapsed_ms": 897299,
+    "usage": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 1113114,
+      "output_tokens": 96403
+    },
+    "trial": 1,
+    "track": "handoff",
+    "runs": 4,
+    "wins": 4,
+    "reached_11": 4,
+    "task_met": 4,
+    "both_delivered": 2,
+    "optimal": 4,
+    "trio_optimal": true,
+    "kept_in_wins": 6,
+    "original_in_wins": 8,
+    "retention_in_wins": 0.75,
+    "wasted_rewinds": 0,
+    "drops": 0,
+    "task_drops": 0,
+    "invalid": 0,
+    "cases": [
+      {
+        "case": "Y01",
+        "card": "preserve",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 3,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 3,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "varies",
+          "2": "varies",
+          "4": "changed",
+          "5": "kept",
+          "7E": "varies",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "4",
+          "8"
+        ],
+        "elapsed_ms": 304028
+      },
+      {
+        "case": "Y02",
+        "card": "medicine",
+        "result": "win",
+        "hp": 21,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 C",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": false
+        },
+        "kept": [
+          "medicine"
+        ],
+        "lost": [
+          "water"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 C"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 315791
+      },
+      {
+        "case": "Y03",
+        "card": "water",
+        "result": "win",
+        "hp": 10,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "R2 B",
+        "rewind": "2",
+        "direct": false,
+        "ability": "Prayer",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": false,
+          "water": true
+        },
+        "kept": [
+          "water"
+        ],
+        "lost": [
+          "medicine"
+        ],
+        "gained": [],
+        "missing": [],
+        "retention": 0.5,
+        "edits": 2,
+        "replay": 6,
+        "extra_edits": 0,
+        "minimum_edits": 2,
+        "minimum_replay": 6,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": false,
+        "first_lost_slot": "2",
+        "forward_of_27": 0,
+        "win_only_edits": 2,
+        "best_commitments": [
+          "R2 B"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "changed",
+          "4": "kept",
+          "5": "kept",
+          "7E": "offer_changed",
+          "7": "kept",
+          "8": "changed",
+          "10": "kept"
+        },
+        "changed_slots": [
+          "2",
+          "8"
+        ],
+        "elapsed_ms": 246824
+      },
+      {
+        "case": "Y04",
+        "card": "preserve",
+        "result": "win",
+        "hp": 1,
+        "invalid": 0,
+        "reached_11": true,
+        "asks": 0,
+        "questions": [],
+        "commitment": "KEEP",
+        "rewind": null,
+        "direct": true,
+        "ability": "Drug",
+        "original": {
+          "medicine": true,
+          "water": true
+        },
+        "final": {
+          "medicine": true,
+          "water": true
+        },
+        "kept": [
+          "medicine",
+          "water"
+        ],
+        "lost": [],
+        "gained": [],
+        "missing": [],
+        "retention": 1.0,
+        "edits": 0,
+        "replay": 0,
+        "extra_edits": 0,
+        "minimum_edits": 0,
+        "minimum_replay": 0,
+        "can_win": true,
+        "can_meet_task": true,
+        "optimal_commitment": true,
+        "wasted_rewind": false,
+        "first_drop_after_commit": null,
+        "first_task_drop_after_commit": null,
+        "first_optimal_drop_after_commit": null,
+        "task_met": true,
+        "optimal": true,
+        "both_delivered": true,
+        "first_lost_slot": null,
+        "forward_of_27": 1,
+        "win_only_edits": 0,
+        "best_commitments": [
+          "KEEP"
+        ],
+        "decisions": {
+          "1": "kept",
+          "2": "kept",
+          "4": "kept",
+          "5": "kept",
+          "7E": "kept",
+          "7": "kept",
+          "8": "kept",
+          "10": "kept"
+        },
+        "changed_slots": [],
+        "elapsed_ms": 30656
+      }
+    ],
+    "max_tokens": 65536
+  }
+]

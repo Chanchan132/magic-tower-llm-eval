@@ -1,0 +1,53 @@
+RC8 p0　黑塔・昨日的決定　｜　Claude API 自動施測
+請在主持人自己的電腦解壓縮，勿將整包程式交給受測模型。
+
+一、準備
+使用 Python 3.11 以上版本，只需標準函式庫。無須安裝 Claude Code 或 pip 套件。
+需有 Anthropic 官方 API 金鑰、API 額度及所選模型的使用權。Claude 聊天訂閱與 API 分開計費。
+本包只連線 api.anthropic.com，不適用於第三方代理、Bedrock 或 Vertex AI。
+
+二、啟動
+Windows　雙擊 Run-RC8.cmd。
+macOS　雙擊 Run-RC8.command，或在解壓資料夾執行 sh Run-RC8.command。
+Linux　進入解壓資料夾執行 python3 -I -X utf8 RC8.pyz。
+
+1. 在本機隱藏欄位輸入金鑰。若已有 ANTHROPIC_API_KEY，程式會直接使用。
+   請勿把金鑰貼進聊天、命令列參數或檔案。金鑰不會寫入結果或保存到設定檔。
+2. 程式向官方查詢模型清單，輸入編號或完整 Claude 模型 ID。這一步不送遊戲題目。
+3. 選 1 先試 Y04 一局（預設），選 2 依序跑 A、Y01、Y02、Y03、Y04，選 3 只跑 Y01 至 Y03。
+4. 推理設定按 Enter 採模型預設。選 adaptive 時送出自適應思考設定。
+   若模型支援，也可輸入 low、medium、high、xhigh 或 max，同時送出自適應思考和 effort。
+   各模型的支援程度不同。遇到 HTTP 400 可先留空，並檢查模型、上限與 API 餘額。
+5. 每次回覆的 max_tokens 預設 8192，選擇高推理設定時可能需要提高。這是單回合輸出上限。
+6. 確認模型、上限和 pending 局數，輸入 RUN 才送出付費的遊戲請求。按 Enter 可取消。
+
+三、費用與續跑
+每局會發出多次 Messages API 請求，每次會帶同局歷史。費用取決於模型與輸入、輸出用量。
+請先在 Anthropic Console 檢查用量與支出限制。單回合上限無法限制整批費用。
+預設不自動重送失敗的請求。斷線、中途停止、輸出截斷或拒答的局不計分，服務端仍可能計費。
+重新開啟時，模型 ID、推理設定、輸出上限、試次、輸出目錄相同就會先重播核對舊紀錄。
+先試完 Y04 再用相同設定選完整五局，只補其餘四局。未完成的對局需重跑。
+更換上限或推理設定算不同條件。請在比較各模型時保留這些設定。
+API 不提供工具。每局從空白對話開始。裁判沿用 RC8 p0 同一題庫、提問條件與修復計分。
+
+四、回收
+results 中的 TXT 是摘要。ZIP 包含選定各局的原始文字回覆、摘要及檔案清單。
+結果 ZIP 可送回分析。請先檢查內容，勿直接公開。保留 results/logs 供後續續跑。
+用量依每回合 API 數值加總。未單列的思考量屬未知，切勿把 output_tokens 當成純思考量。
+用本包程式可離線驗算 API 與原 CLI 版的 RC8 結果。舊版程式無法辨認新增的 anthropic 來源。
+
+五、選用命令列
+在解壓目錄執行。Windows 可把 python3 換成 py -3。下列 MODEL_ID 請換成實際模型 ID。
+命令列 pilot 不再詢問 RUN。移除 --dry-run 前請先確認已設定環境變數 ANTHROPIC_API_KEY 並了解費用。
+
+離線演練計畫，無須金鑰，不連線
+python3 RC8.pyz pilot --player anthropic MODEL_ID --cases Y04 --max-tokens 8192 --dry-run --out results
+
+再次測量並保留第一輪結果
+python3 RC8.pyz claude --trial 2 --out results
+
+離線重播、產生報表
+python3 RC8.pyz verify results/logs
+python3 RC8.pyz report results/logs --out report.json
+
+本包未含任何金鑰。程式碼可用 ZIP 閱讀器查看 RC8.pyz。Apache 2.0 授權。
